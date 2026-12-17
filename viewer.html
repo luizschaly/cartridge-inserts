@@ -42,6 +42,7 @@
 <header>
   <h1>Cartridge inserts</h1>
   <select id="version" aria-label="Model version">
+    <option value="v5">v5 · P2 Forge</option>
     <option value="v4">v4 · 100 rounds</option>
     <option value="v3.2">v3.2 (previous)</option>
   </select>
@@ -250,12 +251,14 @@ let timer;
 function status(text, ms) { const s = $("status"); s.textContent = text; s.style.display = text ? "block" : "none"; clearTimeout(timer); if (ms) timer = setTimeout(() => status(""), ms); }
 
 // Hash: #<version>/<caliber>/<variant>/<layers>/<posts>. Links without a version are v3.2 links (from before v4).
+const VERSIONS = ["v5", "v4", "v3.2"];
 function start(config) {
   cfg = config;
-  if (!cfg.v4) $("version").hidden = true;
+  for (const o of [...$("version").options]) if (o.value !== "v3.2" && !cfg[o.value]) o.remove();
+  if ($("version").options.length < 2) $("version").hidden = true;
   let parts = decodeURIComponent(location.hash.slice(1)).split("/").filter((x, i) => x || i);
-  let version = cfg.v4 ? "v4" : "v3.2";
-  if (parts[0] === "v4" || parts[0] === "v3.2") version = parts.shift();
+  let version = VERSIONS.find(v => v === "v3.2" || cfg[v]);
+  if (VERSIONS.includes(parts[0])) version = parts.shift();
   else if (parts[0]) version = "v3.2";
   const [id, variant, layers, posts] = parts;
   if (layers) $("layers").value = layers;
@@ -264,14 +267,14 @@ function start(config) {
 }
 
 function useVersion(version, id, variant) {
-  if (version === "v4" && !cfg.v4) version = "v3.2";
+  if (version !== "v3.2" && !cfg[version]) version = "v3.2";
   $("version").value = version;
-  set = version === "v4" ? cfg.v4 : { version: cfg.version, stacking: cfg.stacking, calibers: cfg.calibers };
+  set = version === "v3.2" ? { version: cfg.version, stacking: cfg.stacking, calibers: cfg.calibers } : cfg[version];
   $("cals").replaceChildren(...set.calibers.map(c => {
     const b = document.createElement("button"); b.className = "cal"; b.textContent = c.name; b.style.setProperty("--c", c.color);
     b.onclick = () => select(c.id); b.dataset.id = c.id; return b;
   }));
-  const keys = Object.keys(VARIANTS).filter(k => set.calibers[0].files[k]);
+  const keys = Object.keys(VARIANTS).filter(k => set.calibers.some(c => c.files[k]));
   $("variant").replaceChildren(...keys.map(k => new Option(VARIANTS[k], k)));
   $("variant").value = keys.includes(variant) ? variant : "insert";
   select(set.calibers.some(c => c.id === id) ? id : set.calibers[0].id);
@@ -287,9 +290,9 @@ function select(id) {
 
 let token = 0;
 async function show(keepAngle) {
-  const t = ++token, c = cal, variant = $("variant").value, layers = +$("layers").value, posts = $("posts").checked;
-  history.replaceState(null, "", "#" + [$("version").value, c.id, variant, layers, posts ? "posts" : ""].join("/"));
-  info(c, variant);
+  const t = ++token, c = cal, chosen = $("variant").value, variant = c.files[chosen] ? chosen : "insert", layers = +$("layers").value, posts = $("posts").checked;
+  history.replaceState(null, "", "#" + [$("version").value, c.id, chosen, layers, posts ? "posts" : ""].join("/"));
+  info(c, variant, chosen);
   status("Loading " + c.name + "…");
   let ins, post;
   try { [ins, post] = await Promise.all([mesh(c.files[variant]), mesh(c.files.post)]); }
@@ -307,18 +310,21 @@ async function show(keepAngle) {
   frameAll(keepAngle);
 }
 
-function info(c, variant) {
+function info(c, variant, chosen) {
   const row = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`, fifty = variant.startsWith("insert_50");
-  const n = c.finger_notches;
+  const n = c.finger_notches, lay = fifty && c.layout_50_tray ? c.layout_50_tray : c.layout;
+  const hole = c.hole_shape === "hex" ? `Hex ${c.hole_diameter} across flats` : `Ø${c.hole_diameter}`;
   $("info").innerHTML = `<h2 style="color:${c.color}">${c.name} <small style="color:#5b636d;font-weight:400">v${set.version}</small></h2><table>` +
     (c.grid ? row("Capacity", `${c.capacity} rounds (${c.grid[0]} × ${c.grid[1]})`)
-            : row("Capacity", fifty ? `${c.capacity_50_tray} rounds (50-round tray)` : `${c.capacity} rounds (${c.layout.pattern})`)) +
+            : row("Capacity", fifty ? `${c.capacity_50_tray} rounds (50-round tray${c.layout_50_tray ? ", " + c.layout_50_tray.pattern : ""})`
+                                    : `${c.capacity} rounds (${c.layout.pattern})` + (chosen !== variant ? ". This caliber has no separate 50-round tray: its standard tray holds 50" : ""))) +
     row("Insert", `${cfg.insert.envelope[0]} × ${cfg.insert.envelope[1]} × ${c.height} mm`) +
-    row("Holes", `Ø${c.hole_diameter} × ${c.hole_depth} deep` + (fifty ? "" : c.layout ? `, walls ${c.layout.min_wall_between_holes}` : `, pitch ${c.pitch}`)) +
-    (n ? row("Finger notches", n.mode === "end bays" ? `4 end bays, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}` : `2 side, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}`) : "") +
+    row("Holes", `${hole} × ${c.hole_depth} deep` + (fifty && !c.layout_50_tray ? "" : lay ? `, walls ${lay.min_wall_between_holes}` : `, pitch ${c.pitch}`)) +
+    (n ? row("Finger notches", n.mode === "end bays" ? `4 end bays, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}` : `2 side${n.shape ? ", " + n.shape : ""}, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}`) : "") +
     row("Round above insert", `${c.round_exposed_above_insert} mm`) +
     row("Mass (PLA)", `${c.mass_g[variant]} g insert · ${c.mass_g.post} g per post`) +
-    row("Stacking", `${set.stacking.posts_per_layer} posts Ø${set.stacking.post_diameter} × ${c.post_length}` + (c.post_mode && c.post_mode.startsWith("notch") ? " in the end bays" : "") + `, layer pitch ${c.layer_pitch}`) +
+    row("Stacking", `${set.stacking.posts_per_layer} posts ${c.post_af ? "hex AF " + c.post_af : "Ø" + set.stacking.post_diameter} × ${c.post_length}` + (c.post_mode && c.post_mode.startsWith("notch") ? " in the end bays" : "") + `, layer pitch ${c.layer_pitch}`) +
+    (c.stacks ? row("Rounds by stacking", Object.entries(c.stacks).map(([r, s]) => `${r}: ${s.trays.length > 1 ? s.trays.join(" + ") + " stacked" : "one " + s.trays[0] + "-round tray"}, box ${s.box_inner_height} mm inside`).join("<br>")) : "") +
     row("Box", `${cfg.box.outer[0]} × ${cfg.box.outer[1]} outer`) +
     `</table>` + (c.note ? `<div class="note">${c.note}</div>` : "");
   $("info").hidden = false;
