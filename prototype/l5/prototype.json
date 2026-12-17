@@ -1,0 +1,47 @@
+{
+ "id": "L5",
+ "title": "Spine Carriers",
+ "status": "concept",
+ "date": "2026-12-17",
+ "revision": 1,
+ "series": "L",
+ "based_on": "v6 · H1-C, 9mm Luger: v5 P2 Forge trays and hex posts with the silica band cassettes",
+ "objective": "L-series: use the silica cassettes as the structural lifting and spacing elements of the stack instead of the corner posts. Two spines stand in the finger-notch channels, one per side, with a ledge under every tray and a finger loop above the top one. The trays never touch each other: each hangs on its ledges, and lifting the two spines lifts the whole stack out of the box. Trays are v5 with the notch floor opened; cassettes are v6.",
+ "changes": [
+  "First L-series prototype; starts from H1-C (production v6).",
+  "Two PETG spines, one in each finger-notch channel (the right one is the left one mirrored). Each is a trapezoid bar in the notch with a 2 mm ledge under every tray (11 × 18 mm, beside the notch, in the band between the blocks) and a finger loop above the top tray. The trays are v5 with the 3 mm notch floor cut away so the bar passes; the v6 cassettes sit on them unchanged."
+ ],
+ "calibers": [
+  "9mm-luger"
+ ],
+ "limitations": [
+  "9mm Luger only until a direction is chosen; every other caliber with bands works the same way.",
+  "Not printed or tested. Bearing areas, masses and silica figures are calculated from the CAD.",
+  "Silica figures: compartments filled to 85 % with beads at 0.70 g/cm³.",
+  "Each tray is held only at its middle, on two ledges 18 mm long (62 mm² of contact on the cored underside): the ends can rock if a tray is loaded unevenly; the box walls keep it level in storage."
+ ],
+ "evaluation": {
+  "pros": [
+   "Lifting the two spines by their finger loops lifts the whole stack out of the box at once.",
+   "The trays never touch each other, so any tray comes out once a spine is pulled sideways; the v6 cassettes stay removable PETG parts.",
+   "Trays are v5 with only the notch floor opened; no posts and no sockets used.",
+   "The spine prints lying on its outer face with no supports."
+  ],
+  "cons": [
+   "Each tray is held only at its middle, on two ledges 18 mm long (62 mm² of contact on the cored underside): the ends can rock if a tray is loaded unevenly; the box walls keep it level in storage.",
+   "Fiddly assembly: with both spines in place a tray can't pass the ledges, so all trays go onto one spine first and the second spine slides in from the side.",
+   "The box needs 2 mm more inside height (68.6 mm for 200 rounds), and each stack height needs its own spine length (.308 at 4 layers: about 300 mm, too tall for many printers).",
+   "The spines fill the finger notches; the loops on top take over their job."
+  ],
+  "scores": {
+   "Structural stability": 2,
+   "Material efficiency": 3,
+   "Printability": 4,
+   "Modularity": 3,
+   "Assembly": 2,
+   "Packaging": 3,
+   "Maintenance": 4,
+   "Design quality": 3
+  }
+ }
+}

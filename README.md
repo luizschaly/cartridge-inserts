@@ -19,7 +19,7 @@ files. Every cassette has a vented lid; the centre lid carries the caliber name.
 | .38 TPC (Taurus) | 17.5 mm | 14.4 g | 14.7 g | `models/v6/38-tpc/` |
 | .22 Long Rifle | 15.8 mm | 15.4 g | 15.4 g | `models/v6/22-lr/` |
 | .308 Winchester | 42.9 mm | 43.3 g | 28.4 g | `models/v6/308-win/` |
-| .357 Magnum | – | – | – | v5 tray only (see below) |
+| .357 Magnum | 24.0 mm | 24.4 g | 18.9 g | `models/v6/357-mag/` (and the new 75-round tray) |
 
 Changes from the H1-C prototype, needed to make it production-ready on every caliber:
 
@@ -30,8 +30,11 @@ Changes from the H1-C prototype, needed to make it production-ready on every cal
   (y 1.0–11.4 on 9mm, .45 and .38; up to 15 mm on .22 and .308), so the same cassettes fit the 100- and 50-round trays.
 - **.308:** the end cassettes are narrowed to clear its larger AF 10.4 sockets.
 - **Vent slots are centred** on every wall and lid, so the front and back end cassettes are the same part turned around.
-- **.357 Magnum has no cassettes.** Its six lengthwise columns run from end to end, so there is no empty band to fill.
-  It stays the v5 tray and post. A .357 tray with bands would need fewer rounds per tray.
+- **.357 Magnum now holds 75 per tray** (`models/v6/357-mag/357-mag_insert.stl`). The v5 100-round tray had no empty
+  band for the cassettes and needed a tight 0.7 mm clearance. The v6 tray has two blocks of staggered rows of five,
+  40 in front and 35 behind (75 is odd, so the back block has one row fewer, spaced 2 mm wider), the caliber plate
+  between the finger notches, standard 1.0 mm clearance over the rim and 2.06 mm walls. 75 / 150 / 225 rounds take
+  1 / 2 / 3 trays (box inside 44.0 / 88.0 / 132.0 mm). The post is the v5 post; the v5 100-round tray stays in `models/v5/`.
 
 Every stack (100+100, 100+50, 50+50) was checked with stand-in rounds: no overlaps; all parts are watertight. Print the
 cassettes in **PETG** (PLA softens below the temperature used to regenerate silica gel), open side up, and the lids top
@@ -108,12 +111,15 @@ explains how to add the next one (just add files; the viewer finds them).
 
 | Iteration | Title | Status | Models |
 |---|---|---|---|
+| [L5](prototype/l5/) | Spine Carriers | concept | 9mm Luger: two side spines in the notch channels carry every tray and lift the stack out |
+| [L4](prototype/l4/) | Interlocking Trays | concept | 9mm Luger: bays and corner columns built into each tray, one printed part per layer |
 | [L3](prototype/l3/) | Hybrid Support Architecture | concept · recommended direction | 9mm Luger: the cassettes carry the next layer, 2 diagonal posts locate it |
 | [L2](prototype/l2/) | Distributed Cassette Support | concept | 9mm Luger: pinned cassettes, no posts or corner sockets (new trays) |
 | [L1](prototype/l1/) | Integrated Cassette Support | concept | 9mm Luger: end bridges between the corner sockets replace the posts |
 | [H1-E](prototype/h1-e/) | Twist-Capsule Box | reference | 9mm Luger: sealed box with twist-out silica capsules, kept from H1 |
 
-The L-series asks whether the v6 cassettes can lift and space the layers instead of the corner posts; the comparison is
+The L-series asks whether the v6 cassettes can lift and space the layers instead of the corner posts (L1–L3), and tries
+two substantially different stacking approaches (L4, L5); the comparison is
 in [`prototype/README.md`](prototype/README.md#l-series-comparison-9mm-luger-200-rounds). H1 (humidity) produced v6;
 its other concepts are preserved in the commit [`032227f`](https://github.com/luizschaly/cartridge-inserts/tree/032227f/prototype/h1).
 
@@ -122,6 +128,7 @@ its other concepts are preserved in the commit [`032227f`](https://github.com/lu
 ```
 models/v6/<caliber>/<caliber>_centre-cassette.stl    v6 silica cassette on the caliber plate (+ _centre-cassette-lid)
 models/v6/<caliber>/<caliber>_end-cassette.stl       v6 end-band silica cassette, print 2 per layer (+ _end-cassette-lid)
+models/v6/357-mag/357-mag_insert.stl                 v6 .357 Magnum 75-round tray (every other v6 tray is the v5 file)
 models/v5/<caliber>/<caliber>_insert.stl              v5 P2 Forge tray (150, 100 or 50 rounds, see the table)
 models/v5/<caliber>/<caliber>_insert-50.stl           v5 50-round tray (9mm, .38 TPC, .22 LR)
 models/v5/<caliber>/<caliber>_stack-post.stl          v5 hex stacking post (print 4 per stacked layer)

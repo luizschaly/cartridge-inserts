@@ -1361,13 +1361,14 @@
           "rim_diameter": 11.18,
           "overall_length": 40.39
         },
-        "capacity": 100,
+        "capacity": 75,
         "layout": {
-          "pattern": "six lengthwise columns, 14-18-18-18-18-14",
-          "rows": [14, 18, 18, 18, 18, 14],
-          "pitch_x_y": [11.501, 13.28],
-          "min_wall_between_holes": 1.4,
-          "spec_plate": "none (caliber and count on both end faces)"
+          "pattern": "two blocks, 8 + 7 staggered rows of 5 (40 + 35)",
+          "rows": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+          "pitch_x_y": [14.4, 12.291],
+          "pitch_back_block": 14.339,
+          "min_wall_between_holes": 2.06,
+          "spec_plate": "centre"
         },
         "finger_notches": {
           "mode": "side",
@@ -1376,7 +1377,7 @@
         },
         "height": 19.78,
         "hole_shape": "hex",
-        "hole_diameter": 11.88,
+        "hole_diameter": 12.18,
         "hole_depth": 18.18,
         "floor_opening": 9.18,
         "round_exposed_above_insert": 22.21,
@@ -1389,26 +1390,96 @@
         "post_length": 42.39,
         "layer_pitch": 43.99,
         "mass_g": {
-          "insert": 142.2,
-          "post": 2.2
+          "insert": 153.9,
+          "post": 2.2,
+          "cassettes_per_layer": 18.9
         },
         "stacks": {
-          "100": {
-            "trays": [100],
+          "75": {
+            "trays": [75],
             "box_inner_height": 44.0
           },
-          "200": {
-            "trays": [100, 100],
+          "150": {
+            "trays": [75, 75],
             "box_inner_height": 88.0
+          },
+          "225": {
+            "trays": [75, 75, 75],
+            "box_inner_height": 132.0
           }
         },
         "files": {
-          "insert": "models/v5/357-mag/357-mag_insert.stl",
-          "post": "models/v5/357-mag/357-mag_stack-post.stl"
+          "insert": "models/v6/357-mag/357-mag_insert.stl",
+          "post": "models/v5/357-mag/357-mag_stack-post.stl",
+          "centre_cassette": "models/v6/357-mag/357-mag_centre-cassette.stl",
+          "centre_cassette_lid": "models/v6/357-mag/357-mag_centre-cassette-lid.stl",
+          "end_cassette": "models/v6/357-mag/357-mag_end-cassette.stl",
+          "end_cassette_lid": "models/v6/357-mag/357-mag_end-cassette-lid.stl"
         },
-        "hole_clearance_over_rim": 0.7,
-        "note": "No cassettes: the 100-round .357 tray has no empty band (six lengthwise columns run end to end). This is the v5 tray and post unchanged; see the README for the options.",
-        "cassettes": null
+        "note": "v6 tray: 75 rounds in two blocks (40 + 35) with standard 1.0 mm clearance over the rim and 2.06 mm walls, so the caliber plate and the cassettes fit like on the other calibers. 75 is odd, so the back block has one row fewer, spaced a little wider. The post is the v5 post.",
+        "cassettes": {
+          "per_layer": "1 centre + 2 end cassettes, each with a lid",
+          "height": 24.01,
+          "gap_to_next_layer": 0.2,
+          "centre_footprint": [12.0, 73.0, 116.6, 133.4],
+          "end_footprint": [13.87, 71.13, 1.0, 13.9],
+          "silica_g_per_layer": 24.4,
+          "silica_g": {
+            "centre": 10.4,
+            "end": 7.0
+          },
+          "mass_g_petg": {
+            "centre-cassette": 5.5,
+            "centre-cassette-lid": 1.8,
+            "end-cassette": 4.5,
+            "end-cassette-lid": 1.3
+          },
+          "size_mm": {
+            "centre-cassette": [61.0, 16.8, 23.41],
+            "centre-cassette-lid": [61.0, 16.8, 3.2],
+            "end-cassette": [57.26, 12.9, 22.81],
+            "end-cassette-lid": [57.26, 12.9, 3.2]
+          },
+          "items": [
+            {
+              "file": "models/v6/357-mag/357-mag_centre-cassette.stl",
+              "name": "Centre cassette",
+              "at": [0, 0, -0.6],
+              "color": "#E3A33B"
+            },
+            {
+              "file": "models/v6/357-mag/357-mag_centre-cassette-lid.stl",
+              "name": "Centre cassette lid",
+              "at": [0, 0, 20.81],
+              "color": "#C98A2A"
+            },
+            {
+              "file": "models/v6/357-mag/357-mag_end-cassette.stl",
+              "name": "End cassette, front",
+              "at": [0, 0, 0.0],
+              "color": "#E3A33B"
+            },
+            {
+              "file": "models/v6/357-mag/357-mag_end-cassette-lid.stl",
+              "name": "End cassette lid, front",
+              "at": [0, 0, 20.81],
+              "color": "#C98A2A"
+            },
+            {
+              "file": "models/v6/357-mag/357-mag_end-cassette.stl",
+              "name": "End cassette, back",
+              "at": [-0.0, 235.1, 0.0],
+              "color": "#E3A33B"
+            },
+            {
+              "file": "models/v6/357-mag/357-mag_end-cassette-lid.stl",
+              "name": "End cassette lid, back",
+              "at": [-0.0, 235.1, 20.81],
+              "color": "#C98A2A"
+            }
+          ],
+          "print": "PETG, as modeled: cassettes open side up, lids top side up, no supports"
+        }
       },
       {
         "id": "22-lr",

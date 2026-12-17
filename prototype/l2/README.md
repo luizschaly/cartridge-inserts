@@ -11,14 +11,13 @@
 
 ## Design objective
 
-L-series question: can the silica cassettes be the structural lifting and spacing elements of the stack, replacing
-the corner posts? All three cassettes carry the tray above. Each has solid end blocks: pins on top drop into blind holes in bosses under the tray above; the end cassettes sit on two short pins on the tray below and the centre one keys into the caliber plate as before. The trays lose their corner sockets and gain the pins and bosses.
+L-series question: can the silica cassettes be the structural lifting and spacing elements of the stack, replacing the corner posts? All three cassettes carry the tray above. Each has solid end blocks: pins on top drop into blind holes in bosses under the tray above; the end cassettes sit on two short pins on the tray below and the centre one keys into the caliber plate as before. The trays lose their corner sockets and gain the pins and bosses.
 
 ## How it is built
 
 All three cassettes are G = 18.33 mm tall (the full gap) with 6 mm solid end blocks. Each block has a Ø 3.1 mm pin on top that drops into a blind hole in a boss under the tray above. The end cassettes sit on two Ø 3.1 mm pins on the tray deck; the centre cassette keys into the caliber plate as in v6. The trays are rebuilt without corner sockets, with the deck pins and the six bosses.
 
-Capacities don't change: 200 rounds (2 × 100) or 150 (100 + 50) in the same box height as v5/v6. Every combination
+Capacities don't change: 200 rounds (2 × 100) or 150 (100 + 50), in the same box height as v5/v6. Every combination
 (100+100, 100+50, 50+50) was checked with stand-in rounds: no overlaps.
 
 ## Evaluation
@@ -38,35 +37,35 @@ Weaknesses:
 
 ## L-series comparison (9mm Luger, 200 rounds)
 
-| | H1-C (v6) | L1 | L2 | L3 |
-|---|---|---|---|---|
-| Supports between layers | 4 hex posts | 2 end bridges (no posts) | 3 pinned cassettes (no posts, no sockets) | 3 cassettes + 2 diagonal posts |
-| What carries the layer above | posts | bridge columns | cassette end blocks | cassettes (+ posts) |
-| Bearing area under layer 2 | 83.1 mm² | 247.8 mm² | 447.0 mm² | 332.7 mm² |
-| Bearing extent (x × y) | 75.2 × 240.0 mm | 77.2 × 247.2 mm | 61.0 × 248.0 mm | 75.2 × 247.4 mm |
-| Silica gel, 200 rounds | 30.3 g | 30.3 g | 25.4 g | 30.7 g |
-| Plastic, 200 rounds | 289.0 g | 302.5 g | 296.8 g | 285.8 g |
-| of which PETG (cassettes, bridges) | 29.7 g | 50.0 g | 43.1 g | 29.9 g |
-| Printed pieces, 200 rounds | 18 | 14 | 14 | 16 |
-| Part types | 5 | 4 | 6 | 5 |
-| Trays | v5, unchanged | v5, unchanged | new (pins + bosses, no sockets) | v5, unchanged |
-| Stack height / box | v5 | v5 | v5 | v5 |
-| Overlaps (100+100, 100+50, 50+50, with rounds) | none | none | none | none |
+| | H1-C (v6) | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|
+| Supports between layers | 4 hex posts | 2 end bridges (no posts) | 3 pinned cassettes (no posts, no sockets) | 3 cassettes + 2 diagonal posts | none: built into each tray | 2 spines per stack |
+| What carries the layer above | posts | bridge columns | cassette end blocks | cassettes (+ posts) | the tray's own corner columns | spine ledges (trays never touch) |
+| Bearing area under layer 2 | 83.1 mm² | 247.8 mm² | 447.0 mm² | 332.7 mm² | 247.8 mm² | 62.0 mm² |
+| Bearing extent (x × y) | 75.2 × 240.0 mm | 77.2 × 247.2 mm | 61.0 × 248.0 mm | 75.2 × 247.4 mm | 77.2 × 247.2 mm | 70.0 × 18.0 mm |
+| Silica gel, 200 rounds | 30.3 g | 30.3 g | 25.4 g | 30.7 g | 30.3 g | 30.3 g |
+| Plastic, 200 rounds | 289.0 g | 302.5 g | 296.8 g | 285.8 g | 307.0 g | 309.1 g |
+| of which PETG (cassettes, bridges) | 29.7 g | 50.0 g | 43.1 g | 29.9 g | 7.9 g | 59.8 g |
+| Printed pieces, 200 rounds | 18 | 14 | 14 | 16 | 8 | 16 |
+| Part types | 5 | 4 | 6 | 5 | 4 | 7 |
+| Trays | v5, unchanged | v5, unchanged | new (pins + bosses, no sockets) | v5, unchanged | new (bays and columns built in) | v5 with the notch floor opened |
+| Box inner height, 200 rounds | 66.6 mm | 66.6 mm | 66.6 mm | 66.6 mm | 66.6 mm | 68.6 mm |
+| Overlaps (100+100, 100+50, 50+50, with rounds) | none | none | none | none | none | none |
 
 Scores, 1 (poor) to 5 (best):
 
-| Criterion | H1-C (v6) | L1 | L2 | L3 |
-|---|---|---|---|---|
-| Structural stability | 3 | 4 | 5 | 4 |
-| Material efficiency | 4 | 3 | 3 | 5 |
-| Printability | 5 | 2 | 4 | 5 |
-| Modularity | 4 | 3 | 2 | 5 |
-| Assembly | 3 | 4 | 4 | 4 |
-| Packaging | 5 | 5 | 5 | 5 |
-| Maintenance | 4 | 3 | 3 | 4 |
-| Design quality | 4 | 3 | 3 | 4 |
-| **Total (of 40)** | **32** | **27** | **29** | **36** |
-| **Average** | **4.0** | **3.4** | **3.6** | **4.5** |
+| Criterion | H1-C (v6) | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|---|
+| Structural stability | 3 | 4 | 5 | 4 | 5 | 2 |
+| Material efficiency | 4 | 3 | 3 | 5 | 3 | 3 |
+| Printability | 5 | 2 | 4 | 5 | 4 | 4 |
+| Modularity | 4 | 3 | 2 | 5 | 2 | 3 |
+| Assembly | 3 | 4 | 4 | 4 | 5 | 2 |
+| Packaging | 5 | 5 | 5 | 5 | 5 | 3 |
+| Maintenance | 4 | 3 | 3 | 4 | 2 | 4 |
+| Design quality | 4 | 3 | 3 | 4 | 4 | 3 |
+| **Total (of 40)** | **32** | **27** | **29** | **36** | **30** | **24** |
+| **Average** | **4.0** | **3.4** | **3.6** | **4.5** | **3.8** | **3.0** |
 
 ## Known limitations
 

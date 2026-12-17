@@ -27,7 +27,7 @@ Part of [prototype L2](../../README.md). Caliber: 9mm Luger. Status: concept.
 
 Part STLs sit on z = 0 and keep their x/y position from the assembly. `assembly/` holds pieces of the views that are
 not a plain move of a part file (the back silica fill).
-L2 uses no posts, and its trays are the L2 trays listed above, not the production trays.
+There are no posts; the trays are the L2 trays listed above.
 
 ## Views
 
