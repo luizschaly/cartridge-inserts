@@ -11,22 +11,23 @@ P2 Forge was picked from the five .308 prototypes and is now built for every cal
 - 7 mm chamfered corners and a faceted finger notch (30 mm wide, 10 deep) on both long sides
 - fluted grip panels on the sides and a diamond-knurl top
 - **hexagonal cartridge holes**, as wide across the flats as the old round holes (1.0 mm over the rim), in staggered rows across the width
-- recessed spec plates with raised lettering, and the caliber (and count) on both end faces
+- the cartridges in two blocks, with the caliber name on a recessed plate in the band between the finger notches (raised lettering), and caliber and count on both end faces
 - countersunk **hex stacking sockets** in all four corners, with hex posts
 
-Capacities come in multiples of 50. 9mm, .38 TPC and .22 LR hold 100 per tray and also have a 50-round tray, so 150 = 100 + 50. .357 Magnum holds 100 per tray (200 = 2 trays). .45 ACP and .308 hold 50 per tray and reach 100 / 150 / 200 by stacking 2 / 3 / 4 trays.
+Capacities come in multiples of 50. .22 LR holds 150 per tray and has a 50-round tray (100 = 2 × 50, 200 = 150 + 50). 9mm and .38 TPC hold 100 per tray and also have a 50-round tray, so 150 = 100 + 50. .357 Magnum holds 100 per tray (200 = 2 trays). .45 ACP and .308 hold 50 per tray and reach 100 / 150 / 200 by stacking 2 / 3 / 4 trays.
 
-| Caliber | Rounds per tray | Layout | Min. wall | Insert (mm) | Mass, PLA | Post | Box inner height for 100 / 200 rounds |
+| Caliber | Rounds per tray | Layout | Min. wall | Insert (mm) | Mass, PLA | Post | Box inner height for 100 / 150 / 200 rounds |
 |---|---|---|---|---|---|---|---|
-| 9mm Luger | 100 (+ 50 tray) | two blocks of 50, rows 6-5 | 1.7 | 85 × 250 × 14.96 | 126 g (50 tray: 119 g) | hex AF 7 | 33.3 / 66.6 |
-| .45 ACP | 50 | one field, rows 5-4 | 2.4 | 85 × 250 × 16.18 | 123 g | hex AF 7 | 72.0 / 144.0 |
-| .38 TPC (Taurus) | 100 (+ 50 tray) | two blocks of 50, rows 6-5 | 1.7 | 85 × 250 × 14.44 | 123 g (50 tray: 117 g) | hex AF 7 | 32.1 / 64.3 |
-| .357 Magnum | 100 | six lengthwise columns, 14-18-18-18-18-14 | 1.4 | 85 × 250 × 19.78 | 142 g | hex AF 7 | 44.0 / 88.0 |
-| .22 Long Rifle | 100 (+ 50 tray) | two blocks of 50, rows 5-4 | 2.4 | 85 × 250 × 13.03 | 133 g (50 tray: 113 g) | hex AF 7 | 29.0 / 58.0 |
-| .308 Winchester | 50 | one field, rows 5-4 | 2.4 | 85 × 250 × 31.60 | 201 g | hex AF 10 | 149.4 / 298.9 |
+| 9mm Luger | 100 (+ 50 tray) | two blocks of 50, rows 6-5 | 1.7 | 85 × 250 × 14.96 | 126 g (50 tray: 119 g) | hex AF 7 | 33.3 / 66.6 / 66.6 |
+| .45 ACP | 50 | two blocks of 25, rows 4-3 | 2.4 | 85 × 250 × 16.18 | 119 g | hex AF 7 | 72.0 / 108.0 / 144.0 |
+| .38 TPC (Taurus) | 100 (+ 50 tray) | two blocks of 50, rows 6-5 | 1.7 | 85 × 250 × 14.44 | 123 g (50 tray: 116 g) | hex AF 7 | 32.1 / 64.3 / 64.3 |
+| .357 Magnum | 100 | six lengthwise columns, 14-18-18-18-18-14 | 1.4 | 85 × 250 × 19.78 | 142 g | hex AF 7 | 44.0 / – / 88.0 |
+| .22 Long Rifle | 150 (+ 50 tray) | two blocks of 75, rows 8-7 | 2.2 | 85 × 250 × 13.03 | 155 g (50 tray: 114 g) | hex AF 7 | 58.0 / 29.0 / 58.0 |
+| .308 Winchester | 50 | two blocks of 25, rows 4-3 | 2.4 | 85 × 250 × 31.60 | 238 g | hex AF 10 | 149.4 / 224.2 / 298.9 |
 
-- **100-round trays** use two blocks with the spec plate in the band between the notches, and the count on the end faces. **50-round trays** use one field with a plate at each end: caliber at the front, count at the back.
-- **.357 Magnum is the exception to the 1.6 mm rule.** With hex holes, side notches and corner sockets, 100 only fits with 0.7 mm clearance over the rim (0.35 mm per side at the flats, against 1.0 mm on every other caliber) and 1.4 mm walls between holes. The holes run in six lengthwise columns, so there is no top plate: the caliber and count are on both end faces. There is no 50-round .357 tray. **Print one .357 tray and check the fit before printing a set.**
+- **Every tray except the .357** has its cartridges in two blocks with the caliber plate in the band between the finger notches, like the 9mm; 50-round trays are two blocks of 25 in rows of 4 and 3. The count is on the end faces.
+- **.22 LR holds 150 per tray**: two blocks of 75 in rows of 8 and 7, with 2.2 mm walls between holes.
+- **.357 Magnum is the exception to the 1.6 mm rule.** With hex holes, side notches and corner sockets, 100 only fits with 0.7 mm clearance over the rim (0.35 mm per side at the flats, against 1.0 mm on every other caliber) and 1.4 mm walls between holes. The holes run in six lengthwise columns, so there is no top plate: the caliber and count are on both end faces. A centre plate would cut it to 92–94 holes. There is no 50-round .357 tray. **Print one .357 tray and check the fit before printing a set.**
 - **.45 ACP and .308 hold 50 per tray.** With finger notches on both long sides and 1.6 mm walls, 100 doesn't fit in the 85 × 250 mm footprint. v4 reached 100 on them only by moving the notches to the ends.
 - **Sockets follow the stack height.** The tall .308 posts (73 mm) are hex AF 10 in AF 10.4 countersunk sockets. Every other caliber uses AF 7 posts in AF 7.4 sockets, set closer to the corners.
 - The minimum wall in the table is between holes. Walls to the edges, notches, sockets and plates are at least 1.6 mm (1.4 mm on .357), and every model is watertight.
@@ -67,7 +68,7 @@ Box inner height is the layer pitch × the number of layers (mm).
 ## What's here
 
 ```
-models/v5/<caliber>/<caliber>_insert.stl              v5 P2 Forge tray (100 or 50 rounds, see the table)
+models/v5/<caliber>/<caliber>_insert.stl              v5 P2 Forge tray (150, 100 or 50 rounds, see the table)
 models/v5/<caliber>/<caliber>_insert-50.stl           v5 50-round tray (9mm, .38 TPC, .22 LR)
 models/v5/<caliber>/<caliber>_stack-post.stl          v5 hex stacking post (print 4 per stacked layer)
 models/v4/<caliber>/<caliber>_insert.stl              v4 100-round tray

@@ -522,7 +522,7 @@
   "v5": {
     "version": "5.0",
     "design": "P2 Forge",
-    "description": "P2 Forge, the default insert from the .308 prototype round, for every caliber. Hexagonal cartridge holes in staggered rows, faceted finger notches on both long sides, fluted sides, diamond-knurl top, recessed spec plates, countersunk hex stacking sockets. 100 per tray for 9mm, .38 TPC and .22 LR (each also has a 50-round tray) and for .357 Magnum (0.7 mm clearance, 1.4 mm walls); 50 per tray for .45 ACP and .308. Larger counts by stacking.",
+    "description": "P2 Forge, the default insert from the .308 prototype round, for every caliber. Hexagonal cartridge holes in staggered rows, faceted finger notches on both long sides, fluted sides, diamond-knurl top, countersunk hex stacking sockets. The cartridges sit in two blocks with the caliber name plate in the band between the finger notches, and caliber and count on both end faces. Per tray: 150 for .22 LR, 100 for 9mm, .38 TPC and .357 Magnum (lengthwise columns, no centre plate), 50 for .45 ACP and .308; 50-round trays for 9mm, .38 TPC and .22 LR; 50 / 100 / 150 / 200 rounds by stacking.",
     "stacking": {
       "posts_per_layer": 4,
       "post_shape": "hex",
@@ -568,7 +568,7 @@
         "layer_pitch": 33.29,
         "mass_g": {
           "insert": 126.3,
-          "insert_50": 119.2,
+          "insert_50": 118.7,
           "post": 1.7
         },
         "stacks": {
@@ -595,8 +595,8 @@
           "post": "models/v5/9mm-luger/9mm-luger_stack-post.stl"
         },
         "layout_50_tray": {
-          "pattern": "one field, rows 5-4-5-4-5-4-5-4-5-4-5",
-          "pitch_x_y": [13.36, 16.934],
+          "pattern": "two blocks of 25, rows 4-3-4-3-4-3-4",
+          "pitch_x_y": [13.36, 15.241],
           "min_wall_between_holes": 2.4
         }
       },
@@ -611,11 +611,11 @@
         },
         "capacity": 50,
         "layout": {
-          "pattern": "one field, rows 5-4-5-4-5-4-5-4-5-4-5",
-          "rows": [5, 4, 5, 4, 5, 4, 5, 4, 5, 4, 5],
-          "pitch_x_y": [15.59, 17.078],
+          "pattern": "two blocks of 25, rows 4-3-4-3-4-3-4",
+          "rows": [4, 3, 4, 3, 4, 3, 4, 4, 3, 4, 3, 4, 3, 4],
+          "pitch_x_y": [15.59, 14.812],
           "min_wall_between_holes": 2.4,
-          "spec_plate": "ends"
+          "spec_plate": "centre"
         },
         "finger_notches": {
           "mode": "side",
@@ -637,7 +637,7 @@
         "post_length": 34.39,
         "layer_pitch": 35.99,
         "mass_g": {
-          "insert": 122.5,
+          "insert": 119.2,
           "post": 1.8
         },
         "stacks": {
@@ -702,7 +702,7 @@
         "layer_pitch": 32.14,
         "mass_g": {
           "insert": 122.8,
-          "insert_50": 116.6,
+          "insert_50": 116.1,
           "post": 1.6
         },
         "stacks": {
@@ -729,8 +729,8 @@
           "post": "models/v5/38-tpc/38-tpc_stack-post.stl"
         },
         "layout_50_tray": {
-          "pattern": "one field, rows 5-4-5-4-5-4-5-4-5-4-5",
-          "pitch_x_y": [13.36, 16.934],
+          "pattern": "two blocks of 25, rows 4-3-4-3-4-3-4",
+          "pitch_x_y": [13.36, 15.241],
           "min_wall_between_holes": 2.4
         },
         "note": "Rim and OAL derived from the 9mm Luger parent case with an 18 mm case; verify against Taurus/CBC data."
@@ -801,13 +801,13 @@
           "rim_diameter": 7.06,
           "overall_length": 25.4
         },
-        "capacity": 100,
+        "capacity": 150,
         "capacity_50_tray": 50,
         "layout": {
-          "pattern": "two blocks of 50, rows 5-4-5-4-5-4-5-4-5-4-5",
-          "rows": [5, 4, 5, 4, 5, 4, 5, 4, 5, 4, 5, 5, 4, 5, 4, 5, 4, 5, 4, 5, 4, 5],
-          "pitch_x_y": [10.46, 9.479],
-          "min_wall_between_holes": 2.4,
+          "pattern": "two blocks of 75, rows 8-7-8-7-8-7-8-7-8-7",
+          "rows": [8, 7, 8, 7, 8, 7, 8, 7, 8, 7, 7, 8, 7, 8, 7, 8, 7, 8, 7, 8],
+          "pitch_x_y": [10.291, 10.133],
+          "min_wall_between_holes": 2.23,
           "spec_plate": "centre"
         },
         "finger_notches": {
@@ -830,8 +830,8 @@
         "post_length": 27.4,
         "layer_pitch": 29.0,
         "mass_g": {
-          "insert": 133.4,
-          "insert_50": 112.8,
+          "insert": 154.6,
+          "insert_50": 113.7,
           "post": 1.5
         },
         "stacks": {
@@ -840,15 +840,15 @@
             "box_inner_height": 29.0
           },
           "100": {
-            "trays": [100],
-            "box_inner_height": 29.0
-          },
-          "150": {
-            "trays": [100, 50],
+            "trays": [50, 50],
             "box_inner_height": 58.0
           },
+          "150": {
+            "trays": [150],
+            "box_inner_height": 29.0
+          },
           "200": {
-            "trays": [100, 100],
+            "trays": [150, 50],
             "box_inner_height": 58.0
           }
         },
@@ -858,7 +858,7 @@
           "post": "models/v5/22-lr/22-lr_stack-post.stl"
         },
         "layout_50_tray": {
-          "pattern": "one field, rows 5-4-5-4-5-4-5-4-5-4-5",
+          "pattern": "two blocks of 25, rows 4-3-4-3-4-3-4",
           "pitch_x_y": [10.46, 13.016],
           "min_wall_between_holes": 2.4
         }
@@ -874,11 +874,11 @@
         },
         "capacity": 50,
         "layout": {
-          "pattern": "one field, rows 5-4-5-4-5-4-5-4-5-4-5",
-          "rows": [5, 4, 5, 4, 5, 4, 5, 4, 5, 4, 5],
-          "pitch_x_y": [15.41, 16.722],
+          "pattern": "two blocks of 25, rows 4-3-4-3-4-3-4",
+          "rows": [4, 3, 4, 3, 4, 3, 4, 4, 3, 4, 3, 4, 3, 4],
+          "pitch_x_y": [15.41, 14.146],
           "min_wall_between_holes": 2.4,
-          "spec_plate": "ends"
+          "spec_plate": "centre"
         },
         "finger_notches": {
           "mode": "side",
@@ -900,7 +900,7 @@
         "post_length": 73.12,
         "layer_pitch": 74.72,
         "mass_g": {
-          "insert": 200.6,
+          "insert": 237.9,
           "post": 5.1
         },
         "stacks": {
