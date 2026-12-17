@@ -1,0 +1,648 @@
+{
+ "id": "h1-c",
+ "code": "H1-C",
+ "name": "Band Cassettes",
+ "caliber": "9mm-luger",
+ "status": "concept",
+ "summary": "Closed, slotted silica cassettes in the empty bands of every layer: one keyed onto the caliber plate and one at each end. Fits the existing box with no added height.",
+ "formerly": "H3",
+ "specs": {
+  "Capacity": "200 rounds (2 × 100-round v5 trays)",
+  "Silica gel": "36.3 g (18.2 g per layer)",
+  "Added height": "none",
+  "Box": "your existing box",
+  "Printed parts": "4 part types, 9.9 g for one of each",
+  "Checks": "all parts watertight, no overlaps in the assembly",
+  "Box inner height needed": "66.6 mm"
+ },
+ "parts": [
+  {
+   "file": "9mm-luger_h1c_cassette-centre.stl",
+   "name": "Centre cassette",
+   "material": "PETG",
+   "mass_g": 4.3,
+   "size_mm": [
+    61.0,
+    16.8,
+    17.53
+   ],
+   "watertight": true,
+   "color": "#E3A33B"
+  },
+  {
+   "file": "9mm-luger_h1c_cassette-centre-lid.stl",
+   "name": "Centre cassette lid",
+   "material": "PETG",
+   "mass_g": 1.2,
+   "size_mm": [
+    58.2,
+    14.0,
+    1.2
+   ],
+   "watertight": true,
+   "color": "#C98A2A"
+  },
+  {
+   "file": "9mm-luger_h1c_cassette-end.stl",
+   "name": "End cassette",
+   "material": "PETG",
+   "mass_g": 3.6,
+   "size_mm": [
+    59.0,
+    12.1,
+    16.93
+   ],
+   "watertight": true,
+   "color": "#E3A33B"
+  },
+  {
+   "file": "9mm-luger_h1c_cassette-end-lid.stl",
+   "name": "End cassette lid",
+   "material": "PETG",
+   "mass_g": 0.8,
+   "size_mm": [
+    56.2,
+    9.3,
+    1.2
+   ],
+   "watertight": true,
+   "color": "#C98A2A"
+  }
+ ],
+ "views": {
+  "assembly": {
+   "name": "Assembled",
+   "items": [
+    {
+     "file": "../../../../models/v5/9mm-luger/9mm-luger_insert.stl",
+     "name": "Insert, layer 1",
+     "color": "#7E8A94",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "role": "product"
+    },
+    {
+     "file": "../../../../models/v5/9mm-luger/9mm-luger_insert.stl",
+     "name": "Insert, layer 2",
+     "color": "#7E8A94",
+     "at": [
+      0.0,
+      0.0,
+      33.29
+     ],
+     "role": "product"
+    },
+    {
+     "file": "../../../../models/v5/9mm-luger/9mm-luger_stack-post.stl",
+     "name": "Stack post 1, layer 1 → 2",
+     "color": "#5E6A75",
+     "at": [
+      8.0,
+      8.6,
+      1.6
+     ],
+     "role": "product"
+    },
+    {
+     "file": "../../../../models/v5/9mm-luger/9mm-luger_stack-post.stl",
+     "name": "Stack post 2, layer 1 → 2",
+     "color": "#5E6A75",
+     "at": [
+      77.0,
+      8.6,
+      1.6
+     ],
+     "role": "product"
+    },
+    {
+     "file": "../../../../models/v5/9mm-luger/9mm-luger_stack-post.stl",
+     "name": "Stack post 3, layer 1 → 2",
+     "color": "#5E6A75",
+     "at": [
+      8.0,
+      241.4,
+      1.6
+     ],
+     "role": "product"
+    },
+    {
+     "file": "../../../../models/v5/9mm-luger/9mm-luger_stack-post.stl",
+     "name": "Stack post 4, layer 1 → 2",
+     "color": "#5E6A75",
+     "at": [
+      77.0,
+      241.4,
+      1.6
+     ],
+     "role": "product"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-centre.stl",
+     "name": "centre cassette, layer 1",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      0.0,
+      14.36
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-centre-lid.stl",
+     "name": "Lid, centre cassette, layer 1",
+     "color": "#C98A2A",
+     "at": [
+      0.0,
+      0.0,
+      31.89
+     ],
+     "role": "part"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_gel-c.stl",
+     "name": "Silica gel in centre cassette, layer 1",
+     "color": "#F4C35A",
+     "at": [
+      13.4,
+      118.0,
+      16.36
+     ],
+     "role": "fill"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end.stl",
+     "name": "front end cassette, layer 1",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      -235.9,
+      14.96
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end-lid.stl",
+     "name": "Lid, front end cassette, layer 1",
+     "color": "#C98A2A",
+     "at": [
+      0.0,
+      -235.9,
+      31.89
+     ],
+     "role": "part"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_gel-e.stl",
+     "name": "Silica gel in front end cassette, layer 1",
+     "color": "#F4C35A",
+     "at": [
+      14.4,
+      2.4,
+      16.36
+     ],
+     "role": "fill"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end.stl",
+     "name": "back end cassette, layer 1",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      0.0,
+      14.96
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end-lid.stl",
+     "name": "Lid, back end cassette, layer 1",
+     "color": "#C98A2A",
+     "at": [
+      0.0,
+      0.0,
+      31.89
+     ],
+     "role": "part"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_gel-e.stl",
+     "name": "Silica gel in back end cassette, layer 1",
+     "color": "#F4C35A",
+     "at": [
+      14.4,
+      238.3,
+      16.36
+     ],
+     "role": "fill"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-centre.stl",
+     "name": "centre cassette, layer 2",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      0.0,
+      47.65
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-centre-lid.stl",
+     "name": "Lid, centre cassette, layer 2",
+     "color": "#C98A2A",
+     "at": [
+      0.0,
+      0.0,
+      65.18
+     ],
+     "role": "part"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_gel-c.stl",
+     "name": "Silica gel in centre cassette, layer 2",
+     "color": "#F4C35A",
+     "at": [
+      13.4,
+      118.0,
+      49.65
+     ],
+     "role": "fill"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end.stl",
+     "name": "front end cassette, layer 2",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      -235.9,
+      48.25
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end-lid.stl",
+     "name": "Lid, front end cassette, layer 2",
+     "color": "#C98A2A",
+     "at": [
+      0.0,
+      -235.9,
+      65.18
+     ],
+     "role": "part"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_gel-e.stl",
+     "name": "Silica gel in front end cassette, layer 2",
+     "color": "#F4C35A",
+     "at": [
+      14.4,
+      2.4,
+      49.65
+     ],
+     "role": "fill"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end.stl",
+     "name": "back end cassette, layer 2",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      0.0,
+      48.25
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end-lid.stl",
+     "name": "Lid, back end cassette, layer 2",
+     "color": "#C98A2A",
+     "at": [
+      0.0,
+      0.0,
+      65.18
+     ],
+     "role": "part"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_gel-e.stl",
+     "name": "Silica gel in back end cassette, layer 2",
+     "color": "#F4C35A",
+     "at": [
+      14.4,
+      238.3,
+      49.65
+     ],
+     "role": "fill"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_reference-box.stl",
+     "name": "Your existing box (reference)",
+     "color": "#C9CED4",
+     "at": [
+      -2.5,
+      -2.5,
+      -2.0
+     ],
+     "role": "context"
+    }
+   ],
+   "description": "Two layers (200 rounds) as stored."
+  },
+  "service": {
+   "name": "Service",
+   "items": [
+    {
+     "file": "../../../../models/v5/9mm-luger/9mm-luger_insert.stl",
+     "name": "Insert, layer 1",
+     "color": "#7E8A94",
+     "at": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "role": "product"
+    },
+    {
+     "file": "../../../../models/v5/9mm-luger/9mm-luger_insert.stl",
+     "name": "Insert, layer 2",
+     "color": "#7E8A94",
+     "at": [
+      0.0,
+      0.0,
+      88.29
+     ],
+     "role": "product"
+    },
+    {
+     "file": "../../../../models/v5/9mm-luger/9mm-luger_stack-post.stl",
+     "name": "Stack post 1, layer 1 → 2",
+     "color": "#5E6A75",
+     "at": [
+      8.0,
+      8.6,
+      1.6
+     ],
+     "role": "product"
+    },
+    {
+     "file": "../../../../models/v5/9mm-luger/9mm-luger_stack-post.stl",
+     "name": "Stack post 2, layer 1 → 2",
+     "color": "#5E6A75",
+     "at": [
+      77.0,
+      8.6,
+      1.6
+     ],
+     "role": "product"
+    },
+    {
+     "file": "../../../../models/v5/9mm-luger/9mm-luger_stack-post.stl",
+     "name": "Stack post 3, layer 1 → 2",
+     "color": "#5E6A75",
+     "at": [
+      8.0,
+      241.4,
+      1.6
+     ],
+     "role": "product"
+    },
+    {
+     "file": "../../../../models/v5/9mm-luger/9mm-luger_stack-post.stl",
+     "name": "Stack post 4, layer 1 → 2",
+     "color": "#5E6A75",
+     "at": [
+      77.0,
+      241.4,
+      1.6
+     ],
+     "role": "product"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-centre.stl",
+     "name": "centre cassette, layer 1",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      0.0,
+      39.36
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-centre-lid.stl",
+     "name": "Lid, centre cassette, layer 1",
+     "color": "#C98A2A",
+     "at": [
+      0.0,
+      0.0,
+      71.89
+     ],
+     "role": "part"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_gel-c.stl",
+     "name": "Silica gel in centre cassette, layer 1",
+     "color": "#F4C35A",
+     "at": [
+      13.4,
+      118.0,
+      41.36
+     ],
+     "role": "fill"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end.stl",
+     "name": "front end cassette, layer 1",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      -235.9,
+      14.96
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end-lid.stl",
+     "name": "Lid, front end cassette, layer 1",
+     "color": "#C98A2A",
+     "at": [
+      0.0,
+      -235.9,
+      31.89
+     ],
+     "role": "part"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_gel-e.stl",
+     "name": "Silica gel in front end cassette, layer 1",
+     "color": "#F4C35A",
+     "at": [
+      14.4,
+      2.4,
+      16.36
+     ],
+     "role": "fill"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end.stl",
+     "name": "back end cassette, layer 1",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      0.0,
+      14.96
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end-lid.stl",
+     "name": "Lid, back end cassette, layer 1",
+     "color": "#C98A2A",
+     "at": [
+      0.0,
+      0.0,
+      31.89
+     ],
+     "role": "part"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_gel-e.stl",
+     "name": "Silica gel in back end cassette, layer 1",
+     "color": "#F4C35A",
+     "at": [
+      14.4,
+      238.3,
+      16.36
+     ],
+     "role": "fill"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-centre.stl",
+     "name": "centre cassette, layer 2",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      0.0,
+      102.65
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-centre-lid.stl",
+     "name": "Lid, centre cassette, layer 2",
+     "color": "#C98A2A",
+     "at": [
+      0.0,
+      0.0,
+      120.18
+     ],
+     "role": "part"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_gel-c.stl",
+     "name": "Silica gel in centre cassette, layer 2",
+     "color": "#F4C35A",
+     "at": [
+      13.4,
+      118.0,
+      104.65
+     ],
+     "role": "fill"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end.stl",
+     "name": "front end cassette, layer 2",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      -235.9,
+      103.25
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end-lid.stl",
+     "name": "Lid, front end cassette, layer 2",
+     "color": "#C98A2A",
+     "at": [
+      0.0,
+      -235.9,
+      120.18
+     ],
+     "role": "part"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_gel-e.stl",
+     "name": "Silica gel in front end cassette, layer 2",
+     "color": "#F4C35A",
+     "at": [
+      14.4,
+      2.4,
+      104.65
+     ],
+     "role": "fill"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end.stl",
+     "name": "back end cassette, layer 2",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      0.0,
+      103.25
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_h1c_cassette-end-lid.stl",
+     "name": "Lid, back end cassette, layer 2",
+     "color": "#C98A2A",
+     "at": [
+      0.0,
+      0.0,
+      120.18
+     ],
+     "role": "part"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_gel-e.stl",
+     "name": "Silica gel in back end cassette, layer 2",
+     "color": "#F4C35A",
+     "at": [
+      14.4,
+      238.3,
+      104.65
+     ],
+     "role": "fill"
+    },
+    {
+     "file": "assembly/9mm-luger_h1c_reference-box.stl",
+     "name": "Your existing box (reference)",
+     "color": "#C9CED4",
+     "at": [
+      -2.5,
+      -2.5,
+      -2.0
+     ],
+     "role": "context"
+    }
+   ],
+   "description": "Top layer lifted; centre cassette lifted and opened."
+  }
+ },
+ "renders": {
+  "iso": "renders/9mm-luger_h1c_iso.jpg",
+  "service": "renders/9mm-luger_h1c_service.jpg",
+  "section": "renders/9mm-luger_h1c_section.jpg"
+ },
+ "thumbnail": "renders/9mm-luger_h1c_thumb.jpg",
+ "compare": {
+  "product": "v5/9mm-luger",
+  "variant": "insert",
+  "layers": 2,
+  "posts": true
+ }
+}

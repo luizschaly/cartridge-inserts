@@ -3,6 +3,10 @@
   "version": "3.2",
   "units": "mm, grams (PLA)",
   "description": "3D-printable storage trays sized for a 90 x 255 mm outer box. Two variants per caliber (standard, grip ridges) plus a stacking post. The STL files in models/ are the source of truth; this file describes them and drives viewer.html.",
+  "repository": {
+    "github": "luizschaly/cartridge-inserts",
+    "branch": "main"
+  },
   "box": {
     "outer": [90.0, 255.0],
     "wall": 2.0,

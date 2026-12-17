@@ -65,6 +65,17 @@ Box inner height is the layer pitch × the number of layers (mm).
 | .22 Long Rifle | 100 | 5 × 20 | 85 × 250 × 13.03 | 111 g |
 | .308 Winchester | 60 | 5 × 12 | 85 × 250 × 31.60 | 176 g |
 
+## Prototypes
+
+Design iterations live in [`prototype/`](prototype/), one folder per iteration (H1 in `prototype/h1/`, H2 in `prototype/h2/` …),
+apart from the production models. Earlier iterations are never overwritten. Open them in the viewer under
+**[Prototypes](https://luizschaly.github.io/cartridge-inserts/viewer.html#prototype)**; [`prototype/README.md`](prototype/README.md)
+explains how to add the next one (just add files; the viewer finds them).
+
+| Iteration | Title | Status | Models |
+|---|---|---|---|
+| [H1](prototype/h1/) | Stackable Humidity-Controlled Storage System | in review | 9mm Luger: H1-A Base Tray, H1-B Drawer Box, H1-C Band Cassettes, H1-D End Chimneys, H1-E Twist-Capsule Box (recommended) |
+
 ## What's here
 
 ```
@@ -77,6 +88,7 @@ models/v4/<caliber>/<caliber>_insert-50.stl           v4 50-round tray
 models/v4/<caliber>/<caliber>_insert-50-ridged.stl    v4 50-round tray, grip ridges
 models/v4/<caliber>/<caliber>_stack-post.stl          v4 stacking post (print 4 per stacked layer)
 models/<caliber>/...                                  v3.2 models, unchanged
+prototype/h<n>/...                                    prototype iterations (see prototype/README.md)
 config.json                                           every dimension, capacity, mass and file path (v3.2 at the top level, v4 and v5 under "v4" and "v5")
 viewer.html                                           3D viewer for the models
 ```
@@ -85,9 +97,15 @@ viewer.html                                           3D viewer for the models
 
 `viewer.html` is a single file with its own renderer: no libraries, no install, no internet. It shows the real STL files, with the version (v5, v4 or v3.2), caliber, variant, 1–3 layer stack and posts chosen from the top bar.
 
+- **Current products / Prototypes** at the top switch between the production models and the [prototype iterations](prototype/). Each side keeps its own view, so you can go back and forth.
+- **Compare with …** splits the view in two with one shared camera: a product against another version (v5 against v4), or a prototype against the current product or against another prototype model.
+- **Section** cuts the models across, along or level at the slider's position; the cut faces show in red. **Flip** keeps the other half.
+- In **Prototypes**, the panel on the left lists the iterations (filter box, newest first), then the models of an iteration, then a model's specs, parts, renders and links. Click a part to see it alone; tick or untick parts, inserts, silica gel or your existing box to look inside an assembly.
+
 - **Online (easiest):** https://luizschaly.github.io/cartridge-inserts/viewer.html, published by GitHub Pages from `main`. It updates about a minute after every push.
 - **From your computer:** double-click `viewer.html`. If the browser won't read the files next to it, click **Open folder…** and pick this folder, or drop the folder onto the page. Nothing is uploaded.
 - **Or serve the folder:** run `python3 -m http.server` in this folder, then open http://localhost:8000/viewer.html.
+- Prototype links work the same way: [`viewer.html#prototype/h1/9mm-luger/e-twist-capsule-box?view=service&cmp=product`](https://luizschaly.github.io/cartridge-inserts/viewer.html#prototype/h1/9mm-luger/e-twist-capsule-box?view=service&cmp=product) opens H1-E in its service pose next to the current 9mm stack. On GitHub Pages the viewer finds the prototype folders through the GitHub API; served locally, through the folder listing.
 - The view is kept in the address, so [`viewer.html#v5/308-win/insert/2/posts`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v5/308-win/insert/2/posts) opens a 2-layer v5 .308 stack with posts, and [`viewer.html#v4/45-acp/insert/2`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v4/45-acp/insert/2) a 2-layer v4 .45 ACP stack. The viewer opens v5 by default. Links without a version (from before v4) open the v3.2 models.
 
 GitHub also previews any `.stl` in 3D when you click it, and every slicer opens them directly.
