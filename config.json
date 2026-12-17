@@ -522,7 +522,7 @@
   "v5": {
     "version": "5.0",
     "design": "P2 Forge",
-    "description": "P2 Forge, the default insert from the .308 prototype round, for every caliber. Hexagonal cartridge holes in staggered rows, faceted finger notches on both long sides, fluted sides, diamond-knurl top, recessed spec plates, countersunk hex stacking sockets. 100 per layer where that fits with notches on both sides (9mm, .38 TPC, .22 LR), else 50 per layer (.45 ACP, .357 Magnum, .308); 50 / 100 / 150 / 200 rounds by stacking.",
+    "description": "P2 Forge, the default insert from the .308 prototype round, for every caliber. Hexagonal cartridge holes in staggered rows, faceted finger notches on both long sides, fluted sides, diamond-knurl top, recessed spec plates, countersunk hex stacking sockets. 100 per tray for 9mm, .38 TPC and .22 LR (each also has a 50-round tray) and for .357 Magnum (0.7 mm clearance, 1.4 mm walls); 50 per tray for .45 ACP and .308. Larger counts by stacking.",
     "stacking": {
       "posts_per_layer": 4,
       "post_shape": "hex",
@@ -744,13 +744,13 @@
           "rim_diameter": 11.18,
           "overall_length": 40.39
         },
-        "capacity": 50,
+        "capacity": 100,
         "layout": {
-          "pattern": "one field, rows 5-4-5-4-5-4-5-4-5-4-5",
-          "rows": [5, 4, 5, 4, 5, 4, 5, 4, 5, 4, 5],
-          "pitch_x_y": [14.58, 16.794],
-          "min_wall_between_holes": 2.4,
-          "spec_plate": "ends"
+          "pattern": "six lengthwise columns, 14-18-18-18-18-14",
+          "rows": [14, 18, 18, 18, 18, 14],
+          "pitch_x_y": [11.501, 13.28],
+          "min_wall_between_holes": 1.4,
+          "spec_plate": "none (caliber and count on both end faces)"
         },
         "finger_notches": {
           "mode": "side",
@@ -759,7 +759,7 @@
         },
         "height": 19.78,
         "hole_shape": "hex",
-        "hole_diameter": 12.18,
+        "hole_diameter": 11.88,
         "hole_depth": 18.18,
         "floor_opening": 9.18,
         "round_exposed_above_insert": 22.21,
@@ -772,31 +772,25 @@
         "post_length": 42.39,
         "layer_pitch": 43.99,
         "mass_g": {
-          "insert": 142.1,
+          "insert": 142.2,
           "post": 2.2
         },
         "stacks": {
-          "50": {
-            "trays": [50],
+          "100": {
+            "trays": [100],
             "box_inner_height": 44.0
           },
-          "100": {
-            "trays": [50, 50],
-            "box_inner_height": 88.0
-          },
-          "150": {
-            "trays": [50, 50, 50],
-            "box_inner_height": 132.0
-          },
           "200": {
-            "trays": [50, 50, 50, 50],
-            "box_inner_height": 176.0
+            "trays": [100, 100],
+            "box_inner_height": 88.0
           }
         },
         "files": {
           "insert": "models/v5/357-mag/357-mag_insert.stl",
           "post": "models/v5/357-mag/357-mag_stack-post.stl"
-        }
+        },
+        "hole_clearance_over_rim": 0.7,
+        "note": "To fit 100 with side notches and hex holes, the .357 tray uses 0.7 mm clearance over the rim (other calibers 1.0) and 1.4 mm walls between holes. Print one tray to check the fit before printing a set."
       },
       {
         "id": "22-lr",

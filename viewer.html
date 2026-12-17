@@ -317,7 +317,7 @@ function info(c, variant, chosen) {
   $("info").innerHTML = `<h2 style="color:${c.color}">${c.name} <small style="color:#5b636d;font-weight:400">v${set.version}</small></h2><table>` +
     (c.grid ? row("Capacity", `${c.capacity} rounds (${c.grid[0]} × ${c.grid[1]})`)
             : row("Capacity", fifty ? `${c.capacity_50_tray} rounds (50-round tray${c.layout_50_tray ? ", " + c.layout_50_tray.pattern : ""})`
-                                    : `${c.capacity} rounds (${c.layout.pattern})` + (chosen !== variant ? ". This caliber has no separate 50-round tray: its standard tray holds 50" : ""))) +
+                                    : `${c.capacity} rounds (${c.layout.pattern})` + (chosen !== variant ? `. This caliber has no separate 50-round tray (its standard tray holds ${c.capacity})` : ""))) +
     row("Insert", `${cfg.insert.envelope[0]} × ${cfg.insert.envelope[1]} × ${c.height} mm`) +
     row("Holes", `${hole} × ${c.hole_depth} deep` + (fifty && !c.layout_50_tray ? "" : lay ? `, walls ${lay.min_wall_between_holes}` : `, pitch ${c.pitch}`)) +
     (n ? row("Finger notches", n.mode === "end bays" ? `4 end bays, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}` : `2 side${n.shape ? ", " + n.shape : ""}, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}`) : "") +
