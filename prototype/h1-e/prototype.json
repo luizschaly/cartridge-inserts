@@ -1,0 +1,24 @@
+{
+ "id": "H1-E",
+ "title": "Twist-Capsule Box",
+ "status": "reference",
+ "date": "2026-12-17",
+ "revision": 1,
+ "based_on": "v5 · 9mm Luger insert (P2 Forge, 100 rounds) and its hex stack posts",
+ "objective": "Kept from prototype iteration H1 (Stackable Humidity-Controlled Storage System) as the reference for a sealed, serviceable box: a new printed box with three twist-out silica capsules in a sealed floor plenum and a plug lid with an indicator-card window.",
+ "changes": [
+  "H1 had five concepts (H1-A to H1-E). H1-C was promoted to production as v6; H1-A, H1-B and H1-D were retired. H1-E stays here unchanged as a reference.",
+  "All five H1 concepts as reviewed are preserved in the git tag h1-concepts."
+ ],
+ "calibers": [
+  "9mm-luger"
+ ],
+ "limitations": [
+  "9mm Luger only.",
+  "Not printed or tested yet. Seal fit (cord groove, O-rings), the bayonet turn and the silica figures are calculated, not measured.",
+  "Silica figures assume the compartment is filled to 85 % with beads at 0.70 g/cm³."
+ ],
+ "report": "report.html",
+ "recommended": "9mm-luger/e-twist-capsule-box",
+ "notes": "Model files are exactly as in H1 (formerly H5 in the first report draft). The report covers all five H1 concepts and is kept as the historical record."
+}

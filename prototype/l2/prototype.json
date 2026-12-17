@@ -1,0 +1,46 @@
+{
+ "id": "L2",
+ "title": "Distributed Cassette Support",
+ "status": "concept",
+ "date": "2026-12-17",
+ "revision": 1,
+ "series": "L",
+ "based_on": "v6 · H1-C, 9mm Luger: v5 P2 Forge trays and hex posts with the silica band cassettes",
+ "objective": "L-series: use the silica cassettes as the structural lifting and spacing elements of the stack instead of the corner posts. All three cassettes carry the tray above. Each has solid end blocks: pins on top drop into blind holes in bosses under the tray above; the end cassettes sit on two short pins on the tray below and the centre one keys into the caliber plate as before. The trays lose their corner sockets and gain the pins and bosses.",
+ "changes": [
+  "First L-series prototype; starts from H1-C (production v6).",
+  "All three cassettes are G = 18.33 mm tall (the full gap) with 6 mm solid end blocks. Each block has a Ø 3.1 mm pin on top that drops into a blind hole in a boss under the tray above. The end cassettes sit on two Ø 3.1 mm pins on the tray deck; the centre cassette keys into the caliber plate as in v6. The trays are rebuilt without corner sockets, with the deck pins and the six bosses."
+ ],
+ "calibers": [
+  "9mm-luger"
+ ],
+ "limitations": [
+  "9mm Luger only until a direction is chosen; every other caliber with bands works the same way.",
+  "Not printed or tested. Bearing areas, masses and silica figures are calculated from the CAD.",
+  "Silica figures: compartments filled to 85 % with beads at 0.70 g/cm³.",
+  "Needs new trays (pins on the deck, bosses under it) for every caliber: v5/v6 trays no longer stack with it."
+ ],
+ "evaluation": {
+  "pros": [
+   "Stiffest stack: 447 mm² of bearing on six pinned blocks along the full 248 mm length.",
+   "No posts and no corner sockets: every support is also a silica compartment.",
+   "Pins locate every cassette, so nothing slides when the box is carried."
+  ],
+  "cons": [
+   "Needs new trays (pins on the deck, bosses under it) for every caliber: v5/v6 trays no longer stack with it.",
+   "The solid end blocks take cavity space: 25.4 g of silica per 200 rounds, 16 % less than v6.",
+   "The bearing is narrower (61 mm across) than the corner posts (75 mm), and 3 mm pins can snap or wear.",
+   "Losing the hex corner sockets changes a visible part of the product's identity."
+  ],
+  "scores": {
+   "Structural stability": 5,
+   "Material efficiency": 3,
+   "Printability": 4,
+   "Modularity": 2,
+   "Assembly": 4,
+   "Packaging": 5,
+   "Maintenance": 3,
+   "Design quality": 3
+  }
+ }
+}

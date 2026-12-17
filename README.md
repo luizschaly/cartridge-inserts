@@ -4,7 +4,41 @@
 
 3D-printable storage trays for **9mm Luger, .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Winchester**. They're sized to drop into a 90 × 255 mm outer box (the box isn't modeled).
 
-## v5: P2 Forge (current default)
+## v6: H1-C (current default)
+
+**H1-C Band Cassettes**, chosen from the H1 humidity prototypes, is now the production design for every caliber. Each
+layer is the v5 P2 Forge tray with its hex corner posts, plus three **silica-gel cassettes** in the empty bands between
+the rounds: one keyed onto the caliber plate between the finger notches, and one in each end band. They fill space that
+was empty, so the stack height, box size and capacities are exactly those of v5, and the trays and posts are the v5
+files. Every cassette has a vented lid; the centre lid carries the caliber name.
+
+| Caliber | Cassette height | Silica gel per layer | Cassettes per layer, PETG | Cassette files |
+|---|---|---|---|---|
+| 9mm Luger | 18.1 mm | 15.1 g | 15.0 g | `models/v6/9mm-luger/` |
+| .45 ACP | 19.6 mm | 16.6 g | 15.6 g | `models/v6/45-acp/` |
+| .38 TPC (Taurus) | 17.5 mm | 14.4 g | 14.7 g | `models/v6/38-tpc/` |
+| .22 Long Rifle | 15.8 mm | 15.4 g | 15.4 g | `models/v6/22-lr/` |
+| .308 Winchester | 42.9 mm | 43.3 g | 28.4 g | `models/v6/308-win/` |
+| .357 Magnum | – | – | – | v5 tray only (see below) |
+
+Changes from the H1-C prototype, needed to make it production-ready on every caliber:
+
+- **The prototype's lids rested on nothing.** They were cut 0.2 mm inside the walls at the wall-top height, so they would
+  have dropped onto the silica. The lids now sit on the wall tops with a locating lip inside.
+- **One end cassette for all trays of a caliber.** The H1-C end cassette came within 0.25 mm of the rims on the 50-round
+  9mm tray and overhung its holes. The end band now stops 0.6 mm short of the first hole row of every tray of the caliber
+  (y 1.0–11.4 on 9mm, .45 and .38; up to 15 mm on .22 and .308), so the same cassettes fit the 100- and 50-round trays.
+- **.308:** the end cassettes are narrowed to clear its larger AF 10.4 sockets.
+- **Vent slots are centred** on every wall and lid, so the front and back end cassettes are the same part turned around.
+- **.357 Magnum has no cassettes.** Its six lengthwise columns run from end to end, so there is no empty band to fill.
+  It stays the v5 tray and post. A .357 tray with bands would need fewer rounds per tray.
+
+Every stack (100+100, 100+50, 50+50) was checked with stand-in rounds: no overlaps; all parts are watertight. Print the
+cassettes in **PETG** (PLA softens below the temperature used to regenerate silica gel), open side up, and the lids top
+side up; no supports. Fill to about 85 % with silica beads. The H1-C prototype files as they were reviewed are kept in the
+git tag [`h1-concepts`](https://github.com/luizschaly/cartridge-inserts/tree/h1-concepts/prototype/h1/9mm-luger/c-band-cassettes).
+
+## v5: P2 Forge (previous version; trays and posts still used by v6)
 
 P2 Forge was picked from the five .308 prototypes and is now built for every caliber. Its look is the same on all six:
 
@@ -67,18 +101,27 @@ Box inner height is the layer pitch × the number of layers (mm).
 
 ## Prototypes
 
-Design iterations live in [`prototype/`](prototype/), one folder per iteration (H1 in `prototype/h1/`, H2 in `prototype/h2/` …),
+Design iterations live in [`prototype/`](prototype/), one folder per iteration (`prototype/l1/`, `prototype/l2/` …),
 apart from the production models. Earlier iterations are never overwritten. Open them in the viewer under
 **[Prototypes](https://luizschaly.github.io/cartridge-inserts/viewer.html#prototype)**; [`prototype/README.md`](prototype/README.md)
 explains how to add the next one (just add files; the viewer finds them).
 
 | Iteration | Title | Status | Models |
 |---|---|---|---|
-| [H1](prototype/h1/) | Stackable Humidity-Controlled Storage System | in review | 9mm Luger: H1-A Base Tray, H1-B Drawer Box, H1-C Band Cassettes, H1-D End Chimneys, H1-E Twist-Capsule Box (recommended) |
+| [L3](prototype/l3/) | Hybrid Support Architecture | concept · recommended direction | 9mm Luger: the cassettes carry the next layer, 2 diagonal posts locate it |
+| [L2](prototype/l2/) | Distributed Cassette Support | concept | 9mm Luger: pinned cassettes, no posts or corner sockets (new trays) |
+| [L1](prototype/l1/) | Integrated Cassette Support | concept | 9mm Luger: end bridges between the corner sockets replace the posts |
+| [H1-E](prototype/h1-e/) | Twist-Capsule Box | reference | 9mm Luger: sealed box with twist-out silica capsules, kept from H1 |
+
+The L-series asks whether the v6 cassettes can lift and space the layers instead of the corner posts; the comparison is
+in [`prototype/README.md`](prototype/README.md#l-series-comparison-9mm-luger-200-rounds). H1 (humidity) produced v6;
+its other concepts are preserved in the git tag [`h1-concepts`](https://github.com/luizschaly/cartridge-inserts/tree/h1-concepts/prototype/h1).
 
 ## What's here
 
 ```
+models/v6/<caliber>/<caliber>_centre-cassette.stl    v6 silica cassette on the caliber plate (+ _centre-cassette-lid)
+models/v6/<caliber>/<caliber>_end-cassette.stl       v6 end-band silica cassette, print 2 per layer (+ _end-cassette-lid)
 models/v5/<caliber>/<caliber>_insert.stl              v5 P2 Forge tray (150, 100 or 50 rounds, see the table)
 models/v5/<caliber>/<caliber>_insert-50.stl           v5 50-round tray (9mm, .38 TPC, .22 LR)
 models/v5/<caliber>/<caliber>_stack-post.stl          v5 hex stacking post (print 4 per stacked layer)
@@ -88,14 +131,14 @@ models/v4/<caliber>/<caliber>_insert-50.stl           v4 50-round tray
 models/v4/<caliber>/<caliber>_insert-50-ridged.stl    v4 50-round tray, grip ridges
 models/v4/<caliber>/<caliber>_stack-post.stl          v4 stacking post (print 4 per stacked layer)
 models/<caliber>/...                                  v3.2 models, unchanged
-prototype/h<n>/...                                    prototype iterations (see prototype/README.md)
-config.json                                           every dimension, capacity, mass and file path (v3.2 at the top level, v4 and v5 under "v4" and "v5")
+prototype/<series><n>/...                             prototype iterations (see prototype/README.md)
+config.json                                           every dimension, capacity, mass and file path (v3.2 at the top level, v4, v5 and v6 under "v4", "v5" and "v6")
 viewer.html                                           3D viewer for the models
 ```
 
 ## Viewing the models
 
-`viewer.html` is a single file with its own renderer: no libraries, no install, no internet. It shows the real STL files, with the version (v5, v4 or v3.2), caliber, variant, 1–3 layer stack and posts chosen from the top bar.
+`viewer.html` is a single file with its own renderer: no libraries, no install, no internet. It shows the real STL files, with the version (v6, v5, v4 or v3.2), caliber, variant, 1–3 layer stack, posts and (v6) cassettes chosen from the top bar.
 
 - **Current products / Prototypes** at the top switch between the production models and the [prototype iterations](prototype/). Each side keeps its own view, so you can go back and forth.
 - **Compare with …** splits the view in two with one shared camera: a product against another version (v5 against v4), or a prototype against the current product or against another prototype model.
@@ -105,14 +148,15 @@ viewer.html                                           3D viewer for the models
 - **Online (easiest):** https://luizschaly.github.io/cartridge-inserts/viewer.html, published by GitHub Pages from `main`. It updates about a minute after every push.
 - **From your computer:** double-click `viewer.html`. If the browser won't read the files next to it, click **Open folder…** and pick this folder, or drop the folder onto the page. Nothing is uploaded.
 - **Or serve the folder:** run `python3 -m http.server` in this folder, then open http://localhost:8000/viewer.html.
-- Prototype links work the same way: [`viewer.html#prototype/h1/9mm-luger/e-twist-capsule-box?view=service&cmp=product`](https://luizschaly.github.io/cartridge-inserts/viewer.html#prototype/h1/9mm-luger/e-twist-capsule-box?view=service&cmp=product) opens H1-E in its service pose next to the current 9mm stack. On GitHub Pages the viewer finds the prototype folders through the GitHub API; served locally, through the folder listing.
-- The view is kept in the address, so [`viewer.html#v5/308-win/insert/2/posts`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v5/308-win/insert/2/posts) opens a 2-layer v5 .308 stack with posts, and [`viewer.html#v4/45-acp/insert/2`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v4/45-acp/insert/2) a 2-layer v4 .45 ACP stack. The viewer opens v5 by default. Links without a version (from before v4) open the v3.2 models.
+- Prototype links work the same way: [`viewer.html#prototype/l3/9mm-luger/hybrid-support?view=exploded&cmp=product`](https://luizschaly.github.io/cartridge-inserts/viewer.html#prototype/l3/9mm-luger/hybrid-support?view=exploded&cmp=product) opens L3 exploded next to the current v6 9mm stack. On GitHub Pages the viewer finds the prototype folders through the GitHub API; served locally, through the folder listing.
+- The view is kept in the address, so [`viewer.html#v5/308-win/insert/2/posts`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v5/308-win/insert/2/posts) opens a 2-layer v5 .308 stack with posts, and [`viewer.html#v4/45-acp/insert/2`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v4/45-acp/insert/2) a 2-layer v4 .45 ACP stack. Add `,nocas` to hide the v6 cassettes (`#v6/9mm-luger/insert/2/posts,nocas`). The viewer opens v6 by default. Links without a version (from before v4) open the v3.2 models.
 
 GitHub also previews any `.stl` in 3D when you click it, and every slicer opens them directly.
 
 ## Using them
 
 - **Stacking:** put a post in each of the 4 sockets, then set the next insert of the same caliber on top. Every cartridge hole stays usable.
+  - v6: as v5, and before stacking, set the centre cassette onto the caliber plate (its rim keys around it) and an end cassette in each end band, each filled with silica gel and closed with its lid. Lift the layer above to reach the lids.
   - v5: hex posts in hex sockets in the corners. The post's hex peg drops into the socket floor of the tray above. A 100-round and a 50-round tray of the same caliber stack on the same posts.
   - v4 9mm, .38, .357 and .22 (and all of v3.2): the sockets are in the corners. The post's peg drops into the socket floor of the insert above.
   - v4 .45 ACP and .308: the posts stand in the four end bays. A peg at each end of the post keys into a small hole in the bay floor, both in this tray and in the tray above.

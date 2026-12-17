@@ -3,20 +3,65 @@
 Design iterations that are not production models yet. Production models stay in [`models/`](../models) and are listed in
 [`config.json`](../config.json); nothing in this folder changes them.
 
-Every iteration gets its own folder and is never overwritten: H1 lives in `h1/`, the next round goes in `h2/`, then `h3/`,
-and so on. The [viewer](https://luizschaly.github.io/cartridge-inserts/viewer.html#prototype) finds new folders by itself:
+Every iteration gets its own folder and is never overwritten: a series letter and a number (`l1/`, `l2/` …), the next
+round of a series goes in the next number. The [viewer](https://luizschaly.github.io/cartridge-inserts/viewer.html#prototype) finds new folders by itself:
 **adding an iteration means adding files, nothing else.** You don't edit the viewer or `config.json`.
 
 | Iteration | Title | Status | Calibers |
 |---|---|---|---|
-| [H1](h1/) | Stackable Humidity-Controlled Storage System | in review | 9mm Luger |
+| [L3](l3/) | Hybrid Support Architecture: cassettes carry the load, 2 diagonal posts locate | concept · **recommended direction** | 9mm Luger |
+| [L2](l2/) | Distributed Cassette Support: pinned cassettes, no posts, no sockets | concept | 9mm Luger |
+| [L1](l1/) | Integrated Cassette Support: end bridges replace the posts | concept | 9mm Luger |
+| [H1-E](h1-e/) | Twist-Capsule Box (from H1, Stackable Humidity-Controlled Storage System) | reference | 9mm Luger |
+
+**H-series (humidity).** H1 compared five concepts. H1-C Band Cassettes became the production design (**v6** in
+`models/v6/`); H1-A, H1-B and H1-D were retired and H1-E is kept as a reference in `h1-e/`. Everything H1 contained,
+including the original H1-C files and the five-concept report, is preserved in the git tag
+[`h1-concepts`](https://github.com/luizschaly/cartridge-inserts/tree/h1-concepts/prototype/h1).
+
+**L-series (load-bearing cassettes).** Can the v6 silica cassettes be the structural lifting and spacing elements of
+the stack instead of the corner posts? L1–L3 start from v6 (H1-C) and keep its trays, look, capacities and box height.
+
+### L-series comparison (9mm Luger, 200 rounds)
+
+| | H1-C (v6) | L1 | L2 | L3 |
+|---|---|---|---|---|
+| Supports between layers | 4 hex posts | 2 end bridges (no posts) | 3 pinned cassettes (no posts, no sockets) | 3 cassettes + 2 diagonal posts |
+| What carries the layer above | posts | bridge columns | cassette end blocks | cassettes (+ posts) |
+| Bearing area under layer 2 | 83.1 mm² | 247.8 mm² | 447.0 mm² | 332.7 mm² |
+| Bearing extent (x × y) | 75.2 × 240.0 mm | 77.2 × 247.2 mm | 61.0 × 248.0 mm | 75.2 × 247.4 mm |
+| Silica gel, 200 rounds | 30.3 g | 30.3 g | 25.4 g | 30.7 g |
+| Plastic, 200 rounds | 289.0 g | 302.5 g | 296.8 g | 285.8 g |
+| of which PETG (cassettes, bridges) | 29.7 g | 50.0 g | 43.1 g | 29.9 g |
+| Printed pieces, 200 rounds | 18 | 14 | 14 | 16 |
+| Part types | 5 | 4 | 6 | 5 |
+| Trays | v5, unchanged | v5, unchanged | new (pins + bosses, no sockets) | v5, unchanged |
+| Stack height / box | v5 | v5 | v5 | v5 |
+| Overlaps (100+100, 100+50, 50+50, with rounds) | none | none | none | none |
+
+| Criterion | H1-C (v6) | L1 | L2 | L3 |
+|---|---|---|---|---|
+| Structural stability | 3 | 4 | 5 | 4 |
+| Material efficiency | 4 | 3 | 3 | 5 |
+| Printability | 5 | 2 | 4 | 5 |
+| Modularity | 4 | 3 | 2 | 5 |
+| Assembly | 3 | 4 | 4 | 4 |
+| Packaging | 5 | 5 | 5 | 5 |
+| Maintenance | 4 | 3 | 3 | 4 |
+| Design quality | 4 | 3 | 3 | 4 |
+| **Total (of 40)** | **32** | **27** | **29** | **36** |
+| **Average** | **4.0** | **3.4** | **3.6** | **4.5** |
+
+L3 is the strongest direction: three times the bearing area of v6 over the full length, the lightest system, unchanged
+trays, and it prints exactly like v6. L2 is the stiffest but needs new trays for every caliber and holds 16 % less
+silica; L1 removes all posts but is the hardest part to print. Each iteration's README has the details.
 
 ## Layout
 
 ```
 prototype/
   README.md                                  this file
-  h1/                                        one folder per iteration: h1, h2, h3 ... (lowercase)
+  l1/                                        one folder per iteration: <series letter><number>, lowercase
     README.md                                identifier, objective, changes, calibers, status, limitations
     prototype.json                           the same facts for the viewer (optional but recommended)
     report.html                              optional: research, comparison, recommendation
@@ -31,7 +76,8 @@ prototype/
 
 Naming rules:
 
-- Iteration folders: `h` + number (`h1`, `h2`, … `h10`). Shown as H1, H2 …; sorted by number, newest first.
+- Iteration folders: a series letter and a number (`h1`, `l1`, `l2`, … `l10`); a single model kept from an iteration can
+  have its own folder (`h1-e`). Shown as L1, L2 … (or the `id` in `prototype.json`); sorted by name, newest first.
 - Models inside an iteration: a letter and a short name (`a-base-tray`, `b-drawer-box`). The viewer shows `b-drawer-box`
   in `h2` as **H2-B · Drawer box** when there's no `model.json` to name it.
 - Caliber folders use the ids from `config.json` (`9mm-luger`, `45-acp`, `38-tpc`, `357-mag`, `22-lr`, `308-win`); the viewer
@@ -39,15 +85,15 @@ Naming rules:
 - Files: `<caliber>_<iteration><letter>_<part>.stl`, lowercase with hyphens, for example `9mm-luger_h2b_drawer-cover.stl`.
 - Folders or files starting with `_` or `.` are ignored (use `_drafts/` for work in progress).
 
-## Adding an iteration (H2, H3 …)
+## Adding an iteration (L4, L5 …)
 
-1. Create `prototype/h2/` with a `README.md` (copy the structure of [`h1/README.md`](h1/README.md)): identifier, design
+1. Create `prototype/l4/` with a `README.md` (copy the structure of [`l3/README.md`](l3/README.md)): identifier, design
    objective, changes from previous iterations, calibers, status, known limitations.
 2. Add `prototype.json` (below). Without it the viewer still lists the iteration, titled from the README's first heading.
 3. Add one folder per model with its STL files. That's enough for the viewer to show each part and all parts laid out.
 4. Optional: add `model.json` for names, specs, an assembled view and a service view, and `renders/` images.
 5. Commit and push to `main`. GitHub Pages republishes in a minute or two (the CDN can hold old files for up to 10 minutes),
-   and the viewer's **Prototypes** list shows H2. The ↻ button in the list looks again.
+   and the viewer's **Prototypes** list shows L4. The ↻ button in the list looks again.
 
 Never change or delete the files of an earlier iteration; add a new one. To reuse a production part, reference it from
 `model.json` (for example `../../../../models/v5/9mm-luger/9mm-luger_insert.stl`) instead of copying it.
@@ -124,6 +170,6 @@ Every field is optional. Paths are relative to the model folder.
 A folder with a `model.json` or with STL files is a model; `assembly/`, `renders/` and `parts/` belong to the model above
 them. Missing or unreadable `prototype.json` or `model.json` files, empty iterations and missing STL files are reported in
 the panel instead of stopping the viewer. Prototype links look like
-`viewer.html#prototype/h1/9mm-luger/e-twist-capsule-box?view=service&cmp=product`.
+`viewer.html#prototype/h1-e/9mm-luger/e-twist-capsule-box?view=service&cmp=product`.
 
-The H1 files were generated from the CAD scripts that built the concepts (manifold3d); the STLs are the source of truth here.
+The prototype files were generated from the CAD scripts that built the concepts (manifold3d); the STLs are the source of truth here.

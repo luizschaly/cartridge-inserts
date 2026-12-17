@@ -1,0 +1,46 @@
+{
+ "id": "L3",
+ "title": "Hybrid Support Architecture",
+ "status": "concept",
+ "date": "2026-12-17",
+ "revision": 1,
+ "series": "L",
+ "based_on": "v6 · H1-C, 9mm Luger: v5 P2 Forge trays and hex posts with the silica band cassettes",
+ "objective": "L-series: use the silica cassettes as the structural lifting and spacing elements of the stack instead of the corner posts. The v6 cassettes grow 0.2 mm to the full gap, so they carry the tray above along the three bands, and only two diagonal corner posts remain (front left, back right) to locate it. Trays unchanged.",
+ "changes": [
+  "First L-series prototype; starts from H1-C (production v6).",
+  "The v6 cassettes, 0.2 mm taller so they reach the tray above (18.33 mm), and two v5 hex posts per interface in the front-left and back-right sockets. The other two sockets stay empty. Trays, posts and lids are unchanged production parts."
+ ],
+ "calibers": [
+  "9mm-luger"
+ ],
+ "limitations": [
+  "9mm Luger only until a direction is chosen; every other caliber with bands works the same way.",
+  "Not printed or tested. Bearing areas, masses and silica figures are calculated from the CAD.",
+  "Silica figures: compartments filled to 85 % with beads at 0.70 g/cm³."
+ ],
+ "recommended": "9mm-luger/hybrid-support",
+ "evaluation": {
+  "pros": [
+   "The cassettes grow 0.2 mm to the full gap and carry the tray above along the three bands (333 mm² over the full length); two diagonal hex posts keep it from sliding or turning.",
+   "Lightest system (285.8 g per 200 rounds, 3 g under v6) with unchanged trays and posts; the lids are the v6 lids.",
+   "Prints like v6, no supports. Half the posts to place.",
+   "Falls back to v6 behaviour if a cassette is left out: the posts still locate the tray."
+  ],
+  "cons": [
+   "Two load paths of equal height (cassettes and posts): real prints will put the load on whichever is a few tenths taller. Either one is strong enough alone, but this needs a print test.",
+   "Stability depends on all three cassettes being in place; with cassettes missing the tray rests on only two posts.",
+   "Still two loose posts per interface."
+  ],
+  "scores": {
+   "Structural stability": 4,
+   "Material efficiency": 5,
+   "Printability": 5,
+   "Modularity": 5,
+   "Assembly": 4,
+   "Packaging": 5,
+   "Maintenance": 4,
+   "Design quality": 4
+  }
+ }
+}
