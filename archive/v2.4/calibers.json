@@ -1,0 +1,11 @@
+{
+  "_notes": "Cartridge reference dimensions in mm (SAAMI max unless noted). layout = [columns across 9 cm, rows along 25.5 cm]; build.py checks it fits the shared insert envelope. Add a caliber by appending an entry.",
+  "calibers": [
+    {"id": "9mm-luger", "label": "9MM",      "name": "9mm Luger",          "rim_dia": 9.96,  "oal": 29.69, "layout": [5, 18], "color": "#3E6FB0"},
+    {"id": "45-acp",    "label": ".45 ACP",  "name": ".45 ACP",            "rim_dia": 12.19, "oal": 32.39, "layout": [5, 16], "color": "#C8463D"},
+    {"id": "38-tpc",    "label": ".38 TPC",  "name": ".38 TPC (Taurus)",   "rim_dia": 9.96,  "oal": 28.54, "layout": [5, 18], "color": "#3F9A5B",
+     "provisional": "Rim and OAL derived from the 9mm Luger parent case with an 18 mm case; verify against Taurus/CBC data."},
+    {"id": "22-lr",     "label": ".22 LR",   "name": ".22 Long Rifle",     "rim_dia": 7.06,  "oal": 25.40, "layout": [7, 20], "color": "#8E5BA6"},
+    {"id": "308-win",   "label": ".308 WIN", "name": ".308 Winchester",    "rim_dia": 12.01, "oal": 71.12, "layout": [5, 16], "color": "#D9822B"}
+  ]
+}

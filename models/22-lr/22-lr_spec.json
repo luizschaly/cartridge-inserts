@@ -1,0 +1,150 @@
+{
+  "id": "22-lr",
+  "name": ".22 Long Rifle",
+  "capacity": 100,
+  "layout": {
+    "columns": 5,
+    "rows": 20,
+    "rows_per_block": 10,
+    "id_band": 24.53,
+    "pitch_square": 10.46,
+    "x0": 21.58,
+    "end_margin": 10.53,
+    "count_step": 50,
+    "count_step_relaxed": false
+  },
+  "box_fit": {
+    "box_outer_W_x_L": [
+      90.0,
+      255.0
+    ],
+    "box_wall": 2.0,
+    "box_interior_W_x_L": [
+      86.0,
+      251.0
+    ],
+    "box_inner_corner_radius": 3.0,
+    "insert_corner_radius": 3.2,
+    "inner_height_needed_1_layer": 27.0,
+    "box_inner_height": null,
+    "fits_height": null
+  },
+  "insert": {
+    "envelope_W_x_L": [
+      85.0,
+      250.0
+    ],
+    "clearance_to_box_per_side": 0.5,
+    "height": 13.03,
+    "standard_body_W": 85.0,
+    "ridged_body_W": 82.6,
+    "ridge_protrusion": 1.2,
+    "hole_diameter": 8.06,
+    "hole_pitch_x_y": [
+      10.46,
+      10.46
+    ],
+    "min_wall_between_holes": 2.4,
+    "hole_depth": 11.43,
+    "cartridge_exposed_above_insert": 13.97,
+    "finger_notch_W_x_depth": [
+      22.0,
+      10.0
+    ],
+    "post_hole_diameter": 6.0,
+    "floor_opening_diameter": 5.06,
+    "tube_windows": true,
+    "post_hole_centres": [
+      [
+        6.2,
+        5.6
+      ],
+      [
+        78.8,
+        5.6
+      ],
+      [
+        6.2,
+        244.4
+      ],
+      [
+        78.8,
+        244.4
+      ]
+    ],
+    "post_hole_wall_to_cartridge_hole": 10.77
+  },
+  "holes_omitted_for_notches": 0,
+  "stacking": {
+    "method": "4 loose stacking posts in dedicated corner sockets; peg on top keys into the socket floor hole above",
+    "posts_per_layer": 4,
+    "post_od": 5.7,
+    "post_height_incl_peg": 28.6,
+    "post_shoulder_above_hole_floor": 27.4,
+    "clearance_round_tip_to_insert_above": 2.0,
+    "layer_pitch": 29.0,
+    "stack_height_2_layers": 56.0,
+    "stack_height_3_layers": 85.0,
+    "holes_used_by_posts_per_stacked_layer": 0
+  },
+  "mesh_checks": {
+    "insert": {
+      "watertight": true,
+      "triangles": 301198,
+      "solid_volume_cm3": 89.7,
+      "solid_mass_pla_g": 111.2,
+      "bounds_mm": [
+        85.0,
+        250.0,
+        13.03
+      ]
+    },
+    "insert-ridged": {
+      "watertight": true,
+      "triangles": 300896,
+      "solid_volume_cm3": 89.0,
+      "solid_mass_pla_g": 110.4,
+      "bounds_mm": [
+        85.0,
+        250.0,
+        13.03
+      ]
+    },
+    "stack-post": {
+      "watertight": true,
+      "triangles": 572,
+      "solid_volume_cm3": 0.7,
+      "solid_mass_pla_g": 0.9,
+      "bounds_mm": [
+        5.7,
+        5.7,
+        28.6
+      ]
+    }
+  },
+  "validation": {
+    "insert": {
+      "watertight": true,
+      "side_skin_missing_mm2": 0.0,
+      "end_skin_missing_mm2": 0.0,
+      "notch_wall_missing_mm2": 0.0,
+      "hole_tube_missing_mm2": 0.0,
+      "tube_column_missing_worst_hole_mm2": 0.022,
+      "within_envelope": true
+    },
+    "insert-ridged": {
+      "watertight": true,
+      "side_skin_missing_mm2": 0.0,
+      "end_skin_missing_mm2": 0.0,
+      "notch_wall_missing_mm2": 0.0,
+      "hole_tube_missing_mm2": 0.0,
+      "tube_column_missing_worst_hole_mm2": 0.022,
+      "within_envelope": true
+    },
+    "stacking_interference_mm3": 0.0,
+    "min_wall_between_holes": 2.4,
+    "post_hole_wall_to_cartridge_hole": 10.77,
+    "passed": true,
+    "failures": []
+  }
+}

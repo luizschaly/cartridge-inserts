@@ -1,0 +1,92 @@
+{
+  "id": "45-acp",
+  "name": ".45 ACP",
+  "capacity": 76,
+  "layout_cols_x_rows": [
+    5,
+    16
+  ],
+  "target_box_not_modeled": {
+    "outer_W_x_L": [
+      90.0,
+      255.0
+    ],
+    "assumed_wall": 2.0,
+    "interior_W_x_L": [
+      86.0,
+      251.0
+    ],
+    "min_interior_height_for_insert_plus_rounds": 33.99
+  },
+  "insert": {
+    "envelope_W_x_L": [
+      85.0,
+      250.0
+    ],
+    "clearance_to_box_per_side": 0.5,
+    "height": 16.18,
+    "standard_body_W": 85.0,
+    "ridged_body_W": 82.6,
+    "ridge_protrusion": 1.2,
+    "hole_diameter": 13.19,
+    "hole_pitch_x_y": [
+      15.35,
+      15.25
+    ],
+    "min_wall_between_holes": 2.06,
+    "hole_depth": 14.58,
+    "cartridge_exposed_above_insert": 17.81,
+    "finger_notch_W_x_depth": [
+      22.0,
+      10.0
+    ]
+  },
+  "holes_omitted_for_notches": 4,
+  "stacking": {
+    "method": "4 loose stacking posts in the corner holes; peg on top keys into the push-out hole above",
+    "posts_per_layer": 4,
+    "post_od": 12.89,
+    "post_height_incl_peg": 35.59,
+    "post_shoulder_above_hole_floor": 34.39,
+    "clearance_round_tip_to_insert_above": 2.0,
+    "layer_pitch": 35.99,
+    "stack_height_2_layers": 69.98,
+    "stack_height_3_layers": 105.97,
+    "holes_used_by_posts_per_stacked_layer": 4
+  },
+  "mesh_checks": {
+    "insert": {
+      "watertight": true,
+      "triangles": 89704,
+      "solid_volume_cm3": 116.5,
+      "solid_mass_pla_g": 144.5,
+      "bounds_mm": [
+        85.0,
+        250.0,
+        16.18
+      ]
+    },
+    "insert-ridged": {
+      "watertight": true,
+      "triangles": 91434,
+      "solid_volume_cm3": 119.1,
+      "solid_mass_pla_g": 147.6,
+      "bounds_mm": [
+        85.0,
+        250.0,
+        16.18
+      ]
+    },
+    "stack-post": {
+      "watertight": true,
+      "triangles": 828,
+      "solid_volume_cm3": 2.1,
+      "solid_mass_pla_g": 2.6,
+      "bounds_mm": [
+        12.89,
+        12.89,
+        35.59
+      ]
+    }
+  }
+}

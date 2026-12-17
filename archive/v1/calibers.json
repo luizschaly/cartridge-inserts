@@ -1,0 +1,10 @@
+{
+  "_notes": "Cartridge reference dimensions in mm (SAAMI maximums). Layout = [columns, rows]. Add a new caliber by appending an entry; no code changes needed.",
+  "calibers": [
+    {"id": "9mm-luger",   "label": "9MM",     "name": "9mm Luger (9x19)",  "rim_dia": 9.96,  "oal": 29.69, "layout": [10, 5],  "color": "#4C78A8"},
+    {"id": "45-acp",      "label": ".45 ACP", "name": ".45 ACP",           "rim_dia": 12.19, "oal": 32.39, "layout": [10, 5],  "color": "#E45756"},
+    {"id": "38-special",  "label": ".38 SPL", "name": ".38 Special",       "rim_dia": 11.18, "oal": 39.37, "layout": [10, 5],  "color": "#54A24B"},
+    {"id": "22-lr",       "label": ".22 LR",  "name": ".22 Long Rifle",    "rim_dia": 7.06,  "oal": 25.40, "layout": [10, 10], "color": "#B279A2"},
+    {"id": "308-win",     "label": ".308 WIN","name": ".308 Winchester",   "rim_dia": 12.01, "oal": 71.12, "layout": [5, 4],   "color": "#F58518"}
+  ]
+}

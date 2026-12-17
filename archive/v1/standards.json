@@ -1,0 +1,17 @@
+{
+  "_notes": "Shared modeling standard applied to every caliber. All values in mm.",
+  "hole_clearance": 0.5,
+  "wall_between_holes": 2.4,
+  "outer_margin": 4.0,
+  "label_strip_width": 11.0,
+  "floor_thickness": 1.6,
+  "hole_depth_ratio": 0.45,
+  "hole_depth_max": 30.0,
+  "top_chamfer": 0.6,
+  "pushout_hole_dia": 3.5,
+  "corner_radius": 3.0,
+  "label_depth": 0.6,
+  "label_height": 6.0,
+  "label_font": "DejaVu Sans:bold",
+  "circle_segments": 64
+}

@@ -1,0 +1,52 @@
+{
+  "_notes": "Cartridge reference dimensions in mm (SAAMI max unless noted). Layout is solved automatically from the box size: rows of `columns` (default 5), capacity a multiple of `count_step`. Optional overrides: columns, count_step, capacity (exact target), band_label.",
+  "calibers": [
+    {
+      "id": "9mm-luger",
+      "label": "9MM",
+      "name": "9mm Luger",
+      "rim_dia": 9.96,
+      "oal": 29.69,
+      "color": "#3E6FB0",
+      "band_label": "9MM LUGER",
+      "count_step": 10
+    },
+    {
+      "id": "45-acp",
+      "label": ".45 ACP",
+      "name": ".45 ACP",
+      "rim_dia": 12.19,
+      "oal": 32.39,
+      "color": "#C8463D",
+      "count_step": 10
+    },
+    {
+      "id": "38-tpc",
+      "label": ".38 TPC",
+      "name": ".38 TPC (Taurus)",
+      "rim_dia": 9.96,
+      "oal": 28.54,
+      "color": "#3F9A5B",
+      "provisional": "Rim and OAL derived from the 9mm Luger parent case with an 18 mm case; verify against Taurus/CBC data.",
+      "count_step": 10
+    },
+    {
+      "id": "22-lr",
+      "label": ".22 LR",
+      "name": ".22 Long Rifle",
+      "rim_dia": 7.06,
+      "oal": 25.4,
+      "color": "#8E5BA6",
+      "count_step": 50
+    },
+    {
+      "id": "308-win",
+      "label": ".308 WIN",
+      "name": ".308 Winchester",
+      "rim_dia": 12.01,
+      "oal": 71.12,
+      "color": "#D9822B",
+      "count_step": 20
+    }
+  ]
+}

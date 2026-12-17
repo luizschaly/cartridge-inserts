@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartridge inserts: 3D viewer</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #1d2228; background: #f1f2f4; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 14px; background: #fff; border-bottom: 1px solid #dde0e4; }
+  header h1 { font-size: 15px; margin: 0 8px 0 0; }
+  .tabs button { font: inherit; padding: 6px 12px; border: 1px solid #c9ced4; background: #fff; border-radius: 6px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: #1d2228; color: #fff; border-color: #1d2228; }
+  .hint { color: #5b636d; font-size: 13px; }
+  main { position: absolute; top: 52px; left: 0; right: 0; bottom: 0; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #stl { display: none; position: absolute; inset: 0; }
+  #drop { position: absolute; inset: 24px; border: 2px dashed #aab1b9; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; color: #5b636d; background: rgba(255,255,255,.6); }
+  #drop.over { border-color: #3E6FB0; background: rgba(62,111,176,.08); }
+  #drop label { font: inherit; padding: 8px 14px; background: #1d2228; color: #fff; border-radius: 6px; cursor: pointer; }
+  #info { position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,.92); border: 1px solid #dde0e4; border-radius: 8px; padding: 8px 10px; font-size: 13px; display: none; max-width: calc(100% - 24px); }
+  #info button { font: inherit; font-size: 12px; margin-left: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cartridge inserts</h1>
+  <div class="tabs" role="tablist">
+    <button id="t-over" role="tab" aria-selected="true">All inserts</button>
+    <button id="t-stl" role="tab" aria-selected="false">Open STL files</button>
+  </div>
+  <span class="hint" id="hint">Drag to orbit · scroll to zoom · right-drag to pan</span>
+</header>
+<main>
+  <canvas id="over"></canvas>
+  <div id="stl">
+    <canvas id="stlc"></canvas>
+    <div id="drop">
+      <div><b>Drop .stl files here</b> (from <code>models/&lt;caliber&gt;/</code>)</div>
+      <label>Choose files…<input id="pick" type="file" accept=".stl" multiple hidden></label>
+      <div class="hint">Several at once is fine: an insert and its stack post, for example.</div>
+    </div>
+    <div id="info"></div>
+  </div>
+</main>
+<script>/*__LIB__*/</script>
+<script>
+const W = () => document.querySelector('main').clientWidth, Hh = () => document.querySelector('main').clientHeight;
+function overview(canvas, width, height) {
+/*__SCENE__*/
+return { camera, renderer };
+}
+const ov = overview(document.getElementById('over'), W(), Hh());
+
+// ---- STL tab: the real files, exactly as exported
+const sc = document.getElementById('stlc');
+const r2 = new THREE.WebGLRenderer({ canvas: sc, antialias: true });
+r2.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+const s2 = new THREE.Scene(); s2.background = new THREE.Color(0xf1f2f4);
+const c2 = new THREE.PerspectiveCamera(35, 1, 0.5, 5000); c2.up.set(0, 0, 1);
+const k2 = new OrbitControls(c2, sc); k2.enableDamping = true;
+s2.add(new THREE.HemisphereLight(0xffffff, 0x8a9099, 0.9));
+const l1 = new THREE.DirectionalLight(0xffffff, 1.0); l1.position.set(300, -400, 600); s2.add(l1);
+const l2 = new THREE.DirectionalLight(0xffffff, 0.45); l2.position.set(-200, 300, -500); s2.add(l2);
+const group = new THREE.Group(); s2.add(group);
+const COLORS = { '9mm': 0x3E6FB0, '45-acp': 0xC8463D, '38-tpc': 0x3F9A5B, '22-lr': 0x8E5BA6, '308-win': 0xD9822B };
+const colorFor = n => n.includes('stack-post') ? 0x2e333b : (Object.entries(COLORS).find(([k]) => n.startsWith(k)) || [0, 0x9aa3ad])[1];
+const info = document.getElementById('info'), drop = document.getElementById('drop');
+
+function loadFiles(files) {
+  files = [...files].filter(f => /\.stl$/i.test(f.name)); if (!files.length) return;
+  group.clear(); let x = 0; const lines = [];
+  Promise.all(files.map(f => f.arrayBuffer().then(b => [f.name, b]))).then(list => {
+    for (const [name, buf] of list) {
+      const g = new STLLoader().parse(buf); g.computeBoundingBox(); g.computeVertexNormals();
+      const bb = g.boundingBox, sz = bb.getSize(new THREE.Vector3());
+      const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: colorFor(name), roughness: 0.72, side: THREE.DoubleSide }));
+      m.position.set(x - bb.min.x, -bb.min.y, -bb.min.z); group.add(m); x += sz.x + 12;
+      lines.push(`<b>${name.replace(/</g, '&lt;')}</b>: ${sz.x.toFixed(1)} × ${sz.y.toFixed(1)} × ${sz.z.toFixed(1)} mm · ${(g.attributes.position.count / 3).toLocaleString()} triangles`);
+    }
+    const box = new THREE.Box3().setFromObject(group), c = box.getCenter(new THREE.Vector3()), d = box.getSize(new THREE.Vector3()).length();
+    k2.target.copy(c); c2.position.set(c.x + d * 0.5, c.y - d * 1.45, c.z + d * 1.1); k2.update();
+    drop.style.display = 'none';
+    info.innerHTML = lines.join('<br>') + '<button id="again">Open other files</button>'; info.style.display = 'block';
+    document.getElementById('again').onclick = () => document.getElementById('pick').click();
+  });
+}
+document.getElementById('pick').onchange = e => loadFiles(e.target.files);
+for (const el of [sc, drop]) {
+  el.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+  el.addEventListener('dragleave', () => drop.classList.remove('over'));
+  el.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); loadFiles(e.dataTransfer.files); });
+}
+(function loop() { requestAnimationFrame(loop); k2.update(); r2.render(s2, c2); })();
+
+// ---- tabs + resize
+function resize() {
+  const w = W(), h = Hh();
+  ov.renderer.setSize(w, h, false); ov.camera.aspect = w / h; ov.camera.updateProjectionMatrix();
+  r2.setSize(w, h, false); c2.aspect = w / h; c2.updateProjectionMatrix();
+}
+function show(stl) {
+  document.getElementById('over').style.display = stl ? 'none' : 'block';
+  document.getElementById('stl').style.display = stl ? 'block' : 'none';
+  document.getElementById('t-over').setAttribute('aria-selected', !stl);
+  document.getElementById('t-stl').setAttribute('aria-selected', stl);
+  resize();
+}
+document.getElementById('t-over').onclick = () => show(false);
+document.getElementById('t-stl').onclick = () => show(true);
+window.addEventListener('resize', resize); resize();
+</script>
+</body>
+</html>

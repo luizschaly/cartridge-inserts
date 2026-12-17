@@ -1,0 +1,18 @@
+{
+  "id": "308-win",
+  "name": ".308 Winchester",
+  "capacity": 20,
+  "layout_cols_x_rows": [
+    5,
+    4
+  ],
+  "hole_diameter": 12.51,
+  "hole_pitch": 14.91,
+  "hole_depth": 30.0,
+  "cartridge_exposed_above_tray": 41.12,
+  "tray_width_x": 80.15,
+  "tray_length_y": 76.24,
+  "tray_height_z": 31.6,
+  "watertight": true,
+  "triangles": 11180
+}
