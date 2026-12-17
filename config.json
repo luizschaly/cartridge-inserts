@@ -16,15 +16,889 @@
     "envelope": [85.0, 250.0]
   },
   "print": {
-    "material": "PLA or PETG",
-    "nozzle": 0.4,
-    "layer_height": 0.2,
-    "perimeters": 3,
-    "infill": "10-15 %",
-    "supports": false,
-    "orientation": "as modeled (top up); posts standing"
+    "material": "Trays PLA or PETG (PETG for anything that rides in a car); cassettes and lids PETG",
+    "orientation": "as exported: trays top up, cassettes open side up, lids plate-down (from v8); no supports",
+    "profiles": {
+      "0.4": {
+        "nozzle": 0.4,
+        "layer_height": 0.2,
+        "extrusion_width": 0.45,
+        "perimeters": 3,
+        "top_layers": 5,
+        "bottom_layers": 4,
+        "infill": "15 % gyroid",
+        "note": "default; best detail on the knurled deck and the lettering"
+      },
+      "0.6": {
+        "nozzle": 0.6,
+        "layer_height": 0.3,
+        "extrusion_width": 0.65,
+        "perimeters": 2,
+        "top_layers": 5,
+        "bottom_layers": 4,
+        "infill": "15 % gyroid",
+        "note": "about half the print time; print one tray first and check the knurl texture and the lettering"
+      }
+    },
+    "brim": "5 mm brim on PETG or ASA trays and on the .308 cassettes; 3 mm on PETG lids and end cassettes (the slicer flags low bed adhesion on them)",
+    "colour": "Cassette lids in the caliber colour (each caliber's color below). Centre lid two-colour label: filament change at Z = 0.6 mm (after the 3rd layer at 0.2 mm, the 2nd at 0.3 mm); the letters show the second colour."
   },
   "versions": {
+    "v8": {
+      "title": "L2 (cassette-carried), audit fixes",
+      "version": "8.0",
+      "design": "L2",
+      "description": "v7 with the audit changes: flat-bottomed centre cassette in a 0.8 mm tray pocket; lids exported plate-down, ready to print; .38 TPC sized from the Taurus/CBC drawing; wider core pockets on .308, .357 and .22 LR; 1.8 mm walls between holes on the .308. Same footprint, capacities and stacking as v7.",
+      "stacking": {
+        "mode": "cassettes",
+        "supports_per_layer": "3 cassettes (centre + 2 end)",
+        "pins_per_layer": 6,
+        "pin_diameter": 3.1,
+        "pin_height_above_cassette": 2.4,
+        "posts_per_layer": 0
+      },
+      "calibers": [
+        {
+          "id": "9mm-luger",
+          "name": "9mm Luger",
+          "label": "9MM",
+          "color": "#3E6FB0",
+          "cartridge": {
+            "rim_diameter": 9.96,
+            "overall_length": 29.69
+          },
+          "capacity": 100,
+          "layout": {
+            "pattern": "two blocks of 50, rows 6-5-6-5-6-5-6-5-6",
+            "rows": [6, 5, 6, 5, 6, 5, 6, 5, 6, 6, 5, 6, 5, 6, 5, 6, 5, 6],
+            "pitch_x_y": [12.685, 11.031],
+            "min_wall_between_holes": 1.72,
+            "spec_plate": "centre"
+          },
+          "finger_notches": {
+            "mode": "side",
+            "shape": "faceted trapezoid",
+            "width_x_depth": [30.0, 10.0]
+          },
+          "height": 14.96,
+          "hole_shape": "hex",
+          "hole_diameter": 10.96,
+          "hole_depth": 13.36,
+          "floor_opening": 7.960000000000001,
+          "round_exposed_above_insert": 16.33,
+          "layer_pitch": 33.29,
+          "mass_g": {
+            "insert": 126.9,
+            "insert_50": 119.3,
+            "cassettes_per_layer": 21.7
+          },
+          "stacks": {
+            "100": {
+              "trays": [100],
+              "box_inner_height": 35.9
+            },
+            "200": {
+              "trays": [100, 100],
+              "box_inner_height": 69.2
+            }
+          },
+          "files": {
+            "insert": "models/v8/9mm-luger/9mm-luger_insert.stl",
+            "insert_50": "models/v8/9mm-luger/9mm-luger_insert-50.stl",
+            "centre_cassette": "models/v8/9mm-luger/9mm-luger_centre-cassette.stl",
+            "centre_cassette_lid": "models/v8/9mm-luger/9mm-luger_centre-cassette-lid.stl",
+            "end_cassette": "models/v8/9mm-luger/9mm-luger_end-cassette.stl",
+            "end_cassette_lid": "models/v8/9mm-luger/9mm-luger_end-cassette-lid.stl"
+          },
+          "cassettes": {
+            "per_layer": "1 centre + 2 end cassettes, each with a lid; they carry the tray above",
+            "height": 18.33,
+            "gap_to_next_layer": 0.0,
+            "pin_height": 2.4,
+            "centre_footprint": [12.0, 73.0, 116.6, 133.4],
+            "end_footprint": [13.87, 71.13, 1.0, 11.4],
+            "silica_g_per_layer": 13.1,
+            "silica_g": {
+              "centre": 6.7,
+              "end": 3.2
+            },
+            "mass_g_petg": {
+              "centre-cassette": 8.0,
+              "centre-cassette-lid": 1.5,
+              "end-cassette": 5.2,
+              "end-cassette-lid": 0.9
+            },
+            "size_mm": {
+              "centre-cassette": [61.0, 16.8, 21.53],
+              "centre-cassette-lid": [48.6, 16.8, 3.2],
+              "end-cassette": [57.26, 10.4, 20.73],
+              "end-cassette-lid": [44.86, 10.4, 3.2]
+            },
+            "items": [
+              {
+                "file": "models/v8/9mm-luger/9mm-luger_centre-cassette.stl",
+                "name": "Centre cassette",
+                "at": [0, 0, -0.8],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/9mm-luger/9mm-luger_centre-cassette-lid.stl",
+                "name": "Centre cassette lid",
+                "at": [0, 0, 15.13],
+                "color": "#C98A2A",
+                "flip": true
+              },
+              {
+                "file": "models/v8/9mm-luger/9mm-luger_end-cassette.stl",
+                "name": "End cassette, front",
+                "at": [0, 0, 0.0],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/9mm-luger/9mm-luger_end-cassette-lid.stl",
+                "name": "End cassette lid, front",
+                "at": [0, 0, 15.13],
+                "color": "#C98A2A",
+                "flip": true
+              },
+              {
+                "file": "models/v8/9mm-luger/9mm-luger_end-cassette.stl",
+                "name": "End cassette, back",
+                "at": [-0.0, 237.6, 0.0],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/9mm-luger/9mm-luger_end-cassette-lid.stl",
+                "name": "End cassette lid, back",
+                "at": [-0.0, 237.6, 15.13],
+                "color": "#C98A2A",
+                "flip": true
+              }
+            ],
+            "print": "PETG. Cassettes open side up (pins up); lids are exported plate-down, lip up, as they print. No supports."
+          },
+          "centre_pocket": {
+            "depth": 0.8,
+            "clearance_per_side": 0.25,
+            "label_engraved": 0.4
+          },
+          "deck_over_core": 2.4,
+          "print_estimate": {
+            "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA; not a timed print",
+            "nozzle_0.4": {
+              "time": "15h46",
+              "filament_g": 125.79
+            },
+            "nozzle_0.6": {
+              "time": "7h56",
+              "filament_g": 128.31
+            }
+          }
+        },
+        {
+          "id": "45-acp",
+          "name": ".45 ACP",
+          "label": ".45 ACP",
+          "color": "#C8463D",
+          "cartridge": {
+            "rim_diameter": 12.19,
+            "overall_length": 32.39
+          },
+          "capacity": 50,
+          "layout": {
+            "pattern": "two blocks of 25, rows 4-3-4-3-4-3-4",
+            "rows": [4, 3, 4, 3, 4, 3, 4, 4, 3, 4, 3, 4, 3, 4],
+            "pitch_x_y": [15.59, 14.812],
+            "min_wall_between_holes": 2.4,
+            "spec_plate": "centre"
+          },
+          "finger_notches": {
+            "mode": "side",
+            "shape": "faceted trapezoid",
+            "width_x_depth": [30.0, 10.0]
+          },
+          "height": 16.18,
+          "hole_shape": "hex",
+          "hole_diameter": 13.19,
+          "hole_depth": 14.58,
+          "floor_opening": 10.19,
+          "round_exposed_above_insert": 17.81,
+          "layer_pitch": 35.99,
+          "mass_g": {
+            "insert": 119.9,
+            "cassettes_per_layer": 23.0
+          },
+          "stacks": {
+            "50": {
+              "trays": [50],
+              "box_inner_height": 38.6
+            },
+            "100": {
+              "trays": [50, 50],
+              "box_inner_height": 74.6
+            },
+            "150": {
+              "trays": [50, 50, 50],
+              "box_inner_height": 110.6
+            },
+            "200": {
+              "trays": [50, 50, 50, 50],
+              "box_inner_height": 146.6
+            }
+          },
+          "files": {
+            "insert": "models/v8/45-acp/45-acp_insert.stl",
+            "centre_cassette": "models/v8/45-acp/45-acp_centre-cassette.stl",
+            "centre_cassette_lid": "models/v8/45-acp/45-acp_centre-cassette-lid.stl",
+            "end_cassette": "models/v8/45-acp/45-acp_end-cassette.stl",
+            "end_cassette_lid": "models/v8/45-acp/45-acp_end-cassette-lid.stl"
+          },
+          "cassettes": {
+            "per_layer": "1 centre + 2 end cassettes, each with a lid; they carry the tray above",
+            "height": 19.81,
+            "gap_to_next_layer": 0.0,
+            "pin_height": 2.4,
+            "centre_footprint": [12.0, 73.0, 116.6, 133.4],
+            "end_footprint": [13.87, 71.13, 1.0, 11.4],
+            "silica_g_per_layer": 14.3,
+            "silica_g": {
+              "centre": 7.3,
+              "end": 3.5
+            },
+            "mass_g_petg": {
+              "centre-cassette": 8.5,
+              "centre-cassette-lid": 1.5,
+              "end-cassette": 5.6,
+              "end-cassette-lid": 0.9
+            },
+            "size_mm": {
+              "centre-cassette": [61.0, 16.8, 23.01],
+              "centre-cassette-lid": [48.6, 16.8, 3.2],
+              "end-cassette": [57.26, 10.4, 22.21],
+              "end-cassette-lid": [44.86, 10.4, 3.2]
+            },
+            "items": [
+              {
+                "file": "models/v8/45-acp/45-acp_centre-cassette.stl",
+                "name": "Centre cassette",
+                "at": [0, 0, -0.8],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/45-acp/45-acp_centre-cassette-lid.stl",
+                "name": "Centre cassette lid",
+                "at": [0, 0, 16.61],
+                "color": "#C98A2A",
+                "flip": true
+              },
+              {
+                "file": "models/v8/45-acp/45-acp_end-cassette.stl",
+                "name": "End cassette, front",
+                "at": [0, 0, 0.0],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/45-acp/45-acp_end-cassette-lid.stl",
+                "name": "End cassette lid, front",
+                "at": [0, 0, 16.61],
+                "color": "#C98A2A",
+                "flip": true
+              },
+              {
+                "file": "models/v8/45-acp/45-acp_end-cassette.stl",
+                "name": "End cassette, back",
+                "at": [-0.0, 237.6, 0.0],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/45-acp/45-acp_end-cassette-lid.stl",
+                "name": "End cassette lid, back",
+                "at": [-0.0, 237.6, 16.61],
+                "color": "#C98A2A",
+                "flip": true
+              }
+            ],
+            "print": "PETG. Cassettes open side up (pins up); lids are exported plate-down, lip up, as they print. No supports."
+          },
+          "centre_pocket": {
+            "depth": 0.8,
+            "clearance_per_side": 0.25,
+            "label_engraved": 0.4
+          },
+          "deck_over_core": 2.4,
+          "print_estimate": {
+            "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA; not a timed print",
+            "nozzle_0.4": {
+              "time": "15h50",
+              "filament_g": 118.9
+            },
+            "nozzle_0.6": {
+              "time": "7h38",
+              "filament_g": 121.55
+            }
+          }
+        },
+        {
+          "id": "38-tpc",
+          "name": ".38 TPC (Taurus)",
+          "label": ".38 TPC",
+          "color": "#3F9A5B",
+          "cartridge": {
+            "rim_diameter": 9.95,
+            "overall_length": 29.69
+          },
+          "capacity": 100,
+          "layout": {
+            "pattern": "two blocks of 50, rows 6-5-6-5-6-5-6-5-6",
+            "rows": [6, 5, 6, 5, 6, 5, 6, 5, 6, 6, 5, 6, 5, 6, 5, 6, 5, 6],
+            "pitch_x_y": [12.688, 11.032],
+            "min_wall_between_holes": 1.74,
+            "spec_plate": "centre"
+          },
+          "finger_notches": {
+            "mode": "side",
+            "shape": "faceted trapezoid",
+            "width_x_depth": [30.0, 10.0]
+          },
+          "height": 14.96,
+          "hole_shape": "hex",
+          "hole_diameter": 10.95,
+          "hole_depth": 13.36,
+          "floor_opening": 7.949999999999999,
+          "round_exposed_above_insert": 16.33,
+          "layer_pitch": 33.29,
+          "mass_g": {
+            "insert": 127.2,
+            "insert_50": 119.3,
+            "cassettes_per_layer": 21.7
+          },
+          "stacks": {
+            "100": {
+              "trays": [100],
+              "box_inner_height": 35.9
+            },
+            "200": {
+              "trays": [100, 100],
+              "box_inner_height": 69.2
+            }
+          },
+          "files": {
+            "insert": "models/v8/38-tpc/38-tpc_insert.stl",
+            "insert_50": "models/v8/38-tpc/38-tpc_insert-50.stl",
+            "centre_cassette": "models/v8/38-tpc/38-tpc_centre-cassette.stl",
+            "centre_cassette_lid": "models/v8/38-tpc/38-tpc_centre-cassette-lid.stl",
+            "end_cassette": "models/v8/38-tpc/38-tpc_end-cassette.stl",
+            "end_cassette_lid": "models/v8/38-tpc/38-tpc_end-cassette-lid.stl"
+          },
+          "note": "Sized from the Taurus/CBC drawing: rim 9.76-9.95 mm, overall length 25.40-29.69 mm (max values used).",
+          "cassettes": {
+            "per_layer": "1 centre + 2 end cassettes, each with a lid; they carry the tray above",
+            "height": 18.33,
+            "gap_to_next_layer": 0.0,
+            "pin_height": 2.4,
+            "centre_footprint": [12.0, 73.0, 116.6, 133.4],
+            "end_footprint": [13.87, 71.13, 1.0, 11.4],
+            "silica_g_per_layer": 13.1,
+            "silica_g": {
+              "centre": 6.7,
+              "end": 3.2
+            },
+            "mass_g_petg": {
+              "centre-cassette": 8.0,
+              "centre-cassette-lid": 1.5,
+              "end-cassette": 5.2,
+              "end-cassette-lid": 0.9
+            },
+            "size_mm": {
+              "centre-cassette": [61.0, 16.8, 21.53],
+              "centre-cassette-lid": [48.6, 16.8, 3.2],
+              "end-cassette": [57.26, 10.4, 20.73],
+              "end-cassette-lid": [44.86, 10.4, 3.2]
+            },
+            "items": [
+              {
+                "file": "models/v8/38-tpc/38-tpc_centre-cassette.stl",
+                "name": "Centre cassette",
+                "at": [0, 0, -0.8],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/38-tpc/38-tpc_centre-cassette-lid.stl",
+                "name": "Centre cassette lid",
+                "at": [0, 0, 15.13],
+                "color": "#C98A2A",
+                "flip": true
+              },
+              {
+                "file": "models/v8/38-tpc/38-tpc_end-cassette.stl",
+                "name": "End cassette, front",
+                "at": [0, 0, 0.0],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/38-tpc/38-tpc_end-cassette-lid.stl",
+                "name": "End cassette lid, front",
+                "at": [0, 0, 15.13],
+                "color": "#C98A2A",
+                "flip": true
+              },
+              {
+                "file": "models/v8/38-tpc/38-tpc_end-cassette.stl",
+                "name": "End cassette, back",
+                "at": [-0.0, 237.6, 0.0],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/38-tpc/38-tpc_end-cassette-lid.stl",
+                "name": "End cassette lid, back",
+                "at": [-0.0, 237.6, 15.13],
+                "color": "#C98A2A",
+                "flip": true
+              }
+            ],
+            "print": "PETG. Cassettes open side up (pins up); lids are exported plate-down, lip up, as they print. No supports."
+          },
+          "centre_pocket": {
+            "depth": 0.8,
+            "clearance_per_side": 0.25,
+            "label_engraved": 0.4
+          },
+          "deck_over_core": 2.4,
+          "print_estimate": {
+            "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA; not a timed print",
+            "nozzle_0.4": {
+              "time": "15h47",
+              "filament_g": 126.09
+            },
+            "nozzle_0.6": {
+              "time": "7h58",
+              "filament_g": 128.37
+            }
+          }
+        },
+        {
+          "id": "357-mag",
+          "name": ".357 Magnum",
+          "label": ".357 MAG",
+          "color": "#2B8C93",
+          "cartridge": {
+            "rim_diameter": 11.18,
+            "overall_length": 40.39
+          },
+          "capacity": 75,
+          "layout": {
+            "pattern": "two blocks, 8 + 7 staggered rows of 5 (40 + 35)",
+            "rows": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+            "pitch_x_y": [14.4, 12.291],
+            "pitch_back_block": 14.339,
+            "min_wall_between_holes": 2.06,
+            "spec_plate": "centre"
+          },
+          "finger_notches": {
+            "mode": "side",
+            "shape": "faceted trapezoid",
+            "width_x_depth": [30.0, 10.0]
+          },
+          "height": 19.78,
+          "hole_shape": "hex",
+          "hole_diameter": 12.18,
+          "hole_depth": 18.18,
+          "floor_opening": 9.18,
+          "round_exposed_above_insert": 22.21,
+          "layer_pitch": 43.99,
+          "mass_g": {
+            "insert": 150.9,
+            "cassettes_per_layer": 29.6
+          },
+          "stacks": {
+            "75": {
+              "trays": [75],
+              "box_inner_height": 46.6
+            },
+            "150": {
+              "trays": [75, 75],
+              "box_inner_height": 90.6
+            },
+            "225": {
+              "trays": [75, 75, 75],
+              "box_inner_height": 134.6
+            }
+          },
+          "files": {
+            "insert": "models/v8/357-mag/357-mag_insert.stl",
+            "centre_cassette": "models/v8/357-mag/357-mag_centre-cassette.stl",
+            "centre_cassette_lid": "models/v8/357-mag/357-mag_centre-cassette-lid.stl",
+            "end_cassette": "models/v8/357-mag/357-mag_end-cassette.stl",
+            "end_cassette_lid": "models/v8/357-mag/357-mag_end-cassette-lid.stl"
+          },
+          "note": "75 rounds in two blocks (40 + 35) with standard 1.0 mm clearance over the rim and 2.06 mm walls. 75 is odd, so the back block has one row fewer, spaced a little wider.",
+          "cassettes": {
+            "per_layer": "1 centre + 2 end cassettes, each with a lid; they carry the tray above",
+            "height": 24.21,
+            "gap_to_next_layer": 0.0,
+            "pin_height": 2.4,
+            "centre_footprint": [12.0, 73.0, 116.6, 133.4],
+            "end_footprint": [13.87, 71.13, 1.0, 13.9],
+            "silica_g_per_layer": 20.7,
+            "silica_g": {
+              "centre": 9.1,
+              "end": 5.8
+            },
+            "mass_g_petg": {
+              "centre-cassette": 10.3,
+              "centre-cassette-lid": 1.5,
+              "end-cassette": 7.9,
+              "end-cassette-lid": 1.0
+            },
+            "size_mm": {
+              "centre-cassette": [61.0, 16.8, 27.41],
+              "centre-cassette-lid": [48.6, 16.8, 3.2],
+              "end-cassette": [57.26, 12.9, 26.61],
+              "end-cassette-lid": [44.86, 12.9, 3.2]
+            },
+            "items": [
+              {
+                "file": "models/v8/357-mag/357-mag_centre-cassette.stl",
+                "name": "Centre cassette",
+                "at": [0, 0, -0.8],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/357-mag/357-mag_centre-cassette-lid.stl",
+                "name": "Centre cassette lid",
+                "at": [0, 0, 21.01],
+                "color": "#C98A2A",
+                "flip": true
+              },
+              {
+                "file": "models/v8/357-mag/357-mag_end-cassette.stl",
+                "name": "End cassette, front",
+                "at": [0, 0, 0.0],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/357-mag/357-mag_end-cassette-lid.stl",
+                "name": "End cassette lid, front",
+                "at": [0, 0, 21.01],
+                "color": "#C98A2A",
+                "flip": true
+              },
+              {
+                "file": "models/v8/357-mag/357-mag_end-cassette.stl",
+                "name": "End cassette, back",
+                "at": [-0.0, 235.1, 0.0],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/357-mag/357-mag_end-cassette-lid.stl",
+                "name": "End cassette lid, back",
+                "at": [-0.0, 235.1, 21.01],
+                "color": "#C98A2A",
+                "flip": true
+              }
+            ],
+            "print": "PETG. Cassettes open side up (pins up); lids are exported plate-down, lip up, as they print. No supports."
+          },
+          "centre_pocket": {
+            "depth": 0.8,
+            "clearance_per_side": 0.25,
+            "label_engraved": 0.4
+          },
+          "deck_over_core": 1.6,
+          "print_estimate": {
+            "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA; not a timed print",
+            "nozzle_0.4": {
+              "time": "20h44",
+              "filament_g": 151.8
+            },
+            "nozzle_0.6": {
+              "time": "10h19",
+              "filament_g": 151.41
+            }
+          }
+        },
+        {
+          "id": "22-lr",
+          "name": ".22 Long Rifle",
+          "label": ".22 LR",
+          "color": "#8E5BA6",
+          "cartridge": {
+            "rim_diameter": 7.06,
+            "overall_length": 25.4
+          },
+          "capacity": 150,
+          "layout": {
+            "pattern": "two blocks of 75, rows 8-7-8-7-8-7-8-7-8-7",
+            "rows": [8, 7, 8, 7, 8, 7, 8, 7, 8, 7, 7, 8, 7, 8, 7, 8, 7, 8, 7, 8],
+            "pitch_x_y": [10.291, 10.133],
+            "min_wall_between_holes": 2.23,
+            "spec_plate": "centre"
+          },
+          "finger_notches": {
+            "mode": "side",
+            "shape": "faceted trapezoid",
+            "width_x_depth": [30.0, 10.0]
+          },
+          "height": 13.03,
+          "hole_shape": "hex",
+          "hole_diameter": 8.06,
+          "hole_depth": 11.43,
+          "floor_opening": 5.06,
+          "round_exposed_above_insert": 13.97,
+          "layer_pitch": 29.0,
+          "mass_g": {
+            "insert": 152.6,
+            "insert_50": 102.5,
+            "cassettes_per_layer": 22.5
+          },
+          "stacks": {
+            "150": {
+              "trays": [150],
+              "box_inner_height": 31.6
+            },
+            "300": {
+              "trays": [150, 150],
+              "box_inner_height": 60.6
+            }
+          },
+          "files": {
+            "insert": "models/v8/22-lr/22-lr_insert.stl",
+            "insert_50": "models/v8/22-lr/22-lr_insert-50.stl",
+            "centre_cassette": "models/v8/22-lr/22-lr_centre-cassette.stl",
+            "centre_cassette_lid": "models/v8/22-lr/22-lr_centre-cassette-lid.stl",
+            "end_cassette": "models/v8/22-lr/22-lr_end-cassette.stl",
+            "end_cassette_lid": "models/v8/22-lr/22-lr_end-cassette-lid.stl"
+          },
+          "cassettes": {
+            "per_layer": "1 centre + 2 end cassettes, each with a lid; they carry the tray above",
+            "height": 15.97,
+            "gap_to_next_layer": 0.0,
+            "pin_height": 2.4,
+            "centre_footprint": [12.0, 73.0, 116.6, 133.4],
+            "end_footprint": [13.87, 71.13, 1.0, 15.0],
+            "silica_g_per_layer": 13.5,
+            "silica_g": {
+              "centre": 5.7,
+              "end": 3.9
+            },
+            "mass_g_petg": {
+              "centre-cassette": 7.2,
+              "centre-cassette-lid": 1.5,
+              "end-cassette": 5.8,
+              "end-cassette-lid": 1.1
+            },
+            "size_mm": {
+              "centre-cassette": [61.0, 16.8, 19.17],
+              "centre-cassette-lid": [48.6, 16.8, 3.2],
+              "end-cassette": [57.26, 14.0, 18.37],
+              "end-cassette-lid": [44.86, 14.0, 3.2]
+            },
+            "items": [
+              {
+                "file": "models/v8/22-lr/22-lr_centre-cassette.stl",
+                "name": "Centre cassette",
+                "at": [0, 0, -0.8],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/22-lr/22-lr_centre-cassette-lid.stl",
+                "name": "Centre cassette lid",
+                "at": [0, 0, 12.77],
+                "color": "#C98A2A",
+                "flip": true
+              },
+              {
+                "file": "models/v8/22-lr/22-lr_end-cassette.stl",
+                "name": "End cassette, front",
+                "at": [0, 0, 0.0],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/22-lr/22-lr_end-cassette-lid.stl",
+                "name": "End cassette lid, front",
+                "at": [0, 0, 12.77],
+                "color": "#C98A2A",
+                "flip": true
+              },
+              {
+                "file": "models/v8/22-lr/22-lr_end-cassette.stl",
+                "name": "End cassette, back",
+                "at": [-0.0, 234.0, 0.0],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/22-lr/22-lr_end-cassette-lid.stl",
+                "name": "End cassette lid, back",
+                "at": [-0.0, 234.0, 12.77],
+                "color": "#C98A2A",
+                "flip": true
+              }
+            ],
+            "print": "PETG. Cassettes open side up (pins up); lids are exported plate-down, lip up, as they print. No supports."
+          },
+          "centre_pocket": {
+            "depth": 0.8,
+            "clearance_per_side": 0.25,
+            "label_engraved": 0.4
+          },
+          "deck_over_core": 1.6,
+          "print_estimate": {
+            "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA; not a timed print",
+            "nozzle_0.4": {
+              "time": "24h03",
+              "filament_g": 156.45
+            },
+            "nozzle_0.6": {
+              "time": "11h17",
+              "filament_g": 155.85
+            }
+          }
+        },
+        {
+          "id": "308-win",
+          "name": ".308 Winchester",
+          "label": ".308 WIN",
+          "color": "#D9822B",
+          "cartridge": {
+            "rim_diameter": 12.01,
+            "overall_length": 71.12
+          },
+          "capacity": 50,
+          "layout": {
+            "pattern": "two blocks of 25, rows 4-3-4-3-4-3-4",
+            "rows": [4, 3, 4, 3, 4, 3, 4, 4, 3, 4, 3, 4, 3, 4],
+            "pitch_x_y": [14.81, 14.246],
+            "min_wall_between_holes": 1.8,
+            "spec_plate": "centre"
+          },
+          "finger_notches": {
+            "mode": "side",
+            "shape": "faceted trapezoid",
+            "width_x_depth": [30.0, 10.0]
+          },
+          "height": 31.6,
+          "hole_shape": "hex",
+          "hole_diameter": 13.01,
+          "hole_depth": 30.0,
+          "floor_opening": 10.01,
+          "round_exposed_above_insert": 41.12,
+          "layer_pitch": 74.72,
+          "mass_g": {
+            "insert": 222.8,
+            "cassettes_per_layer": 48.1
+          },
+          "stacks": {
+            "50": {
+              "trays": [50],
+              "box_inner_height": 77.3
+            },
+            "100": {
+              "trays": [50, 50],
+              "box_inner_height": 152.0
+            },
+            "150": {
+              "trays": [50, 50, 50],
+              "box_inner_height": 226.8
+            },
+            "200": {
+              "trays": [50, 50, 50, 50],
+              "box_inner_height": 301.5
+            }
+          },
+          "files": {
+            "insert": "models/v8/308-win/308-win_insert.stl",
+            "centre_cassette": "models/v8/308-win/308-win_centre-cassette.stl",
+            "centre_cassette_lid": "models/v8/308-win/308-win_centre-cassette-lid.stl",
+            "end_cassette": "models/v8/308-win/308-win_end-cassette.stl",
+            "end_cassette_lid": "models/v8/308-win/308-win_end-cassette-lid.stl"
+          },
+          "cassettes": {
+            "per_layer": "1 centre + 2 end cassettes, each with a lid; they carry the tray above",
+            "height": 43.12,
+            "gap_to_next_layer": 0.0,
+            "pin_height": 2.4,
+            "centre_footprint": [12.0, 73.0, 116.6, 133.4],
+            "end_footprint": [19.0, 66.0, 1.0, 15.0],
+            "silica_g_per_layer": 35.3,
+            "silica_g": {
+              "centre": 16.7,
+              "end": 9.3
+            },
+            "mass_g_petg": {
+              "centre-cassette": 17.8,
+              "centre-cassette-lid": 1.5,
+              "end-cassette": 13.6,
+              "end-cassette-lid": 0.8
+            },
+            "size_mm": {
+              "centre-cassette": [61.0, 16.8, 46.32],
+              "centre-cassette-lid": [48.6, 16.8, 3.2],
+              "end-cassette": [46.99, 14.0, 45.52],
+              "end-cassette-lid": [34.59, 14.0, 3.2]
+            },
+            "items": [
+              {
+                "file": "models/v8/308-win/308-win_centre-cassette.stl",
+                "name": "Centre cassette",
+                "at": [0, 0, -0.8],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/308-win/308-win_centre-cassette-lid.stl",
+                "name": "Centre cassette lid",
+                "at": [0, 0, 39.92],
+                "color": "#C98A2A",
+                "flip": true
+              },
+              {
+                "file": "models/v8/308-win/308-win_end-cassette.stl",
+                "name": "End cassette, front",
+                "at": [0, 0, 0.0],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/308-win/308-win_end-cassette-lid.stl",
+                "name": "End cassette lid, front",
+                "at": [0, 0, 39.92],
+                "color": "#C98A2A",
+                "flip": true
+              },
+              {
+                "file": "models/v8/308-win/308-win_end-cassette.stl",
+                "name": "End cassette, back",
+                "at": [-0.0, 234.0, 0.0],
+                "color": "#E3A33B"
+              },
+              {
+                "file": "models/v8/308-win/308-win_end-cassette-lid.stl",
+                "name": "End cassette lid, back",
+                "at": [-0.0, 234.0, 39.92],
+                "color": "#C98A2A",
+                "flip": true
+              }
+            ],
+            "print": "PETG. Cassettes open side up (pins up); lids are exported plate-down, lip up, as they print. No supports."
+          },
+          "centre_pocket": {
+            "depth": 0.8,
+            "clearance_per_side": 0.25,
+            "label_engraved": 0.4
+          },
+          "deck_over_core": 1.6,
+          "print_estimate": {
+            "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA; not a timed print",
+            "nozzle_0.4": {
+              "time": "26h58",
+              "filament_g": 228.18
+            },
+            "nozzle_0.6": {
+              "time": "13h36",
+              "filament_g": 231.27
+            }
+          }
+        }
+      ]
+    },
     "v7": {
       "title": "L2 (cassette-carried)",
       "version": "7.0",
