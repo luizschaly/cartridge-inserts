@@ -7,12 +7,11 @@ Every iteration gets its own folder and is never overwritten: a series letter an
 round of a series goes in the next number. The [viewer](https://luizschaly.github.io/cartridge-inserts/viewer.html#prototype) finds new folders by itself:
 **adding an iteration means adding files, nothing else.** You don't edit the viewer or `config.json`.
 
-| Iteration | Title | Status | Calibers |
-|---|---|---|---|
-| [H1-E](h1-e/) | Twist-Capsule Box (from H1, Stackable Humidity-Controlled Storage System) | reference | 9mm Luger |
+There are no prototypes in development right now. Earlier iterations are preserved in the repository history:
 
 **H-series (humidity).** H1 compared five concepts. H1-C Band Cassettes became the production design (**v6** in
-`models/v6/`); H1-A, H1-B and H1-D were retired and H1-E is kept as a reference in `h1-e/`. Everything H1 contained,
+`models/v6/`); the other four concepts were retired (H1-E was kept as a reference until v7 and then removed too; its last version is
+in commit [`f2c54e5`](https://github.com/luizschaly/cartridge-inserts/tree/f2c54e5/prototype/h1-e)). Everything H1 contained,
 including the original H1-C files and the five-concept report, is preserved in commit
 [`032227f`](https://github.com/luizschaly/cartridge-inserts/tree/032227f/prototype/h1), the last commit before the clean-up.
 
@@ -43,7 +42,7 @@ prototype/
 Naming rules:
 
 - Iteration folders: a series letter and a number (`h1`, `l1`, `l2`, … `l10`); a single model kept from an iteration can
-  have its own folder (`h1-e`). Shown as L1, L2 … (or the `id` in `prototype.json`); sorted by name, newest first.
+  have its own folder (`h1-e`, as before). Shown as L1, L2 … (or the `id` in `prototype.json`); sorted by name, newest first.
 - Models inside an iteration: a letter and a short name (`a-base-tray`, `b-drawer-box`). The viewer shows `b-drawer-box`
   in `h2` as **H2-B · Drawer box** when there's no `model.json` to name it.
 - Caliber folders use the ids from `config.json` (`9mm-luger`, `45-acp`, `38-tpc`, `357-mag`, `22-lr`, `308-win`); the viewer
@@ -53,7 +52,7 @@ Naming rules:
 
 ## Adding an iteration (L6, H2 …)
 
-1. Create `prototype/l6/` with a `README.md` (copy the structure of [`h1-e/README.md`](h1-e/README.md)): identifier, design
+1. Create `prototype/l6/` with a `README.md` (as [H1-E's README](https://github.com/luizschaly/cartridge-inserts/blob/f2c54e5/prototype/h1-e/README.md) did): identifier, design
    objective, changes from previous iterations, calibers, status, known limitations.
 2. Add `prototype.json` (below). Without it the viewer still lists the iteration, titled from the README's first heading.
 3. Add one folder per model with its STL files. That's enough for the viewer to show each part and all parts laid out.
@@ -136,6 +135,6 @@ Every field is optional. Paths are relative to the model folder.
 A folder with a `model.json` or with STL files is a model; `assembly/`, `renders/` and `parts/` belong to the model above
 them. Missing or unreadable `prototype.json` or `model.json` files, empty iterations and missing STL files are reported in
 the panel instead of stopping the viewer. Prototype links look like
-`viewer.html#prototype/h1-e/9mm-luger/e-twist-capsule-box?view=service&cmp=product`.
+`viewer.html#prototype/l6/9mm-luger/a-model-name?view=service&cmp=product`.
 
 The prototype files were generated from the CAD scripts that built the concepts (manifold3d); the STLs are the source of truth here.

@@ -148,13 +148,11 @@ apart from the production models. Earlier iterations are never overwritten. Open
 **[Prototypes](https://luizschaly.github.io/cartridge-inserts/viewer.html#prototype)**; [`prototype/README.md`](prototype/README.md)
 explains how to add the next one (just add files; the viewer finds them).
 
-| Iteration | Title | Status | Models |
-|---|---|---|---|
-| [H1-E](prototype/h1-e/) | Twist-Capsule Box | reference | 9mm Luger: sealed box with twist-out silica capsules, kept from H1 |
+There are no prototypes in development right now.
 
 The L-series (L1–L5, load-bearing cassettes and other stacking approaches) produced v7 from L2; L1, L3, L4 and L5
 were removed and are preserved in commit [`a738fb2`](https://github.com/luizschaly/cartridge-inserts/tree/a738fb2/prototype)
-with their comparison. H1 (humidity) produced v6; its other concepts are preserved in the commit [`032227f`](https://github.com/luizschaly/cartridge-inserts/tree/032227f/prototype/h1).
+with their comparison. H1 (humidity) produced v6; its other concepts are preserved in commit [`032227f`](https://github.com/luizschaly/cartridge-inserts/tree/032227f/prototype/h1), and H1-E, kept as a reference until v7, in commit [`f2c54e5`](https://github.com/luizschaly/cartridge-inserts/tree/f2c54e5/prototype/h1-e).
 
 ## What's here
 
@@ -191,7 +189,7 @@ viewer.html                                           3D viewer for the models
 - **Online (easiest):** https://luizschaly.github.io/cartridge-inserts/viewer.html, published by GitHub Pages from `main`. It updates about a minute after every push.
 - **From your computer:** double-click `viewer.html`. If the browser won't read the files next to it, click **Open folder…** and pick this folder, or drop the folder onto the page. Nothing is uploaded.
 - **Or serve the folder:** run `python3 -m http.server` in this folder, then open http://localhost:8000/viewer.html.
-- Prototype links work the same way: [`viewer.html#prototype/h1-e/9mm-luger/e-twist-capsule-box?view=service&cmp=product`](https://luizschaly.github.io/cartridge-inserts/viewer.html#prototype/h1-e/9mm-luger/e-twist-capsule-box?view=service&cmp=product) opens H1-E in its service pose next to a 9mm stack. On GitHub Pages the viewer finds the prototype folders through the GitHub API; served locally, through the folder listing.
+- Prototype links work the same way (`viewer.html#prototype/<iteration>/<caliber>/<model>?view=…&cmp=product`). On GitHub Pages the viewer finds the prototype folders through the GitHub API; served locally, through the folder listing.
 - The view is kept in the address, so [`viewer.html#v5/308-win/insert/2/posts`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v5/308-win/insert/2/posts) opens a 2-layer v5 .308 stack with posts, and [`viewer.html#v4/45-acp/insert/2`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v4/45-acp/insert/2) a 2-layer v4 .45 ACP stack. Add `,nocas` to hide the v6 cassettes (`#v6/9mm-luger/insert/2/posts,nocas`). The viewer opens v7 by default. Links without a version (from before v4) open the v3.2 models.
 
 GitHub also previews any `.stl` in 3D when you click it, and every slicer opens them directly.
