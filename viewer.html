@@ -93,13 +93,7 @@
     <button id="m-proto" aria-pressed="false">Prototypes</button>
   </div>
   <div class="group" id="g-current">
-    <select id="version" aria-label="Model version">
-      <option value="v7">v7 · L2 (cassette-carried)</option>
-      <option value="v6">v6 · H1-C (silica cassettes)</option>
-      <option value="v5">v5 · P2 Forge</option>
-      <option value="v4">v4 · 100 rounds</option>
-      <option value="v3.2">v3.2 (previous)</option>
-    </select>
+    <select id="version" aria-label="Model version"></select>
     <div class="group" id="cals"></div>
     <div class="group">
       <select id="variant" aria-label="Variant"></select>
@@ -397,7 +391,7 @@ canvas.addEventListener("dblclick", () => frameAll(false));
 
 // ------------------------------------------------------------------ shared UI
 let cfg, set, cal;                                  // set: the chosen version's {version, stacking, calibers}
-const VARIANTS = { insert: "Standard", insert_ridged: "Grip ridges", insert_50: "50-round tray", insert_50_ridged: "50-round tray, grip ridges" };
+const VARIANTS = { insert: "Standard", insert_ridged: "Grip ridges" };
 let timer;
 function status(text, ms) { const s = $("status"); s.textContent = text; s.style.display = text ? "block" : "none"; clearTimeout(timer); if (ms) timer = setTimeout(() => status(""), ms); }
 
@@ -437,9 +431,10 @@ $("m-proto").onclick = () => setMode("prototype");
 
 // ------------------------------------------------------------------ current products
 // Hash: #<version>/<caliber>/<variant>/<layers>/<flags>[/<compare version>]. flags: "posts" and/or "nocas" (cassettes hidden), comma separated.
-// Links without a version are v3.2 links (from before v4).
-const VERSIONS = ["v7", "v6", "v5", "v4", "v3.2"];
-const versionSet = v => v === "v3.2" ? { version: cfg.version, stacking: cfg.stacking, calibers: cfg.calibers } : cfg[v];
+// The versions come from config.json ("versions", newest first: the first is the current design). Links without a version
+// are v3.2 links (from before v4).
+let VERSIONS = [];
+const versionSet = v => cfg.versions[v];
 const isProtoHash = h => /^#?prototype(\/|\?|$)/.test(decodeURIComponent(h));
 addEventListener("hashchange", () => {                // a link or the address bar changed the view (replaceState doesn't fire this)
   if (!cfg) return;
@@ -448,8 +443,9 @@ addEventListener("hashchange", () => {                // a link or the address b
 });
 function start(config) {
   cfg = config;
-  for (const o of [...$("version").options]) if (o.value !== "v3.2" && !cfg[o.value]) o.remove();
-  if ($("version").options.length < 2) $("version").hidden = true;
+  VERSIONS = Object.keys(cfg.versions);
+  $("version").replaceChildren(...VERSIONS.map(v => new Option(`${v} · ${cfg.versions[v].title}`, v)));
+  $("version").hidden = VERSIONS.length < 2;
   if (isProtoHash(location.hash)) {
     applyCurrentHash("", true);
     setMode("prototype", location.hash);
@@ -458,9 +454,9 @@ function start(config) {
 
 function applyCurrentHash(hash, quiet) {
   let parts = decodeURIComponent(hash.replace(/^#/, "")).split("/").filter((x, i) => x || i);
-  let version = VERSIONS.find(v => v === "v3.2" || cfg[v]);
+  let version = VERSIONS[0];
   if (VERSIONS.includes(parts[0])) version = parts.shift();
-  else if (parts[0]) version = "v3.2";
+  else if (parts[0] && cfg.versions["v3.2"]) version = "v3.2";
   const [id, variant, layers, flags = "", cmp] = parts;
   const fl = flags.split(",");
   if (layers) $("layers").value = layers;
@@ -472,7 +468,7 @@ function applyCurrentHash(hash, quiet) {
 let pendingCmp = "";
 
 function useVersion(version, id, variant, quiet) {
-  if (version !== "v3.2" && !cfg[version]) version = "v3.2";
+  if (!cfg.versions[version]) version = VERSIONS[0];
   $("version").value = version;
   set = versionSet(version);
   $("cals").replaceChildren(...set.calibers.map(c => {
@@ -482,6 +478,7 @@ function useVersion(version, id, variant, quiet) {
   const keys = Object.keys(VARIANTS).filter(k => set.calibers.some(c => c.files[k]));
   $("variant").replaceChildren(...keys.map(k => new Option(VARIANTS[k], k)));
   $("variant").value = keys.includes(variant) ? variant : "insert";
+  $("variant").hidden = keys.length < 2;                               // only v4 and v3.2 have a ridged variant
   $("casl").hidden = !set.calibers.some(c => c.cassettes);
   $("postsl").hidden = !set.calibers.some(c => c.files.post);          // v7 has no posts
   select(set.calibers.some(c => c.id === id) ? id : set.calibers[0].id, quiet);
@@ -493,7 +490,7 @@ function select(id, quiet) {
   cal = set.calibers.find(c => c.id === id);
   for (const b of $("cals").children) b.setAttribute("aria-pressed", b.dataset.id === id);
   // versions to compare with: the others that have this caliber
-  const others = VERSIONS.filter(v => v !== $("version").value && (v === "v3.2" || cfg[v]) && versionSet(v).calibers.some(c => c.id === id));
+  const others = VERSIONS.filter(v => v !== $("version").value && versionSet(v).calibers.some(c => c.id === id));
   const keep = pendingCmp || $("ccmp").value;
   $("ccmp").replaceChildren(new Option("Compare: off", ""), ...others.map(v => new Option("Compare with " + v, v)));
   $("ccmp").value = others.includes(keep) ? keep : "";
@@ -524,7 +521,7 @@ async function show(keepAngle) {
   const t = ++token, c = cal, chosen = $("variant").value, variant = c.files[chosen] ? chosen : "insert", layers = +$("layers").value, posts = $("posts").checked, cas = $("cas").checked;
   const cv = $("ccmp").value, cset = cv && versionSet(cv), cc = cset && cset.calibers.find(x => x.id === c.id);
   history.replaceState(null, "", "#" + [$("version").value, c.id, chosen, layers, [posts && "posts", !cas && "nocas"].filter(Boolean).join(",")].concat(cc ? [cv] : []).join("/"));
-  info(c, variant, chosen);
+  info(c, variant);
   status("Loading " + c.name + "…");
   let list, other = null;
   try {
@@ -539,16 +536,15 @@ async function show(keepAngle) {
   frameAll(keepAngle);
 }
 
-function info(c, variant, chosen) {
-  const row = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`, fifty = variant.startsWith("insert_50");
-  const n = c.finger_notches, lay = fifty && c.layout_50_tray ? c.layout_50_tray : c.layout;
+function info(c, variant) {
+  const row = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
+  const n = c.finger_notches, lay = c.layout;
   const hole = c.hole_shape === "hex" ? `Hex ${c.hole_diameter} across flats` : `Ø${c.hole_diameter}`;
   $("info").innerHTML = `<h2 style="color:${c.color}">${c.name} <small style="color:#5b636d;font-weight:400">v${set.version}</small></h2><table>` +
     (c.grid ? row("Capacity", `${c.capacity} rounds (${c.grid[0]} × ${c.grid[1]})`)
-            : row("Capacity", fifty ? `${c.capacity_50_tray} rounds (50-round tray${c.layout_50_tray ? ", " + c.layout_50_tray.pattern : ""})`
-                                    : `${c.capacity} rounds (${c.layout.pattern})` + (chosen !== variant ? `. This caliber has no separate 50-round tray (its standard tray holds ${c.capacity})` : ""))) +
+            : row("Capacity", `${c.capacity} rounds (${c.layout.pattern})`)) +
     row("Insert", `${cfg.insert.envelope[0]} × ${cfg.insert.envelope[1]} × ${c.height} mm`) +
-    row("Holes", `${hole} × ${c.hole_depth} deep` + (fifty && !c.layout_50_tray ? "" : lay ? `, walls ${lay.min_wall_between_holes}` : `, pitch ${c.pitch}`)) +
+    row("Holes", `${hole} × ${c.hole_depth} deep` + (lay ? `, walls ${lay.min_wall_between_holes}` : `, pitch ${c.pitch}`)) +
     (n ? row("Finger notches", n.mode === "end bays" ? `4 end bays, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}` : `2 side${n.shape ? ", " + n.shape : ""}, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}`) : "") +
     row("Round above insert", `${c.round_exposed_above_insert} mm`) +
     row("Mass (PLA)", `${c.mass_g[variant]} g insert` + (c.mass_g.post ? ` · ${c.mass_g.post} g per post` : "")) +
@@ -626,7 +622,7 @@ const SUBDIRS = /^(assembly|renders|parts|stl|images)$/i;
 
 function knownCalibers() {
   const m = new Map();
-  for (const v of VERSIONS) { const s = cfg && (v === "v3.2" ? cfg : cfg[v]); if (s && s.calibers) for (const c of s.calibers) if (!m.has(c.id)) m.set(c.id, c); }
+  for (const v of VERSIONS) for (const c of versionSet(v).calibers) if (!m.has(c.id)) m.set(c.id, c);
   return m;
 }
 
@@ -745,7 +741,7 @@ async function loadView(view, progress) {
 
 function productSpecFor(model) {                    // the current product a model is compared with
   const c = model.meta && model.meta.compare, cals = knownCalibers();
-  const [ver, id] = c && c.product ? c.product.split("/") : [VERSIONS.find(v => v !== "v3.2" && cfg[v] && cfg[v].calibers.some(x => x.id === model.caliber)) || "v3.2", model.caliber];
+  const [ver, id] = c && c.product ? c.product.split("/") : [VERSIONS.find(v => versionSet(v).calibers.some(x => x.id === model.caliber)), model.caliber];
   const s = cfg && versionSet(ver), cc = s && s.calibers.find(x => x.id === id);
   if (!cc) return null;
   return { version: ver, c: cc, variant: c && c.variant && cc.files[c.variant] ? c.variant : "insert", layers: (c && c.layers) || 2, posts: c ? c.posts !== false : true, cas: c ? c.cassettes !== false : true };
