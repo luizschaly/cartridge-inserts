@@ -22,7 +22,7 @@ Capacities come in multiples of 50. Where 100 fits with notches on both sides an
 | .45 ACP | 50 | one field, rows 5-4 | 2.4 | 85 × 250 × 16.18 | 123 g | hex AF 7 | 72.0 / 144.0 |
 | .38 TPC (Taurus) | 100 (+ 50 tray) | two blocks of 50, rows 6-5 | 1.7 | 85 × 250 × 14.44 | 123 g (50 tray: 117 g) | hex AF 7 | 32.1 / 64.3 |
 | .357 Magnum | 50 | one field, rows 5-4 | 2.4 | 85 × 250 × 19.78 | 142 g | hex AF 7 | 88.0 / 176.0 |
-| .22 Long Rifle | 100 (+ 50 tray) | two blocks of 50, rows 5-4 | 2.4 | 85 × 250 × 13.03 | 122 g (50 tray: 113 g) | hex AF 7 | 29.0 / 58.0 |
+| .22 Long Rifle | 100 (+ 50 tray) | two blocks of 50, rows 5-4 | 2.4 | 85 × 250 × 13.03 | 133 g (50 tray: 113 g) | hex AF 7 | 29.0 / 58.0 |
 | .308 Winchester | 50 | one field, rows 5-4 | 2.4 | 85 × 250 × 31.60 | 201 g | hex AF 10 | 149.4 / 298.9 |
 
 - **100-round trays** use two blocks with the spec plate in the band between the notches, and the count on the end faces. **50-round trays** use one field with a plate at each end: caliber at the front, count at the back.

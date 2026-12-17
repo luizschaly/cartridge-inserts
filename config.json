@@ -812,7 +812,7 @@
         "layout": {
           "pattern": "two blocks of 50, rows 5-4-5-4-5-4-5-4-5-4-5",
           "rows": [5, 4, 5, 4, 5, 4, 5, 4, 5, 4, 5, 5, 4, 5, 4, 5, 4, 5, 4, 5, 4, 5],
-          "pitch_x_y": [10.46, 10.479],
+          "pitch_x_y": [10.46, 9.479],
           "min_wall_between_holes": 2.4,
           "spec_plate": "centre"
         },
@@ -836,7 +836,7 @@
         "post_length": 27.4,
         "layer_pitch": 29.0,
         "mass_g": {
-          "insert": 121.8,
+          "insert": 133.4,
           "insert_50": 112.8,
           "post": 1.5
         },
