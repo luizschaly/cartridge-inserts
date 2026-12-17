@@ -9,11 +9,6 @@ round of a series goes in the next number. The [viewer](https://luizschaly.githu
 
 | Iteration | Title | Status | Calibers |
 |---|---|---|---|
-| [L5](l5/) | Spine Carriers: two spines in the notch channels carry every tray and lift the stack out | concept | 9mm Luger |
-| [L4](l4/) | Interlocking Trays: bays and corner columns built into each tray, one part per layer | concept | 9mm Luger |
-| [L3](l3/) | Hybrid Support Architecture: cassettes carry the load, 2 diagonal posts locate | concept · **recommended direction** | 9mm Luger |
-| [L2](l2/) | Distributed Cassette Support: pinned cassettes, no posts, no sockets | concept | 9mm Luger |
-| [L1](l1/) | Integrated Cassette Support: end bridges replace the posts | concept | 9mm Luger |
 | [H1-E](h1-e/) | Twist-Capsule Box (from H1, Stackable Humidity-Controlled Storage System) | reference | 9mm Luger |
 
 **H-series (humidity).** H1 compared five concepts. H1-C Band Cassettes became the production design (**v6** in
@@ -21,53 +16,18 @@ round of a series goes in the next number. The [viewer](https://luizschaly.githu
 including the original H1-C files and the five-concept report, is preserved in commit
 [`032227f`](https://github.com/luizschaly/cartridge-inserts/tree/032227f/prototype/h1), the last commit before the clean-up.
 
-**L-series (load-bearing cassettes).** Can the v6 silica cassettes be the structural lifting and spacing elements of
-the stack instead of the corner posts? L1–L3 start from v6 (H1-C) and keep its trays, look, capacities and box height.
-L4 and L5 try substantially different stacking: the tray as its own crate (L4), and side spines that carry and lift
-every layer (L5).
-
-### L-series comparison (9mm Luger, 200 rounds)
-
-| | H1-C (v6) | L1 | L2 | L3 | L4 | L5 |
-|---|---|---|---|---|---|---|
-| Supports between layers | 4 hex posts | 2 end bridges (no posts) | 3 pinned cassettes (no posts, no sockets) | 3 cassettes + 2 diagonal posts | none: built into each tray | 2 spines per stack |
-| What carries the layer above | posts | bridge columns | cassette end blocks | cassettes (+ posts) | the tray's own corner columns | spine ledges (trays never touch) |
-| Bearing area under layer 2 | 83.1 mm² | 247.8 mm² | 447.0 mm² | 332.7 mm² | 247.8 mm² | 62.0 mm² |
-| Bearing extent (x × y) | 75.2 × 240.0 mm | 77.2 × 247.2 mm | 61.0 × 248.0 mm | 75.2 × 247.4 mm | 77.2 × 247.2 mm | 70.0 × 18.0 mm |
-| Silica gel, 200 rounds | 30.3 g | 30.3 g | 25.4 g | 30.7 g | 30.3 g | 30.3 g |
-| Plastic, 200 rounds | 289.0 g | 302.5 g | 296.8 g | 285.8 g | 307.0 g | 309.1 g |
-| of which PETG (cassettes, bridges) | 29.7 g | 50.0 g | 43.1 g | 29.9 g | 7.9 g | 59.8 g |
-| Printed pieces, 200 rounds | 18 | 14 | 14 | 16 | 8 | 16 |
-| Part types | 5 | 4 | 6 | 5 | 4 | 7 |
-| Trays | v5, unchanged | v5, unchanged | new (pins + bosses, no sockets) | v5, unchanged | new (bays and columns built in) | v5 with the notch floor opened |
-| Box inner height, 200 rounds | 66.6 mm | 66.6 mm | 66.6 mm | 66.6 mm | 66.6 mm | 68.6 mm |
-| Overlaps (100+100, 100+50, 50+50, with rounds) | none | none | none | none | none | none |
-
-| Criterion | H1-C (v6) | L1 | L2 | L3 | L4 | L5 |
-|---|---|---|---|---|---|---|
-| Structural stability | 3 | 4 | 5 | 4 | 5 | 2 |
-| Material efficiency | 4 | 3 | 3 | 5 | 3 | 3 |
-| Printability | 5 | 2 | 4 | 5 | 4 | 4 |
-| Modularity | 4 | 3 | 2 | 5 | 2 | 3 |
-| Assembly | 3 | 4 | 4 | 4 | 5 | 2 |
-| Packaging | 5 | 5 | 5 | 5 | 5 | 3 |
-| Maintenance | 4 | 3 | 3 | 4 | 2 | 4 |
-| Design quality | 4 | 3 | 3 | 4 | 4 | 3 |
-| **Total (of 40)** | **32** | **27** | **29** | **36** | **30** | **24** |
-| **Average** | **4.0** | **3.4** | **3.6** | **4.5** | **3.8** | **3.0** |
-
-L3 scores highest: three times the bearing area of v6 over the full length, the lightest system, unchanged
-trays, and it prints exactly like v6. L4 is the strongest and simplest to assemble (8 pieces per 200 rounds) but needs
-new trays and fixes the silica bays in the tray. L2 is stiff but needs new trays and holds 16 % less silica; L1
-removes all posts but is the hardest part to print; L5 lifts the whole stack out but holds each tray only at its
-middle. Each iteration's README has the details.
+**L-series (load-bearing cassettes).** L1–L3 tested whether the v6 silica cassettes could lift and space the layers
+instead of the corner posts; L4 (interlocking trays) and L5 (spine carriers) tried substantially different stacking.
+**L2 Distributed Cassette Support became the production design (v7** in `models/v7/`); L1, L3, L4 and L5 were removed.
+All five, with their renders and the six-way comparison, are preserved in commit
+[`a738fb2`](https://github.com/luizschaly/cartridge-inserts/tree/a738fb2/prototype).
 
 ## Layout
 
 ```
 prototype/
   README.md                                  this file
-  l1/                                        one folder per iteration: <series letter><number>, lowercase
+  l6/                                        one folder per iteration: <series letter><number>, lowercase
     README.md                                identifier, objective, changes, calibers, status, limitations
     prototype.json                           the same facts for the viewer (optional but recommended)
     report.html                              optional: research, comparison, recommendation
@@ -91,15 +51,15 @@ Naming rules:
 - Files: `<caliber>_<iteration><letter>_<part>.stl`, lowercase with hyphens, for example `9mm-luger_h2b_drawer-cover.stl`.
 - Folders or files starting with `_` or `.` are ignored (use `_drafts/` for work in progress).
 
-## Adding an iteration (L4, L5 …)
+## Adding an iteration (L6, H2 …)
 
-1. Create `prototype/l4/` with a `README.md` (copy the structure of [`l3/README.md`](l3/README.md)): identifier, design
+1. Create `prototype/l6/` with a `README.md` (copy the structure of [`h1-e/README.md`](h1-e/README.md)): identifier, design
    objective, changes from previous iterations, calibers, status, known limitations.
 2. Add `prototype.json` (below). Without it the viewer still lists the iteration, titled from the README's first heading.
 3. Add one folder per model with its STL files. That's enough for the viewer to show each part and all parts laid out.
 4. Optional: add `model.json` for names, specs, an assembled view and a service view, and `renders/` images.
 5. Commit and push to `main`. GitHub Pages republishes in a minute or two (the CDN can hold old files for up to 10 minutes),
-   and the viewer's **Prototypes** list shows L4. The ↻ button in the list looks again.
+   and the viewer's **Prototypes** list shows L6. The ↻ button in the list looks again.
 
 Never change or delete the files of an earlier iteration; add a new one. To reuse a production part, reference it from
 `model.json` (for example `../../../../models/v5/9mm-luger/9mm-luger_insert.stl`) instead of copying it.

@@ -94,6 +94,7 @@
   </div>
   <div class="group" id="g-current">
     <select id="version" aria-label="Model version">
+      <option value="v7">v7 · L2 (cassette-carried)</option>
       <option value="v6">v6 · H1-C (silica cassettes)</option>
       <option value="v5">v5 · P2 Forge</option>
       <option value="v4">v4 · 100 rounds</option>
@@ -107,7 +108,7 @@
         <option value="2">Stack of 2</option>
         <option value="3">Stack of 3</option>
       </select>
-      <label><input type="checkbox" id="posts"> Posts</label>
+      <label id="postsl"><input type="checkbox" id="posts"> Posts</label>
       <label id="casl" hidden><input type="checkbox" id="cas" checked> Cassettes</label>
       <select id="ccmp" aria-label="Compare with another version"></select>
     </div>
@@ -437,7 +438,7 @@ $("m-proto").onclick = () => setMode("prototype");
 // ------------------------------------------------------------------ current products
 // Hash: #<version>/<caliber>/<variant>/<layers>/<flags>[/<compare version>]. flags: "posts" and/or "nocas" (cassettes hidden), comma separated.
 // Links without a version are v3.2 links (from before v4).
-const VERSIONS = ["v6", "v5", "v4", "v3.2"];
+const VERSIONS = ["v7", "v6", "v5", "v4", "v3.2"];
 const versionSet = v => v === "v3.2" ? { version: cfg.version, stacking: cfg.stacking, calibers: cfg.calibers } : cfg[v];
 const isProtoHash = h => /^#?prototype(\/|\?|$)/.test(decodeURIComponent(h));
 addEventListener("hashchange", () => {                // a link or the address bar changed the view (replaceState doesn't fire this)
@@ -482,6 +483,7 @@ function useVersion(version, id, variant, quiet) {
   $("variant").replaceChildren(...keys.map(k => new Option(VARIANTS[k], k)));
   $("variant").value = keys.includes(variant) ? variant : "insert";
   $("casl").hidden = !set.calibers.some(c => c.cassettes);
+  $("postsl").hidden = !set.calibers.some(c => c.files.post);          // v7 has no posts
   select(set.calibers.some(c => c.id === id) ? id : set.calibers[0].id, quiet);
 }
 $("version").onchange = () => { pendingCmp = $("ccmp").value === $("version").value ? "" : $("ccmp").value; useVersion($("version").value, cal && cal.id, $("variant").value); };
@@ -503,13 +505,13 @@ function select(id, quiet) {
 // the silica cassettes of each layer (c.cassettes.items, placed relative to the layer's deck at z = height).
 async function productItems(c, variant, layers, posts, cas = true) {
   const casItems = cas && c.cassettes ? c.cassettes.items : [];
-  const [ins, post, ...cm] = await Promise.all([mesh(c.files[variant]), mesh(c.files.post), ...casItems.map(i => mesh(i.file))]);
+  const [ins, post, ...cm] = await Promise.all([mesh(c.files[variant]), c.files.post ? mesh(c.files.post) : null, ...casItems.map(i => mesh(i.file))]);
   const col = hex(c.color), dark = [0.18, 0.2, 0.23], floor = c.post_floor_z ?? c.height - c.hole_depth;
   const out = [];
   for (let k = 0; k < layers; k++) {
     const z = k * c.layer_pitch;
     out.push({ m: ins, off: [0, 0, z], col, name: `Insert, layer ${k + 1}` });
-    if (k < layers - 1 || (layers === 1 && posts))
+    if (post && c.post_sockets && (k < layers - 1 || (layers === 1 && posts)))
       for (const [x, y] of c.post_sockets) out.push({ m: post, off: [x, y, z + floor], col: dark, name: "Stack post" });
     casItems.forEach((i, n) => out.push({ m: cm[n], off: [i.at[0], i.at[1], z + c.height + i.at[2]], col: hex(i.color), name: `${i.name}, layer ${k + 1}` }));
   }
@@ -549,8 +551,9 @@ function info(c, variant, chosen) {
     row("Holes", `${hole} × ${c.hole_depth} deep` + (fifty && !c.layout_50_tray ? "" : lay ? `, walls ${lay.min_wall_between_holes}` : `, pitch ${c.pitch}`)) +
     (n ? row("Finger notches", n.mode === "end bays" ? `4 end bays, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}` : `2 side${n.shape ? ", " + n.shape : ""}, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}`) : "") +
     row("Round above insert", `${c.round_exposed_above_insert} mm`) +
-    row("Mass (PLA)", `${c.mass_g[variant]} g insert · ${c.mass_g.post} g per post`) +
-    row("Stacking", `${set.stacking.posts_per_layer} posts ${c.post_af ? "hex AF " + c.post_af : "Ø" + set.stacking.post_diameter} × ${c.post_length}` + (c.post_mode && c.post_mode.startsWith("notch") ? " in the end bays" : "") + `, layer pitch ${c.layer_pitch}`) +
+    row("Mass (PLA)", `${c.mass_g[variant]} g insert` + (c.mass_g.post ? ` · ${c.mass_g.post} g per post` : "")) +
+    (!c.post_sockets ? row("Stacking", `no posts: the ${set.stacking.supports_per_layer || "cassettes"} carry the tray above, located by ${set.stacking.pins_per_layer} pins Ø${set.stacking.pin_diameter}; layer pitch ${c.layer_pitch}`) :
+    row("Stacking", `${set.stacking.posts_per_layer} posts ${c.post_af ? "hex AF " + c.post_af : "Ø" + set.stacking.post_diameter} × ${c.post_length}` + (c.post_mode && c.post_mode.startsWith("notch") ? " in the end bays" : "") + `, layer pitch ${c.layer_pitch}`)) +
     (c.cassettes ? row("Silica cassettes", `${c.cassettes.per_layer}; ${c.cassettes.silica_g_per_layer} g silica gel and ${c.mass_g.cassettes_per_layer} g PETG per layer; ${c.cassettes.height} mm tall, in the bands between the rounds`) : "") +
     (c.stacks ? row("Rounds by stacking", Object.entries(c.stacks).map(([r, s]) => `${r}: ${s.trays.length > 1 ? s.trays.join(" + ") + " stacked" : "one " + s.trays[0] + "-round tray"}, box ${s.box_inner_height} mm inside`).join("<br>")) : "") +
     row("Box", `${cfg.box.outer[0]} × ${cfg.box.outer[1]} outer`) +
@@ -919,7 +922,7 @@ function listPanel() {
   const its = P.catalog || [];
   let h = `<h2>Prototypes</h2><div class="tools"><input type="search" id="pfilter" placeholder="Filter by name, caliber, status…" value="${esc(P.filter)}"><button data-act="refresh" title="Look for new prototypes">↻</button></div>`;
   if (P.error && !its.length) h += `<p class="warn">Couldn't list the prototype folders (${esc(P.error)}).</p><p>Open the repository folder with <b>Open folder…</b>, serve it with <code>python3 -m http.server</code>, or try again in a few minutes.</p>`;
-  else if (!its.length) h += `<p>No prototypes yet. Add a folder such as <code>prototype/l4/</code>; see <code>prototype/README.md</code>.</p>`;
+  else if (!its.length) h += `<p>No prototypes yet. Add a folder such as <code>prototype/l6/</code>; see <code>prototype/README.md</code>.</p>`;
   for (const it of its) {
     const m = it.meta || {}, cal = [...new Set(it.models.map(x => x.caliber).filter(Boolean))], cals = knownCalibers();
     const text = [it.id, it.title, m.status, m.objective, ...cal, ...it.models.map(x => x.name)].join(" ").toLowerCase();
