@@ -36,7 +36,7 @@ Changes from the H1-C prototype, needed to make it production-ready on every cal
 Every stack (100+100, 100+50, 50+50) was checked with stand-in rounds: no overlaps; all parts are watertight. Print the
 cassettes in **PETG** (PLA softens below the temperature used to regenerate silica gel), open side up, and the lids top
 side up; no supports. Fill to about 85 % with silica beads. The H1-C prototype files as they were reviewed are kept in the
-git tag [`h1-concepts`](https://github.com/luizschaly/cartridge-inserts/tree/h1-concepts/prototype/h1/9mm-luger/c-band-cassettes).
+commit [`032227f`](https://github.com/luizschaly/cartridge-inserts/tree/032227f/prototype/h1/9mm-luger/c-band-cassettes).
 
 ## v5: P2 Forge (previous version; trays and posts still used by v6)
 
@@ -115,7 +115,7 @@ explains how to add the next one (just add files; the viewer finds them).
 
 The L-series asks whether the v6 cassettes can lift and space the layers instead of the corner posts; the comparison is
 in [`prototype/README.md`](prototype/README.md#l-series-comparison-9mm-luger-200-rounds). H1 (humidity) produced v6;
-its other concepts are preserved in the git tag [`h1-concepts`](https://github.com/luizschaly/cartridge-inserts/tree/h1-concepts/prototype/h1).
+its other concepts are preserved in the commit [`032227f`](https://github.com/luizschaly/cartridge-inserts/tree/032227f/prototype/h1).
 
 ## What's here
 

@@ -8,7 +8,7 @@
  "objective": "Kept from prototype iteration H1 (Stackable Humidity-Controlled Storage System) as the reference for a sealed, serviceable box: a new printed box with three twist-out silica capsules in a sealed floor plenum and a plug lid with an indicator-card window.",
  "changes": [
   "H1 had five concepts (H1-A to H1-E). H1-C was promoted to production as v6; H1-A, H1-B and H1-D were retired. H1-E stays here unchanged as a reference.",
-  "All five H1 concepts as reviewed are preserved in the git tag h1-concepts."
+  "All five H1 concepts as reviewed are preserved in commit 032227f (the last commit before the clean-up)."
  ],
  "calibers": [
   "9mm-luger"

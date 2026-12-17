@@ -19,7 +19,7 @@ printed box with three round silica capsules in a sealed floor plenum, each twis
 O-ring) without opening the lid, and a plug lid with a window over a humidity indicator card.
 
 The model files are exactly as they were in H1. Every H1 concept as reviewed (including the original H1-C files) is
-preserved in the git tag [`h1-concepts`](https://github.com/luizschaly/cartridge-inserts/tree/h1-concepts/prototype/h1).
+preserved in the commit [`032227f`](https://github.com/luizschaly/cartridge-inserts/tree/032227f/prototype/h1).
 
 ## Known limitations
 

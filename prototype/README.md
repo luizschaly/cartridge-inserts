@@ -16,8 +16,8 @@ round of a series goes in the next number. The [viewer](https://luizschaly.githu
 
 **H-series (humidity).** H1 compared five concepts. H1-C Band Cassettes became the production design (**v6** in
 `models/v6/`); H1-A, H1-B and H1-D were retired and H1-E is kept as a reference in `h1-e/`. Everything H1 contained,
-including the original H1-C files and the five-concept report, is preserved in the git tag
-[`h1-concepts`](https://github.com/luizschaly/cartridge-inserts/tree/h1-concepts/prototype/h1).
+including the original H1-C files and the five-concept report, is preserved in commit
+[`032227f`](https://github.com/luizschaly/cartridge-inserts/tree/032227f/prototype/h1), the last commit before the clean-up.
 
 **L-series (load-bearing cassettes).** Can the v6 silica cassettes be the structural lifting and spacing elements of
 the stack instead of the corner posts? L1–L3 start from v6 (H1-C) and keep its trays, look, capacities and box height.
