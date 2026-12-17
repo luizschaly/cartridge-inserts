@@ -2,7 +2,32 @@
 
 **[Open the 3D viewer →](https://luizschaly.github.io/cartridge-inserts/viewer.html)** (always shows the latest models on `main`)
 
-3D-printable storage trays for **9mm Luger, .45 ACP, .38 TPC, .22 LR and .308 Winchester**. They're sized to drop into a 90 × 255 mm outer box (the box isn't modeled). Each caliber has a standard insert, a grip-ridge insert and a stacking post.
+3D-printable storage trays for **9mm Luger, .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Winchester**. They're sized to drop into a 90 × 255 mm outer box (the box isn't modeled).
+
+## v4: 100 rounds per tray
+
+Every caliber now holds **100 rounds** in the same 85 × 250 mm footprint, and each also has a **50-round tray**. Every tray comes standard or with grip ridges. Trays of one caliber, 100 or 50, stack on the same posts, so any multiple of 50 fits.
+
+| Caliber | Rounds | Layout | Finger notches | Insert (mm) | Mass, PLA (100 / 50) | Box inner height, 1 / 2 layers |
+|---|---|---|---|---|---|---|
+| 9mm Luger | 100 | hex blocks (6-5 rows) | 2 side | 85 × 250 × 14.96 | 111 / 116 g | 33.3 / 66.6 |
+| .45 ACP | 100 | staggered columns | 4 end bays | 85 × 250 × 16.18 | 99 / 111 g | 36.0 / 72.0 |
+| .38 TPC (Taurus) | 100 | hex blocks (6-5 rows) | 2 side | 85 × 250 × 14.44 | 109 / 114 g | 32.1 / 64.3 |
+| .357 Magnum | 100 | staggered columns | 2 side | 85 × 250 × 19.78 | 116 / 133 g | 44.0 / 88.0 |
+| .22 Long Rifle | 100 | 5 × 20 grid | 2 side | 85 × 250 × 13.03 | 111 / 114 g | 29.0 / 58.0 |
+| .308 Winchester | 100 | staggered columns | 4 end bays | 85 × 250 × 31.60 | 165 / 181 g | 74.7 / 149.4 |
+
+What changed from v3.2:
+
+- **Tighter hole layouts.** Neighbouring rows or columns nest half a step apart instead of sitting on a square grid. Clearance stays 1.0 mm over the rim.
+- **Thinner walls where needed:** 2.4 mm on 9mm, .38 and .22; 1.5 mm on .357; 1.2–1.4 mm on .45 and .308.
+- **End notch bays on .45 ACP and .308.** A side notch would cost holes there, so the finger notches move to four shallower bays (18.2 × 6.4 mm) in the end faces. The stacking posts stand in those bays.
+- **Labels** on the end faces now include the round count.
+- The 50-round trays use the v3.2-style square grid, with the same notches and post positions as the 100-round tray of that caliber.
+
+Box inner height is the layer pitch × the number of layers (mm).
+
+### v3.2 (previous version, kept for comparison)
 
 | Caliber | Rounds | Grid | Insert (mm) | Mass, PLA |
 |---|---|---|---|---|
@@ -15,26 +40,32 @@
 ## What's here
 
 ```
-models/<caliber>/<caliber>_insert.stl          standard insert
-models/<caliber>/<caliber>_insert-ridged.stl   grip-ridge insert (same outer size)
-models/<caliber>/<caliber>_stack-post.stl      stacking post (print 4 per stacked layer)
-config.json                                    every dimension, capacity, mass and file path
-viewer.html                                    3D viewer for the models
+models/v4/<caliber>/<caliber>_insert.stl              v4 100-round tray
+models/v4/<caliber>/<caliber>_insert-ridged.stl       v4 100-round tray, grip ridges
+models/v4/<caliber>/<caliber>_insert-50.stl           v4 50-round tray
+models/v4/<caliber>/<caliber>_insert-50-ridged.stl    v4 50-round tray, grip ridges
+models/v4/<caliber>/<caliber>_stack-post.stl          v4 stacking post (print 4 per stacked layer)
+models/<caliber>/...                                  v3.2 models, unchanged
+config.json                                           every dimension, capacity, mass and file path (v3.2 at the top level, v4 under "v4")
+viewer.html                                           3D viewer for the models
 ```
 
 ## Viewing the models
 
-`viewer.html` is a single file with its own renderer: no libraries, no install, no internet. It shows the real STL files, with the caliber, variant, 1–3 layer stack and posts chosen from the top bar.
+`viewer.html` is a single file with its own renderer: no libraries, no install, no internet. It shows the real STL files, with the version (v4 or v3.2), caliber, variant, 1–3 layer stack and posts chosen from the top bar.
 
 - **Online (easiest):** https://luizschaly.github.io/cartridge-inserts/viewer.html, published by GitHub Pages from `main`. It updates about a minute after every push.
 - **From your computer:** double-click `viewer.html`. If the browser won't read the files next to it, click **Open folder…** and pick this folder, or drop the folder onto the page. Nothing is uploaded.
 - **Or serve the folder:** run `python3 -m http.server` in this folder, then open http://localhost:8000/viewer.html.
-- The view is kept in the address, so [`viewer.html#308-win/insert_ridged/3`](https://luizschaly.github.io/cartridge-inserts/viewer.html#308-win/insert_ridged/3) opens a 3-layer .308 grip-ridge stack.
+- The view is kept in the address, so [`viewer.html#v4/45-acp/insert/2`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v4/45-acp/insert/2) opens a 2-layer v4 .45 ACP stack. Links without a version (from before v4) open the v3.2 models.
 
 GitHub also previews any `.stl` in 3D when you click it, and every slicer opens them directly.
 
 ## Using them
 
-- **Stacking:** put a post in each of the 4 corner sockets, then set the next insert of the same caliber on top. The post's peg drops into the socket floor of the insert above. Every cartridge hole stays usable.
-- **Printing:** PLA or PETG, 0.4 mm nozzle, 0.2 mm layers, **3 perimeters**, 10–15 % infill, no supports. Print as modeled (top up) and print posts standing. The .308 posts are tall and thin, so print several at once or slow down.
+- **Stacking:** put a post in each of the 4 sockets, then set the next insert of the same caliber on top. Every cartridge hole stays usable.
+  - 9mm, .38, .357 and .22 (and all of v3.2): the sockets are in the corners. The post's peg drops into the socket floor of the insert above.
+  - v4 .45 ACP and .308: the posts stand in the four end bays. A peg at each end of the post keys into a small hole in the bay floor, both in this tray and in the tray above.
+  - Use the post from the same folder as the tray.
+- **Printing:** PLA or PETG, 0.4 mm nozzle, 0.2 mm layers, **3 perimeters**, 10–15 % infill, no supports. Print as modeled (top up) and print posts standing. The v4 .45 ACP and .308 trays have 1.2–1.4 mm walls between holes: keep the 0.4 mm nozzle and 3 perimeters so they print solid. The .308 posts are tall and thin, so print several at once or slow down.
 - **.38 TPC** dimensions are provisional (derived from the 9mm Luger case). Check them against Taurus/CBC data before relying on the fit.

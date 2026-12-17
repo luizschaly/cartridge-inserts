@@ -226,5 +226,297 @@
         "post": "models/308-win/308-win_stack-post.stl"
       }
     }
-  ]
+  ],
+  "v4": {
+    "version": "4.0",
+    "description": "100 rounds per tray for every caliber (plus a 50-round tray), same 90 x 255 mm box. Thinner walls and staggered/hex layouts; .45 ACP and .308 move the finger notches to four end bays that also hold the stacking posts. 100- and 50-round trays of one caliber stack on the same posts.",
+    "stacking": {
+      "posts_per_layer": 4,
+      "post_diameter": 5.7,
+      "gap_above_round_tips": 2.0
+    },
+    "calibers": [
+      {
+        "id": "9mm-luger",
+        "name": "9mm Luger",
+        "label": "9MM",
+        "color": "#3E6FB0",
+        "cartridge": {
+          "rim_diameter": 9.96,
+          "overall_length": 29.69
+        },
+        "capacity": 100,
+        "capacity_50_tray": 50,
+        "layout": {
+          "pattern": "hex blocks 6-5 x 9 rows x 2",
+          "min_wall_between_holes": 2.4,
+          "id_band": 20.0
+        },
+        "finger_notches": {
+          "mode": "side",
+          "width_x_depth": [22.0, 10.0]
+        },
+        "pitch": 13.36,
+        "height": 14.96,
+        "hole_diameter": 10.96,
+        "hole_depth": 13.36,
+        "floor_opening": 7.96,
+        "round_exposed_above_insert": 16.33,
+        "post_mode": "corner sockets",
+        "post_sockets": [[6.2, 5.6], [78.8, 5.6], [6.2, 244.4], [78.8, 244.4]],
+        "post_floor_z": 1.6,
+        "post_length": 32.89,
+        "layer_pitch": 33.29,
+        "mass_g": {
+          "insert": 111.1,
+          "insert_ridged": 109.2,
+          "insert_50": 116.0,
+          "insert_50_ridged": 115.6,
+          "post": 1.0
+        },
+        "files": {
+          "insert": "models/v4/9mm-luger/9mm-luger_insert.stl",
+          "insert_ridged": "models/v4/9mm-luger/9mm-luger_insert-ridged.stl",
+          "insert_50": "models/v4/9mm-luger/9mm-luger_insert-50.stl",
+          "insert_50_ridged": "models/v4/9mm-luger/9mm-luger_insert-50-ridged.stl",
+          "post": "models/v4/9mm-luger/9mm-luger_stack-post.stl"
+        }
+      },
+      {
+        "id": "45-acp",
+        "name": ".45 ACP",
+        "label": ".45 ACP",
+        "color": "#C8463D",
+        "cartridge": {
+          "rim_diameter": 12.19,
+          "overall_length": 32.39
+        },
+        "capacity": 100,
+        "capacity_50_tray": 50,
+        "layout": {
+          "pattern": "staggered columns 17-16-17-17-16-17 (spread)",
+          "min_wall_between_holes": 1.2,
+          "id_band": 0.0
+        },
+        "finger_notches": {
+          "mode": "end bays",
+          "axes": [[22.48, -3.2], [62.52, -3.2], [22.48, 253.2], [62.52, 253.2]],
+          "radius": 9.63,
+          "width_x_depth": [18.2, 6.4]
+        },
+        "pitch": 14.39,
+        "height": 16.18,
+        "hole_diameter": 13.19,
+        "hole_depth": 14.58,
+        "floor_opening": 10.19,
+        "round_exposed_above_insert": 17.81,
+        "post_mode": "notch bays (double peg)",
+        "post_sockets": [[22.48, 3.18], [62.52, 3.18], [22.48, 246.82], [62.52, 246.82]],
+        "post_floor_z": 3.0,
+        "post_length": 35.39,
+        "layer_pitch": 35.99,
+        "mass_g": {
+          "insert": 98.9,
+          "insert_ridged": 95.8,
+          "insert_50": 111.1,
+          "insert_50_ridged": 113.7,
+          "post": 1.1
+        },
+        "files": {
+          "insert": "models/v4/45-acp/45-acp_insert.stl",
+          "insert_ridged": "models/v4/45-acp/45-acp_insert-ridged.stl",
+          "insert_50": "models/v4/45-acp/45-acp_insert-50.stl",
+          "insert_50_ridged": "models/v4/45-acp/45-acp_insert-50-ridged.stl",
+          "post": "models/v4/45-acp/45-acp_stack-post.stl"
+        }
+      },
+      {
+        "id": "38-tpc",
+        "name": ".38 TPC (Taurus)",
+        "label": ".38 TPC",
+        "color": "#3F9A5B",
+        "cartridge": {
+          "rim_diameter": 9.96,
+          "overall_length": 28.54
+        },
+        "capacity": 100,
+        "capacity_50_tray": 50,
+        "layout": {
+          "pattern": "hex blocks 6-5 x 9 rows x 2",
+          "min_wall_between_holes": 2.4,
+          "id_band": 20.0
+        },
+        "finger_notches": {
+          "mode": "side",
+          "width_x_depth": [22.0, 10.0]
+        },
+        "pitch": 13.36,
+        "height": 14.44,
+        "hole_diameter": 10.96,
+        "hole_depth": 12.84,
+        "floor_opening": 7.96,
+        "round_exposed_above_insert": 15.7,
+        "post_mode": "corner sockets",
+        "post_sockets": [[6.2, 5.6], [78.8, 5.6], [6.2, 244.4], [78.8, 244.4]],
+        "post_floor_z": 1.6,
+        "post_length": 31.74,
+        "layer_pitch": 32.14,
+        "mass_g": {
+          "insert": 108.9,
+          "insert_ridged": 107.1,
+          "insert_50": 113.5,
+          "insert_50_ridged": 113.1,
+          "post": 1.0
+        },
+        "files": {
+          "insert": "models/v4/38-tpc/38-tpc_insert.stl",
+          "insert_ridged": "models/v4/38-tpc/38-tpc_insert-ridged.stl",
+          "insert_50": "models/v4/38-tpc/38-tpc_insert-50.stl",
+          "insert_50_ridged": "models/v4/38-tpc/38-tpc_insert-50-ridged.stl",
+          "post": "models/v4/38-tpc/38-tpc_stack-post.stl"
+        },
+        "note": "Rim and OAL derived from the 9mm Luger parent case with an 18 mm case; verify against Taurus/CBC data."
+      },
+      {
+        "id": "357-mag",
+        "name": ".357 Magnum",
+        "label": ".357 MAG",
+        "color": "#2B8C93",
+        "cartridge": {
+          "rim_diameter": 11.18,
+          "overall_length": 40.39
+        },
+        "capacity": 100,
+        "capacity_50_tray": 50,
+        "layout": {
+          "pattern": "staggered columns 17-18-18-18-18-17",
+          "min_wall_between_holes": 1.5,
+          "id_band": 0.0
+        },
+        "finger_notches": {
+          "mode": "side",
+          "width_x_depth": [22.0, 10.0]
+        },
+        "pitch": 13.68,
+        "height": 19.78,
+        "hole_diameter": 12.18,
+        "hole_depth": 18.18,
+        "floor_opening": 9.18,
+        "round_exposed_above_insert": 22.21,
+        "post_mode": "corner sockets",
+        "post_sockets": [[6.2, 5.6], [78.8, 5.6], [6.2, 244.4], [78.8, 244.4]],
+        "post_floor_z": 1.6,
+        "post_length": 43.59,
+        "layer_pitch": 43.99,
+        "mass_g": {
+          "insert": 116.1,
+          "insert_ridged": 113.3,
+          "insert_50": 133.2,
+          "insert_50_ridged": 132.7,
+          "post": 1.3
+        },
+        "files": {
+          "insert": "models/v4/357-mag/357-mag_insert.stl",
+          "insert_ridged": "models/v4/357-mag/357-mag_insert-ridged.stl",
+          "insert_50": "models/v4/357-mag/357-mag_insert-50.stl",
+          "insert_50_ridged": "models/v4/357-mag/357-mag_insert-50-ridged.stl",
+          "post": "models/v4/357-mag/357-mag_stack-post.stl"
+        }
+      },
+      {
+        "id": "22-lr",
+        "name": ".22 Long Rifle",
+        "label": ".22 LR",
+        "color": "#8E5BA6",
+        "cartridge": {
+          "rim_diameter": 7.06,
+          "overall_length": 25.4
+        },
+        "capacity": 100,
+        "capacity_50_tray": 50,
+        "layout": {
+          "pattern": "square grid 5 x 20 in two blocks",
+          "min_wall_between_holes": 2.4,
+          "id_band": 24.53
+        },
+        "finger_notches": {
+          "mode": "side",
+          "width_x_depth": [22.0, 10.0]
+        },
+        "pitch": 10.46,
+        "height": 13.03,
+        "hole_diameter": 8.06,
+        "hole_depth": 11.43,
+        "floor_opening": 5.06,
+        "round_exposed_above_insert": 13.97,
+        "post_mode": "corner sockets",
+        "post_sockets": [[6.2, 5.6], [78.8, 5.6], [6.2, 244.4], [78.8, 244.4]],
+        "post_floor_z": 1.6,
+        "post_length": 28.6,
+        "layer_pitch": 29.0,
+        "mass_g": {
+          "insert": 111.1,
+          "insert_ridged": 110.3,
+          "insert_50": 113.6,
+          "insert_50_ridged": 113.1,
+          "post": 0.9
+        },
+        "files": {
+          "insert": "models/v4/22-lr/22-lr_insert.stl",
+          "insert_ridged": "models/v4/22-lr/22-lr_insert-ridged.stl",
+          "insert_50": "models/v4/22-lr/22-lr_insert-50.stl",
+          "insert_50_ridged": "models/v4/22-lr/22-lr_insert-50-ridged.stl",
+          "post": "models/v4/22-lr/22-lr_stack-post.stl"
+        }
+      },
+      {
+        "id": "308-win",
+        "name": ".308 Winchester",
+        "label": ".308 WIN",
+        "color": "#D9822B",
+        "cartridge": {
+          "rim_diameter": 12.01,
+          "overall_length": 71.12
+        },
+        "capacity": 100,
+        "capacity_50_tray": 50,
+        "layout": {
+          "pattern": "staggered columns 17-16-17-17-16-17 (spread)",
+          "min_wall_between_holes": 1.4,
+          "id_band": 0.0
+        },
+        "finger_notches": {
+          "mode": "end bays",
+          "axes": [[22.43, -3.2], [62.57, -3.2], [22.43, 253.2], [62.57, 253.2]],
+          "radius": 9.63,
+          "width_x_depth": [18.2, 6.4]
+        },
+        "pitch": 14.41,
+        "height": 31.6,
+        "hole_diameter": 13.01,
+        "hole_depth": 30.0,
+        "floor_opening": 10.01,
+        "round_exposed_above_insert": 41.12,
+        "post_mode": "notch bays (double peg)",
+        "post_sockets": [[22.43, 3.18], [62.57, 3.18], [22.43, 246.82], [62.57, 246.82]],
+        "post_floor_z": 3.0,
+        "post_length": 74.12,
+        "layer_pitch": 74.72,
+        "mass_g": {
+          "insert": 165.4,
+          "insert_ridged": 158.3,
+          "insert_50": 180.9,
+          "insert_50_ridged": 185.0,
+          "post": 2.3
+        },
+        "files": {
+          "insert": "models/v4/308-win/308-win_insert.stl",
+          "insert_ridged": "models/v4/308-win/308-win_insert-ridged.stl",
+          "insert_50": "models/v4/308-win/308-win_insert-50.stl",
+          "insert_50_ridged": "models/v4/308-win/308-win_insert-50-ridged.stl",
+          "post": "models/v4/308-win/308-win_stack-post.stl"
+        }
+      }
+    ]
+  }
 }
