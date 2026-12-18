@@ -1,0 +1,477 @@
+{
+ "code": "K1-B",
+ "name": "Sachet frames",
+ "status": "concept",
+ "summary": "Open frames with no floor and no lid, mostly windows: a silica gel sachet goes in each instead of loose beads, and the tray above closes the top. No lids to print, no beads to spill.",
+ "specs": {
+  "Print": "about 1h06, 7.7 g PETG a layer (slicer estimates; v2 cassettes and lids: 2h46, 21.7 g): centre frame 0h24, 2.9 g; end frame 0h21, 2.4 g × 2",
+  "Plastic": "7.7 g PETG a layer (CAD), 65 % less than the v2 cassettes' 21.7 g",
+  "Silica": "one sachet per frame: room for 49.8 × 14.8 × 19.1 mm (centre), 46.1 × 8.4 × 18.3 mm (end)",
+  "Carries the tray above on": "240 mm² (v2 cassettes and lids: 924 mm²), located by the same six pins",
+  "Parts a layer": "3 (v2: 6, three cassettes and three lids)",
+  "Use": "Put a silica gel sachet in each frame, set the frames on the tray (the end ones on the end-band pins, the centre one in its pocket), then set the next tray on their pins: it closes the frames."
+ },
+ "caliber": "9mm-luger",
+ "parts": [
+  {
+   "file": "9mm-luger_k1b_centre-frame.stl",
+   "name": "Centre frame",
+   "color": "#E3A33B"
+  },
+  {
+   "file": "9mm-luger_k1b_end-frame.stl",
+   "name": "End frame (print 2)",
+   "color": "#E3A33B"
+  }
+ ],
+ "views": {
+  "layer": {
+   "name": "One layer",
+   "description": "The foam inserts v2 tray with its pads, stand-in rounds and these supports.",
+   "items": [
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_insert.stl",
+     "name": "Tray (foam inserts v2)",
+     "color": "#5F8FB8",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-front.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-back.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "role": "rounds"
+    },
+    {
+     "file": "9mm-luger_k1b_centre-frame.stl",
+     "name": "Centre frame",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      14.16
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1b_end-frame.stl",
+     "name": "End frame (print 2)",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      14.96
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1b_end-frame.stl",
+     "name": "End frame (print 2)",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      237.6,
+      14.96
+     ],
+     "role": "support"
+    },
+    {
+     "file": "_assembly/9mm-luger_k1b_silica.stl",
+     "name": "Silica sachets (stand-ins)",
+     "color": "#E8E4D8",
+     "at": [
+      0,
+      0,
+      14.66
+     ],
+     "role": "silica"
+    }
+   ]
+  },
+  "stack": {
+   "name": "Two layers",
+   "description": "The next tray sits on the supports' six pins, as on the v2 cassettes.",
+   "items": [
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_insert.stl",
+     "name": "Tray (foam inserts v2)",
+     "color": "#5F8FB8",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-front.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-back.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "role": "rounds"
+    },
+    {
+     "file": "9mm-luger_k1b_centre-frame.stl",
+     "name": "Centre frame",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      14.16
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1b_end-frame.stl",
+     "name": "End frame (print 2)",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      14.96
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1b_end-frame.stl",
+     "name": "End frame (print 2)",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      237.6,
+      14.96
+     ],
+     "role": "support"
+    },
+    {
+     "file": "_assembly/9mm-luger_k1b_silica.stl",
+     "name": "Silica sachets (stand-ins)",
+     "color": "#E8E4D8",
+     "at": [
+      0,
+      0,
+      14.66
+     ],
+     "role": "silica"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_insert.stl",
+     "name": "Tray (foam inserts v2)",
+     "color": "#5F8FB8",
+     "at": [
+      0,
+      0,
+      33.29
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      34.89
+     ],
+     "role": "rounds"
+    }
+   ]
+  },
+  "print": {
+   "name": "Parts as printed",
+   "description": "Each support file in its print pose, standing as it is used.",
+   "items": [
+    {
+     "file": "9mm-luger_k1b_centre-frame.stl",
+     "name": "Centre frame",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      0,
+      0
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1b_end-frame.stl",
+     "name": "End frame (print 2)",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      0,
+      0
+     ],
+     "role": "support"
+    }
+   ]
+  }
+ },
+ "animations": {
+  "stack": {
+   "name": "Stacking",
+   "description": "How the supports go on and carry the next tray.",
+   "items": [
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_insert.stl",
+     "name": "Tray (foam inserts v2)",
+     "color": "#5F8FB8",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "tray",
+     "id": "t0"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-front.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "tray",
+     "id": "t1"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-back.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "tray",
+     "id": "t2"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "role": "rounds",
+     "id": "t3"
+    },
+    {
+     "file": "9mm-luger_k1b_centre-frame.stl",
+     "name": "Centre frame",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      44.16
+     ],
+     "role": "support",
+     "id": "s0",
+     "group": [
+      "sup"
+     ],
+     "alpha": 0
+    },
+    {
+     "file": "9mm-luger_k1b_end-frame.stl",
+     "name": "End frame (print 2)",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      44.96
+     ],
+     "role": "support",
+     "id": "s1",
+     "group": [
+      "sup"
+     ],
+     "alpha": 0
+    },
+    {
+     "file": "9mm-luger_k1b_end-frame.stl",
+     "name": "End frame (print 2)",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      237.6,
+      44.96
+     ],
+     "role": "support",
+     "id": "s2",
+     "group": [
+      "sup"
+     ],
+     "alpha": 0
+    },
+    {
+     "file": "_assembly/9mm-luger_k1b_silica.stl",
+     "name": "Silica sachets (stand-ins)",
+     "color": "#E8E4D8",
+     "at": [
+      0,
+      0,
+      44.66
+     ],
+     "role": "silica",
+     "id": "g0",
+     "group": [
+      "gel"
+     ],
+     "alpha": 0
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_insert.stl",
+     "name": "Tray (foam inserts v2)",
+     "color": "#5F8FB8",
+     "at": [
+      0,
+      0,
+      73.29
+     ],
+     "role": "tray",
+     "id": "above",
+     "group": [
+      "above"
+     ],
+     "alpha": 0
+    }
+   ],
+   "steps": [
+    {
+     "caption": "A filled tray (foam inserts v2).",
+     "set": {},
+     "duration": 0.4,
+     "hold": 1.4
+    },
+    {
+     "caption": "The frames go on: the end ones over the end-band pins, the centre one into its pocket.",
+     "set": {
+      "sup": {
+       "alpha": 1,
+       "move": [
+        0,
+        0,
+        -30.0
+       ]
+      }
+     },
+     "duration": 1.2,
+     "hold": 0.8
+    },
+    {
+     "caption": "A silica gel sachet drops into each frame (stand-ins shown; fit any sachet up to 46.1 × 8.4 mm at the ends).",
+     "set": {
+      "gel": {
+       "alpha": 1,
+       "move": [
+        0,
+        0,
+        -30.0
+       ]
+      }
+     },
+     "duration": 1.0,
+     "hold": 1.6
+    },
+    {
+     "caption": "The next tray comes down onto the six Ø3.1 pins…",
+     "set": {
+      "above": {
+       "alpha": 1,
+       "move": [
+        0,
+        0,
+        -30
+       ]
+      }
+     },
+     "duration": 1.4,
+     "hold": 0.4
+    },
+    {
+     "caption": "…and rests on them, 18.33 mm above the tray below: 7.7 g of PETG a layer instead of 21.7 g.",
+     "set": {
+      "above": {
+       "alpha": 1,
+       "move": [
+        0,
+        0,
+        -10
+       ]
+      }
+     },
+     "duration": 0.8,
+     "hold": 2.6
+    }
+   ]
+  }
+ },
+ "roles": {
+  "support": "Supports (PETG)",
+  "tray": "Tray and foam pads",
+  "rounds": "Rounds (stand-ins)",
+  "silica": "Silica"
+ }
+}

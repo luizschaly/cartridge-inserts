@@ -1,0 +1,508 @@
+{
+ "code": "K1-D",
+ "name": "Pin props",
+ "status": "concept",
+ "summary": "No silica. A hexagonal column on each of the four end-band pins, and one centre piece: two columns on a foot that sits in the pocket. The least plastic, the most loose parts.",
+ "specs": {
+  "Print": "about 0h53, 4.8 g PETG a layer (slicer estimates; v2 cassettes and lids: 2h46, 21.7 g): end prop 0h09, 0.7 g × 4; centre props 0h17, 2.0 g",
+  "Plastic": "4.8 g PETG a layer (CAD), 78 % less than the v2 cassettes' 21.7 g",
+  "Silica": "none: these only carry the tray above",
+  "Carries the tray above on": "71 mm² (v2 cassettes and lids: 924 mm²), located by the same six pins",
+  "Parts a layer": "5 (v2: 6, three cassettes and three lids)",
+  "Use": "Set a prop on each of the four end-band pins and the centre piece in its pocket, then lower the next tray onto the six pins."
+ },
+ "caliber": "9mm-luger",
+ "parts": [
+  {
+   "file": "9mm-luger_k1d_end-prop.stl",
+   "name": "End prop (print 4)",
+   "color": "#E3A33B"
+  },
+  {
+   "file": "9mm-luger_k1d_centre-props.stl",
+   "name": "Centre props",
+   "color": "#E3A33B"
+  }
+ ],
+ "views": {
+  "layer": {
+   "name": "One layer",
+   "description": "The foam inserts v2 tray with its pads, stand-in rounds and these supports.",
+   "items": [
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_insert.stl",
+     "name": "Tray (foam inserts v2)",
+     "color": "#5F8FB8",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-front.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-back.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "role": "rounds"
+    },
+    {
+     "file": "9mm-luger_k1d_end-prop.stl",
+     "name": "End prop (print 4)",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      14.96
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1d_end-prop.stl",
+     "name": "End prop (print 4)",
+     "color": "#E3A33B",
+     "at": [
+      51.26,
+      0,
+      14.96
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1d_end-prop.stl",
+     "name": "End prop (print 4)",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      237.6,
+      14.96
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1d_end-prop.stl",
+     "name": "End prop (print 4)",
+     "color": "#E3A33B",
+     "at": [
+      51.26,
+      237.6,
+      14.96
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1d_centre-props.stl",
+     "name": "Centre props",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      14.16
+     ],
+     "role": "support"
+    }
+   ]
+  },
+  "stack": {
+   "name": "Two layers",
+   "description": "The next tray sits on the supports' six pins, as on the v2 cassettes.",
+   "items": [
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_insert.stl",
+     "name": "Tray (foam inserts v2)",
+     "color": "#5F8FB8",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-front.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-back.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "role": "rounds"
+    },
+    {
+     "file": "9mm-luger_k1d_end-prop.stl",
+     "name": "End prop (print 4)",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      14.96
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1d_end-prop.stl",
+     "name": "End prop (print 4)",
+     "color": "#E3A33B",
+     "at": [
+      51.26,
+      0,
+      14.96
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1d_end-prop.stl",
+     "name": "End prop (print 4)",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      237.6,
+      14.96
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1d_end-prop.stl",
+     "name": "End prop (print 4)",
+     "color": "#E3A33B",
+     "at": [
+      51.26,
+      237.6,
+      14.96
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1d_centre-props.stl",
+     "name": "Centre props",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      14.16
+     ],
+     "role": "support"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_insert.stl",
+     "name": "Tray (foam inserts v2)",
+     "color": "#5F8FB8",
+     "at": [
+      0,
+      0,
+      33.29
+     ],
+     "role": "tray"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      34.89
+     ],
+     "role": "rounds"
+    }
+   ]
+  },
+  "print": {
+   "name": "Parts as printed",
+   "description": "Each support file in its print pose, standing as it is used.",
+   "items": [
+    {
+     "file": "9mm-luger_k1d_end-prop.stl",
+     "name": "End prop (print 4)",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      0,
+      0
+     ],
+     "role": "support"
+    },
+    {
+     "file": "9mm-luger_k1d_centre-props.stl",
+     "name": "Centre props",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      0,
+      0
+     ],
+     "role": "support"
+    }
+   ]
+  }
+ },
+ "animations": {
+  "stack": {
+   "name": "Stacking",
+   "description": "How the supports go on and carry the next tray.",
+   "items": [
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_insert.stl",
+     "name": "Tray (foam inserts v2)",
+     "color": "#5F8FB8",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "tray",
+     "id": "t0"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-front.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "tray",
+     "id": "t1"
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-back.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "tray",
+     "id": "t2"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "role": "rounds",
+     "id": "t3"
+    },
+    {
+     "file": "9mm-luger_k1d_end-prop.stl",
+     "name": "End prop (print 4)",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      44.96
+     ],
+     "role": "support",
+     "id": "s0",
+     "group": [
+      "sup"
+     ],
+     "alpha": 0
+    },
+    {
+     "file": "9mm-luger_k1d_end-prop.stl",
+     "name": "End prop (print 4)",
+     "color": "#E3A33B",
+     "at": [
+      51.26,
+      0,
+      44.96
+     ],
+     "role": "support",
+     "id": "s1",
+     "group": [
+      "sup"
+     ],
+     "alpha": 0
+    },
+    {
+     "file": "9mm-luger_k1d_end-prop.stl",
+     "name": "End prop (print 4)",
+     "color": "#E3A33B",
+     "at": [
+      0.0,
+      237.6,
+      44.96
+     ],
+     "role": "support",
+     "id": "s2",
+     "group": [
+      "sup"
+     ],
+     "alpha": 0
+    },
+    {
+     "file": "9mm-luger_k1d_end-prop.stl",
+     "name": "End prop (print 4)",
+     "color": "#E3A33B",
+     "at": [
+      51.26,
+      237.6,
+      44.96
+     ],
+     "role": "support",
+     "id": "s3",
+     "group": [
+      "sup"
+     ],
+     "alpha": 0
+    },
+    {
+     "file": "9mm-luger_k1d_centre-props.stl",
+     "name": "Centre props",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      44.16
+     ],
+     "role": "support",
+     "id": "s4",
+     "group": [
+      "sup"
+     ],
+     "alpha": 0
+    },
+    {
+     "file": "../../../../models/v2/9mm-luger/9mm-luger_insert.stl",
+     "name": "Tray (foam inserts v2)",
+     "color": "#5F8FB8",
+     "at": [
+      0,
+      0,
+      73.29
+     ],
+     "role": "tray",
+     "id": "above",
+     "group": [
+      "above"
+     ],
+     "alpha": 0
+    }
+   ],
+   "steps": [
+    {
+     "caption": "A filled tray (foam inserts v2).",
+     "set": {},
+     "duration": 0.4,
+     "hold": 1.4
+    },
+    {
+     "caption": "The four props and the centre piece go on: the end ones over the end-band pins, the centre one into its pocket.",
+     "set": {
+      "sup": {
+       "alpha": 1,
+       "move": [
+        0,
+        0,
+        -30.0
+       ]
+      },
+      "gel": {
+       "alpha": 1,
+       "move": [
+        0,
+        0,
+        -30.0
+       ]
+      }
+     },
+     "duration": 1.2,
+     "hold": 1.0
+    },
+    {
+     "caption": "The next tray comes down onto the six Ø3.1 pins…",
+     "set": {
+      "above": {
+       "alpha": 1,
+       "move": [
+        0,
+        0,
+        -30
+       ]
+      }
+     },
+     "duration": 1.4,
+     "hold": 0.4
+    },
+    {
+     "caption": "…and rests on them, 18.33 mm above the tray below: 4.8 g of PETG a layer instead of 21.7 g.",
+     "set": {
+      "above": {
+       "alpha": 1,
+       "move": [
+        0,
+        0,
+        -10
+       ]
+      }
+     },
+     "duration": 0.8,
+     "hold": 2.6
+    }
+   ]
+  }
+ },
+ "roles": {
+  "support": "Supports (PETG)",
+  "tray": "Tray and foam pads",
+  "rounds": "Rounds (stand-ins)",
+  "silica": "Silica"
+ }
+}
