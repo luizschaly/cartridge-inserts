@@ -282,7 +282,7 @@ def main():
         }
         sl = SLICED[m["key"]]
         meta = {
-            "code": m["code"], "name": m["name"], "status": "concept", "summary": m["summary"],
+            "code": m["code"], "name": m["name"], "status": "chosen" if m["key"] == "d" else "concept", "summary": m["summary"],
             "specs": {
                 "Print": f"the half twice: {rep['size'][0]} × {rep['size'][1]} mm, fits a 180 mm bed; "
                          f"about {sl[0]} and {sl[1]} g PLA each (slicer estimate; v1 in one piece: 11h56, 95.8 g)",

@@ -8,7 +8,11 @@ Each tray is the v8 tray with a recess over each hole block; a 6.35 mm (1/4 in) 
 smaller than the case drops into each recess. Under the pad the tray keeps v8's hex holes, the stacking pins and the
 silica cassettes (copied unchanged from v8), so a layer stacks exactly as v8 does.
 
-Writes models/v1/<caliber>/ (tray, two pads, cassettes and lids, fit strip STL, one SVG cut sheet), updates
+Each tray also comes split in two halves for 180 mm beds (the cartridge inserts' generator/split.py, slide-lock hooks
+from prototype S1-D): <caliber>_insert-half.stl printed twice, or front and back halves where the tray isn't the same
+turned round.
+
+Writes models/v1/<caliber>/ (tray, split halves, two pads, cassettes and lids, fit strip STL, one SVG cut sheet), updates
 config.json and refreshes the viewer's small copies (tools/viewer_meshes.py). Reads the v8 entries of
 ../cartridge-inserts/config.json and uses the helpers in common.py.
 """
@@ -22,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as F                                                 # noqa: E402  (also puts the cartridge generator on the path)
 from common import B, JoinType, ext, rrect, union   # noqa: E402
 from geometry import PLA, W, grams                                 # noqa: E402
+import split as SPLIT                                              # noqa: E402  (the cartridge inserts' split trays)
 
 PROD, CI = F.PROD, F.CI
 VERSION = "v1"
@@ -138,6 +143,15 @@ def build_caliber(c, v8c):
     if cid == "38-tpc":
         note += " .38 TPC: case size taken from its 9mm Luger parent, like the rim (provisional)."
     entry["note"] = note
+
+    # split version: the same tray cut in two halves joined by slide-lock hooks (the cartridge inserts' split.py)
+    solid_pads = [ext(r.offset(-F.PAD_CLR, JoinType.Round), zpad, zpad + PAD_T) for r in regions]
+
+    def pads_fit(both):
+        assert sum((sp ^ both).volume() for sp in solid_pads) < 0.5, (cid, "pads in the split tray")
+    ps = SPLIT.tray_for_split(v8c, wrap=F.recess_wrap(union(regions), H))
+    front, back, facts = SPLIT.split_caliber(ps, extra_check=pads_fit)
+    entry["split"] = SPLIT.write(c, front, back, facts, out, rel)
     return entry, {"tray_g": tray_g, "v8_g": v8c["mass_g"]["insert"], "pad_hole": dp, "pad_cm2": round(pad_area, 1),
                    "thinnest_foam": min(webs), "holes": len(holes)}
 
@@ -158,6 +172,8 @@ def main(only):
         entry, rep = build_caliber(v8c, v8c)
         if cid in old and "print_estimate" in old[cid]:
             entry["print_estimate"] = old[cid]["print_estimate"]   # refreshed by hand with the slicer; see README
+        if cid in old and "print_estimate" in old[cid].get("split", {}):
+            entry["split"]["print_estimate"] = old[cid]["split"]["print_estimate"]
         cals.append(entry)
         report[cid] = rep
         print(cid, rep, flush=True)

@@ -4,6 +4,12 @@ The foam v1 9mm tray is 250 mm long, too long for a 180 × 180 mm bed. S1 cuts i
 Both halves are **the same part**: print the half twice, turn the second copy 180° about the vertical axis and join
 them. Each half carries its own joint features and the sockets for the other copy's, so they always match.
 
+**Outcome: D, slide-lock hooks, was chosen.** Every caliber of the foam inserts v1 and the cartridge inserts v8 now
+also comes split this way: tick **Split in half** in the viewer. The release version is built by
+[`products/cartridge-inserts/generator/split.py`](../../../cartridge-inserts/generator/split.py) and differs from S1-D
+in one detail: the caliber name stays in the centre pocket, small, once on each side of the joint. This folder stays
+as it was, for comparison.
+
 Five ways to join them. All are joints between the two tray halves only; the rounds still sit in the foam pads as in v1.
 
 | | Concept | Join by | Holds | Comes apart | Each half (slicer) | Coupon |
@@ -17,7 +23,7 @@ Five ways to join them. All are joints between the two tray halves only; the rou
 The v1 tray in one piece: 11h56 and 95.8 g on the same settings (PrusaSlicer 2.7.2, 0.4 mm nozzle, 0.2 mm layers,
 3 perimeters, 15 % gyroid, PLA). Two halves take about the same time and 4–6 g more, because the joint is solid.
 
-**Start with B**, and print the coupons of B and C first. B holds in every direction and comes apart again without
+Before testing, B was the first pick; D was chosen instead. B holds in every direction and comes apart again without
 tools beyond a small screwdriver; C has no thin parts but only small bumps stop it sliding apart. A is the simplest
 but relies on the box to keep the halves down. D needs room to slide 13 mm. E is for a tray you never split again.
 

@@ -1,7 +1,7 @@
 {
  "code": "S1-D",
  "name": "Slide-lock hooks",
- "status": "concept",
+ "status": "chosen",
  "summary": "One L-shaped hook per half, in the bottom 7 mm. Push the halves together offset by 13 mm, then slide them into line: each hook runs into a tunnel in the other half and ends under a tongue, and a 0.3 mm bump under the hook clicks into a dip. Nothing flexes much, but the halves must be slid to assemble.",
  "specs": {
   "Print": "the half twice: 85.0 × 130.9 mm, fits a 180 mm bed; about 5h58 and 49.2 g PLA each (slicer estimate; v1 in one piece: 11h56, 95.8 g)",

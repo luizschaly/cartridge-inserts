@@ -59,20 +59,45 @@ check the sheet's safety data sheet, and never laser foam that contains PVC. The
 from (prototype F1, with its research and sources) were removed once v1 was released; they are in the repository's
 history, commit `68d716f`.
 
-## Next: split trays (prototype S1)
+## Split trays for 180 mm beds
 
-For printers smaller than 250 mm, [prototype S1](prototype/s1/README.md) splits the 9mm tray across the middle: one half
-model, printed twice, the second copy turned 180° and snapped on. Five joints to compare (jigsaw knobs, latch arms,
-detent fingers, slide-lock hooks, arrow pegs), each with a small joint coupon to test the fit first. Each half is
-85 × 131–134 mm and about 6 h to print.
+Every v1 tray also comes **cut in two halves**, for printers smaller than the 250 mm tray: each half is
+85 × 131 mm and fits a 180 × 180 mm bed. The halves join with **slide-lock hooks** (prototype S1-D of the foam
+inserts): put them end to end 13 mm out of line, push them together, then slide them into line until the bump clicks.
+Each half has one L-shaped hook in its bottom 7 mm that runs into a tunnel in the other half and ends under a tongue,
+so the halves are locked sideways, end to end and up and down; slide them back to separate them.
+
+Where the tray is the same turned round (9mm, .45 ACP, .38 TPC, .22 LR) both halves are **one file printed twice**,
+the second copy turned 180°. The .357 Magnum (40 + 35 rounds) and .308 Winchester trays aren't, so they have a front
+and a back half. The halves stack, take the cassettes, the foam pads and hold the rounds exactly like the whole tray.
+
+| Caliber | Print | Each half (mm) | Time per tray, 0.4 / 0.6 mm nozzle | PLA per tray | Whole tray |
+|---|---|---|---|---|---|
+| 9mm Luger | one half, twice | 85 × 130.9 | 11h56 / 6h00 | 98 g | 11h56 / 5h54, 96 g |
+| .45 ACP | one half, twice | 85 × 130.9 | 12h28 / 6h02 | 97 g | 12h21 / 5h54, 93 g |
+| .38 TPC (Taurus) | one half, twice | 85 × 130.9 | 12h02 / 5h58 | 99 g | 11h59 / 5h54, 96 g |
+| .357 Magnum | front half + back half | 85 × 130.9 | 16h59 / 8h25 | 128 g | 16h38 / 8h13, 123 g |
+| .22 Long Rifle | one half, twice | 85 × 130.9 | 15h36 / 7h18 | 108 g | 15h36 / 7h15, 105 g |
+| .308 Winchester | front half + back half | 85 × 130.9 | 23h51 / 12h09 | 209 g | 23h43 / 12h00, 201 g |
+
+Times and PLA are PrusaSlicer 2.7.2 estimates on the same settings as the whole trays. The halves weigh a little more
+than the whole tray because the 18 mm round the joint is solid (no hollow pockets there). Within that band the caliber
+name in the centre pocket is engraved twice, small, once on each half.
+
+The fit is untested: sliding faces have 0.15 mm clearance (for a 0.4 mm nozzle). Use elephant-foot compensation,
+since the hooks and tunnels start on the first layer. Print one tray and check the slide before printing a set.
+
+The hooks were chosen from five joints compared in [prototype S1](prototype/s1/README.md) (jigsaw knobs, latch arms,
+detent fingers, slide-lock hooks, arrow pegs).
 
 ## What's here
 
 ```
 config.json        v1 for every caliber: sizes, pads, files, slicer estimates (drives the viewer)
-models/v1/<cal>/   <cal>_insert.stl (tray), <cal>_foam-pad-front/back.stl, <cal>_foam-pads_6.35mm.svg (cut sheet),
+models/v1/<cal>/   <cal>_insert.stl (tray), <cal>_insert-half.stl (split tray: print twice; .357 and .308 have
+                   -half-front and -half-back), <cal>_foam-pad-front/back.stl, <cal>_foam-pads_6.35mm.svg (cut sheet),
                    <cal>_fit-strip.stl, the four v8 cassette and lid STL files
-prototype/         design iterations: S1, split trays printed in two halves
+prototype/         design iterations: S1, the five split-tray joints (D was chosen)
 generator/         build.py (v1), build_s1.py (S1) and common.py, built on the cartridge inserts' generator
 viewer-meshes/     small copies of the STL files for the viewer (tools/viewer_meshes.py)
 ```
@@ -81,7 +106,7 @@ viewer-meshes/     small copies of the STL files for the viewer (tools/viewer_me
 
 Pick a caliber; the pads show dark grey in the trays. **Stack of 2/3** shows the layers on their cassettes, the rounds
 slider fills the holes, and the **print planner** counts trays, cassettes and foam pads for a number of rounds (sheet
-area included). Prototypes shows S1. Addresses look like
+area included). **Split in half** shows the trays as their two halves, in the planner too. Prototypes shows S1. Addresses look like
 [`#foam-cartridge-inserts/v1/357-mag/insert/2`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#foam-cartridge-inserts/v1/357-mag/insert/2).
 
 ## Building
@@ -92,7 +117,8 @@ python3 generator/build.py            # v1, every caliber (or name some: python3
 python3 generator/build_s1.py         # the S1 prototypes (split trays, 9mm)
 ```
 
-`build.py` reads the v8 entries of [`../cartridge-inserts/config.json`](../cartridge-inserts/config.json), builds each
+`build.py` also builds the split halves with the cartridge inserts' `generator/split.py` and keeps their slicer
+estimates. It reads the v8 entries of [`../cartridge-inserts/config.json`](../cartridge-inserts/config.json), builds each
 tray from that product's generator, checks that two stacked layers and the pads overlap nowhere, writes `models/v1/` and
 `config.json`, and refreshes `viewer-meshes/`. It keeps the slicer estimates already in `config.json`; re-slice the
 trays after changing them.

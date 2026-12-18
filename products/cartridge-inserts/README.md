@@ -49,6 +49,34 @@ room for the side windows in the hole walls.
 85 % with silica beads, close the lids, then set the next tray on top so the cassette pins drop into it. Lift a tray to
 reach the lids below it. Trays and cassettes of different versions don't mix.
 
+## Split trays for 180 mm beds
+
+Every v8 tray also comes **cut in two halves**, for printers smaller than the 250 mm tray: each half is
+85 × 131 mm and fits a 180 × 180 mm bed. The halves join with **slide-lock hooks** (prototype S1-D of the foam
+inserts): put them end to end 13 mm out of line, push them together, then slide them into line until the bump clicks.
+Each half has one L-shaped hook in its bottom 7 mm that runs into a tunnel in the other half and ends under a tongue,
+so the halves are locked sideways, end to end and up and down; slide them back to separate them.
+
+Where the tray is the same turned round (9mm, .45 ACP, .38 TPC, .22 LR) both halves are **one file printed twice**,
+the second copy turned 180°. The .357 Magnum (40 + 35 rounds) and .308 Winchester trays aren't, so they have a front
+and a back half. The halves stack, take the cassettes and hold the rounds exactly like the whole tray.
+
+| Caliber | Print | Each half (mm) | Time per tray, 0.4 / 0.6 mm nozzle | PLA per tray | Whole tray |
+|---|---|---|---|---|---|
+| 9mm Luger | one half, twice | 85 × 130.9 | 15h40 / 8h00 | 129 g | 15h46 / 7h56, 126 g |
+| .45 ACP | one half, twice | 85 × 130.9 | 15h54 / 7h48 | 124 g | 15h50 / 7h38, 119 g |
+| .38 TPC (Taurus) | one half, twice | 85 × 130.9 | 15h44 / 8h00 | 129 g | 15h47 / 7h58, 126 g |
+| .357 Magnum | front half + back half | 85 × 130.9 | 21h08 / 10h31 | 158 g | 20h44 / 10h19, 152 g |
+| .22 Long Rifle | one half, twice | 85 × 130.9 | 23h56 / 11h16 | 160 g | 24h03 / 11h17, 156 g |
+| .308 Winchester | front half + back half | 85 × 130.9 | 26h59 / 13h49 | 237 g | 26h58 / 13h36, 228 g |
+
+Times and PLA are PrusaSlicer 2.7.2 estimates on the same settings as the whole trays. The halves weigh a little more
+than the whole tray because the 18 mm round the joint is solid (no hollow pockets there). Within that band the caliber
+name in the centre pocket is engraved twice, small, once on each half.
+
+The fit is untested: sliding faces have 0.15 mm clearance (for a 0.4 mm nozzle). Use elephant-foot compensation,
+since the hooks and tunnels start on the first layer. Print one tray and check the slide before printing a set.
+
 ## Printing
 
 Print every part as exported, with no supports: trays top up, cassettes open side up, **lids plate-down** (lip up).
@@ -133,11 +161,13 @@ Paths are relative to this folder, `products/cartridge-inserts/`.
 
 ```
 models/v8/<caliber>/<caliber>_insert.stl              tray
+models/v8/<caliber>/<caliber>_insert-half.stl         the tray split in two: print this half twice
+                                                      (.357, .308: _insert-half-front.stl and _insert-half-back.stl)
 models/v8/<caliber>/<caliber>_centre-cassette.stl     centre cassette, 1 per layer (+ _centre-cassette-lid)
 models/v8/<caliber>/<caliber>_end-cassette.stl        end cassette, 2 per layer (+ _end-cassette-lid)
 models/v7/ … models/v3.2/                             previous versions (v6 reuses the v5 trays and posts)
 prototype/                                            design iterations (empty for now)
-generator/                                            the code that builds v8 (see generator/README.md)
+generator/                                            the code that builds v8 and the split halves (see generator/README.md)
 config.json                                           every dimension, capacity, mass and file path, by version
 viewer-meshes/                                        small copies of the STL files for the viewer (don't print these)
 ```
@@ -147,6 +177,8 @@ viewer-meshes/                                        small copies of the STL fi
 Besides what every product has (see the [repository README](../../README.md#viewer)):
 
 - The top bar picks the version, caliber, 1–3 layers and cassettes (posts and grip ridges on older versions).
+- **Split in half** (v8) shows each tray as its two halves, the second one darker; the info panel and the print planner
+  switch to the halves too. The `split` flag turns it on: [`#cartridge-inserts/v8/9mm-luger/insert/1/split`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/v8/9mm-luger/insert/1/split).
 - The view is kept in the address: [`#cartridge-inserts/v8/308-win/insert/2`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/v8/308-win/insert/2)
   opens a 2-layer v8 .308 stack, [`#cartridge-inserts/v5/9mm-luger/insert/2/posts/v4`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/v5/9mm-luger/insert/2/posts/v4)
   compares v5 and v4 9mm stacks with posts. Add `nocas` to the flags to hide cassettes. Links from before the

@@ -669,6 +669,44 @@
       "print": "PETG. Cassettes open side up (pins up); lids are exported plate-down, lip up, as they print. No supports."
      },
      "note": "The v8 9mm Luger tray with a 6.45 mm recess over each hole block and two drop-in pads of 6.35 mm closed-cell foam (cut sheet: 9mm-luger_foam-pads_6.35mm.svg). Pad holes Ø8.94, 0.90 × the 9.93 mm case base: a starting point, not a tested fit; cut the fit strip first (8.34–9.53).",
+     "split": {
+      "design": "S1-D slide-lock hooks",
+      "same_half": true,
+      "files": {
+       "half": "models/v1/9mm-luger/9mm-luger_insert-half.stl"
+      },
+      "turn_about": [
+       42.5,
+       125.0
+      ],
+      "cut_at_y": 125.0,
+      "size_mm": [
+       85.0,
+       130.9,
+       17.16
+      ],
+      "mass_g": {
+       "half": 52.5
+      },
+      "clearance": 0.15,
+      "assembly": "Put the two halves end to end, 13 mm out of line, push them together, then slide them into line until the bump clicks. To separate, slide them back.",
+      "note": "Both halves are the same part: print it twice and turn the second copy round.",
+      "print_estimate": {
+       "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA, same settings as the whole trays; not a timed print",
+       "nozzle_0.4": {
+        "half": {
+         "time": "5h58",
+         "filament_g": 49.21
+        }
+       },
+       "nozzle_0.6": {
+        "half": {
+         "time": "3h00",
+         "filament_g": 49.32
+        }
+       }
+      }
+     },
      "print_estimate": {
       "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds; tray in PLA (sliced for v1), cassette parts in PETG (the v8 estimates: same files); not a timed print",
       "nozzle_0.4": {
@@ -1183,6 +1221,44 @@
       "print": "PETG. Cassettes open side up (pins up); lids are exported plate-down, lip up, as they print. No supports."
      },
      "note": "The v8 .45 ACP tray with a 6.45 mm recess over each hole block and two drop-in pads of 6.35 mm closed-cell foam (cut sheet: 45-acp_foam-pads_6.35mm.svg). Pad holes Ø10.88, 0.90 × the 12.09 mm case base: a starting point, not a tested fit; cut the fit strip first (10.16–11.61).",
+     "split": {
+      "design": "S1-D slide-lock hooks",
+      "same_half": true,
+      "files": {
+       "half": "models/v1/45-acp/45-acp_insert-half.stl"
+      },
+      "turn_about": [
+       42.5,
+       125.0
+      ],
+      "cut_at_y": 125.0,
+      "size_mm": [
+       85.0,
+       130.9,
+       18.38
+      ],
+      "mass_g": {
+       "half": 51.9
+      },
+      "clearance": 0.15,
+      "assembly": "Put the two halves end to end, 13 mm out of line, push them together, then slide them into line until the bump clicks. To separate, slide them back.",
+      "note": "Both halves are the same part: print it twice and turn the second copy round.",
+      "print_estimate": {
+       "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA, same settings as the whole trays; not a timed print",
+       "nozzle_0.4": {
+        "half": {
+         "time": "6h14",
+         "filament_g": 48.45
+        }
+       },
+       "nozzle_0.6": {
+        "half": {
+         "time": "3h01",
+         "filament_g": 48.24
+        }
+       }
+      }
+     },
      "print_estimate": {
       "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds; tray in PLA (sliced for v1), cassette parts in PETG (the v8 estimates: same files); not a timed print",
       "nozzle_0.4": {
@@ -1884,6 +1960,44 @@
       "print": "PETG. Cassettes open side up (pins up); lids are exported plate-down, lip up, as they print. No supports."
      },
      "note": "The v8 .38 TPC (Taurus) tray with a 6.45 mm recess over each hole block and two drop-in pads of 6.35 mm closed-cell foam (cut sheet: 38-tpc_foam-pads_6.35mm.svg). Pad holes Ø8.94, 0.90 × the 9.93 mm case base: a starting point, not a tested fit; cut the fit strip first (8.34–9.53). .38 TPC: case size taken from its 9mm Luger parent, like the rim (provisional).",
+     "split": {
+      "design": "S1-D slide-lock hooks",
+      "same_half": true,
+      "files": {
+       "half": "models/v1/38-tpc/38-tpc_insert-half.stl"
+      },
+      "turn_about": [
+       42.5,
+       125.0
+      ],
+      "cut_at_y": 125.0,
+      "size_mm": [
+       85.0,
+       130.9,
+       17.16
+      ],
+      "mass_g": {
+       "half": 52.6
+      },
+      "clearance": 0.15,
+      "assembly": "Put the two halves end to end, 13 mm out of line, push them together, then slide them into line until the bump clicks. To separate, slide them back.",
+      "note": "Both halves are the same part: print it twice and turn the second copy round.",
+      "print_estimate": {
+       "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA, same settings as the whole trays; not a timed print",
+       "nozzle_0.4": {
+        "half": {
+         "time": "6h01",
+         "filament_g": 49.32
+        }
+       },
+       "nozzle_0.6": {
+        "half": {
+         "time": "2h59",
+         "filament_g": 49.54
+        }
+       }
+      }
+     },
      "print_estimate": {
       "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds; tray in PLA (sliced for v1), cassette parts in PETG (the v8 estimates: same files); not a timed print",
       "nozzle_0.4": {
@@ -2491,6 +2605,54 @@
       "print": "PETG. Cassettes open side up (pins up); lids are exported plate-down, lip up, as they print. No supports."
      },
      "note": "The v8 .357 Magnum tray with a 6.45 mm recess over each hole block and two drop-in pads of 6.35 mm closed-cell foam (cut sheet: 357-mag_foam-pads_6.35mm.svg). Pad holes Ø8.67, 0.90 × the 9.63 mm case base: a starting point, not a tested fit; cut the fit strip first (8.09–9.24). Rimmed case: the 11.18 mm rim has to squeeze through the pad hole on the way in.",
+     "split": {
+      "design": "S1-D slide-lock hooks",
+      "same_half": false,
+      "files": {
+       "front": "models/v1/357-mag/357-mag_insert-half-front.stl",
+       "back": "models/v1/357-mag/357-mag_insert-half-back.stl"
+      },
+      "turn_about": [
+       42.5,
+       125.0
+      ],
+      "cut_at_y": 125.0,
+      "size_mm": [
+       85.0,
+       130.9,
+       21.98
+      ],
+      "mass_g": {
+       "front": 72.0,
+       "back": 66.7
+      },
+      "clearance": 0.15,
+      "assembly": "Put the two halves end to end, 13 mm out of line, push them together, then slide them into line until the bump clicks. To separate, slide them back.",
+      "note": "This tray isn't the same turned round, so the front and back halves are two files; the joint is the same.",
+      "print_estimate": {
+       "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA, same settings as the whole trays; not a timed print",
+       "nozzle_0.4": {
+        "front": {
+         "time": "8h26",
+         "filament_g": 67.06
+        },
+        "back": {
+         "time": "8h33",
+         "filament_g": 61.36
+        }
+       },
+       "nozzle_0.6": {
+        "front": {
+         "time": "4h12",
+         "filament_g": 66.92
+        },
+        "back": {
+         "time": "4h13",
+         "filament_g": 61.18
+        }
+       }
+      }
+     },
      "print_estimate": {
       "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds; tray in PLA (sliced for v1), cassette parts in PETG (the v8 estimates: same files); not a timed print",
       "nozzle_0.4": {
@@ -3394,6 +3556,44 @@
       "print": "PETG. Cassettes open side up (pins up); lids are exported plate-down, lip up, as they print. No supports."
      },
      "note": "The v8 .22 Long Rifle tray with a 6.45 mm recess over each hole block and two drop-in pads of 6.35 mm closed-cell foam (cut sheet: 22-lr_foam-pads_6.35mm.svg). Pad holes Ø5.17, 0.90 × the 5.74 mm case base: a starting point, not a tested fit; cut the fit strip first (4.82–5.51). Rimmed case: the 7.06 mm rim has to squeeze through the pad hole on the way in.",
+     "split": {
+      "design": "S1-D slide-lock hooks",
+      "same_half": true,
+      "files": {
+       "half": "models/v1/22-lr/22-lr_insert-half.stl"
+      },
+      "turn_about": [
+       42.5,
+       125.0
+      ],
+      "cut_at_y": 125.0,
+      "size_mm": [
+       85.0,
+       130.9,
+       15.23
+      ],
+      "mass_g": {
+       "half": 54.9
+      },
+      "clearance": 0.15,
+      "assembly": "Put the two halves end to end, 13 mm out of line, push them together, then slide them into line until the bump clicks. To separate, slide them back.",
+      "note": "Both halves are the same part: print it twice and turn the second copy round.",
+      "print_estimate": {
+       "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA, same settings as the whole trays; not a timed print",
+       "nozzle_0.4": {
+        "half": {
+         "time": "7h48",
+         "filament_g": 53.83
+        }
+       },
+       "nozzle_0.6": {
+        "half": {
+         "time": "3h39",
+         "filament_g": 53.4
+        }
+       }
+      }
+     },
      "print_estimate": {
       "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds; tray in PLA (sliced for v1), cassette parts in PETG (the v8 estimates: same files); not a timed print",
       "nozzle_0.4": {
@@ -3908,6 +4108,54 @@
       "print": "PETG. Cassettes open side up (pins up); lids are exported plate-down, lip up, as they print. No supports."
      },
      "note": "The v8 .308 Winchester tray with a 6.45 mm recess over each hole block and two drop-in pads of 6.35 mm closed-cell foam (cut sheet: 308-win_foam-pads_6.35mm.svg). Pad holes Ø10.76, 0.90 × the 11.96 mm case base: a starting point, not a tested fit; cut the fit strip first (10.05–11.48).",
+     "split": {
+      "design": "S1-D slide-lock hooks",
+      "same_half": false,
+      "files": {
+       "front": "models/v1/308-win/308-win_insert-half-front.stl",
+       "back": "models/v1/308-win/308-win_insert-half-back.stl"
+      },
+      "turn_about": [
+       42.5,
+       125.0
+      ],
+      "cut_at_y": 125.0,
+      "size_mm": [
+       85.0,
+       130.9,
+       33.8
+      ],
+      "mass_g": {
+       "front": 111.8,
+       "back": 113.8
+      },
+      "clearance": 0.15,
+      "assembly": "Put the two halves end to end, 13 mm out of line, push them together, then slide them into line until the bump clicks. To separate, slide them back.",
+      "note": "This tray isn't the same turned round, so the front and back halves are two files; the joint is the same.",
+      "print_estimate": {
+       "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA, same settings as the whole trays; not a timed print",
+       "nozzle_0.4": {
+        "front": {
+         "time": "11h42",
+         "filament_g": 103.87
+        },
+        "back": {
+         "time": "12h09",
+         "filament_g": 105.62
+        }
+       },
+       "nozzle_0.6": {
+        "front": {
+         "time": "6h02",
+         "filament_g": 104.83
+        },
+        "back": {
+         "time": "6h07",
+         "filament_g": 106.54
+        }
+       }
+      }
+     },
      "print_estimate": {
       "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds; tray in PLA (sliced for v1), cassette parts in PETG (the v8 estimates: same files); not a timed print",
       "nozzle_0.4": {

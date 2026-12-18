@@ -8,6 +8,7 @@ cd products/cartridge-inserts
 pip install -r generator/requirements.txt
 python3 generator/build.py                 # every caliber, about 15 s
 python3 generator/build.py 308-win         # one or more calibers
+python3 generator/split.py                 # the split halves (180 mm beds), every caliber, about 20 s
 ```
 
 It writes `models/v8/<caliber>/*.stl`, refreshes the viewer's small copies of them (`viewer-meshes/`, with
@@ -22,6 +23,12 @@ with stand-in rounds for overlaps and that every part is watertight; it exits wi
 | `geometry.py` | shapes, text, the tray body (holes, knurl texture, end-face lettering, core pockets), the silica cassette |
 | `layout.py` | the tray outline and notches, the hole layout search, the .357 Magnum's 40 + 35 layout |
 | `build.py` | the v8 tray (centre pocket, bosses, pins), the cassettes, the checks, export and `config.json` update |
+| `split.py` | the tray cut in two halves joined by slide-lock hooks, its checks and the `split` entry of each caliber; the foam cartridge inserts use it too |
+
+`split.py` rebuilds the tray with the joint band solid, cuts it at y = 125 mm and checks that each half is one piece
+and fits 180 × 180 mm, that the halves don't overlap, that the assembled tray passes the same two-layer stack check and
+keeps its pin holes. It keeps the slicer estimates in each `split` entry; re-slice the halves after changing them.
+Run it after `build.py`.
 
 Design rules worth knowing before changing anything:
 

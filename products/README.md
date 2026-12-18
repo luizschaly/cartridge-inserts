@@ -50,3 +50,7 @@ relative to the product folder.
 - Everything else is optional. The cartridge inserts' config uses more fields (calibers, layers, cassettes, hole
   positions, print estimates) that switch on the viewer's stacking, rounds and print planner controls; a product
   without them simply doesn't show those controls.
+- `split` (optional, per item) adds the **Split in half** switch: the tray drawn as two halves instead of the whole.
+  `files.half` is one half printed twice (the viewer turns the second copy 180° about `turn_about`, `[x, y]`), or
+  `files.front` and `files.back` are two different halves. `mass_g` (`half`, or `front` and `back`), `size_mm`,
+  `assembly` and `print_estimate` (as the item's own, per half) fill the info panel and the planner.

@@ -1,7 +1,7 @@
 {
  "id": "S1",
  "title": "Split trays: one half, printed twice",
- "status": "concept",
+ "status": "chosen",
  "date": "2026-12-18",
  "revision": 1,
  "based_on": "Foam cartridge inserts v1, 9mm Luger (same envelope, holes, foam pads, pins and silica cassettes)",
@@ -22,6 +22,6 @@
   "Times and grams are PrusaSlicer 2.7.2 estimates, not timed prints.",
   "Strength of the joints under load, and how many times B, C and D can be taken apart, is untested."
  ],
- "notes": "Built by generator/build_s1.py from the foam v1 tray. The comparison is in this folder's README.",
- "recommended": "9mm-luger/b-latch-arms"
+ "notes": "D (slide-lock hooks) was chosen: every caliber of the foam inserts v1 and the cartridge inserts v8 now comes split too (the viewer's Split in half switch), built by products/cartridge-inserts/generator/split.py. This iteration stays as it was for comparison; built by generator/build_s1.py.",
+ "recommended": "9mm-luger/d-slide-lock"
 }
