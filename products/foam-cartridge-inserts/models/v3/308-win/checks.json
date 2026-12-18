@@ -1,0 +1,21 @@
+{
+ "gap": 43.12,
+ "fin_t": 1.6,
+ "g": {
+  "end": 4.0,
+  "centre": 5.0
+ },
+ "g_per_layer": 13.0,
+ "cassettes_g_per_layer": 48.1,
+ "touches_tray_above_mm2": 138,
+ "size_end": [
+  46.2,
+  5.2,
+  45.5
+ ],
+ "size_centre": [
+  61.0,
+  16.8,
+  46.3
+ ]
+}

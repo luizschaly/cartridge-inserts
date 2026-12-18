@@ -136,5 +136,17 @@
 "models/v8/9mm-luger/9mm-luger_end-cassette-lid.stl": "24e109449128fc6d2c64ef16e0b56aae98a116fd",
 "models/v8/9mm-luger/9mm-luger_end-cassette.stl": "474d75f1d91bae0b6b35a6cc86106de9e91a15cd",
 "models/v8/9mm-luger/9mm-luger_insert-half.stl": "f49c21cf11df52b33de5ba2e02a5c6ef54ddf6a3",
-"models/v8/9mm-luger/9mm-luger_insert.stl": "2f179950454ad994b6d6a8d6551a2913a0947b63"
+"models/v8/9mm-luger/9mm-luger_insert.stl": "2f179950454ad994b6d6a8d6551a2913a0947b63",
+"models/v9/22-lr/22-lr_centre-fin.stl": "a86c12f74c510c8ce4beb1dc0a5542402e84efd0",
+"models/v9/22-lr/22-lr_end-fin.stl": "97c21dac4a1dc780886a1975947a4bb5f2bffe0f",
+"models/v9/308-win/308-win_centre-fin.stl": "4139dfbec6ee197a137abca9399f220cbf59d8a5",
+"models/v9/308-win/308-win_end-fin.stl": "1d1ab4ed8c613bd83be2f61a6f7c9fb21fec72a5",
+"models/v9/357-mag/357-mag_centre-fin.stl": "0db94bfea1c5dfefeeddc88a8401cb2db83d11bf",
+"models/v9/357-mag/357-mag_end-fin.stl": "f4e57cefa10cc5e2542efc168a2888bab08c5f80",
+"models/v9/38-tpc/38-tpc_centre-fin.stl": "ffaf543a667b15e30013648a86d4e0211074c67d",
+"models/v9/38-tpc/38-tpc_end-fin.stl": "ef3106bf053d27cb700b73d6d98f30327d188c94",
+"models/v9/45-acp/45-acp_centre-fin.stl": "002e997f6f504adbdfe7198d2f256f30f8884324",
+"models/v9/45-acp/45-acp_end-fin.stl": "0801230fe9a0b128a6cad9c7fc9dc0fa6185c295",
+"models/v9/9mm-luger/9mm-luger_centre-fin.stl": "ffaf543a667b15e30013648a86d4e0211074c67d",
+"models/v9/9mm-luger/9mm-luger_end-fin.stl": "ef3106bf053d27cb700b73d6d98f30327d188c94"
 }

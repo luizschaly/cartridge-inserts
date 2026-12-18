@@ -15,9 +15,13 @@ supports sit on the tray's end-band pins, the centre ones in its 0.8 mm pocket.
 | **D** | pin props: a hex column on each end-band pin, a centre piece | 4.8 g (−78 %) | 0h53, 4.8 g | none | 5 | 71 mm² |
 | **E** | A's centre cassette and C's end fins | 9.5 g (−56 %) | 1h23, 9.3 g | 7.4 g beads | 4 | 480 mm² |
 
-**Recommended: E** if the layers should keep silica: it halves the plastic and keeps the centre cassette, with the
-caliber on its lid. **C** if silica isn't wanted: three parts a layer that locate on the pins, under a quarter of the
-plastic. D is lighter still but has five loose parts a layer, and the props can tip over until the next tray is on.
+**Chosen: C**, released for all six calibers as foam inserts [v3](../../README.md) and cartridge inserts
+[v9](../../../cartridge-inserts/README.md#current-design-v9-fin-carried) (the trays unchanged). The supports didn't have to
+hold silica, and without it C carries the tray above with the least plastic that still sits located: three parts a
+layer, each on the pins or in the pocket, under a quarter of the plastic. D is lighter still but has five loose parts
+a layer, the smallest bearing area, and props that can tip over until the next tray is on. The old cassettes still fit
+the same pins, so a layer that should hold silica can take them instead; E remains the choice if every layer should
+keep some silica (it halves the plastic and keeps the centre cassette, with the caliber on its lid).
 
 - B's frames take a sachet up to 46.1 × 8.4 mm at each end and 49.8 × 14.8 mm in the centre, 18 mm tall. No particular
   sachet was checked; the tray above closes the frames, so loose beads would spill when it's lifted.

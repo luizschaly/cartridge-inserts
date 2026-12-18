@@ -1,7 +1,7 @@
 {
  "code": "K1-C",
  "name": "Hex fins",
- "status": "concept",
+ "status": "chosen",
  "summary": "No silica. One 1.2 mm upright fin per band, with hexagonal windows, and a tube at each pin: the end fins stand on the tray's end-band pins, the centre fin on a ring in the pocket.",
  "specs": {
   "Print": "about 0h52, 5.9 g PETG a layer (slicer estimates; v2 cassettes and lids: 2h46, 21.7 g): end fin 0h16, 1.8 g × 2; centre fin 0h20, 2.3 g",

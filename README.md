@@ -10,8 +10,8 @@ old viewer address (`luizschaly.github.io/cartridge-inserts/…`): use the one a
 
 | Product | What it is | Folder |
 |---|---|---|
-| **Foam cartridge inserts** (main) | Stackable storage trays for 9mm Luger, .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Win in a 90 × 255 mm box: a foam deck with tighter holes (drop-in closed-cell foam pads with cut files; v2 has nothing under the pads but the floor and a few posts) and silica gel cassettes. Every tray also comes split in two halves for 180 mm print beds. The viewer opens it first | [`products/foam-cartridge-inserts/`](products/foam-cartridge-inserts/) |
-| **Cartridge inserts** | The same trays without foam (v8), also split in two halves for 180 mm beds; the base the foam inserts are built from | [`products/cartridge-inserts/`](products/cartridge-inserts/) |
+| **Foam cartridge inserts** (main) | Stackable storage trays for 9mm Luger, .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Win in a 90 × 255 mm box: a foam deck with tighter holes (drop-in closed-cell foam pads with cut files; nothing under the pads but the floor and a few posts); v3 stacks on light hex fins instead of the silica gel cassettes (v2), which still fit. Every tray also comes split in two halves for 180 mm print beds. The viewer opens it first | [`products/foam-cartridge-inserts/`](products/foam-cartridge-inserts/) |
+| **Cartridge inserts** | The same trays without foam (v8; v9 stacks them on hex fins instead of the silica gel cassettes), also split in two halves for 180 mm beds; the base the foam inserts are built from | [`products/cartridge-inserts/`](products/cartridge-inserts/) |
 | **Cartridge slider** (v3) | A stackable 50-round box for the same six calibers: a drawer with our hexagonal holes clicks shut in a sleeve; ribs and grooves line up a stack. v1 and v2 (9mm Luger) also had a foam drawer. Prototype C1 compares the five ways tried | [`products/cartridge-slider/`](products/cartridge-slider/) |
 | **Foam cartridge slider** (v1) | The cartridge slider with a light foam drawer, six calibers: a drop-in closed-cell foam pad over the drawer floor holds the 50 rounds upright | [`products/foam-cartridge-slider/`](products/foam-cartridge-slider/) |
 
@@ -46,7 +46,7 @@ _config.yml                       link preview for the GitHub Pages front page
   other controls, the product menu included. Tap the bar at the bottom for the details. One finger rotates, two fingers
   zoom and pan, a double-tap resets the view. **Compare with …** stacks the two versions top and bottom in portrait.
 - **Animations:** **▶ Animate** plays how a model goes together, step by step with a caption: for the current
-  models, the trays layer by layer (split halves joined, foam pads, rounds, cassettes and lids dropping in, the next
+  models, the trays layer by layer (split halves joined, foam pads, rounds, fins or cassettes and lids dropping in, the next
   layer stacked on top) and the sliders opening, shutting and stacking (with a foam drawer, the pad going in); for prototypes, what their model files define (the slider drawers opening and shutting, the
   split trays joining, stacking, fit tests), listed under **Animations** in the view menu. Moving parts glow orange,
   arrows show where to push, pull or press, and parts in the way turn see-through. Pause, step (the dots), change the

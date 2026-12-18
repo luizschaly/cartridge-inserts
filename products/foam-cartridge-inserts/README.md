@@ -6,7 +6,30 @@ The [cartridge inserts](../cartridge-inserts/) with a foam deck and tighter hole
 90 × 255 mm box, the same hole positions, finger notches, silica cassettes and stacking, but each round sits snug in a
 closed-cell foam pad instead of loose in a 1 mm-oversize hexagon.
 
-## Current design: v2 (light deck)
+## Current design: v3 (light deck with fins)
+
+v3 is v2 with **three hex fins a layer instead of the three silica cassettes**: the same trays, pads and cut sheets
+(the v2 files, not copied), split halves, pins, stacks and box heights. The fins are the cartridge inserts' v9 fins,
+chosen from five lighter supports in [prototype K1](prototype/k1/README.md) and checked here against the foam trays.
+Each is an upright PETG plate with hexagonal windows and a tube with a Ø3.1 mm pin at each end: the end fins stand on
+the tray's end-band pins, the centre fin in its 0.8 mm pocket, and the next tray sits on their pins.
+
+| Caliber | PETG per layer: fins / v2 cassettes | Print a layer of fins, 0.4 / 0.6 mm (cassettes: 0.4 mm) |
+|---|---|---|
+| 9mm Luger, .38 TPC | 5.9 g / 21.7 g | 0h52 / 0h26 (2h46) |
+| .45 ACP | 6.5 g / 23.0 g | 0h57 / 0h29 (2h57) |
+| .357 Magnum | 7.1 g / 29.6 g | 1h07 / 0h32 (3h40) |
+| .22 Long Rifle | 5.0 g / 22.5 g | 0h46 / 0h23 (2h41) |
+| .308 Winchester | 13.0 g / 48.1 g | 1h54 / 0h55 (5h35) |
+
+CAD grams (PETG 1.27 g/cm³) and PrusaSlicer 2.7.2 estimates, not timed prints. The fins hold **no silica**: the v2
+cassettes still fit the same pins and pocket, so a layer that should hold silica gel takes them instead. Nothing has
+been printed; how a tall stack loads the fins is untested, and PrusaSlicer warns about the stability of these tall,
+thin parts on the bed (use a 3–5 mm brim). Details, thicknesses and the checks: the cartridge inserts'
+[README](../cartridge-inserts/README.md#current-design-v9-fin-carried). v2 is kept below and in `models/v2/`
+(**Compare with v2** in the viewer).
+
+## v2 (light deck)
 
 v2 is v1 with the plastic under the foam pads taken away. Under each pad there's only the **1.6 mm floor**, with its
 round openings under the rounds, and a few **posts** (Ø3.7–4.0 mm, at least 22 mm apart, in the gaps between three
@@ -128,21 +151,22 @@ detent fingers, slide-lock hooks, arrow pegs).
 ## What's here
 
 ```
-config.json        v2 and v1 for every caliber: sizes, pads, files, slicer estimates (drives the viewer)
+config.json        v3, v2 and v1 for every caliber: sizes, pads, files, slicer estimates (drives the viewer)
+models/v3/<cal>/   v3: <cal>_end-fin.stl (2 per layer), <cal>_centre-fin.stl, checks.json; the trays are v2's
 models/v2/<cal>/   v2, the same files as v1's below (the pads, cut sheet, fit strip and cassettes are the same)
 models/v1/<cal>/   <cal>_insert.stl (tray), <cal>_insert-half.stl (split tray: print twice; .357 and .308 have
                    -half-front and -half-back), <cal>_foam-pad-front/back.stl, <cal>_foam-pads_6.35mm.svg (cut sheet),
                    <cal>_fit-strip.stl, the four v8 cassette and lid STL files
-prototype/         design iterations: S1, the five split-tray joints (D was chosen)
-generator/         build.py (v2 and v1), build_s1.py (S1) and common.py, built on the cartridge inserts' generator
+prototype/         design iterations: S1, the five split-tray joints (D was chosen); K1, five lighter tray supports (C was chosen)
+generator/         build.py (v2 and v1), fins.py (v3), build_s1.py (S1), build_k1.py (K1) and common.py, built on the cartridge inserts' generator
 viewer-meshes/     small copies of the STL files for the viewer (tools/viewer_meshes.py)
 ```
 
 ## In the viewer
 
-Pick a caliber; the pads show dark grey in the trays. **Stack of 2/3** shows the layers on their cassettes, the rounds
-slider fills the holes, and the **print planner** counts trays, cassettes and foam pads for a number of rounds (sheet
-area included). **Split in half** shows the trays as their two halves, in the planner too. Prototypes shows S1. Addresses look like
+Pick a caliber; the pads show dark grey in the trays. **Stack of 2/3** shows the layers on their fins (v3) or cassettes, the rounds
+slider fills the holes, and the **print planner** counts trays, fins or cassettes and foam pads for a number of rounds (sheet
+area included). **Split in half** shows the trays as their two halves, in the planner too. Prototypes shows S1 and K1. Addresses look like
 [`#foam-cartridge-inserts/v2/357-mag/insert/2`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#foam-cartridge-inserts/v2/357-mag/insert/2).
 
 ## Building
@@ -150,7 +174,9 @@ area included). **Split in half** shows the trays as their two halves, in the pl
 ```
 pip install -r ../cartridge-inserts/generator/requirements.txt
 python3 generator/build.py            # v2, every caliber (or: python3 generator/build.py v1 22-lr)
+python3 generator/fins.py             # v3: the v2 trays with the hex fins (run after build.py)
 python3 generator/build_s1.py         # the S1 prototypes (split trays, 9mm)
+python3 generator/build_k1.py         # the K1 prototypes (lighter tray supports, 9mm)
 ```
 
 `build.py` also builds the split halves with the cartridge inserts' `generator/split.py` and keeps their slicer

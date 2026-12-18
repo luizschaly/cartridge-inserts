@@ -9,6 +9,7 @@ pip install -r generator/requirements.txt
 python3 generator/build.py                 # every caliber, about 15 s
 python3 generator/build.py 308-win         # one or more calibers
 python3 generator/split.py                 # the split halves (180 mm beds), every caliber, about 20 s
+python3 generator/fins.py                  # v9: the v8 trays with hex fins, every caliber, about 10 s
 ```
 
 It writes `models/v8/<caliber>/*.stl`, refreshes the viewer's small copies of them (`viewer-meshes/`, with
@@ -23,12 +24,18 @@ with stand-in rounds for overlaps and that every part is watertight; it exits wi
 | `geometry.py` | shapes, text, the tray body (holes, knurl texture, end-face lettering, core pockets), the silica cassette |
 | `layout.py` | the tray outline and notches, the hole layout search, the .357 Magnum's 40 + 35 layout |
 | `build.py` | the v8 tray (centre pocket, bosses, pins), the cassettes, the checks, export and `config.json` update |
+| `fins.py` | v9: the hex fins that carry the tray above instead of the cassettes, their checks against the v8 trays, slicer estimates and the v9 entries; the foam cartridge inserts' v3 uses it too |
 | `split.py` | the tray cut in two halves joined by slide-lock hooks, its checks and the `split` entry of each caliber; the foam cartridge inserts use it too |
 
 `split.py` rebuilds the tray with the joint band solid, cuts it at y = 125 mm and checks that each half is one piece
 and fits 180 × 180 mm, that the halves don't overlap, that the assembled tray passes the same two-layer stack check and
 keeps its pin holes. It keeps the slicer estimates in each `split` entry; re-slice the halves after changing them.
 Run it after `build.py`.
+
+`fins.py` copies each v8 caliber entry (tray files, split halves, estimates) into v9 and puts the fins in place of the
+cassettes, so run it last, after `build.py` and `split.py`. It checks a two-layer stack with stand-in rounds against the
+v8 tray (no overlaps, each fin one piece) and measures how much of the fins meets the tray above (`models/v9/<caliber>/checks.json`).
+The fins' slicer estimates are in `SLICED` in `fins.py`; re-slice them after changing the fins.
 
 Design rules worth knowing before changing anything:
 

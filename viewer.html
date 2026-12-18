@@ -193,7 +193,7 @@
         <option value="3">Stack of 3</option>
       </select>
       <label id="postsl"><input type="checkbox" id="posts"> Posts</label>
-      <label id="casl" hidden><input type="checkbox" id="cas" checked> Cassettes</label>
+      <label id="casl" hidden><input type="checkbox" id="cas" checked> <span id="casn">Cassettes</span></label>
       <label id="openl" hidden title="The top box's drawer pulled out, so you can see the holes"><input type="checkbox" id="dopen" checked> Drawer open</label>
       <label id="splitl" hidden title="The tray cut in two halves that fit a 180 mm print bed, joined by slide-lock hooks"><input type="checkbox" id="split"> Split in half</label>
       <select id="ccmp" aria-label="Compare with another version"></select>
@@ -667,7 +667,7 @@ if (matchMedia("(pointer: coarse)").matches) $("hint").textContent = "One finger
 $("m-proto").onclick = () => setMode("prototype");
 
 // ------------------------------------------------------------------ current products
-// Hash: #<version>/<caliber>/<variant>/<layers>/<flags>[/<compare version>]. flags: "posts" and/or "nocas" (cassettes hidden), comma separated.
+// Hash: #<version>/<caliber>/<variant>/<layers>/<flags>[/<compare version>]. flags: "posts" and/or "nocas" (cassettes or fins hidden), comma separated.
 // The versions come from config.json ("versions", newest first: the first is the current design). Links without a version
 // are v3.2 links (from before v4).
 // Every address starts with the product: #<product>/<the rest as above>. Links without a known product are the first
@@ -768,7 +768,8 @@ function useVersion(version, id, variant, quiet) {
   $("variant").replaceChildren(...keys.map(k => new Option(names[k], k)));
   $("variant").value = keys.includes(variant) ? variant : "insert";
   $("variant").hidden = keys.length < 2;                               // only v4 and v3.2 have a ridged variant
-  $("casl").hidden = !set.calibers.some(c => c.cassettes);
+  $("casl").hidden = !set.calibers.some(sup);
+  $("casn").textContent = set.calibers.some(c => c.supports) ? "Fins" : "Cassettes";
   $("splitl").hidden = !set.calibers.some(c => c.split);                // split trays for 180 mm beds
   $("postsl").hidden = !set.calibers.some(c => c.files.post);          // v7 has no posts
   $("layers").hidden = !set.calibers.some(c => c.layer_pitch);         // stacking products only
@@ -798,14 +799,16 @@ function select(id, quiet) {
 }
 
 // The items of a product stack: inserts, posts between the layers (and on top of a single layer when asked) and, from v6,
-// the silica cassettes of each layer (c.cassettes.items, placed relative to the layer's deck at z = height).
+// the parts between the layers (sup(c).items: silica cassettes or fins, placed relative to the layer's deck at z = height).
 // split: the tray as its two halves (c.split): one file drawn twice, the second copy turned round, or front and back files.
 // Other products: c.parts are drawn on every layer; "variants" limits a part to some variants, "stand" lays down a part
 // stored in its print pose, and "with_drawer" moves it with the main model when the drawer is open (c.open: how far).
+// The parts between two layers: the silica cassettes (v6 to v8) or, from v9, the fins (c.supports, same shape of entry).
+const sup = c => c && (c.supports || c.cassettes);
 const openOn = c => !!(c && c.open && !$("openl").hidden && $("dopen").checked);
 const drawerMove = (c, k, layers) => openOn(c) && k === layers - 1 ? c.open : [0, 0, 0];   // only the top box is open
 async function productItems(c, variant, layers, posts, cas = true, split = false) {
-  const casItems = cas && c.cassettes ? c.cassettes.items : [], sp = split && c.split;
+  const casItems = cas && sup(c) ? sup(c).items : [], sp = split && c.split;
   const extra = (c.parts || []).filter(i => !i.variants || i.variants.includes(variant));
   const halves = !sp ? null : sp.files.half ? [mesh(sp.files.half), mesh(sp.files.half, false, sp.turn_about)] : [mesh(sp.files.front), mesh(sp.files.back)];
   const [ins, post, ...cm] = await Promise.all([halves ? Promise.all(halves) : mesh(c.files[variant]), c.files.post ? mesh(c.files.post) : null, ...casItems.concat(extra).map(i => mesh(i.file, !!i.flip, null, !!i.stand))]);
@@ -884,6 +887,7 @@ function info(c, variant) {
     : row("Mass (PLA)", `${c.mass_g[variant]} g insert` + (c.mass_g.post ? ` · ${c.mass_g.post} g per post` : ""))) +
     (!c.post_sockets ? row("Stacking", `no posts: the ${set.stacking.supports_per_layer || "cassettes"} carry the tray above, located by ${set.stacking.pins_per_layer} pins Ø${set.stacking.pin_diameter}; layer pitch ${c.layer_pitch}`) :
     row("Stacking", `${set.stacking.posts_per_layer} posts ${c.post_af ? "hex AF " + c.post_af : "Ø" + set.stacking.post_diameter} × ${c.post_length}` + (c.post_mode && c.post_mode.startsWith("notch") ? " in the end bays" : "") + `, layer pitch ${c.layer_pitch}`)) +
+    (c.supports ? row("Fins", `${c.supports.per_layer}; ${c.mass_g.supports_per_layer} g PETG per layer, no silica gel; ${c.supports.height} mm tall, in the bands between the rounds. The silica cassettes of the version before fit the same pins.`) : "") +
     (c.cassettes ? row("Silica cassettes", `${c.cassettes.per_layer}; ${c.cassettes.silica_g_per_layer} g silica gel and ${c.mass_g.cassettes_per_layer} g PETG per layer; ${c.cassettes.height} mm tall, in the bands between the rounds`) : "") +
     (c.stacks ? row("Rounds by stacking", Object.entries(c.stacks).map(([r, s]) => `${r}: ${s.trays.length > 1 ? s.trays.join(" + ") + " stacked" : "one " + s.trays[0] + "-round tray"}, box ${s.box_inner_height} mm inside`).join("<br>")) : "") +
     row("Box", `${cfg.box.outer[0]} × ${cfg.box.outer[1]} outer`) +
@@ -1145,7 +1149,7 @@ async function assemblyAnim() {
                            `The ${[...new Set(parts.map(it => it.name.toLowerCase()))].join(" and ")} go${parts.length > 1 ? "" : "es"} in.`, place(parts.map(it => it.id)));
     const r = L(it => it.kind === "rounds");
     step(`${c.holes ? c.holes.length : ""} rounds go in, case head down.`, place(r), 1.2, 0.9);
-    step("The silica gel cassettes drop into their pockets.", place(L(it => it.kind === "cassette")));
+    step(c.supports ? "The fins go in: the end fins on the end-band pins, the centre fin in its pocket." : "The silica gel cassettes drop into their pockets.", place(L(it => it.kind === "cassette")));
     step("Their lids close them.", place(L(it => it.kind === "lid")));
   }
   if (!spec.steps.length) return;
@@ -1179,14 +1183,14 @@ function planParts(c, trays, nozzle, split = false) {
   rows.push({ name: "Tray", mat: "tray", qty: trays, g: pe ? pe.filament_g : c.mass_g.insert, t: pe ? minutes(pe.time) : NaN });
   if (c.files.post && c.post_sockets) rows.push({ name: "Stack post", mat: "tray", qty: c.post_sockets.length * Math.max(0, trays - 1), g: c.mass_g.post, t: NaN });
   const per = new Map();                              // cassette parts per layer, from the items drawn on each layer
-  for (const it of (c.cassettes && c.cassettes.items) || []) {
+  for (const it of (sup(c) && sup(c).items) || []) {
     const part = it.file.split("/").pop().replace(c.id + "_", "").replace(".stl", "");
     if (!per.has(part)) per.set(part, { name: it.name.replace(/, (front|back)$/, ""), n: 0 });
     per.get(part).n++;
   }
   for (const [part, { name, n }] of per) {
     const e = pe && pe.parts && pe.parts[part];
-    rows.push({ name, mat: "petg", qty: n * trays, g: e ? e.filament_g : (c.cassettes.mass_g_petg || {})[part], t: e ? minutes(e.time) : NaN });
+    rows.push({ name, mat: "petg", qty: n * trays, g: e ? e.filament_g : (sup(c).mass_g_petg || {})[part], t: e ? minutes(e.time) : NaN });
   }
   if (c.pad) rows.push({ name: `Foam pad (cut, ${c.pad.thickness} mm sheet)`, mat: "foam", qty: c.pad.count * trays, g: null, t: NaN });
   return rows.filter(r => r.qty);
@@ -1198,13 +1202,13 @@ function planner() {
   const price = { tray: parseFloat(stored("planner.price.tray")), petg: parseFloat(stored("planner.price.petg")) };
   const sum = mat => rows.filter(r => !mat || r.mat === mat).reduce((a, r) => a + r.qty * (r.g || 0), 0);
   const printed = rows.filter(r => r.mat !== "foam"), time = printed.reduce((a, r) => a + r.qty * r.t, 0), cost = m => price[m] > 0 ? ` (cost ${(sum(m) / 1000 * price[m]).toFixed(2)})` : "";
-  const pin = c.cassettes ? c.cassettes.pin_height || 0 : 0, stack = trays * c.layer_pitch + pin, foam = rows.find(r => r.mat === "foam" && r.area);
+  const pin = sup(c) ? sup(c).pin_height || 0 : 0, stack = trays * c.layer_pitch + pin, foam = rows.find(r => r.mat === "foam" && r.area);
   const num = (id, label, v, extra = "") => `<label for="${id}">${label}</label><input type="number" id="${id}" value="${esc(v)}" ${extra}>`;
   el.innerHTML = `<h2><span style="color:${c.color}">Print planner · ${esc(c.name)} <small style="color:#5b636d;font-weight:400">v${esc(set.version)}</small></span><button id="planx" aria-label="Close the planner">✕</button></h2>
     <div class="in">${num("p-rounds", "Rounds to store", R, 'min="1" step="1" inputmode="numeric"')}
       ${est ? `<label for="p-noz">Nozzle</label><select id="p-noz">${Object.keys(cfg.print.profiles).map(k => `<option value="${k}"${k === nozzle ? " selected" : ""}>${k} mm, ${cfg.print.profiles[k].layer_height} mm layers</option>`).join("")}</select>` : ""}
       ${num("p-ptray", `${c.print_parts ? "PLA" : "Tray filament"}, price / kg`, stored("planner.price.tray"), 'min="0" step="any" inputmode="decimal" placeholder="optional"')}
-      ${c.cassettes ? num("p-ppetg", "PETG, price / kg", stored("planner.price.petg"), 'min="0" step="any" inputmode="decimal" placeholder="optional"') : ""}</div>
+      ${sup(c) ? num("p-ppetg", "PETG, price / kg", stored("planner.price.petg"), 'min="0" step="any" inputmode="decimal" placeholder="optional"') : ""}</div>
     <table><tr><th>Part</th><th>Qty</th><th>g each</th><th>g total</th><th>Time</th></tr>
     ${rows.map(r => `<tr><td>${esc(r.name)}${r.mat === "petg" ? " <small>PETG</small>" : ""}</td><td>${r.qty}</td><td>${r.g != null ? g1(r.g) : "–"}</td><td>${r.g != null ? g1(r.qty * r.g) : "–"}</td><td>${isNaN(r.t) ? "–" : hm(r.qty * r.t)}</td></tr>`).join("")}
     <tr class="tot"><td>Total printed</td><td>${printed.reduce((a, r) => a + r.qty, 0)}</td><td></td><td>${g1(sum())}</td><td>${isNaN(time) ? "–" : hm(time)}</td></tr></table>
@@ -1213,10 +1217,10 @@ function planner() {
       ${foam ? `<dt>Foam</dt><dd>${foam.qty} pad${foam.qty > 1 ? "s" : ""}, ${(foam.area * foam.qty).toFixed(0)} cm² of ${foam.thickness} mm closed-cell foam sheet, plus waste</dd>` : ""}
       ${c.print_parts && c.layer_pitch ? `<dt>Stack height</dt><dd>${(trays * c.layer_pitch + (c.stack_extra || 0)).toFixed(1)} mm${trays > 1 ? ` for ${trays} ${units} stacked` : ", one " + unit.toLowerCase()}</dd>` : ""}
       ${c.pad && !c.print_parts ? `<dt>Foam</dt><dd>${c.pad.count * trays} pads, ${(c.pad.area_cm2 * trays).toFixed(0)} cm² of ${c.pad.thickness} mm closed-cell foam sheet, plus waste</dd>` : ""}
-      <dt>Filament</dt><dd>${g1(sum("tray"))} g ${c.print_parts ? "of PLA" : "for trays"}${cost("tray")}${c.cassettes ? ` · ${g1(sum("petg"))} g PETG${cost("petg")}` : ""}</dd>
-      ${c.cassettes ? `<dt>Silica gel</dt><dd>${g1(trays * c.cassettes.silica_g_per_layer)} g to fill the cassettes (${c.cassettes.silica_g_per_layer} g per layer)</dd>
+      <dt>Filament</dt><dd>${g1(sum("tray"))} g ${c.print_parts ? "of PLA" : "for trays"}${cost("tray")}${sup(c) ? ` · ${g1(sum("petg"))} g PETG${cost("petg")}` : ""}</dd>
+      ${sup(c) ? `${sup(c).silica_g_per_layer ? `<dt>Silica gel</dt><dd>${g1(trays * c.cassettes.silica_g_per_layer)} g to fill the cassettes (${c.cassettes.silica_g_per_layer} g per layer)</dd>` : ""}
       <dt>Stack height</dt><dd>${stack.toFixed(1)} mm with the pins on top; a box needs ${(stack + 0.2).toFixed(1)} mm inside</dd>` : ""}
-      ${est ? `<dt>Colour</dt><dd><span class="swatch" style="background:${c.color}"></span>Lids in the caliber colour; centre lid lettering: filament change at Z 0.6 mm</dd>` : ""}
+      ${est && !c.supports ? `<dt>Colour</dt><dd><span class="swatch" style="background:${c.color}"></span>Lids in the caliber colour; centre lid lettering: filament change at Z 0.6 mm</dd>` : ""}
     </dl>
     <p class="fine">${c.print_parts ? `Times and filament: ${esc(c.print_source || "slicer estimates")}. Total time is every part printed one after another; brims not included.` : est ? `Times and filament: ${esc(c.print_estimate.source)}. Total time is every part printed one after another; brims not included.`
       : "No slicer estimate for this version: grams are CAD masses (PLA 1.24, PETG 1.27 g/cm³). Pick the newest version for print times."}</p>`;

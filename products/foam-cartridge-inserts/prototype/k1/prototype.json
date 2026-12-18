@@ -1,9 +1,9 @@
 {
  "id": "K1",
  "title": "Lighter tray supports",
- "status": "concept",
+ "status": "chosen",
  "date": "2026-12-18",
- "revision": 1,
+ "revision": 2,
  "based_on": "Foam cartridge inserts v2, 9mm Luger (the tray, pads, pins and pocket unchanged)",
  "objective": "Carry the tray above with less plastic than the three silica cassettes (21.7 g of PETG a layer for the 9mm). Compare five ways.",
  "changes": [
@@ -24,8 +24,8 @@
   "The bearing area (how much of each support touches the tray above) is a comparison, not a strength figure: the load a stack puts on the props and fins is untested.",
   "B needs silica sachets that fit 46.1 × 8.4 mm (ends) and 49.8 × 14.8 mm (centre), 18 mm tall; no particular sachet was checked.",
   "C and D carry no silica. The loose props of D can tip over until the next tray is on them.",
-  "9mm only. The other calibers have the same bands and pins, at other sizes."
+  "9mm only here; the release fins (v9, v3) are built and checked for all six calibers."
  ],
- "notes": "Recommended: E if the layers should keep silica: it halves the plastic and keeps the centre cassette and its label. C if silica isn't wanted: three parts a layer that locate on the pins, under a quarter of the plastic. Built by generator/build_k1.py. Times and grams are PrusaSlicer 2.7.2 estimates (0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PETG density), not timed prints; the CAD grams are solid volume × 1.27 g/cm³.",
- "recommended": "9mm-luger/e-centre-cassette-end-fins"
+ "notes": "Chosen: C, for all six calibers, in cartridge inserts v9 and foam cartridge inserts v3 (the trays of v8 and v2, unchanged). The fins don't need to hold silica, and without that C carries the tray above with the least plastic that still sits located: three parts a layer, each on the pins or in the pocket (D saves 1.1 g more but has five loose props that can tip over, and the smallest bearing area). The old cassettes still fit the same pins, so a layer that should hold silica can use them instead; E stays the choice if every layer should keep some. Built by generator/build_k1.py; the release fins by products/cartridge-inserts/generator/fins.py. Times and grams are PrusaSlicer 2.7.2 estimates (0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PETG density), not timed prints; the CAD grams are solid volume × 1.27 g/cm³.",
+ "recommended": "9mm-luger/c-hex-fins"
 }
