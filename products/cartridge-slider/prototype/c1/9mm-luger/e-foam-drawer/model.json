@@ -1,0 +1,257 @@
+{
+ "code": "C1-E",
+ "name": "Foam drawer",
+ "status": "concept",
+ "summary": "The click drawer with a 6.35 mm closed-cell foam pad over the holes, cut from the included sheet (the foam cartridge inserts' pad: holes 0.90 × the case base). The rounds sit in the foam, quieter and without rattling.",
+ "specs": {
+  "Holds": "50 rounds of 9mm Luger, case head down in hexagonal holes (10 rows of 5)",
+  "Box": "80.2 × 122.0 × 36.5 mm",
+  "Print": "about 11h49, 119.1 g PLA: sleeve 6h31, 66.8 g standing on its closed end; drawer 5h18, 52.2 g flat (slicer estimates)",
+  "Use": "As B. Cut the pad from the SVG (try the fit strip first) and drop it into the drawer.",
+  "Holds shut": "as B",
+  "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
+  "Fit test": "9mm-luger_c1e_coupon-sleeve.stl (standing, with a brim) and 9mm-luger_c1e_coupon-drawer.stl: about 2h39, 24.3 g for both",
+  "Foam pad": "6.35 mm closed-cell foam, holes Ø8.94 (0.90 × the 9.93 mm case base); cut sheet 9mm-luger_c1e_foam-pad_6.35mm.svg with a fit strip"
+ },
+ "caliber": "9mm-luger",
+ "parts": [
+  {
+   "file": "9mm-luger_c1e_sleeve.stl",
+   "name": "Sleeve (prints standing)",
+   "color": "#7E8A94"
+  },
+  {
+   "file": "9mm-luger_c1e_drawer.stl",
+   "name": "Drawer",
+   "color": "#3E6FB0"
+  },
+  {
+   "file": "9mm-luger_c1e_coupon-sleeve.stl",
+   "name": "Coupon sleeve piece",
+   "color": "#7E8A94"
+  },
+  {
+   "file": "9mm-luger_c1e_coupon-drawer.stl",
+   "name": "Coupon drawer piece",
+   "color": "#3E6FB0"
+  },
+  {
+   "file": "9mm-luger_c1e_foam-pad.stl",
+   "name": "Foam pad (cut, not printed)",
+   "color": "#3B4550"
+  }
+ ],
+ "views": {
+  "shut": {
+   "name": "Shut",
+   "description": "Sleeve and drawer, full of stand-in rounds.",
+   "items": [
+    {
+     "file": "9mm-luger_c1e_sleeve.stl",
+     "name": "Sleeve",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "part",
+     "stand": true
+    },
+    {
+     "file": "9mm-luger_c1e_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "role": "part"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      3.6
+     ],
+     "role": "rounds"
+    },
+    {
+     "file": "9mm-luger_c1e_foam-pad.stl",
+     "name": "Foam pad",
+     "color": "#3B4550",
+     "at": [
+      0,
+      0,
+      10.51
+     ],
+     "role": "part"
+    }
+   ]
+  },
+  "open": {
+   "name": "Drawer open",
+   "description": "Pulled out, 30 mm left in the sleeve.",
+   "items": [
+    {
+     "file": "9mm-luger_c1e_sleeve.stl",
+     "name": "Sleeve",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "part",
+     "stand": true
+    },
+    {
+     "file": "9mm-luger_c1e_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      -85.53,
+      2.0
+     ],
+     "role": "part"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      -85.53,
+      3.6
+     ],
+     "role": "rounds"
+    },
+    {
+     "file": "9mm-luger_c1e_foam-pad.stl",
+     "name": "Foam pad",
+     "color": "#3B4550",
+     "at": [
+      0,
+      -85.53,
+      10.51
+     ],
+     "role": "part"
+    }
+   ]
+  },
+  "stack": {
+   "name": "Stack of 3",
+   "description": "Three boxes on top of each other, flat on flat.",
+   "items": [
+    {
+     "file": "9mm-luger_c1e_sleeve.stl",
+     "name": "Sleeve",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0.0
+     ],
+     "role": "part",
+     "stand": true
+    },
+    {
+     "file": "9mm-luger_c1e_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_c1e_sleeve.stl",
+     "name": "Sleeve",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      36.5
+     ],
+     "role": "part",
+     "stand": true
+    },
+    {
+     "file": "9mm-luger_c1e_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      38.5
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_c1e_sleeve.stl",
+     "name": "Sleeve",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      73.0
+     ],
+     "role": "part",
+     "stand": true
+    },
+    {
+     "file": "9mm-luger_c1e_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      75.0
+     ],
+     "role": "part"
+    }
+   ]
+  },
+  "coupon": {
+   "name": "Fit test",
+   "description": "Print these two short pieces first (about 2h39, against 11h49 for the box) to check the slide and the latch.",
+   "items": [
+    {
+     "file": "9mm-luger_c1e_coupon-sleeve.stl",
+     "name": "Coupon sleeve piece",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "part",
+     "stand": true
+    },
+    {
+     "file": "9mm-luger_c1e_coupon-drawer.stl",
+     "name": "Coupon drawer piece",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      -40,
+      2.0
+     ],
+     "role": "part"
+    }
+   ]
+  }
+ },
+ "roles": {
+  "part": "Sleeve and drawer",
+  "rounds": "Rounds (stand-ins)"
+ },
+ "thumbnail": "renders/9mm-luger_c1e_thumb.jpg"
+}

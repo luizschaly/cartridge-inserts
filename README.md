@@ -12,6 +12,7 @@ old viewer address (`luizschaly.github.io/cartridge-inserts/…`): use the one a
 |---|---|---|
 | **Foam cartridge inserts** (main) | Stackable storage trays for 9mm Luger, .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Win in a 90 × 255 mm box: a foam deck with tighter holes (drop-in closed-cell foam pads with cut files) and silica gel cassettes. Every tray also comes split in two halves for 180 mm print beds. The viewer opens it first | [`products/foam-cartridge-inserts/`](products/foam-cartridge-inserts/) |
 | **Cartridge inserts** | The same trays without foam (v8), also split in two halves for 180 mm beds; the base the foam inserts are built from | [`products/cartridge-inserts/`](products/cartridge-inserts/) |
+| **Cartridge slider** (prototypes) | A stackable 50-round box: a drawer with our hexagonal holes sliding into a sleeve. C1 compares five ways to build a 9mm box | [`products/cartridge-slider/`](products/cartridge-slider/) |
 
 ## What's here
 

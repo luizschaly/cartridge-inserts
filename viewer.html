@@ -379,20 +379,30 @@ if (gl) {
 const meshes = new Map();                            // path -> Promise<{pos, nrm, count, min, max, tris}>
 // flip: the file is stored in its print pose (from v8 the lids lie plate-down); turn it 180 degrees about X inside
 // its own bounding box to show it assembled. turn: [x, y], turn it 180 degrees about the vertical line through that
-// point (the second copy of a split tray's half).
+// point (the second copy of a split tray's half). stand: the file is stored standing on its end, the way it prints
+// (a slider sleeve, closed end down); lay it down, its top end towards -y, at y = 0 and z = 0.
 // Prefers the product's small copy in viewer-meshes/ when viewer-meshes/index.json lists the file; falls back to the STL.
 let meshIndex = {};
 const small = path => "viewer-meshes/" + path.replace(/\.stl$/i, ".mesh.gz");
 const loadGeometry = path => !meshIndex[path] ? read(path).then(parseSTL)
   : read(small(path)).then(gunzip).then(parseMesh).catch(err => { console.warn(small(path), err); return read(path).then(parseSTL); });
-function mesh(path, flip = false, turn = null) {
-  const key = BASE + path + (flip ? "#flip" : "") + (turn ? "#turn" + turn.join(",") : "");
+function mesh(path, flip = false, turn = null, stand = false) {
+  const key = BASE + path + (flip ? "#flip" : "") + (turn ? "#turn" + turn.join(",") : "") + (stand ? "#stand" : "");
   if (!meshes.has(key)) {
     const p = loadGeometry(path).then(m => {
       const up = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
       if (flip) {
         const sy = m.min[1] + m.max[1], sz = m.min[2] + m.max[2];
         for (let i = 0; i < m.v.length; i += 3) { m.v[i+1] = sy - m.v[i+1]; m.v[i+2] = sz - m.v[i+2]; m.nrm[i+1] = -m.nrm[i+1]; m.nrm[i+2] = -m.nrm[i+2]; }
+      }
+      if (stand) {                                  // (x, y, z) -> (x, zmax - z, y - ymin)
+        const zt = m.max[2], yb = m.min[1];
+        for (let i = 0; i < m.v.length; i += 3) {
+          const y = m.v[i+1], z = m.v[i+2], ny = m.nrm[i+1], nz = m.nrm[i+2];
+          m.v[i+1] = zt - z; m.v[i+2] = y - yb; m.nrm[i+1] = -nz; m.nrm[i+2] = ny;
+        }
+        const lo = m.min, hi = m.max;
+        m.min = [lo[0], 0, 0]; m.max = [hi[0], hi[2] - lo[2], hi[1] - lo[1]];
       }
       if (turn) {
         const tx = 2 * turn[0], ty = 2 * turn[1];
@@ -621,7 +631,7 @@ $("m-proto").onclick = () => setMode("prototype");
 // Every address starts with the product: #<product>/<the rest as above>. Links without a known product are the first
 // product's (all links from before products.json).
 let VERSIONS = [], INDEX = null, PRODUCT = null;
-const versionSet = v => cfg.versions[v];
+const versionSet = v => (cfg.versions || {})[v];
 function splitHash(h) {
   const raw = decodeURIComponent((h || "").replace(/^#/, "")), first = raw.split(/[/?]/)[0];
   const p = INDEX && INDEX.products.find(x => x.id === first);
@@ -1114,7 +1124,7 @@ function modelViews(model) {
   for (const [key, v] of Object.entries(meta.views || {})) {
     if (!v || !Array.isArray(v.items)) continue;
     views.push({ key, name: v.name || pretty(key), description: v.description || "",
-      items: v.items.map((i, n) => ({ path: resolvePath(model.dir, i.file), name: i.name || partName(model, i.file), color: i.color || colorFor(i.name || i.file, n), at: i.at || [0, 0, 0], role: i.role || "part", flip: !!i.flip })) });
+      items: v.items.map((i, n) => ({ path: resolvePath(model.dir, i.file), name: i.name || partName(model, i.file), color: i.color || colorFor(i.name || i.file, n), at: i.at || [0, 0, 0], role: i.role || "part", flip: !!i.flip, stand: !!i.stand })) });
   }
   let parts = (meta.parts || []).filter(p => p && p.file).map(p => ({ path: resolvePath(model.dir, p.file), name: p.name || partName(model, p.file), color: p.color }));
   if (!parts.length) parts = model.files.filter(f => /\.stl$/i.test(f) && !f.includes("/")).map(f => ({ path: model.dir + f, name: partName(model, f) }));
@@ -1130,12 +1140,13 @@ function modelViews(model) {
 
 // ------------------------------------------------------------------ prototypes: loading a view
 async function loadView(view, progress) {
-  const keyOf = i => i.path + (i.flip ? "#flip" : "");          // "flip": a part stored in its print pose, shown turned over
-  const keys = [...new Set(view.items.map(keyOf))];
+  // "flip" / "stand": a part stored in its print pose, shown turned over / laid down (see mesh())
+  const keyOf = i => i.path + (i.flip ? "#flip" : "") + (i.stand ? "#stand" : "");
+  const byKey = new Map(view.items.map(i => [keyOf(i), i]));
   let done = 0;
   const got = new Map(), missing = [];
-  await Promise.all(keys.map(k => { const f = k.endsWith("#flip"), p = f ? k.slice(0, -5) : k;
-    return mesh(p, f).then(m => got.set(k, m), () => missing.push(p)).finally(() => progress && progress(++done, keys.length)); }));
+  await Promise.all([...byKey].map(([k, i]) =>
+    mesh(i.path, i.flip, null, i.stand).then(m => got.set(k, m), () => missing.push(i.path)).finally(() => progress && progress(++done, byKey.size))));
   const list = [];
   for (const i of view.items) {
     const m = got.get(keyOf(i));
@@ -1151,7 +1162,7 @@ async function loadView(view, progress) {
 function productSpecFor(model) {                    // the current product a model is compared with
   const c = model.meta && model.meta.compare, cals = knownCalibers();
   const [ver, id] = c && c.product ? c.product.split("/") : [VERSIONS.find(v => versionSet(v).calibers.some(x => x.id === model.caliber)), model.caliber];
-  const s = cfg && versionSet(ver), cc = s && s.calibers.find(x => x.id === id);
+  const s = cfg && ver && versionSet(ver), cc = s && s.calibers.find(x => x.id === id);
   if (!cc) return null;
   return { version: ver, c: cc, variant: c && c.variant && cc.files[c.variant] ? c.variant : "insert", layers: (c && c.layers) || 2, posts: c ? c.posts !== false : true, cas: c ? c.cassettes !== false : true };
 }

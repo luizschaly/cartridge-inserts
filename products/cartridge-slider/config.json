@@ -1,0 +1,8 @@
+{
+ "title": "Cartridge slider",
+ "description": "A stackable box for 50 rounds: a sleeve and a drawer with our hexagonal holes. Prototypes only so far (prototype/c1); the STL files there are the source of truth. Hole, pitch and colour come from the cartridge inserts v8.",
+ "status": "prototype",
+ "calibers": {
+  "9mm-luger": "9mm Luger"
+ }
+}

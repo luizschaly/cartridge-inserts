@@ -1,0 +1,123 @@
+{
+ "C1-A": {
+  "shut_overlap_mm3": 0.0,
+  "rounds_to_roof_mm": 1.21,
+  "sleeve_print_mm": [
+   80.2,
+   36.5,
+   115.5
+  ],
+  "drawer_print_mm": [
+   80.2,
+   119.5,
+   34.5
+  ],
+  "box_mm": [
+   80.2,
+   119.5,
+   36.5
+  ],
+  "sleeve_g": 59.9,
+  "drawer_g": 83.4,
+  "coupon_g": 18.7
+ },
+ "C1-B": {
+  "slide_flex_mm": 0.3,
+  "shut_overlap_mm3": 0.0,
+  "rounds_to_roof_mm": 1.21,
+  "sleeve_print_mm": [
+   80.2,
+   36.5,
+   118.0
+  ],
+  "drawer_print_mm": [
+   80.2,
+   119.5,
+   34.5
+  ],
+  "box_mm": [
+   80.2,
+   122.0,
+   36.5
+  ],
+  "sleeve_g": 68.3,
+  "drawer_g": 82.4,
+  "coupon_g": 27.2
+ },
+ "C1-C": {
+  "stop_engage_mm": 0.7,
+  "insert_flex_mm": 0.7,
+  "shut_overlap_mm3": 0.0,
+  "rounds_to_roof_mm": 1.21,
+  "at_stop_overlap_mm3": 0.0,
+  "past_stop_overlap_mm3": 9.63,
+  "sleeve_print_mm": [
+   80.2,
+   36.5,
+   118.0
+  ],
+  "drawer_print_mm": [
+   80.2,
+   119.5,
+   34.5
+  ],
+  "box_mm": [
+   80.2,
+   122.0,
+   36.5
+  ],
+  "sleeve_g": 64.8,
+  "drawer_g": 82.4,
+  "coupon_g": 21.1
+ },
+ "C1-D": {
+  "slide_flex_mm": 0.3,
+  "shut_overlap_mm3": 0.0,
+  "rounds_to_roof_mm": 1.21,
+  "stacked_overlap_mm3": 0.0,
+  "sleeve_print_mm": [
+   80.2,
+   38.3,
+   118.0
+  ],
+  "drawer_print_mm": [
+   80.2,
+   119.5,
+   34.5
+  ],
+  "box_mm": [
+   80.2,
+   122.0,
+   38.3
+  ],
+  "sleeve_g": 77.1,
+  "drawer_g": 82.4,
+  "coupon_g": 30.5
+ },
+ "C1-E": {
+  "slide_flex_mm": 0.3,
+  "pad_overlap_mm3": 0.0,
+  "shut_overlap_mm3": 0.0,
+  "rounds_to_roof_mm": 1.21,
+  "sleeve_print_mm": [
+   80.2,
+   36.5,
+   118.0
+  ],
+  "drawer_print_mm": [
+   80.2,
+   119.5,
+   34.5
+  ],
+  "box_mm": [
+   80.2,
+   122.0,
+   36.5
+  ],
+  "sleeve_g": 68.3,
+  "drawer_g": 62.3,
+  "coupon_g": 24.9,
+  "pad_hole": 8.94,
+  "thinnest_foam_mm": 1.2
+ }
+}

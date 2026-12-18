@@ -120,6 +120,8 @@ Every field is optional. Paths are relative to the model folder.
 ```
 
 - `views`: each view is a list of STL files placed by a move (`at`, in mm; no rotation). The first view opens by default.
+  Two flags show a part stored in its print pose: `"flip": true` turns it over about X (a lid printed plate-down);
+  `"stand": true` lays down a part printed standing on its end (a slider sleeve), its top end to the front at y = 0, z = 0.
   The viewer adds **All parts, laid out** and one view per part from `parts` (or from the STL files in the folder).
 - `role` sorts items into groups the viewer can hide: `part` (printed), `product` (production inserts and posts),
   `fill` (silica gel), `accessory` (cards, windows, purchased parts) and `context` (reference objects such as your

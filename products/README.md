@@ -15,7 +15,9 @@ product's folder changes another.
 5. Push. The viewer's product menu lists it; its address starts with `#<id>/`.
 
 Design iterations go in `products/<id>/prototype/` and show up under **Prototypes** by themselves; see
-[`cartridge-inserts/prototype/README.md`](cartridge-inserts/prototype/README.md) for the layout.
+[`cartridge-inserts/prototype/README.md`](cartridge-inserts/prototype/README.md) for the layout. A product with
+prototypes only (like the cartridge slider) has a `config.json` without `versions`: the viewer then opens it on its
+prototypes and hides **Current models**.
 
 ## `config.json`
 

@@ -16,6 +16,12 @@
    "path": "products/cartridge-inserts/",
    "summary": "The original trays without foam (v8): stackable storage trays for six calibers in a 90 × 255 mm box, with silica gel cassettes. The foam inserts build on these.",
    "legacy_links": true
+  },
+  {
+   "id": "cartridge-slider",
+   "name": "Cartridge slider",
+   "path": "products/cartridge-slider/",
+   "summary": "A stackable 50-round box: a sleeve and a sliding drawer with our hexagonal holes. Prototypes (C1, 9mm Luger)."
   }
  ]
 }

@@ -1,0 +1,28 @@
+{
+ "id": "C1",
+ "title": "Cartridge slider: sleeve and drawer, five ways",
+ "status": "concept",
+ "date": "2026-12-18",
+ "revision": 1,
+ "based_on": "The cartridge inserts v8 9mm hole (hexagonal, 1.0 mm over the rim, 45 % of the round deep, 1.6 mm floor) and pitch (12.685 × 11.031 mm); the foam inserts v1 pad for E",
+ "objective": "A stackable 50-round 9mm box in the spirit of a sliding ammo box (a drawer in a sleeve), in our visual identity: hexagonal holes, chamfered edges, 0.8 mm flutes, faceted finger notches, DejaVu Sans Mono lettering, the caliber colour. Compare five ways to build it.",
+ "changes": [
+  "Drawer: 10 staggered rows of 5 hexagonal holes, rounds case head down; a front plate the size of the sleeve's end with 9MM standing in a recessed panel. 75.6 × 115.5 mm, 15 mm tall, plate 4 mm.",
+  "Sleeve: 2 mm walls, 0.3 mm clearance per side round the drawer, 1.2 mm between the rounds' tips and the roof. Finger notches through both sides at the open end; flutes on the upper half of the sides; 9MM LUGER standing in a recessed panel on the roof. Prints standing on its closed end.",
+  "A matchbox (open both ends), B click drawer (bumps on two arms drop into dimples when shut), C stop drawer (hooks in grooves stop it 82 mm out; press them through two windows to take it out), D locking stack (B with ribs on top and grooves underneath), E foam drawer (B with a 6.35 mm foam pad over the holes).",
+  "Every concept has a fit test: a short sleeve piece and a drawer piece with the latch, about 1h40 to 3h for both, against 12h50 to 14h40 for the box."
+ ],
+ "calibers": [
+  "9mm-luger"
+ ],
+ "limitations": [
+  "Nothing has been printed. The 0.3 mm clearance, the 0.6 mm bumps and dimples (0.3 mm arm flex while sliding), the 1.0 mm hooks (0.7 mm flex going in, 0.7 mm stop) and the 1.6 × 26 mm arms are assumptions for a 0.4 mm nozzle in PLA: print the fit test first.",
+  "The box size comes from our own hole layout, not from the reference model: its sizes, capacity and print settings are not known to us (only its cover photo was seen).",
+  "How long the click and the arms last over many openings, and whether PETG would suit the arms better, is untested.",
+  "The open sleeve (A) and the fit-test sleeve pieces stand on a thin edge: PrusaSlicer warns about stability; use a brim.",
+  "Times and grams are PrusaSlicer 2.7.2 estimates (0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA), not timed prints.",
+  "Only 9mm Luger so far."
+ ],
+ "notes": "Built by generator/build_c1.py; geometry checks in checks.json.",
+ "recommended": "9mm-luger/d-locking-stack"
+}

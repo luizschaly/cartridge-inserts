@@ -1,0 +1,229 @@
+{
+ "code": "C1-D",
+ "name": "Locking stack",
+ "status": "concept",
+ "summary": "The click drawer with two ribs on top and two grooves underneath: boxes stacked on each other line up and can't slide off sideways or along. The floor is 0.8 mm thicker over the grooves.",
+ "specs": {
+  "Holds": "50 rounds of 9mm Luger, case head down in hexagonal holes (10 rows of 5)",
+  "Box": "80.2 × 122.0 × 38.3 mm (with ribs)",
+  "Print": "about 14h41, 142.7 g PLA: sleeve 7h44, 75.9 g standing on its closed end; drawer 6h57, 66.8 g flat (slicer estimates)",
+  "Use": "As B. Stack the boxes rib into groove.",
+  "Holds shut": "as B; stacked boxes held in line by the ribs (0.3 mm clearance)",
+  "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
+  "Fit test": "9mm-luger_c1d_coupon-sleeve.stl (standing, with a brim) and 9mm-luger_c1d_coupon-drawer.stl: about 2h59, 29.5 g for both"
+ },
+ "caliber": "9mm-luger",
+ "parts": [
+  {
+   "file": "9mm-luger_c1d_sleeve.stl",
+   "name": "Sleeve (prints standing)",
+   "color": "#7E8A94"
+  },
+  {
+   "file": "9mm-luger_c1d_drawer.stl",
+   "name": "Drawer",
+   "color": "#3E6FB0"
+  },
+  {
+   "file": "9mm-luger_c1d_coupon-sleeve.stl",
+   "name": "Coupon sleeve piece",
+   "color": "#7E8A94"
+  },
+  {
+   "file": "9mm-luger_c1d_coupon-drawer.stl",
+   "name": "Coupon drawer piece",
+   "color": "#3E6FB0"
+  }
+ ],
+ "views": {
+  "shut": {
+   "name": "Shut",
+   "description": "Sleeve and drawer, full of stand-in rounds.",
+   "items": [
+    {
+     "file": "9mm-luger_c1d_sleeve.stl",
+     "name": "Sleeve",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "part",
+     "stand": true
+    },
+    {
+     "file": "9mm-luger_c1d_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      2.8
+     ],
+     "role": "part"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      4.4
+     ],
+     "role": "rounds"
+    }
+   ]
+  },
+  "open": {
+   "name": "Drawer open",
+   "description": "Pulled out, 30 mm left in the sleeve.",
+   "items": [
+    {
+     "file": "9mm-luger_c1d_sleeve.stl",
+     "name": "Sleeve",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "part",
+     "stand": true
+    },
+    {
+     "file": "9mm-luger_c1d_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      -85.53,
+      2.8
+     ],
+     "role": "part"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      -85.53,
+      4.4
+     ],
+     "role": "rounds"
+    }
+   ]
+  },
+  "stack": {
+   "name": "Stack of 3",
+   "description": "Three boxes on top of each other, ribs in grooves.",
+   "items": [
+    {
+     "file": "9mm-luger_c1d_sleeve.stl",
+     "name": "Sleeve",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0.0
+     ],
+     "role": "part",
+     "stand": true
+    },
+    {
+     "file": "9mm-luger_c1d_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      2.8
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_c1d_sleeve.stl",
+     "name": "Sleeve",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      37.3
+     ],
+     "role": "part",
+     "stand": true
+    },
+    {
+     "file": "9mm-luger_c1d_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      40.1
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_c1d_sleeve.stl",
+     "name": "Sleeve",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      74.6
+     ],
+     "role": "part",
+     "stand": true
+    },
+    {
+     "file": "9mm-luger_c1d_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      77.4
+     ],
+     "role": "part"
+    }
+   ]
+  },
+  "coupon": {
+   "name": "Fit test",
+   "description": "Print these two short pieces first (about 2h59, against 14h41 for the box) to check the slide and the latch.",
+   "items": [
+    {
+     "file": "9mm-luger_c1d_coupon-sleeve.stl",
+     "name": "Coupon sleeve piece",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "part",
+     "stand": true
+    },
+    {
+     "file": "9mm-luger_c1d_coupon-drawer.stl",
+     "name": "Coupon drawer piece",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      -40,
+      2.8
+     ],
+     "role": "part"
+    }
+   ]
+  }
+ },
+ "roles": {
+  "part": "Sleeve and drawer",
+  "rounds": "Rounds (stand-ins)"
+ },
+ "thumbnail": "renders/9mm-luger_c1d_thumb.jpg"
+}
