@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Cartridge inserts: viewer</title>
+<meta name="description" content="3D-printable storage trays for 9mm Luger, .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Win in a 90 × 255 mm box. Turn the models, fill them with rounds and plan the print.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- link previews in chat apps and social sites (they need absolute addresses) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cartridge inserts">
+<meta property="og:title" content="Cartridge inserts: 3D viewer">
+<meta property="og:description" content="3D-printable storage trays for 9mm Luger, .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Win in a 90 × 255 mm box. Turn the models, fill them with rounds and plan the print.">
+<meta property="og:url" content="https://luizschaly.github.io/cartridge-inserts/viewer.html">
+<meta property="og:image" content="https://luizschaly.github.io/cartridge-inserts/assets/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A stack of two 9mm cartridge trays with their silica gel cassettes, filled with rounds">
+<meta name="twitter:card" content="summary_large_image">
 <!--
   Self-contained STL viewer for this repository: no libraries, no build step.
   Current products: reads config.json and the STL files in models/.
@@ -22,7 +36,7 @@
   header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px; background: #fff; border-bottom: 1px solid #dde0e4; }
   h1 { font-size: 15px; margin: 0 6px 0 0; }
   .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .group[hidden] { display: none; }
+  .group[hidden], label[hidden] { display: none; }
   button, select, input[type=search] { font: inherit; padding: 5px 10px; border: 1px solid #c9ced4; background: #fff; border-radius: 6px; cursor: pointer; color: inherit; }
   select:disabled { opacity: .55; cursor: default; }
   button.cal { border-left: 6px solid var(--c); }
@@ -113,13 +127,31 @@
     #info table { margin-top: 6px; }
     #info.shut table, #info.shut .note { display: none; }
     .lbl { top: 8px; font-size: 12px; padding: 3px 7px; }
+    #planner { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); top: 8px; width: auto; max-height: calc(100% - 70px); z-index: 3; }
+    #roundsl { flex-basis: 100%; } #roundsl input { flex: 1; }
   }
   @media (pointer: coarse) {
     button, select { min-height: 38px; }
-    select, input[type=search] { font-size: 16px; }     /* iOS zooms into smaller form fields */
+    select, input[type=search], input[type=number] { font-size: 16px; }     /* iOS zooms into smaller form fields */
     input[type=checkbox] { width: 20px; height: 20px; }
     input[type=range] { min-width: 160px; height: 32px; }
   }
+  #nroundsv { min-width: 5.5em; font-variant-numeric: tabular-nums; color: #5b636d; }
+  #planner { right: 12px; top: 12px; width: min(390px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; z-index: 2; }
+  #planner h2 { font-size: 15px; margin: 0 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  #planner h2 button { padding: 0 8px; font-weight: 400; }
+  #planner .in { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; margin-bottom: 10px; }
+  #planner .in label { cursor: default; color: #5b636d; }
+  #planner input[type=number] { font: inherit; width: 100%; padding: 4px 8px; border: 1px solid #c9ced4; border-radius: 6px; }
+  #planner table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  #planner th, #planner td { padding: 2px 6px 2px 0; text-align: right; vertical-align: top; }
+  #planner th:first-child, #planner td:first-child { text-align: left; }
+  #planner th { font-weight: 600; color: #5b636d; font-size: 12px; border-bottom: 1px solid #dde0e4; }
+  #planner tr.tot td { border-top: 1px solid #dde0e4; font-weight: 600; }
+  #planner .sum { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+  #planner .sum dt { color: #5b636d; } #planner .sum dd { margin: 0; }
+  #planner .fine { color: #5b636d; font-size: 12px; margin: 8px 0 0; }
+  #planner .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
   #divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #c9ced4; pointer-events: none; }
 </style>
 </head>
@@ -145,6 +177,9 @@
       <label id="postsl"><input type="checkbox" id="posts"> Posts</label>
       <label id="casl" hidden><input type="checkbox" id="cas" checked> Cassettes</label>
       <select id="ccmp" aria-label="Compare with another version"></select>
+      <label id="roundsl" hidden title="Place stand-in rounds in the holes, filled front to back, on every layer">Rounds
+        <input type="range" id="nrounds" min="0" max="100" value="0" step="1" aria-label="Rounds per tray"><output id="nroundsv">0</output></label>
+      <button id="planbtn" aria-expanded="false">Print planner</button>
     </div>
   </div>
   <div class="group" id="g-proto" hidden>
@@ -175,6 +210,7 @@
   <div class="panel lbl" id="lblB" hidden></div>
   <div class="panel" id="info" hidden></div>
   <div class="panel" id="browser" hidden></div>
+  <div class="panel" id="planner" hidden></div>
   <button class="panel" id="showpanel" hidden>☰ Prototypes</button>
   <div class="panel" id="hint">Drag: rotate · Right-drag or Shift-drag: pan · Wheel or pinch: zoom · Double-click: reset view</div>
   <div class="panel" id="status"></div>
@@ -348,17 +384,18 @@ function draw() {
   const w = Math.round(canvas.clientWidth * DPR()), h = Math.round(canvas.clientHeight * DPR());
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   // with the prototype panel open on a wide screen, the view uses the space to its right
-  const cw = canvas.clientWidth, insetCss = panelInset(), x0 = Math.round(insetCss * DPR());
-  const half = x0 + Math.floor((w - x0) / 2), hh = Math.floor(h / 2), vert = stacked();
+  const cw = canvas.clientWidth, insetCss = panelInset(), x0 = Math.round(insetCss * DPR()), rCss = rightInset(), xr = Math.round(rCss * DPR());
+  const half = x0 + Math.floor((w - x0 - xr) / 2), hh = Math.floor(h / 2), vert = stacked();
   // panes: [items, x, y, width, height]; a comparison is side by side, or top (A) and bottom (B) on a portrait screen
-  const panes = !cmpItems ? [[items, x0, 0, w - x0, h]]
+  const panes = !cmpItems ? [[items, x0, 0, w - x0 - xr, h]]
     : vert ? [[items, 0, hh, w, h - hh], [cmpItems, 0, 0, w, hh]]
-    : [[items, x0, 0, half - x0, h], [cmpItems, half, 0, w - half, h]];
-  const splitCss = insetCss + (cw - insetCss) / 2;
+    : [[items, x0, 0, half - x0, h], [cmpItems, half, 0, w - xr - half, h]];
+  const splitCss = insetCss + (cw - insetCss - rCss) / 2;
   $("divider").classList.toggle("h", vert);
   $("divider").style.left = vert ? "" : splitCss + "px";
   $("lblA").style.right = vert ? "8px" : (cw - splitCss + 12) + "px";
   $("lblB").style.top = vert ? (canvas.clientHeight / 2 + 8) + "px" : "";
+  $("lblB").style.right = vert ? "" : (rCss + 12) + "px";
   const clip = clipPlane();
   gl.uniform4fv(un.clip, clip); gl.uniform1f(un.sec, $("sec").value ? 1 : 0);
   gl.enable(gl.SCISSOR_TEST);
@@ -389,6 +426,11 @@ function panelInset() {
   const el = !br.hidden ? br : cmpItems && !inf.hidden ? inf : null;
   return el && cw > 820 ? Math.min(el.offsetWidth + 24, cw / 2) : 0;
 }
+// ... and room on the right for the print planner
+function rightInset() {
+  const cw = canvas.clientWidth, el = $("planner");
+  return !el.hidden && mode === "current" && cw > 820 ? Math.min(el.offsetWidth + 24, cw / 2) : 0;
+}
 function bounds(list, all) {
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   for (const it of list) if (all || visible(it)) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], it.m.min[a] + it.off[a]); hi[a] = Math.max(hi[a], it.m.max[a] + it.off[a]); }
@@ -401,7 +443,7 @@ function frameAll(keepAngle) {
   if (!b) { redraw(); return; }
   const [lo, hi] = b;
   cam.target = lo.map((x, a) => (x + hi[a]) / 2);
-  const cw = canvas.clientWidth || 1, ch = canvas.clientHeight || 1, inset = panelInset();
+  const cw = canvas.clientWidth || 1, ch = canvas.clientHeight || 1, inset = panelInset() + rightInset();
   const aspect = stacked() ? cw / (ch / 2) : (cw - inset) / (cmpItems ? 2 : 1) / ch;   // a narrow pane needs the camera further back
   // flat product trays frame tightly; boxes and service poses are taller, so prototypes get a whole-sphere fit
   cam.fit = cam.dist = (mode === "prototype" || cmpItems ? 1.95 : 1.5) * Math.max(1, 1.25 / aspect) * Math.hypot(...sub(hi, lo));
@@ -490,6 +532,7 @@ function setMode(m, hash) {
   document.querySelector("header").dataset.mode = m;
   $("g-current").hidden = m !== "current"; $("g-proto").hidden = m !== "prototype";
   $("info").hidden = m !== "current" || !cal;
+  $("planner").hidden = m !== "current" || !plan.open; $("hint").hidden = !$("planner").hidden;
   $("browser").hidden = m !== "prototype" || P.panelHidden; $("showpanel").hidden = m !== "prototype" || !P.panelHidden;
   const s = m !== mode0 ? saved[m] : null;
   if (m !== mode0) {
@@ -551,10 +594,13 @@ function applyCurrentHash(hash, quiet) {
   if (layers) $("layers").value = layers;
   $("posts").checked = fl.includes("posts");
   $("cas").checked = !fl.includes("nocas");
+  const r = fl.find(f => /^r\d+$/.test(f));
+  pendingRounds = r ? +r.slice(1) : 0;
+  if (fl.includes("plan")) plan.open = true;
   pendingCmp = cmp || "";
   useVersion(version, id, variant, quiet);
 }
-let pendingCmp = "";
+let pendingCmp = "", pendingRounds = null;
 
 function useVersion(version, id, variant, quiet) {
   if (!cfg.versions[version]) version = VERSIONS[0];
@@ -607,13 +653,20 @@ async function productItems(c, variant, layers, posts, cas = true) {
   return out;
 }
 
-let token = 0;
+function saveCurrentHash(c, cv) {
+  const n = roundsWanted(), fl = [$("posts").checked && "posts", !$("cas").checked && "nocas", n && "r" + n, plan.open && "plan"].filter(Boolean);
+  history.replaceState(null, "", "#" + [$("version").value, c.id, $("variant").value, $("layers").value, fl.join(",")].concat(cv ? [cv] : []).join("/"));
+}
+
+let token = 0, shown = { a: null, b: null };
 async function show(keepAngle) {
   if (mode !== "current") return;
   const t = ++token, c = cal, chosen = $("variant").value, variant = c.files[chosen] ? chosen : "insert", layers = +$("layers").value, posts = $("posts").checked, cas = $("cas").checked;
   const cv = $("ccmp").value, cset = cv && versionSet(cv), cc = cset && cset.calibers.find(x => x.id === c.id);
-  history.replaceState(null, "", "#" + [$("version").value, c.id, chosen, layers, [posts && "posts", !cas && "nocas"].filter(Boolean).join(",")].concat(cc ? [cv] : []).join("/"));
+  roundsSlider(c);
+  saveCurrentHash(c, cc && cv);
   info(c, variant);
+  if (plan.open) planner();
   status("Loading " + c.name + "…");
   let list, other = null;
   try {
@@ -622,7 +675,8 @@ async function show(keepAngle) {
   } catch (err) { if (t === token) status("Could not load the models: " + err.message, 6000); return; }
   if (t !== token || mode !== "current") return;      // a newer selection won
   status("");
-  items = list; cmpItems = other;
+  shown = { a: { c, layers }, b: cc ? { c: cc, layers } : null };
+  items = list.concat(roundItems(c, layers)); cmpItems = other && other.concat(roundItems(cc, layers));
   labels(`<b>${esc($("version").value)}</b> · ${esc(c.name)} · ${size(bounds(items))}`,
          other && `<b>${esc(cv)}</b> · ${esc(cc.name)} · ${size(bounds(other))}`);
   frameAll(keepAngle);
@@ -648,6 +702,137 @@ function info(c, variant) {
     `</table>` + (c.note ? `<div class="note">${c.note}</div>` : "");
   $("info").hidden = mode !== "current";
 }
+
+// ------------------------------------------------------------------ stand-in rounds
+// Rounds drawn in the holes (config.json "holes", from v8), filled front to back on every layer of the stack.
+// They're a picture made from the two sizes config.json gives for each caliber, rim diameter and overall length: the
+// case / bullet split and the nose shape are the same for every caliber. They stand rim down on the floor of the hole.
+const BRASS = hex("#C9A54C"), COPPER = hex("#B4703F");
+const roundsWanted = () => $("roundsl").hidden ? 0 : +$("nrounds").value;
+function roundsSlider(c) {
+  const s = $("nrounds"), max = c.holes ? c.holes.length : 0, was = +s.value, wasMax = +s.max;
+  $("roundsl").hidden = !max;
+  if (!max) return;
+  const want = pendingRounds !== null ? pendingRounds : was && was === wasMax ? max : was;   // a full tray stays full
+  s.max = max; s.value = Math.min(want, max); pendingRounds = null;
+  $("nroundsv").textContent = `${s.value} / ${max}`;
+}
+// one lathed surface, copied to every position: prof [[r, z], ...] bottom to top; normals smooth around, flat along
+function lathe(prof, places, seg = 18) {
+  const per = (prof.length - 1) * seg * 6, pos = new Float32Array(places.length * per * 3), nrm = new Float32Array(pos.length);
+  const cs = Array.from({ length: seg + 1 }, (_, i) => [Math.cos(2 * Math.PI * i / seg), Math.sin(2 * Math.PI * i / seg)]);
+  let o = 0;
+  for (const [px, py, pz] of places) for (let j = 0; j + 1 < prof.length; j++) {
+    const [r0, z0] = prof[j], [r1, z1] = prof[j + 1], l = Math.hypot(r1 - r0, z1 - z0) || 1, nr = (z1 - z0) / l, nz = -(r1 - r0) / l;
+    for (let i = 0; i < seg; i++) for (const [r, z, k] of [[r0, z0, i], [r1, z1, i], [r1, z1, i + 1], [r0, z0, i], [r1, z1, i + 1], [r0, z0, i + 1]]) {
+      const [c, s] = cs[k];
+      pos[o] = px + r * c; pos[o + 1] = py + r * s; pos[o + 2] = pz + z;
+      nrm[o] = nr * c; nrm[o + 1] = nr * s; nrm[o + 2] = nz; o += 3;
+    }
+  }
+  const up = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
+  const min = [0, 1, 2].map(a => Math.min(...places.map(p => p[a])) - (a < 2 ? prof[0][0] : 0));
+  const max = [0, 1, 2].map(a => Math.max(...places.map(p => p[a])) + (a < 2 ? prof[0][0] : Math.max(...prof.map(q => q[1]))));
+  return { pos: up(pos), nrm: up(nrm), count: o / 3, min, max };
+}
+const roundCache = new Map();                        // insert file -> {n, m: [cases, bullets]}: one tray's rounds, rebuilt when n changes
+function roundMeshes(c, n) {
+  const key = c.files.insert, old = roundCache.get(key);
+  if (old && old.n === n) return old.m;
+  if (old) for (const m of old.m) { gl.deleteBuffer(m.pos); gl.deleteBuffer(m.nrm); }
+  const R = c.cartridge.rim_diameter / 2, L = c.cartridge.overall_length, cl = 0.64 * L, rc = 0.97 * R, rb = 0.9 * R, z = c.height - c.hole_depth;
+  const places = c.holes.slice(0, n).map(([x, y]) => [x, y, z]);
+  const nose = [0, 0.2, 0.4, 0.6, 0.75, 0.88, 1].map(t => [rb * Math.sqrt(1 - 0.9 * t * t), cl + (L - cl) * (0.3 + 0.7 * t)]);
+  const m = [lathe([[R, 0], [R, 0.04 * L], [rc, 0.06 * L], [rc, cl], [rb, cl]], places), lathe([[rb, cl], ...nose, [0, L]], places)];
+  roundCache.set(key, { n, m });
+  return m;
+}
+function roundItems(c, layers) {
+  const n = Math.min(roundsWanted(), c && c.holes ? c.holes.length : 0);
+  if (!n || !gl) return [];
+  const [cases, bullets] = roundMeshes(c, n), out = [];
+  for (let k = 0; k < layers; k++) {
+    const off = [0, 0, k * c.layer_pitch];
+    out.push({ m: cases, off, col: BRASS, name: "Rounds", round: true }, { m: bullets, off, col: COPPER, name: "Rounds", round: true });
+  }
+  return out;
+}
+$("nrounds").oninput = () => {
+  if (!shown.a) return;
+  $("nroundsv").textContent = `${$("nrounds").value} / ${$("nrounds").max}`;
+  items = items.filter(i => !i.round).concat(roundItems(shown.a.c, shown.a.layers));
+  if (cmpItems && shown.b) cmpItems = cmpItems.filter(i => !i.round).concat(roundItems(shown.b.c, shown.b.layers));
+  saveCurrentHash(shown.a.c, shown.b && $("ccmp").value);
+  redraw();
+};
+
+// ------------------------------------------------------------------ print planner
+// How many trays and cassette parts a number of rounds needs, and what printing them takes. Times and filament are the
+// slicer estimates in config.json (print_estimate, from v8); older versions show CAD masses only. Prices stay in this browser.
+const plan = { open: false, rounds: {}, nozzle: "0.4" };
+const stored = k => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };
+const store = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+const minutes = t => { const m = /^(\d+)h(\d+)$/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : NaN; };
+const hm = m => { m = Math.round(m); return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`; };
+const g1 = g => g >= 100 ? Math.round(g).toLocaleString() : g.toFixed(1);
+function planParts(c, trays, nozzle) {
+  const pe = c.print_estimate && c.print_estimate["nozzle_" + nozzle], rows = [];
+  rows.push({ name: "Tray", mat: "tray", qty: trays, g: pe ? pe.filament_g : c.mass_g.insert, t: pe ? minutes(pe.time) : NaN });
+  if (c.files.post && c.post_sockets) rows.push({ name: "Stack post", mat: "tray", qty: c.post_sockets.length * Math.max(0, trays - 1), g: c.mass_g.post, t: NaN });
+  const per = new Map();                              // cassette parts per layer, from the items drawn on each layer
+  for (const it of (c.cassettes && c.cassettes.items) || []) {
+    const part = it.file.split("/").pop().replace(c.id + "_", "").replace(".stl", "");
+    if (!per.has(part)) per.set(part, { name: it.name.replace(/, (front|back)$/, ""), n: 0 });
+    per.get(part).n++;
+  }
+  for (const [part, { name, n }] of per) {
+    const e = pe && pe.parts && pe.parts[part];
+    rows.push({ name, mat: "petg", qty: n * trays, g: e ? e.filament_g : (c.cassettes.mass_g_petg || {})[part], t: e ? minutes(e.time) : NaN });
+  }
+  return rows.filter(r => r.qty);
+}
+function planner() {
+  const c = cal, el = $("planner"), cap = c.capacity, est = !!c.print_estimate;
+  const R = Math.max(1, Math.round(plan.rounds[c.id] || cap)), trays = Math.ceil(R / cap), last = R - (trays - 1) * cap;
+  const nozzle = est ? plan.nozzle : null, rows = planParts(c, trays, nozzle);
+  const price = { tray: parseFloat(stored("planner.price.tray")), petg: parseFloat(stored("planner.price.petg")) };
+  const sum = mat => rows.filter(r => !mat || r.mat === mat).reduce((a, r) => a + r.qty * (r.g || 0), 0);
+  const time = rows.reduce((a, r) => a + r.qty * r.t, 0), cost = m => price[m] > 0 ? ` (cost ${(sum(m) / 1000 * price[m]).toFixed(2)})` : "";
+  const pin = c.cassettes ? c.cassettes.pin_height || 0 : 0, stack = trays * c.layer_pitch + pin;
+  const num = (id, label, v, extra = "") => `<label for="${id}">${label}</label><input type="number" id="${id}" value="${esc(v)}" ${extra}>`;
+  el.innerHTML = `<h2><span style="color:${c.color}">Print planner · ${esc(c.name)} <small style="color:#5b636d;font-weight:400">v${esc(set.version)}</small></span><button id="planx" aria-label="Close the planner">✕</button></h2>
+    <div class="in">${num("p-rounds", "Rounds to store", R, 'min="1" step="1" inputmode="numeric"')}
+      ${est ? `<label for="p-noz">Nozzle</label><select id="p-noz">${Object.keys(cfg.print.profiles).map(k => `<option value="${k}"${k === nozzle ? " selected" : ""}>${k} mm, ${cfg.print.profiles[k].layer_height} mm layers</option>`).join("")}</select>` : ""}
+      ${num("p-ptray", "Tray filament, price / kg", stored("planner.price.tray"), 'min="0" step="any" inputmode="decimal" placeholder="optional"')}
+      ${c.cassettes ? num("p-ppetg", "PETG, price / kg", stored("planner.price.petg"), 'min="0" step="any" inputmode="decimal" placeholder="optional"') : ""}</div>
+    <table><tr><th>Part</th><th>Qty</th><th>g each</th><th>g total</th><th>Time</th></tr>
+    ${rows.map(r => `<tr><td>${esc(r.name)}${r.mat === "petg" ? " <small>PETG</small>" : ""}</td><td>${r.qty}</td><td>${r.g != null ? g1(r.g) : "–"}</td><td>${r.g != null ? g1(r.qty * r.g) : "–"}</td><td>${isNaN(r.t) ? "–" : hm(r.qty * r.t)}</td></tr>`).join("")}
+    <tr class="tot"><td>Total</td><td>${rows.reduce((a, r) => a + r.qty, 0)}</td><td></td><td>${g1(sum())}</td><td>${isNaN(time) ? "–" : hm(time)}</td></tr></table>
+    <dl class="sum">
+      <dt>Trays</dt><dd>${trays} × ${cap} rounds${last < cap ? `; the last one holds ${last}` : ""}</dd>
+      <dt>Filament</dt><dd>${g1(sum("tray"))} g for trays${cost("tray")}${c.cassettes ? ` · ${g1(sum("petg"))} g PETG${cost("petg")}` : ""}</dd>
+      ${c.cassettes ? `<dt>Silica gel</dt><dd>${g1(trays * c.cassettes.silica_g_per_layer)} g to fill the cassettes (${c.cassettes.silica_g_per_layer} g per layer)</dd>
+      <dt>Stack height</dt><dd>${stack.toFixed(1)} mm with the pins on top; a box needs ${(stack + 0.2).toFixed(1)} mm inside</dd>` : ""}
+      ${est ? `<dt>Colour</dt><dd><span class="swatch" style="background:${c.color}"></span>Lids in the caliber colour; centre lid lettering: filament change at Z 0.6 mm</dd>` : ""}
+    </dl>
+    <p class="fine">${est ? `Times and filament: ${esc(c.print_estimate.source)}. Total time is every part printed one after another; brims not included.`
+      : "No slicer estimate for this version: grams are CAD masses (PLA 1.24, PETG 1.27 g/cm³). Pick the newest version for print times."}</p>`;
+  el.hidden = mode !== "current";
+  $("planbtn").setAttribute("aria-pressed", "true"); $("planbtn").setAttribute("aria-expanded", "true"); $("hint").hidden = !el.hidden;
+  $("planx").onclick = () => togglePlanner(false);
+  $("p-rounds").onchange = e => { plan.rounds[c.id] = Math.max(1, Math.round(+e.target.value) || cap); planner(); };
+  if (est) $("p-noz").onchange = e => { plan.nozzle = e.target.value; planner(); };
+  for (const [id, k] of [["p-ptray", "tray"], ["p-ppetg", "petg"]]) if ($(id)) $(id).onchange = e => { store("planner.price." + k, e.target.value); planner(); };
+}
+function togglePlanner(open = !plan.open) {
+  plan.open = open;
+  if (open) { planner(); if (phone() && document.querySelector("header").classList.contains("open")) $("menu").click(); }
+  else { $("planner").hidden = true; $("planbtn").setAttribute("aria-pressed", "false"); $("planbtn").setAttribute("aria-expanded", "false"); }
+  $("hint").hidden = open;
+  if (cal) saveCurrentHash(cal, shown.b && $("ccmp").value);
+  if (items.length) frameAll(true);
+}
+$("planbtn").onclick = () => togglePlanner();
 
 // ------------------------------------------------------------------ prototypes: finding them
 // Every folder under prototype/ is an iteration (h1, h2, ...). Inside it, a folder with a model.json, or with STL files, is a model;

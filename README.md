@@ -71,6 +71,19 @@ Tray print time and filament (PrusaSlicer 2.7.2 estimates at MK3S-class speeds, 
 | .22 LR | 24 h 03 m · 156.5 g | 11 h 17 m · 155.9 g |
 | .308 Win | 26 h 58 m · 228.2 g | 13 h 36 m · 231.3 g |
 
+Cassette set for one layer (centre cassette and lid, 2 end cassettes and lids), PETG, same estimates:
+
+| Caliber | 0.4 mm nozzle | 0.6 mm nozzle |
+|---|---|---|
+| 9mm Luger, .38 TPC | 2 h 46 m · 21.6 g | 1 h 25 m · 21.8 g |
+| .45 ACP | 2 h 57 m · 22.8 g | 1 h 32 m · 23.1 g |
+| .357 Magnum | 3 h 40 m · 29.5 g | 1 h 55 m · 29.8 g |
+| .22 LR | 2 h 41 m · 22.4 g | 1 h 24 m · 22.5 g |
+| .308 Win | 5 h 35 m · 48.5 g | 2 h 49 m · 48.6 g |
+
+The per-part figures are in `config.json` (`print_estimate`). The viewer's **Print planner** adds them up for any
+number of rounds.
+
 - **Materials:** trays in PLA or PETG (PETG for any set that rides in a car); cassettes and lids in PETG. Dry the
   silica beads, not the cassettes.
 - **Brim:** 5 mm on PETG or ASA trays and on the .308 cassettes; 3 mm on PETG lids and end cassettes (the slicer flags
@@ -112,6 +125,8 @@ prototype/                                            design iterations (empty f
 generator/                                            the code that builds v8 (see generator/README.md)
 config.json                                           every dimension, capacity, mass and file path, by version
 viewer.html                                           3D viewer
+assets/                                               link preview image and icons
+_config.yml                                           link preview for the GitHub Pages front page
 ```
 
 ## Viewer
@@ -127,6 +142,13 @@ viewer.html                                           3D viewer
 - The view is kept in the address: [`#v8/308-win/insert/2`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v8/308-win/insert/2)
   opens a 2-layer v8 .308 stack, [`#v5/9mm-luger/insert/2/posts/v4`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v5/9mm-luger/insert/2/posts/v4)
   compares v5 and v4 9mm stacks with posts. Add `nocas` to the flags to hide cassettes.
+- **Rounds** (v8) places rounds in the holes, filled front to back on every layer, from none to a full tray. They are
+  stand-ins drawn from the rim diameter and overall length in `config.json`, not cartridge models. In the address the
+  count is a flag: [`#v8/9mm-luger/insert/2/r60`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v8/9mm-luger/insert/2/r60).
+- **Print planner** takes a number of rounds and lists the trays and cassette parts it needs, with filament, print time
+  for the 0.4 or 0.6 mm nozzle, silica gel and stack height. Enter a price per kg to see the filament cost (it is kept
+  in your browser only). The `plan` flag opens it: [`#v8/308-win/insert/1/plan`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v8/308-win/insert/1/plan).
+- **Link previews:** a link to the viewer or the site shows `assets/preview.png` in chat apps and social sites.
 
 - **On a phone or tablet:** the top bar shows the calibers (swipe sideways) and a ⟲ reset button; ☰ opens the other
   controls. Tap the bar at the bottom for the details. One finger rotates, two fingers zoom and pan, a double-tap resets
