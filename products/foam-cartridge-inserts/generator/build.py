@@ -10,7 +10,7 @@ silica cassettes (copied unchanged from v8), so a layer stacks exactly as v8 doe
 
 Writes models/v1/<caliber>/ (tray, two pads, cassettes and lids, fit strip STL, one SVG cut sheet), updates
 config.json and refreshes the viewer's small copies (tools/viewer_meshes.py). Reads the v8 entries of
-../cartridge-inserts/config.json and reuses the F1 helpers in build_f1.py.
+../cartridge-inserts/config.json and uses the helpers in common.py.
 """
 import json
 import shutil
@@ -19,15 +19,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import build_f1 as F                                               # noqa: E402  (also puts the cartridge generator on the path)
-from build_f1 import B, CrossSection, JoinType, Manifold, ext, rrect, union   # noqa: E402
-from geometry import PETG, PLA, W, grams                           # noqa: E402
+import common as F                                                 # noqa: E402  (also puts the cartridge generator on the path)
+from common import B, JoinType, ext, rrect, union   # noqa: E402
+from geometry import PLA, W, grams                                 # noqa: E402
 
 PROD, CI = F.PROD, F.CI
 VERSION = "v1"
 PAD_T = F.SHEET_PAD              # foam sheet thickness, 6.35 mm (1/4 in)
-RECESS = PAD_T + 0.1             # recess depth: the pad's top sits 0.1 mm under the deck
-GRIP = 0.90                      # pad hole = GRIP x case base diameter (F1-C: 8.96 for 9mm, i.e. 0.90 x 9.93)
+GRIP = 0.90                      # pad hole = GRIP x case base diameter (prototype F1-C: 8.96 for 9mm, i.e. 0.90 x 9.93)
 STRIP = (0.84, 0.87, 0.90, 0.93, 0.96)
 C_FOAM = "#2E3742"
 
@@ -44,17 +43,6 @@ CASE_BASE = {
 }
 
 
-def recess_wrap(rec, H):
-    def wrap(orig):
-        def body(d):
-            d.zone = d.zone + rec.offset(1.0, JoinType.Round)
-            d.zone_top = min(d.zone_top, H - RECESS - 1.6)       # 1.6 mm deck under the pad, over the core pockets
-            d.extra = d.extra + [ext(rec, H - RECESS, H + 1)]
-            return orig(d)
-        return body
-    return wrap
-
-
 def build_caliber(c, v8c):
     cid = c["id"]
     p8 = B.parts(v8c)
@@ -63,7 +51,7 @@ def build_caliber(c, v8c):
     regions = F.foam_regions(p8)
     block_holes = [F.inside_pts(r, holes) for r in regions]
     assert sum(map(len, block_holes)) == len(holes) == c["capacity"], (cid, [len(b) for b in block_holes])
-    p = F.v8_parts(v8c, wrap=recess_wrap(union(regions), H))
+    p = F.v8_parts(v8c, wrap=F.recess_wrap(union(regions), H))
     clashes, bosses_ok = B.check(p)
     assert not clashes and bosses_ok, (cid, clashes, bosses_ok)
 
@@ -79,7 +67,7 @@ def build_caliber(c, v8c):
     rel = lambda n: f"models/{VERSION}/{cid}/{n}"
     z = F.save(p["tray"], out / f"{cid}_insert.stl")
     assert z == 0, z
-    zpad = H - RECESS
+    zpad = H - F.RECESS
     pad_solids = [ext(pp, zpad, zpad + PAD_T) for pp in pads]
     for pp, nm in zip(pad_solids, ("front", "back")):
         F.save(pp, out / f"{cid}_foam-pad-{nm}.stl")
@@ -135,14 +123,14 @@ def build_caliber(c, v8c):
     entry["cartridge"] = {**v8c["cartridge"], "case_base_diameter": base, "case_base_source": base_src}
     entry["hole_label"] = f"Foam pad Ø{dp:.2f} over hex {v8c['hole_diameter']} across flats"
     entry["pad"] = {"hole_diameter": dp, "rule": f"{GRIP:.2f} × case base diameter", "thickness": PAD_T,
-                    "recess_depth": round(RECESS, 2), "clearance_per_side": F.PAD_CLR, "count": 2,
+                    "recess_depth": round(F.RECESS, 2), "clearance_per_side": F.PAD_CLR, "count": 2,
                     "area_cm2": round(pad_area, 1), "thinnest_foam": min(webs), "fit_strip": dias,
                     "material": "closed-cell polyethylene (XLPE) or EVA foam sheet, 6.35 mm (1/4 in)"}
     entry["mass_g"] = {"insert": tray_g, "cassettes_per_layer": v8c["mass_g"]["cassettes_per_layer"]}
     entry["files"] = files
     entry["parts"] = pad_items
     entry["cassettes"] = {**v8c["cassettes"], "items": items}
-    note = (f"The v8 {c['name']} tray with a {RECESS:.2f} mm recess over each hole block and two drop-in pads of 6.35 mm "
+    note = (f"The v8 {c['name']} tray with a {F.RECESS:.2f} mm recess over each hole block and two drop-in pads of 6.35 mm "
             f"closed-cell foam (cut sheet: {svg_name}). Pad holes Ø{dp:.2f}, {GRIP:.2f} × the {base} mm case base: a "
             f"starting point, not a tested fit; cut the fit strip first ({dias[0]:.2f}–{dias[-1]:.2f}).")
     if base < cal["rim"] - 0.5:

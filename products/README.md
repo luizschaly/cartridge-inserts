@@ -9,7 +9,8 @@ product's folder changes another.
 2. Put the STL files in `products/<id>/models/<version>/…` and write `products/<id>/config.json` (below) and a
    `README.md`.
 3. Add it to [`../products.json`](../products.json): `{"id": "<id>", "name": "…", "path": "products/<id>/", "summary": "…"}`.
-   The first product in the list is the one the viewer opens by default.
+   The first product in the list is the one the viewer opens by default. `"legacy_links": true` marks the product
+   that addresses without a product id (links made before the product menu) open.
 4. Run `python3 tools/viewer_meshes.py` from the repository root, so the viewer gets the small copies of the models.
 5. Push. The viewer's product menu lists it; its address starts with `#<id>/`.
 

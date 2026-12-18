@@ -1,0 +1,27 @@
+{
+ "id": "S1",
+ "title": "Split trays: one half, printed twice",
+ "status": "concept",
+ "date": "2026-12-18",
+ "revision": 1,
+ "based_on": "Foam cartridge inserts v1, 9mm Luger (same envelope, holes, foam pads, pins and silica cassettes)",
+ "objective": "Split the 250 mm tray across the middle so it prints on a 180 × 180 mm bed. One half model, printed twice; the second copy turns 180° and snaps onto the first. Compare five ways to join them.",
+ "changes": [
+  "The tray is cut at y = 125 mm. Both halves are the same part, so each half carries the joint features and the sockets for the other copy's features.",
+  "A: jigsaw knobs (drop on from above, slit press fit). B: latch arms (push together, click, release from underneath). C: detent fingers (box joint with ribs and click bumps). D: slide-lock hooks (push together offset, slide into line). E: arrow pegs (push together, permanent).",
+  "No core pockets within 9 mm of the joint, so the joint is solid: each half 52.5–53.1 g PLA by CAD volume (two halves about 6 g more than the v1 tray).",
+  "The caliber name in the centre pocket is left out (it would be cut in half); the name on both end faces stays.",
+  "Every concept has a joint coupon: the 20 mm of each half round the joint, to print twice and test the fit first."
+ ],
+ "calibers": [
+  "9mm-luger"
+ ],
+ "limitations": [
+  "Nothing has been printed. Clearances (0.15 mm on sliding faces), the 0.10 mm press fit (A) and the bump and barb sizes (B–E) are assumptions for a 0.4 mm nozzle: print the coupons first.",
+  "Only the 9mm layout is symmetric when turned 180°. The .357 Magnum tray (40 + 35 rounds) is not, so it can't be one part printed twice.",
+  "Times and grams are PrusaSlicer 2.7.2 estimates, not timed prints.",
+  "Strength of the joints under load, and how many times B, C and D can be taken apart, is untested."
+ ],
+ "notes": "Built by generator/build_s1.py from the foam v1 tray. The comparison is in this folder's README.",
+ "recommended": "9mm-luger/b-latch-arms"
+}

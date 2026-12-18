@@ -1,0 +1,221 @@
+{
+ "code": "S1-B",
+ "name": "Latch arms",
+ "status": "concept",
+ "summary": "Two flexible arms per half (1.6 mm thick, 13 mm free length) with hooks that click behind a shoulder in the other half. The hook pockets are open underneath: push each hook in with a small screwdriver to take the tray apart again. Arms sit in the bottom 7 mm, so the other half covers them.",
+ "specs": {
+  "Print": "the half twice: 85.0 × 132.9 mm, fits a 180 mm bed; about 6h03 and 49.7 g PLA each (slicer estimate; v1 in one piece: 11h56, 95.8 g)",
+  "Assemble": "Put the halves end to end on the table and push them together until both latches click.",
+  "Holds": "in every direction: the hooks hold it together, the other half roofs the arms over",
+  "Fit": "0.15 mm clearance on sliding faces",
+  "Joint test": "9mm-luger_s1b_joint-coupon.stl, print 2 (about 44 min, 7.4 g each)",
+  "Foam pads": "the v1 9mm pads, one per half"
+ },
+ "caliber": "9mm-luger",
+ "parts": [
+  {
+   "file": "9mm-luger_s1b_half.stl",
+   "name": "Half (print 2)",
+   "color": "#7E8A94"
+  },
+  {
+   "file": "9mm-luger_s1b_joint-coupon.stl",
+   "name": "Joint coupon (print 2)",
+   "color": "#7E8A94"
+  }
+ ],
+ "views": {
+  "assembly": {
+   "name": "Assembled",
+   "description": "Both copies joined, with the foam pads, stand-in rounds and the v1 silica cassettes.",
+   "items": [
+    {
+     "file": "9mm-luger_s1b_half.stl",
+     "name": "Half (print 2)",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "part"
+    },
+    {
+     "file": "_assembly/9mm-luger_s1b_half-turned.stl",
+     "name": "Second copy, turned 180°",
+     "color": "#5F8FB8",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "part"
+    },
+    {
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-front.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "part"
+    },
+    {
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-back.stl",
+     "name": "Foam pad",
+     "color": "#2E3742",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "part"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "role": "rounds"
+    },
+    {
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_centre-cassette.stl",
+     "name": "Centre cassette",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      14.16
+     ],
+     "role": "silica"
+    },
+    {
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_centre-cassette-lid.stl",
+     "name": "Centre cassette lid",
+     "color": "#C98A2A",
+     "at": [
+      0,
+      0,
+      30.09
+     ],
+     "role": "silica",
+     "flip": true
+    },
+    {
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_end-cassette.stl",
+     "name": "End cassette, front",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      14.96
+     ],
+     "role": "silica"
+    },
+    {
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_end-cassette-lid.stl",
+     "name": "End cassette lid, front",
+     "color": "#C98A2A",
+     "at": [
+      0,
+      0,
+      30.09
+     ],
+     "role": "silica",
+     "flip": true
+    },
+    {
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_end-cassette.stl",
+     "name": "End cassette, back",
+     "color": "#E3A33B",
+     "at": [
+      -0.0,
+      237.6,
+      14.96
+     ],
+     "role": "silica"
+    },
+    {
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_end-cassette-lid.stl",
+     "name": "End cassette lid, back",
+     "color": "#C98A2A",
+     "at": [
+      -0.0,
+      237.6,
+      30.09
+     ],
+     "role": "silica",
+     "flip": true
+    }
+   ]
+  },
+  "exploded": {
+   "name": "Before joining",
+   "description": "Put the halves end to end on the table and push them together until both latches click.",
+   "items": [
+    {
+     "file": "9mm-luger_s1b_half.stl",
+     "name": "Half (print 2)",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "part"
+    },
+    {
+     "file": "_assembly/9mm-luger_s1b_half-turned.stl",
+     "name": "Second copy, turned 180°",
+     "color": "#5F8FB8",
+     "at": [
+      0,
+      22,
+      0
+     ],
+     "role": "part"
+    }
+   ]
+  },
+  "coupon": {
+   "name": "Joint test",
+   "description": "Print two joint coupons first (under an hour each) to check the fit before the 6 h halves.",
+   "items": [
+    {
+     "file": "9mm-luger_s1b_joint-coupon.stl",
+     "name": "Joint coupon (print 2)",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "part"
+    },
+    {
+     "file": "_assembly/9mm-luger_s1b_joint-coupon-turned.stl",
+     "name": "Second coupon, turned",
+     "color": "#5F8FB8",
+     "at": [
+      0,
+      22,
+      0
+     ],
+     "role": "part"
+    }
+   ]
+  }
+ },
+ "roles": {
+  "part": "Printed halves and foam",
+  "silica": "v1 silica cassettes",
+  "rounds": "Rounds (stand-ins)"
+ },
+ "thumbnail": "renders/9mm-luger_s1b_thumb.jpg"
+}

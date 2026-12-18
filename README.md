@@ -10,8 +10,8 @@ old viewer address (`luizschaly.github.io/cartridge-inserts/…`): use the one a
 
 | Product | What it is | Folder |
 |---|---|---|
-| **Cartridge inserts** | Stackable storage trays for 9mm Luger, .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Win in a 90 × 255 mm box, with silica gel cassettes | [`products/cartridge-inserts/`](products/cartridge-inserts/) |
-| **Foam cartridge inserts** | The same trays with a foam deck and tighter holes: drop-in closed-cell foam pads with cut files, all six calibers | [`products/foam-cartridge-inserts/`](products/foam-cartridge-inserts/) |
+| **Foam cartridge inserts** (main) | Stackable storage trays for 9mm Luger, .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Win in a 90 × 255 mm box: a foam deck with tighter holes (drop-in closed-cell foam pads with cut files) and silica gel cassettes. The viewer opens it first | [`products/foam-cartridge-inserts/`](products/foam-cartridge-inserts/) |
+| **Cartridge inserts** | The same trays without foam (v8), the base the foam inserts are built from | [`products/cartridge-inserts/`](products/cartridge-inserts/) |
 
 ## What's here
 
@@ -38,6 +38,7 @@ _config.yml                       link preview for the GitHub Pages front page
   iterations. **Compare with …** shows another version side by side with one camera; **Section** cuts the models.
 - The view is kept in the address, starting with the product:
   [`#cartridge-inserts/v8/308-win/insert/2`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/v8/308-win/insert/2).
+  Older links without the product (`#v8/…`) still open the cartridge inserts.
   A product's README lists what else its address can hold.
 - **On a phone or tablet:** the top bar shows the product's models (swipe sideways) and a ⟲ reset button; ☰ opens the
   other controls, the product menu included. Tap the bar at the bottom for the details. One finger rotates, two fingers

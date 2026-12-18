@@ -6,7 +6,7 @@ The [cartridge inserts](../cartridge-inserts/) with a foam deck and tighter hole
 90 × 255 mm box, the same hole positions, finger notches, silica cassettes and stacking, but each round sits snug in a
 closed-cell foam pad instead of loose in a 1 mm-oversize hexagon.
 
-## Current design: v1 (F1-C, v8 tray + foam deck)
+## Current design: v1 (v8 tray + foam deck)
 
 Each layer is one printed tray, two foam pads and the three v8 silica cassettes.
 
@@ -35,8 +35,8 @@ replaces most of the knurled deck. Times are PrusaSlicer 2.7.2 estimates (MK3S-c
 
 ### Hole sizes are starting points
 
-The pad holes come from one rule, **0.90 × the case base diameter**, taken from F1-C (8.96 mm for 9mm). It has not been
-tested. Before cutting full pads, cut the **fit strip** from the same sheet with the same settings (it's on the cut
+The pad holes come from one rule, **0.90 × the case base diameter**, chosen in the F1 prototypes (8.96 mm for 9mm). It has
+not been tested. Before cutting full pads, cut the **fit strip** from the same sheet with the same settings (it's on the cut
 sheet: five holes from 0.84 to 0.96 × the case), push a round into each by hand and pick the smallest hole that takes
 it without tearing and lets it lift out easily. Then set `GRIP` in `generator/build.py` and rebuild, or scale the hole
 size in your cutting software.
@@ -55,8 +55,16 @@ size in your cutting software.
 
 Closed-cell polyethylene (XLPE) or EVA sheet, 6.35 mm (1/4 in). Closed-cell foam doesn't soak up moisture; open-cell
 polyurethane does. Cut it by laser, CNC drag knife, or a craft knife round a 1:1 paper print of the SVG. For a laser,
-check the sheet's safety data sheet, and never laser foam that contains PVC. The research behind this is in
-[prototype F1](prototype/f1/README.md).
+check the sheet's safety data sheet, and never laser foam that contains PVC. The five foam concepts v1 was chosen
+from (prototype F1, with its research and sources) were removed once v1 was released; they are in the repository's
+history, commit `68d716f`.
+
+## Next: split trays (prototype S1)
+
+For printers smaller than 250 mm, [prototype S1](prototype/s1/README.md) splits the 9mm tray across the middle: one half
+model, printed twice, the second copy turned 180° and snapped on. Five joints to compare (jigsaw knobs, latch arms,
+detent fingers, slide-lock hooks, arrow pegs), each with a small joint coupon to test the fit first. Each half is
+85 × 131–134 mm and about 6 h to print.
 
 ## What's here
 
@@ -64,8 +72,8 @@ check the sheet's safety data sheet, and never laser foam that contains PVC. The
 config.json        v1 for every caliber: sizes, pads, files, slicer estimates (drives the viewer)
 models/v1/<cal>/   <cal>_insert.stl (tray), <cal>_foam-pad-front/back.stl, <cal>_foam-pads_6.35mm.svg (cut sheet),
                    <cal>_fit-strip.stl, the four v8 cassette and lid STL files
-prototype/         design iterations, never overwritten: F1 compared five foam concepts (C became v1)
-generator/         build.py (v1) and build_f1.py (F1), both built on the cartridge inserts' generator
+prototype/         design iterations: S1, split trays printed in two halves
+generator/         build.py (v1), build_s1.py (S1) and common.py, built on the cartridge inserts' generator
 viewer-meshes/     small copies of the STL files for the viewer (tools/viewer_meshes.py)
 ```
 
@@ -73,7 +81,7 @@ viewer-meshes/     small copies of the STL files for the viewer (tools/viewer_me
 
 Pick a caliber; the pads show dark grey in the trays. **Stack of 2/3** shows the layers on their cassettes, the rounds
 slider fills the holes, and the **print planner** counts trays, cassettes and foam pads for a number of rounds (sheet
-area included). Prototypes shows F1. Addresses look like
+area included). Prototypes shows S1. Addresses look like
 [`#foam-cartridge-inserts/v1/357-mag/insert/2`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#foam-cartridge-inserts/v1/357-mag/insert/2).
 
 ## Building
@@ -81,7 +89,7 @@ area included). Prototypes shows F1. Addresses look like
 ```
 pip install -r ../cartridge-inserts/generator/requirements.txt
 python3 generator/build.py            # v1, every caliber (or name some: python3 generator/build.py 22-lr)
-python3 generator/build_f1.py         # the F1 prototypes
+python3 generator/build_s1.py         # the S1 prototypes (split trays, 9mm)
 ```
 
 `build.py` reads the v8 entries of [`../cartridge-inserts/config.json`](../cartridge-inserts/config.json), builds each

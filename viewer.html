@@ -617,7 +617,10 @@ const versionSet = v => cfg.versions[v];
 function splitHash(h) {
   const raw = decodeURIComponent((h || "").replace(/^#/, "")), first = raw.split(/[/?]/)[0];
   const p = INDEX && INDEX.products.find(x => x.id === first);
-  return p ? { prod: p, rest: "#" + raw.slice(first.length).replace(/^\//, "") } : { prod: INDEX && INDEX.products[0], rest: "#" + raw };
+  if (p) return { prod: p, rest: "#" + raw.slice(first.length).replace(/^\//, "") };
+  // An address without a product: an old link (they predate the product menu) goes to the product they were made for.
+  const legacy = raw && INDEX && INDEX.products.find(x => x.legacy_links);
+  return { prod: legacy || (INDEX && INDEX.products[0]), rest: "#" + raw };
 }
 const isProtoHash = h => /^#?prototype(\/|\?|$)/.test(splitHash(h).rest);
 const withProduct = rest => "#" + PRODUCT.id + (rest.replace(/^#/, "") ? "/" + rest.replace(/^#/, "") : "");
