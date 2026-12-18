@@ -8,7 +8,7 @@
    "id": "foam-cartridge-inserts",
    "name": "Foam cartridge inserts",
    "path": "products/foam-cartridge-inserts/",
-   "summary": "Stackable storage trays for six calibers in a 90 × 255 mm box: v8 trays with drop-in closed-cell foam pads and tighter holes, silica gel cassettes."
+   "summary": "Stackable storage trays for six calibers in a 90 × 255 mm box: v8 trays with drop-in closed-cell foam pads and tighter holes (v2: only the floor and a few posts under the pads), silica gel cassettes."
   },
   {
    "id": "cartridge-inserts",
@@ -21,7 +21,7 @@
    "id": "cartridge-slider",
    "name": "Cartridge slider",
    "path": "products/cartridge-slider/",
-   "summary": "A stackable 50-round box: a sleeve and a click drawer with our hexagonal holes, standard or foam (v1, 9mm Luger)."
+   "summary": "A stackable 50-round box: a sleeve and a click drawer with our hexagonal holes, standard or foam (v2: light foam drawer; 9mm Luger)."
   }
  ]
 }

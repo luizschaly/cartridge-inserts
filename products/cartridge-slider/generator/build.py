@@ -1,12 +1,16 @@
-"""Cartridge slider v1: the chosen design, prototype C1-D (locking stack), in two drawers: standard and foam.
+"""Cartridge slider: the chosen design, prototype C1-D (locking stack), in two drawers: standard and foam.
 
     cd products/cartridge-slider
     python3 generator/build.py
 
-Writes models/v1/<caliber>/ and the "versions" entry of config.json, then refreshes the viewer's small copies.
-The geometry is prototype C1's (generator/build_c1.py): the D sleeve (closed end, dimples, roof ribs, floor grooves),
-the D drawer (two arms with click bumps), and a foam drawer: the same drawer with C1-E's 6.45 mm recess and a drop-in
-6.35 mm closed-cell foam pad (the foam cartridge inserts' pad, holes 0.90 x the case base).
+Writes models/<version>/<caliber>/ for every version below and the "versions" entry of config.json, then refreshes the
+viewer's small copies. The geometry is prototype C1's (generator/build_c1.py): the D sleeve (closed end, dimples, roof
+ribs, floor grooves), the D drawer (two arms with click bumps), and a foam drawer: the same drawer with C1-E's 6.45 mm
+recess and a drop-in 6.35 mm closed-cell foam pad (the foam cartridge inserts' pad, holes 0.90 x the case base).
+
+v1: the foam drawer keeps the hexagonal holes under the pad. v2: light foam drawer: under the pad only the floor (with
+the round openings) and a few posts that carry the pad are left; the rounds stand on the floor and the foam alone holds
+them upright. The sleeve, the standard drawer and the fit test are the same in both.
 
 Coordinates in config.json are the drawer's: the drawer stands on z = 0, shut; the sleeve sits fl (its floor) lower.
 """
@@ -21,15 +25,23 @@ import build_c1 as C                                                 # noqa: E40
 from build_c1 import CAL, CID, F, G, PLA, grams                     # noqa: E402
 
 PROD, ROOT = C.PROD, C.ROOT
-VER = "v1"
-OUT = PROD / "models" / VER / CID
-REL = f"models/{VER}/{CID}/"
 C_PAD = F.C_FOAM
+OUT, REL = None, None                                  # the version being written: set by build_version()
+VERSIONS = {                                           # newest first
+    "v2": dict(light=True, title="Locking stack, light foam drawer", version="2.0",
+               description="v1 with a lighter foam drawer: under the foam pad only the floor (with the round openings) and "
+                           "a few posts that carry the pad are left. The rounds stand on the floor; the foam holds them "
+                           "upright. Sleeve, standard drawer and fit test as v1."),
+    "v1": dict(light=False, title="Locking stack (C1-D)", version="1.0",
+               description="A sleeve and a click drawer for 50 rounds, stackable rib into groove, with a standard drawer or "
+                           "a foam drawer (a 6.35 mm closed-cell foam pad over the holes). From prototype C1, concept D."),
+}
+POST_SPACING = 22.0                                    # light drawer: posts at least this far apart (mm), as the foam inserts
 
 # PrusaSlicer 2.7.2 estimates of the files below (0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA): time,
 # grams. Refreshed by hand after a change (see the README).
 SLICED = {"sleeve": ("7h44", 75.9), "drawer": ("6h57", 66.8), "drawer-foam": ("5h18", 52.2),
-          "coupon-sleeve": ("1h31", 16.1), "coupon-drawer": ("1h28", 13.4)}
+          "coupon-sleeve": ("1h31", 16.1), "coupon-drawer": ("1h28", 13.4), "drawer-foam-v2": ("3h30", 36.1)}
 
 
 def tsum(*ts):
@@ -79,7 +91,7 @@ def stack_part(box, ov, foam):
     return items, steps
 
 
-def animations(box, ov, pads):
+def animations(box, ov, pads, posts=None):
     S_, oy = C.S_, -(C.LD - 30.0)
     ghost, solid = {"sleeve": {"alpha": 0.3}}, {"sleeve": {"alpha": 1}}
     hl_all, hl_d = {"latch": {"hl": 1}}, {"drawer-latch": {"hl": 1}}
@@ -106,11 +118,14 @@ def animations(box, ov, pads):
     d[1] = {**d[1], "at": [0, round(oy, 2), lift + 30], "alpha": 0}
     sitems, ssteps = stack_part(box, ov, True)
     out.append({"name": "The foam pad, shutting and stacking", "variants": ["insert_foam"], "items": [sleeve] + d + [pad] + lat + arrows + sitems, "steps": [
-        S_(f"The foam drawer, pulled out of its sleeve: a {F.RECESS:.2f} mm recess over the holes takes the pad.", {}, 0.4, 2.2),
+        S_(f"The foam drawer, pulled out of its sleeve: under the pad there's only the floor and {len(posts)} posts that carry the pad."
+           if posts else f"The foam drawer, pulled out of its sleeve: a {F.RECESS:.2f} mm recess over the holes takes the pad.", {}, 0.4, 2.2),
         S_(f"Cut the pad from {F.SHEET_PAD} mm closed-cell foam (cut sheet included) and drop it into the recess.",
            {"pad": {"alpha": 1, "move": [0, 0, -lift], "hl": 1}}, 1.4, 1.6),
-        S_(f"The rounds go in through the pad's Ø{pads['dia']:.2f} holes (0.90 × the {C.case_base()} mm case base) into the hexagonal "
-           "holes under it. The foam is there to stop them rattling.", {"rounds": {"alpha": 1, "move": [0, 0, -lift - 30]}}, 1.6, 2.6),
+        S_(f"The rounds go in through the pad's Ø{pads['dia']:.2f} holes (0.90 × the {C.case_base()} mm case base) " +
+           ("and stand on the floor; the foam holds them upright and stops them rattling." if posts else
+            "into the hexagonal holes under it. The foam is there to stop them rattling."),
+           {"rounds": {"alpha": 1, "move": [0, 0, -lift - 30]}}, 1.6, 2.6),
         S_("Push the drawer in by the front plate (sleeve shown see-through)…", {**ghost, "drawer": {"move": [0, -oy - 4, 0]}, "push": {}, **hl_d}, 2.4, 0.3),
         S_(f"…until the {C.BUMP:g} mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. "
            "Pull the front plate to open it again.", {**ghost, "drawer": {"move": [0, 4, 0]}, "push": {}, **hl_all}, 0.8, 2.6),
@@ -118,12 +133,27 @@ def animations(box, ov, pads):
     return out
 
 
-def main():
+def build_version(ver, spec):
+    global OUT, REL
+    OUT, REL = PROD / "models" / ver / CID, f"models/{ver}/{CID}/"
     for f in OUT.rglob("*") if OUT.exists() else []:
         if f.is_file():
             f.unlink()
     box, S, D, _, rep, extra = C.build(next(m for m in C.CONCEPTS if m["key"] == "d"))
     Df, pads = C.foam_pad(box, D)
+    posts = None
+    if spec["light"]:
+        fl = box.floor
+        cav = C.rect(C.X0 + C.PAD_INSET, 0.8, C.X0 + C.WD - C.PAD_INSET, C.LD - 1.2)     # the recess, all the way down
+        light, posts = F.lighten(Df, cav, C.holes(), CAL["rim"], CAL["opening"], fl, fl + CAL["floor"], fl + C.HD - F.RECESS, POST_SPACING)
+        rep["light_saves_g"] = round(grams(Df, PLA) - grams(light, PLA), 1)
+        rep["posts"] = [[round(x, 2), round(y, 2), round(r, 2)] for x, y, r in posts]
+        rounds = F.stand_in_rounds(CAL, C.holes(), fl + CAL["floor"])
+        rep["rounds_overlap_mm3"] = round((rounds ^ light).volume(), 3)
+        assert rep["rounds_overlap_mm3"] < 0.01, rep
+        Df = light
+        pads["overlap"] = round((pads["solid"] ^ Df).volume(), 3)
+        assert pads["overlap"] < 0.5, pads["overlap"]
     assert C.components(Df) == 1
     rep["foam_shut_overlap_mm3"] = round((S ^ Df).volume(), 3)
     assert rep["foam_shut_overlap_mm3"] < 0.01, rep
@@ -135,7 +165,7 @@ def main():
     F.save(D, OUT / f"{st}_drawer.stl")
     F.save(Df, OUT / f"{st}_drawer-foam.stl")
     F.save(pads["solid"], OUT / f"{st}_foam-pad.stl")
-    dias = C.pad_svg(OUT / f"{st}_foam-pad_6.35mm.svg", pads, "9mm Luger slider v1", "Cartridge slider v1, 9mm Luger")
+    dias = C.pad_svg(OUT / f"{st}_foam-pad_6.35mm.svg", pads, f"9mm Luger slider {ver}", f"Cartridge slider {ver}, 9mm Luger")
     dc, sc, sy1 = C.coupons("d", box, S, D, extra)
     F.save(dc, OUT / f"{st}_coupon-drawer.stl")
     F.save(C.stand_pose(sc, sy1), OUT / f"{st}_coupon-sleeve.stl")
@@ -147,9 +177,9 @@ def main():
             "drawer-foam": c1 / "e-foam-drawer" / f"{CID}_c1e_drawer.stl",
             "coupon-sleeve": c1 / "d-locking-stack" / f"{CID}_c1d_coupon-sleeve.stl", "coupon-drawer": c1 / "d-locking-stack" / f"{CID}_c1d_coupon-drawer.stl"}
     rep["same_as_prototype"] = {k: sha(OUT / f"{st}_{k}.stl") == sha(p) for k, p in same.items()}
-    print(json.dumps(rep), flush=True)
+    print(ver, json.dumps(rep), flush=True)
 
-    T = SLICED
+    T = {**SLICED, "drawer-foam": SLICED["drawer-foam-v2"]} if spec["light"] else SLICED
     pitch = round(box.hs, 2)
     oy = round(-(C.LD - 30.0), 2)
     area = round(pads["cs"].area() / 100, 1)
@@ -183,7 +213,10 @@ def main():
             "Fit test": f"print {st}_coupon-sleeve.stl (standing, with a brim) and {st}_coupon-drawer.stl first: about {fit_t}, {fit_g} g",
         },
         "variant_specs": {"insert_foam": {
-            "Drawer": f"the standard drawer with a {F.RECESS:.2f} mm recess over the holes for a {F.SHEET_PAD} mm closed-cell foam pad",
+            "Drawer": (f"light foam drawer: under the {F.SHEET_PAD} mm closed-cell foam pad only the {CAL['floor']} mm floor with "
+                       f"Ø{CAL['opening']:.2f} openings and {len(posts)} posts (Ø{2 * min(r for _, _, r in posts):.1f}) that carry the pad; "
+                       "the rounds stand on the floor and the foam holds them upright") if posts else
+                      f"the standard drawer with a {F.RECESS:.2f} mm recess over the holes for a {F.SHEET_PAD} mm closed-cell foam pad",
             "Foam pad": f"{area} cm² of {F.SHEET_PAD} mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø{pads['dia']:.2f} (0.90 × the "
                         f"{C.case_base()} mm case base; fit strip {dias[0]}–{dias[-1]}); cut sheet {st}_foam-pad_6.35mm.svg",
             "Print": f"about {foam_t}, {foam_g} g PLA: sleeve {T['sleeve'][0]}, {T['sleeve'][1]} g standing on its closed end; "
@@ -196,24 +229,26 @@ def main():
             {"name": "Fit test pieces (once)", "time": fit_t, "g": fit_g, "once": True}],
         "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
         "stack_extra": C.RIB[2],
-        "animations": animations(box, ov, pads),
+        "animations": animations(box, ov, pads, posts),
         "note": "The chosen design from prototype C1 (C1-D, locking stack). Nothing has been printed yet: the 0.3 mm clearance and the "
-                "0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first.",
+                "0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first." +
+                (" Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first." if posts else ""),
     }
+    (OUT / "checks.json").write_text(json.dumps(rep, indent=1) + "\n")
+    return {"title": spec["title"], "version": spec["version"], "design": "C1-D", "description": spec["description"], "calibers": [cal]}
+
+
+def main():
     cfg_p = PROD / "config.json"
     cfg = json.loads(cfg_p.read_text())
     cfg["description"] = ("A stackable box for 50 rounds: a sleeve and a click drawer with our hexagonal holes, with a standard drawer or "
-                          "a foam drawer. v1 is prototype C1's concept D (models/v1); the other C1 concepts stay in prototype/c1.")
-    cfg["status"] = "v1"
+                          "a foam drawer. Prototype C1's concept D: v2 (models/v2) has a light foam drawer, v1 (models/v1) the first one; "
+                          "the other C1 concepts stay in prototype/c1.")
+    cfg["status"] = next(iter(VERSIONS))
     cfg["variants"] = {"insert": "Standard drawer", "insert_foam": "Foam drawer"}
     cfg["unit"] = "Box"
-    cfg["versions"] = {VER: {
-        "title": "Locking stack (C1-D)", "version": "1.0", "design": "C1-D",
-        "description": "A sleeve and a click drawer for 50 rounds, stackable rib into groove, with a standard drawer or a foam drawer "
-                       "(a 6.35 mm closed-cell foam pad over the holes). From prototype C1, concept D.",
-        "calibers": [cal]}}
+    cfg["versions"] = {ver: build_version(ver, spec) for ver, spec in VERSIONS.items()}
     cfg_p.write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n")
-    (OUT / "checks.json").write_text(json.dumps(rep, indent=1) + "\n")
     subprocess.run([sys.executable, str(ROOT / "tools" / "viewer_meshes.py")], check=True, cwd=ROOT)
 
 

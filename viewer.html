@@ -872,7 +872,9 @@ function info(c, variant) {
     (c.grid ? row("Capacity", `${c.capacity} rounds (${c.grid[0]} × ${c.grid[1]})`)
             : row("Capacity", `${c.capacity} rounds (${c.layout.pattern})`)) +
     row("Insert", `${cfg.insert.envelope[0]} × ${cfg.insert.envelope[1]} × ${c.height} mm`) +
-    row("Holes", `${hole} × ${c.hole_depth} deep` + (lay ? `, walls ${lay.min_wall_between_holes}` : `, pitch ${c.pitch}`)) +
+    (c.light_deck ? row("Holes", hole) + row("Under the pads", `only the ${c.light_deck.floor} mm floor, with Ø${c.floor_opening.toFixed(2)} openings under the rounds, and ` +
+      `${c.light_deck.posts} posts (Ø${c.light_deck.post_diameter_min} and up) that carry the pads: the rounds stand on the floor, the foam holds them upright`)
+    : row("Holes", `${hole} × ${c.hole_depth} deep` + (lay ? `, walls ${lay.min_wall_between_holes}` : `, pitch ${c.pitch}`))) +
     (n ? row("Finger notches", n.mode === "end bays" ? `4 end bays, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}` : `2 side${n.shape ? ", " + n.shape : ""}, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}`) : "") +
     (c.pad ? row("Foam pads", `${c.pad.count} × ${c.pad.thickness} mm per tray, ${c.pad.area_cm2} cm² of sheet; holes Ø${c.pad.hole_diameter} (${c.pad.rule}, case ${c.cartridge.case_base_diameter} mm); fit strip ${c.pad.fit_strip[0]}–${c.pad.fit_strip[c.pad.fit_strip.length - 1]}`) : "") +
     row("Round above insert", `${c.round_exposed_above_insert} mm`) +

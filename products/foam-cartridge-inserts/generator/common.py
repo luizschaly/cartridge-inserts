@@ -1,8 +1,10 @@
 """Shared helpers for the foam cartridge inserts: the v8 tray from the cartridge inserts' generator, the foam regions
-over the hole blocks, SVG cut files and fit strips. Used by build.py (v1) and the prototype build scripts."""
+over the hole blocks, SVG cut files and fit strips. Used by build.py and the prototype build scripts."""
 import sys
 from contextlib import contextmanager
 from pathlib import Path
+
+import numpy as np
 
 PROD = Path(__file__).resolve().parent.parent                  # products/foam-cartridge-inserts
 CI = PROD.parent / "cartridge-inserts"
@@ -202,3 +204,51 @@ def recess_wrap(rec, H, then=None):
             return orig(d)
         return body
     return wrap
+
+
+# ---------------------------------------------------------------- light deck: nothing under the foam but the floor
+POST_CLR = 0.5           # a post's side to the nearest round's rim (assumption)
+POST_R = (1.2, 2.0)      # post radius: at least, at most
+
+
+def pad_posts(cav, holes, rim, spacing):
+    """Where the posts that carry the pad go: centres of triangles of three neighbouring holes (the widest gaps between
+    rounds), at least `spacing` apart, the outermost first so the pad's edges are carried. Returns [(x, y, r)]."""
+    P = np.array(holes, float)
+    D = np.hypot(*(P[:, None, :] - P[None, :, :]).transpose(2, 0, 1))
+    dmin = D[D > 0].min()
+    near = D <= dmin * 1.25
+    cand = {}
+    n = len(P)
+    for i in range(n):
+        for j in np.nonzero(near[i])[0]:
+            if j <= i:
+                continue
+            for k in np.nonzero(near[i] & near[j])[0]:
+                if k <= j:
+                    continue
+                c = P[[i, j, k]].mean(axis=0)
+                cand[(round(c[0], 2), round(c[1], 2))] = c
+    inner = cav.offset(-0.3, JoinType.Round)
+    mid = np.array(holes).mean(axis=0)
+    out = []
+    for c in sorted(cand.values(), key=lambda c: -np.hypot(*(c - mid))):
+        r = min(POST_R[1], np.hypot(*(P - c).T).min() - rim / 2 - POST_CLR)
+        if r < POST_R[0] or (circle(r, c[0], c[1], 32) - inner).area() > 1e-6:
+            continue
+        if all(np.hypot(c[0] - x, c[1] - y) >= spacing for x, y, _ in out):
+            out.append((float(c[0]), float(c[1]), float(r)))
+    return out
+
+
+def lighten(part, cav, holes, rim, opening, z0, floor_z, zpad, spacing, solid=None):
+    """Take away everything under the foam pad (region cav, from the bottom z0 to the pad's underside zpad) and put back
+    only the floor (z0 to floor_z) with its round openings under the rounds, and a few posts that carry the pad.
+    The rounds stand on the floor; the foam alone holds them upright. solid: a region made solid from z0 to zpad (the
+    band round cav where hollow cores would otherwise be left roofed over nothing). Returns the part and the posts."""
+    posts = pad_posts(cav, holes, rim, spacing)
+    out = part - ext(cav, z0 - 1, zpad)
+    floor = ext(cav - circles(holes, opening), z0, floor_z)
+    cols = [Manifold.cylinder(zpad - floor_z + 0.01, r, r, 32).translate((x, y, floor_z - 0.01)) for x, y, r in posts]
+    fill = [ext(solid, z0, zpad)] if solid is not None else []
+    return Manifold.batch_boolean([out, floor] + cols + fill, OpType.Add), posts

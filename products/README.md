@@ -59,6 +59,8 @@ relative to the product folder.
   (optional) is the second half's moves from apart to joined, `[[x, y, z], …, [0, 0, 0]]` in mm, for the animation.
 - **▶ Animate** builds an assembly animation from these fields by itself: each layer's insert (or halves), `post`s,
   `parts`, rounds (`holes`), cassettes and lids drop in, layer by layer. Nothing to add.
+- `light_deck` (per item; the foam inserts v2): `{posts, post_diameter_min, floor, saves_g}` adds an **Under the pads**
+  row to the info panel for a tray with nothing under its foam pads but the floor and posts.
 - More for products that aren't trays (the cartridge slider uses them all):
   - `"variants": {"insert": "Standard drawer", "insert_foam": "Foam drawer"}` at the top of the config names the
     variant menu's entries: each key is a `files` key holding a main model.

@@ -1,7 +1,7 @@
 {
  "title": "Cartridge slider",
- "description": "A stackable box for 50 rounds: a sleeve and a click drawer with our hexagonal holes, with a standard drawer or a foam drawer. v1 is prototype C1's concept D (models/v1); the other C1 concepts stay in prototype/c1.",
- "status": "v1",
+ "description": "A stackable box for 50 rounds: a sleeve and a click drawer with our hexagonal holes, with a standard drawer or a foam drawer. Prototype C1's concept D: v2 (models/v2) has a light foam drawer, v1 (models/v1) the first one; the other C1 concepts stay in prototype/c1.",
+ "status": "v2",
  "calibers": {
   "9mm-luger": "9mm Luger"
  },
@@ -11,6 +11,1107 @@
  },
  "unit": "Box",
  "versions": {
+  "v2": {
+   "title": "Locking stack, light foam drawer",
+   "version": "2.0",
+   "design": "C1-D",
+   "description": "v1 with a lighter foam drawer: under the foam pad only the floor (with the round openings) and a few posts that carry the pad are left. The rounds stand on the floor; the foam holds them upright. Sleeve, standard drawer and fit test as v1.",
+   "calibers": [
+    {
+     "id": "9mm-luger",
+     "name": "9mm Luger",
+     "label": "9MM",
+     "color": "#3E6FB0",
+     "capacity": 50,
+     "cartridge": {
+      "rim_diameter": 9.96,
+      "overall_length": 29.69,
+      "case_base_diameter": 9.93
+     },
+     "height": 14.96,
+     "hole_depth": 13.36,
+     "holes": [
+      [
+       11.58,
+       7.93
+      ],
+      [
+       24.27,
+       7.93
+      ],
+      [
+       36.95,
+       7.93
+      ],
+      [
+       49.63,
+       7.93
+      ],
+      [
+       62.32,
+       7.93
+      ],
+      [
+       17.92,
+       18.96
+      ],
+      [
+       30.61,
+       18.96
+      ],
+      [
+       43.29,
+       18.96
+      ],
+      [
+       55.98,
+       18.96
+      ],
+      [
+       68.66,
+       18.96
+      ],
+      [
+       11.58,
+       29.99
+      ],
+      [
+       24.27,
+       29.99
+      ],
+      [
+       36.95,
+       29.99
+      ],
+      [
+       49.63,
+       29.99
+      ],
+      [
+       62.32,
+       29.99
+      ],
+      [
+       17.92,
+       41.02
+      ],
+      [
+       30.61,
+       41.02
+      ],
+      [
+       43.29,
+       41.02
+      ],
+      [
+       55.98,
+       41.02
+      ],
+      [
+       68.66,
+       41.02
+      ],
+      [
+       11.58,
+       52.05
+      ],
+      [
+       24.27,
+       52.05
+      ],
+      [
+       36.95,
+       52.05
+      ],
+      [
+       49.63,
+       52.05
+      ],
+      [
+       62.32,
+       52.05
+      ],
+      [
+       17.92,
+       63.08
+      ],
+      [
+       30.61,
+       63.08
+      ],
+      [
+       43.29,
+       63.08
+      ],
+      [
+       55.98,
+       63.08
+      ],
+      [
+       68.66,
+       63.08
+      ],
+      [
+       11.58,
+       74.11
+      ],
+      [
+       24.27,
+       74.11
+      ],
+      [
+       36.95,
+       74.11
+      ],
+      [
+       49.63,
+       74.11
+      ],
+      [
+       62.32,
+       74.11
+      ],
+      [
+       17.92,
+       85.14
+      ],
+      [
+       30.61,
+       85.14
+      ],
+      [
+       43.29,
+       85.14
+      ],
+      [
+       55.98,
+       85.14
+      ],
+      [
+       68.66,
+       85.14
+      ],
+      [
+       11.58,
+       96.18
+      ],
+      [
+       24.27,
+       96.18
+      ],
+      [
+       36.95,
+       96.18
+      ],
+      [
+       49.63,
+       96.18
+      ],
+      [
+       62.32,
+       96.18
+      ],
+      [
+       17.92,
+       107.21
+      ],
+      [
+       30.61,
+       107.21
+      ],
+      [
+       43.29,
+       107.21
+      ],
+      [
+       55.98,
+       107.21
+      ],
+      [
+       68.66,
+       107.21
+      ]
+     ],
+     "layer_pitch": 37.3,
+     "open": [
+      0,
+      -85.53,
+      0
+     ],
+     "files": {
+      "insert": "models/v2/9mm-luger/9mm-luger_drawer.stl",
+      "insert_foam": "models/v2/9mm-luger/9mm-luger_drawer-foam.stl",
+      "sleeve": "models/v2/9mm-luger/9mm-luger_sleeve.stl",
+      "foam_pad": "models/v2/9mm-luger/9mm-luger_foam-pad.stl",
+      "cut_sheet": "models/v2/9mm-luger/9mm-luger_foam-pad_6.35mm.svg",
+      "coupon_sleeve": "models/v2/9mm-luger/9mm-luger_coupon-sleeve.stl",
+      "coupon_drawer": "models/v2/9mm-luger/9mm-luger_coupon-drawer.stl"
+     },
+     "parts": [
+      {
+       "file": "models/v2/9mm-luger/9mm-luger_sleeve.stl",
+       "name": "Sleeve",
+       "color": "#7E8A94",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "stand": true
+      },
+      {
+       "file": "models/v2/9mm-luger/9mm-luger_foam-pad.stl",
+       "name": "Foam pad",
+       "color": "#3B4550",
+       "at": [
+        0,
+        0,
+        8.51
+       ],
+       "variants": [
+        "insert_foam"
+       ],
+       "with_drawer": true
+      }
+     ],
+     "specs": {
+      "Holds": "50 rounds of 9mm Luger, case head down in hexagonal holes (10 rows of 5)",
+      "Box": "80.2 × 122.0 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
+      "Drawer": "hexagonal holes 10.96 across flats × 13.36 deep (the cartridge inserts v8 hole), 10 rows of 5 at 12.685 × 11.031 mm",
+      "Print": "about 14h41, 142.7 g PLA: sleeve 7h44, 75.9 g standing on its closed end; drawer 6h57, 66.8 g flat (slicer estimates)",
+      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
+      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
+      "Fit test": "print 9mm-luger_coupon-sleeve.stl (standing, with a brim) and 9mm-luger_coupon-drawer.stl first: about 2h59, 29.5 g"
+     },
+     "variant_specs": {
+      "insert_foam": {
+       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø7.96 openings and 10 posts (Ø3.7) that carry the pad; the rounds stand on the floor and the foam holds them upright",
+       "Foam pad": "45.5 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.94 (0.90 × the 9.93 mm case base; fit strip 8.34–9.53); cut sheet 9mm-luger_foam-pad_6.35mm.svg",
+       "Print": "about 11h14, 112.0 g PLA: sleeve 7h44, 75.9 g standing on its closed end; foam drawer 3h30, 36.1 g flat (slicer estimates)"
+      }
+     },
+     "print_parts": [
+      {
+       "name": "Sleeve",
+       "time": "7h44",
+       "g": 75.9
+      },
+      {
+       "name": "Drawer",
+       "time": "6h57",
+       "g": 66.8,
+       "variants": [
+        "insert"
+       ]
+      },
+      {
+       "name": "Foam drawer",
+       "time": "3h30",
+       "g": 36.1,
+       "variants": [
+        "insert_foam"
+       ]
+      },
+      {
+       "name": "Foam pad (cut, 6.35 mm sheet)",
+       "mat": "foam",
+       "area_cm2": 45.5,
+       "thickness": 6.35,
+       "variants": [
+        "insert_foam"
+       ]
+      },
+      {
+       "name": "Fit test pieces (once)",
+       "time": "2h59",
+       "g": 29.5,
+       "once": true
+      }
+     ],
+     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "stack_extra": 1.0,
+     "animations": [
+      {
+       "name": "Opening, shutting and stacking",
+       "variants": [
+        "insert"
+       ],
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "models/v2/9mm-luger/9mm-luger_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "models/v2/9mm-luger/9mm-luger_drawer.stl",
+         "name": "Drawer",
+         "color": "#3E6FB0",
+         "at": [
+          0,
+          0.0,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          0.0,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "drawer-latch",
+         "file": "models/v2/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#3E6FB0",
+         "at": [
+          0,
+          0.0,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "models/v2/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          40.12,
+          -7.0,
+          17.25
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          40.12,
+          -39.0,
+          17.25
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "ribs",
+         "file": "models/v2/9mm-luger/_assembly/9mm-luger_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "models/v2/9mm-luger/9mm-luger_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          79.5
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "models/v2/9mm-luger/9mm-luger_drawer.stl",
+         "name": "Drawer, box 2",
+         "color": "#3E6FB0",
+         "at": [
+          0,
+          0,
+          82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "models/v2/9mm-luger/_assembly/9mm-luger_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          79.5
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 1.0,
+         "hold": 2.6
+        },
+        {
+         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            -4,
+            0
+           ]
+          },
+          "pull": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 1.0,
+         "hold": 1.4
+        },
+        {
+         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            -81.5345179006366,
+            0
+           ]
+          },
+          "pull": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.8
+        },
+        {
+         "caption": "Open: 8 of the 10 rows are out of the sleeve. The drawer comes out completely if you keep pulling.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.2
+        },
+        {
+         "caption": "Push it back by the front plate…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            81.5345179006366,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the bumps click into the dimples: they hold it shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.0
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 37.3 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      },
+      {
+       "name": "The foam pad, shutting and stacking",
+       "variants": [
+        "insert_foam"
+       ],
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "models/v2/9mm-luger/9mm-luger_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "models/v2/9mm-luger/9mm-luger_drawer-foam.stl",
+         "name": "Foam drawer",
+         "color": "#3E6FB0",
+         "at": [
+          0,
+          -85.53,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          -85.53,
+          70
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad",
+         "file": "models/v2/9mm-luger/9mm-luger_foam-pad.stl",
+         "name": "Foam pad",
+         "color": "#3B4550",
+         "at": [
+          0,
+          -85.53,
+          48.51
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "drawer-latch",
+         "file": "models/v2/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#3E6FB0",
+         "at": [
+          0,
+          -85.53,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "models/v2/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          40.12,
+          -92.53,
+          17.25
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          40.12,
+          -124.53,
+          17.25
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "ribs",
+         "file": "models/v2/9mm-luger/_assembly/9mm-luger_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "models/v2/9mm-luger/9mm-luger_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          79.5
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "models/v2/9mm-luger/9mm-luger_drawer-foam.stl",
+         "name": "Drawer, box 2",
+         "color": "#3E6FB0",
+         "at": [
+          0,
+          0,
+          82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad2",
+         "file": "models/v2/9mm-luger/9mm-luger_foam-pad.stl",
+         "name": "Foam pad, box 2",
+         "color": "#3B4550",
+         "at": [
+          0,
+          0,
+          90.81
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "models/v2/9mm-luger/_assembly/9mm-luger_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          79.5
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 10 posts that carry the pad.",
+         "set": {},
+         "duration": 0.4,
+         "hold": 2.2
+        },
+        {
+         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+         "set": {
+          "pad": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -40
+           ],
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The rounds go in through the pad's Ø8.94 holes (0.90 × the 9.93 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
+         "set": {
+          "rounds": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -70
+           ]
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.6
+        },
+        {
+         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            81.5345179006366,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.6
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 37.3 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     ],
+     "note": "The chosen design from prototype C1 (C1-D, locking stack). Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first."
+    }
+   ]
+  },
   "v1": {
    "title": "Locking stack (C1-D)",
    "version": "1.0",
