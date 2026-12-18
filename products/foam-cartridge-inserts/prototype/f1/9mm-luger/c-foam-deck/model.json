@@ -1,0 +1,164 @@
+{
+ "code": "F1-C",
+ "name": "v8 tray + foam deck",
+ "status": "concept",
+ "summary": "The v8 tray, printed as now, with a 6.45 mm recess over each hole block. A foam pad with the tight holes drops into each recess. The rigid tray keeps v8's strength, stacking and cassettes; the foam only grips the rounds, and a worn pad is replaced without reprinting. Pads are cut from 1/4 in sheet or printed in foaming TPU.",
+ "specs": {
+  "Holes": "pad Ø8.96 drawn (rim −1.0 mm); below the pad the tray keeps v8's 10.96 mm hex",
+  "Tray": "101 g PLA (v8: 126.9 g)",
+  "Pads": "2 × 6.35 mm closed-cell PE (XLPE) or EVA, 65 cm³ in all, 0.25 mm smaller than the recess per side",
+  "Thinnest foam": "2.1 mm (pad edge by the finger notches)",
+  "Stacking": "as v8: rigid tray, v8 pins and cassettes",
+  "Cut files": "9mm-luger_f1c_deck-pad-back_6.35mm.svg, 9mm-luger_f1c_deck-pad-front_6.35mm.svg, 9mm-luger_f1c_fit-strip_6.35mm.svg"
+ },
+ "thumbnail": "renders/9mm-luger_f1c_thumb.jpg",
+ "caliber": "9mm-luger",
+ "parts": [
+  {
+   "file": "9mm-luger_f1c_insert.stl",
+   "name": "Tray (PLA)",
+   "color": "#7E8A94"
+  },
+  {
+   "file": "9mm-luger_f1c_deck-pad-front.stl",
+   "name": "Deck pad, front (foam)",
+   "color": "#3B4550"
+  },
+  {
+   "file": "9mm-luger_f1c_deck-pad-back.stl",
+   "name": "Deck pad, back (foam)",
+   "color": "#3B4550"
+  },
+  {
+   "file": "9mm-luger_f1c_fit-strip.stl",
+   "name": "Fit strip",
+   "color": "#B0742F"
+  }
+ ],
+ "views": {
+  "assembly": {
+   "name": "Assembled",
+   "description": "One layer with stand-in rounds and the v8 silica cassettes.",
+   "items": [
+    {
+     "file": "9mm-luger_f1c_insert.stl",
+     "name": "Tray (PLA)",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0.0
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_f1c_deck-pad-front.stl",
+     "name": "Deck pad, front (foam)",
+     "color": "#3B4550",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "part"
+    },
+    {
+     "file": "9mm-luger_f1c_deck-pad-back.stl",
+     "name": "Deck pad, back (foam)",
+     "color": "#3B4550",
+     "at": [
+      0,
+      0,
+      8.51
+     ],
+     "role": "part"
+    },
+    {
+     "file": "../../_shared/9mm-luger_f1_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      1.6
+     ],
+     "role": "rounds"
+    },
+    {
+     "file": "../../_shared/9mm-luger_centre-cassette.stl",
+     "name": "Centre cassette (v8)",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      14.16
+     ],
+     "role": "silica"
+    },
+    {
+     "file": "../../_shared/9mm-luger_centre-cassette-lid.stl",
+     "name": "Centre cassette lid (v8)",
+     "color": "#C98A2A",
+     "at": [
+      0,
+      0,
+      30.09
+     ],
+     "role": "silica",
+     "flip": true
+    },
+    {
+     "file": "../../_shared/9mm-luger_end-cassette.stl",
+     "name": "End cassette, front (v8)",
+     "color": "#E3A33B",
+     "at": [
+      0,
+      0,
+      14.96
+     ],
+     "role": "silica"
+    },
+    {
+     "file": "../../_shared/9mm-luger_end-cassette-lid.stl",
+     "name": "End cassette lid, front (v8)",
+     "color": "#C98A2A",
+     "at": [
+      0,
+      0,
+      30.09
+     ],
+     "role": "silica",
+     "flip": true
+    },
+    {
+     "file": "../../_shared/9mm-luger_end-cassette.stl",
+     "name": "End cassette, back (v8)",
+     "color": "#E3A33B",
+     "at": [
+      -0.0,
+      237.6,
+      14.96
+     ],
+     "role": "silica"
+    },
+    {
+     "file": "../../_shared/9mm-luger_end-cassette-lid.stl",
+     "name": "End cassette lid, back (v8)",
+     "color": "#C98A2A",
+     "at": [
+      -0.0,
+      237.6,
+      30.09
+     ],
+     "role": "silica",
+     "flip": true
+    }
+   ]
+  }
+ },
+ "roles": {
+  "part": "Foam and printed parts",
+  "silica": "v8 silica cassettes",
+  "rounds": "Rounds (stand-ins)"
+ }
+}

@@ -650,7 +650,7 @@ async function useProduct(prod, rest) {
 // A product's config.json may use the generic names: "items" for the button row and "files.main" for the model, "parts"
 // for extra parts ({file, at, color, name, flip}) and "specs" ({label: text}) for the info panel.
 function normalise(config) {
-  for (const s of Object.values(config.versions)) {
+  for (const s of Object.values(config.versions || {})) {
     if (!s.calibers) s.calibers = s.items || [];
     for (const c of s.calibers) { c.files = c.files || {}; if (!c.files.insert && c.files.main) c.files.insert = c.files.main; }
   }
@@ -659,7 +659,9 @@ function normalise(config) {
 function start(config, hash = "#") {
   config = normalise(config);
   cfg = config;
-  VERSIONS = Object.keys(cfg.versions);
+  VERSIONS = Object.keys(cfg.versions || {});
+  $("m-current").hidden = !VERSIONS.length;           // a product with prototypes only opens on them
+  if (!VERSIONS.length) { cal = null; set = null; setMode("prototype", isProtoHash(hash) ? hash : "#prototype"); return; }
   $("version").replaceChildren(...VERSIONS.map(v => new Option(`${v} · ${cfg.versions[v].title}`, v)));
   $("version").hidden = VERSIONS.length < 2;
   if (isProtoHash(hash)) {
@@ -669,6 +671,7 @@ function start(config, hash = "#") {
 }
 
 function applyCurrentHash(hash, quiet) {
+  if (!VERSIONS.length) { if (!quiet) setMode("prototype", "#prototype"); return; }
   hash = splitHash(hash).rest;
   let parts = decodeURIComponent(hash.replace(/^#/, "")).split("/").filter((x, i) => x || i);
   let version = VERSIONS[0];
@@ -996,6 +999,7 @@ const SUBDIRS = /^(assembly|renders|parts|stl|images)$/i;
 function knownCalibers() {
   const m = new Map();
   for (const v of VERSIONS) for (const c of versionSet(v).calibers) if (!m.has(c.id)) m.set(c.id, c);
+  for (const [id, name] of Object.entries(cfg.calibers || {})) if (!m.has(id)) m.set(id, { id, name });   // names for prototype-only products
   return m;
 }
 
@@ -1003,7 +1007,7 @@ function buildCatalog(paths) {
   const its = new Map(), cals = knownCalibers();
   for (const p of paths) {
     const seg = p.split("/");
-    if (seg[0] !== "prototype" || seg.length < 3 || /^[._]/.test(seg[1])) continue;
+    if (seg[0] !== "prototype" || seg.length < 3 || seg.slice(1).some(s => /^[._]/.test(s))) continue;   // _drafts/, _shared/, .files
     if (!its.has(seg[1])) its.set(seg[1], { id: seg[1], dir: `prototype/${seg[1]}/`, files: [], models: [] });
     its.get(seg[1]).files.push(seg.slice(2).join("/"));
   }
@@ -1080,7 +1084,7 @@ function modelViews(model) {
   for (const [key, v] of Object.entries(meta.views || {})) {
     if (!v || !Array.isArray(v.items)) continue;
     views.push({ key, name: v.name || pretty(key), description: v.description || "",
-      items: v.items.map((i, n) => ({ path: resolvePath(model.dir, i.file), name: i.name || partName(model, i.file), color: i.color || colorFor(i.name || i.file, n), at: i.at || [0, 0, 0], role: i.role || "part" })) });
+      items: v.items.map((i, n) => ({ path: resolvePath(model.dir, i.file), name: i.name || partName(model, i.file), color: i.color || colorFor(i.name || i.file, n), at: i.at || [0, 0, 0], role: i.role || "part", flip: !!i.flip })) });
   }
   let parts = (meta.parts || []).filter(p => p && p.file).map(p => ({ path: resolvePath(model.dir, p.file), name: p.name || partName(model, p.file), color: p.color }));
   if (!parts.length) parts = model.files.filter(f => /\.stl$/i.test(f) && !f.includes("/")).map(f => ({ path: model.dir + f, name: partName(model, f) }));
@@ -1096,13 +1100,15 @@ function modelViews(model) {
 
 // ------------------------------------------------------------------ prototypes: loading a view
 async function loadView(view, progress) {
-  const paths = [...new Set(view.items.map(i => i.path))];
+  const keyOf = i => i.path + (i.flip ? "#flip" : "");          // "flip": a part stored in its print pose, shown turned over
+  const keys = [...new Set(view.items.map(keyOf))];
   let done = 0;
   const got = new Map(), missing = [];
-  await Promise.all(paths.map(p => mesh(p).then(m => got.set(p, m), () => missing.push(p)).finally(() => progress && progress(++done, paths.length))));
+  await Promise.all(keys.map(k => { const f = k.endsWith("#flip"), p = f ? k.slice(0, -5) : k;
+    return mesh(p, f).then(m => got.set(k, m), () => missing.push(p)).finally(() => progress && progress(++done, keys.length)); }));
   const list = [];
   for (const i of view.items) {
-    const m = got.get(i.path);
+    const m = got.get(keyOf(i));
     if (m) list.push({ m, off: i.at.slice(), col: hex(i.color), name: i.name, role: i.role });
   }
   if (view.layout) {                                  // parts side by side along x, on the bed, 15 mm apart
@@ -1344,6 +1350,7 @@ function iterPanel(it) {
   return h;
 }
 
+// model.json can name its own roles: "roles": {"rounds": "Rounds (stand-ins)"}; these are the defaults.
 const ROLE_LABELS = { part: "Printed parts", product: "Inserts and posts", fill: "Silica gel", accessory: "Card and window", context: "Your existing box" };
 function modelPanel(x) {
   const mm = x.meta || {}, view = x.views && (x.views.find(v => v.key === P.view) || x.views[0]);
@@ -1355,7 +1362,7 @@ function modelPanel(x) {
   if (view) {
     h += `<h3>${esc(view.name)}</h3>${view.description ? `<p class="meta">${esc(view.description)}</p>` : ""}`;
     const roles = [...new Set(view.items.map(i => i.role))];
-    if (roles.length > 1) h += `<div class="roles">${roles.map(r => `<label><input type="checkbox" data-role="${esc(r)}" ${hiddenRoles.has(r) ? "" : "checked"}> ${esc(ROLE_LABELS[r] || pretty(r))}</label>`).join("")}</div>`;
+    if (roles.length > 1) h += `<div class="roles">${roles.map(r => `<label><input type="checkbox" data-role="${esc(r)}" ${hiddenRoles.has(r) ? "" : "checked"}> ${esc((mm.roles && mm.roles[r]) || ROLE_LABELS[r] || pretty(r))}</label>`).join("")}</div>`;
     const b = bounds(items);
     if (b && P.model === x) h += `<p class="meta">Overall size shown: ${size(b)}</p>`;
     if (P.missing && P.missing.length) h += `<p class="warn">Missing: ${P.missing.map(esc).join(", ")}</p>`;

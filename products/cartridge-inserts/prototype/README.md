@@ -48,7 +48,8 @@ Naming rules:
 - Caliber folders use the ids from `config.json` (`9mm-luger`, `45-acp`, `38-tpc`, `357-mag`, `22-lr`, `308-win`); the viewer
   groups models by caliber and shows the caliber's name. A model can also sit straight in the iteration folder.
 - Files: `<caliber>_<iteration><letter>_<part>.stl`, lowercase with hyphens, for example `9mm-luger_h2b_drawer-cover.stl`.
-- Folders or files starting with `_` or `.` are ignored (use `_drafts/` for work in progress).
+- Folders or files starting with `_` or `.` are ignored at any depth (use `_drafts/` for work in progress, `_shared/` for
+  files several models use).
 
 ## Adding an iteration (L6, H2 …)
 
@@ -122,6 +123,8 @@ Every field is optional. Paths are relative to the model folder.
 - `role` sorts items into groups the viewer can hide: `part` (printed), `product` (production inserts and posts),
   `fill` (silica gel), `accessory` (cards, windows, purchased parts) and `context` (reference objects such as your
   existing box; hidden until ticked).
+- `roles` (in `model.json`) renames the groups for that model, and can name groups of its own:
+  `"roles": {"silica": "v8 silica cassettes", "rounds": "Rounds (stand-ins)"}`. Only `context` starts hidden.
 - `compare` names the current product shown next to the prototype in **Compare with current** (version/caliber id from
   `config.json`, variant, layers, posts). Without it the viewer uses the newest version of the model's caliber, 2 layers
   with posts.

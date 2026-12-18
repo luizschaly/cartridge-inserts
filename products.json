@@ -1,11 +1,20 @@
 {
-  "repository": {"github": "luizschaly/gun-3d-accessories", "branch": "main"},
-  "products": [
-    {
-      "id": "cartridge-inserts",
-      "name": "Cartridge inserts",
-      "path": "products/cartridge-inserts/",
-      "summary": "Stackable storage trays for six calibers in a 90 × 255 mm box, with silica gel cassettes."
-    }
-  ]
+ "repository": {
+  "github": "luizschaly/gun-3d-accessories",
+  "branch": "main"
+ },
+ "products": [
+  {
+   "id": "cartridge-inserts",
+   "name": "Cartridge inserts",
+   "path": "products/cartridge-inserts/",
+   "summary": "Stackable storage trays for six calibers in a 90 × 255 mm box, with silica gel cassettes."
+  },
+  {
+   "id": "foam-cartridge-inserts",
+   "name": "Foam cartridge inserts",
+   "path": "products/foam-cartridge-inserts/",
+   "summary": "The cartridge inserts made with foam and tighter holes: five 9mm prototypes (F1) with fit strips. Prototype only."
+  }
+ ]
 }
