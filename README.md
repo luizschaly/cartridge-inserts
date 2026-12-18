@@ -127,6 +127,10 @@ viewer.html                                           3D viewer
   opens a 2-layer v8 .308 stack, [`#v5/9mm-luger/insert/2/posts/v4`](https://luizschaly.github.io/cartridge-inserts/viewer.html#v5/9mm-luger/insert/2/posts/v4)
   compares v5 and v4 9mm stacks with posts. Add `nocas` to the flags to hide cassettes.
 
+- **On a phone or tablet:** the top bar shows the calibers (swipe sideways) and a ⟲ reset button; ☰ opens the other
+  controls. Tap the bar at the bottom for the details. One finger rotates, two fingers zoom and pan, a double-tap resets
+  the view. **Compare with …** stacks the two versions top and bottom in portrait.
+
 GitHub also previews any `.stl` in 3D when you click it, and every slicer opens them directly.
 
 ## Notes
