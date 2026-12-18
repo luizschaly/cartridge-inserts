@@ -50,7 +50,7 @@ Naming rules:
 - Files: `<caliber>_<iteration><letter>_<part>.stl`, lowercase with hyphens, for example `9mm-luger_h2b_drawer-cover.stl`.
 - Folders or files starting with `_` or `.` are ignored at any depth (use `_drafts/` for work in progress, `_shared/` for
   files several models use;
-  `_config.yml` lists `_shared` so GitHub Pages publishes it).
+  `_config.yml` lists `_shared` and `_assembly` so GitHub Pages publishes them; list any new `_` folder there too).
 
 ## Adding an iteration (L6, H2 …)
 
