@@ -157,8 +157,8 @@ models/v2/<cal>/   v2, the same files as v1's below (the pads, cut sheet, fit st
 models/v1/<cal>/   <cal>_insert.stl (tray), <cal>_insert-half.stl (split tray: print twice; .357 and .308 have
                    -half-front and -half-back), <cal>_foam-pad-front/back.stl, <cal>_foam-pads_6.35mm.svg (cut sheet),
                    <cal>_fit-strip.stl, the four v8 cassette and lid STL files
-prototype/         design iterations: S1, the five split-tray joints (D was chosen); K1, five lighter tray supports (C was chosen)
-generator/         build.py (v2 and v1), fins.py (v3), build_s1.py (S1), build_k1.py (K1) and common.py, built on the cartridge inserts' generator
+prototype/         design iterations: S1, the five split-tray joints (D was chosen); K1, five lighter tray supports (C was chosen); K2, five end supports with the centre cassette kept
+generator/         build.py (v2 and v1), fins.py (v3), build_s1.py (S1), build_k1.py (K1), build_k2.py (K2) and common.py, built on the cartridge inserts' generator
 viewer-meshes/     small copies of the STL files for the viewer (tools/viewer_meshes.py)
 ```
 
@@ -166,7 +166,7 @@ viewer-meshes/     small copies of the STL files for the viewer (tools/viewer_me
 
 Pick a caliber; the pads show dark grey in the trays. **Stack of 2/3** shows the layers on their fins (v3) or cassettes, the rounds
 slider fills the holes, and the **print planner** counts trays, fins or cassettes and foam pads for a number of rounds (sheet
-area included). **Split in half** shows the trays as their two halves, in the planner too. Prototypes shows S1 and K1. Addresses look like
+area included). **Split in half** shows the trays as their two halves, in the planner too. Prototypes shows S1, K1 and K2. Addresses look like
 [`#foam-cartridge-inserts/v2/357-mag/insert/2`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#foam-cartridge-inserts/v2/357-mag/insert/2).
 
 ## Building
@@ -177,6 +177,7 @@ python3 generator/build.py            # v2, every caliber (or: python3 generator
 python3 generator/fins.py             # v3: the v2 trays with the hex fins (run after build.py)
 python3 generator/build_s1.py         # the S1 prototypes (split trays, 9mm)
 python3 generator/build_k1.py         # the K1 prototypes (lighter tray supports, 9mm)
+python3 generator/build_k2.py         # the K2 prototypes (end supports, centre cassette kept, 9mm)
 ```
 
 `build.py` also builds the split halves with the cartridge inserts' `generator/split.py` and keeps their slicer

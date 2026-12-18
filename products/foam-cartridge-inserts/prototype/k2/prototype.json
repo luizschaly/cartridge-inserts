@@ -1,0 +1,29 @@
+{
+ "id": "K2",
+ "title": "End supports with the centre cassette kept",
+ "status": "concept",
+ "date": "2026-12-18",
+ "revision": 1,
+ "based_on": "Foam cartridge inserts v2, 9mm Luger: the tray, pads, pins, pocket and centre cassette unchanged",
+ "objective": "Keep at least one silica cassette a layer: keep the v2 centre cassette and lid, and replace only the two end (corner) cassettes and their lids (2 × 6.1 g of PETG) with lighter supports. Compare five ways.",
+ "changes": [
+  "Every concept keeps the v2 centre cassette and its lid, unchanged (the same files): 9.5 g of PETG, 6.7 g of silica beads (of v2's 13.1 g) and the caliber on its lid. Only the end bands change; each end support stands on the tray's two end-band pins, is 18.33 mm tall and carries the next tray on the same pins.",
+  "A, end fins: K1-C's 1.2 mm hex fin at each end: 13.1 g PETG a layer (−40 %), 1h38 of printing.",
+  "B, rail columns: two 5.6 mm hexagonal columns on the end-band pins, tied by a 2 mm rail along the deck, one part per end: 12.3 g (−43 %), 1h32.",
+  "C, pin props: K1-D's loose hexagonal prop on each of the four end-band pins: 12.3 g (−43 %), 1h42, six parts a layer.",
+  "D, sachet frames: K1-B's open end frame; a silica gel sachet goes in each, so the ends still add silica: 14.3 g (−34 %), 1h48.",
+  "E, tray legs: four hexagonal legs printed on the tray over its end-band pins, no end parts: 9.5 g PETG a layer (−56 %, the centre cassette only); the tray takes 2.5 g more PLA and 25 min more (8h41 instead of 8h16) and prints 35.7 mm tall."
+ ],
+ "calibers": [
+  "9mm-luger"
+ ],
+ "limitations": [
+  "Nothing has been printed. How a stack loads the end supports is untested; the bearing area is a comparison, not a strength figure.",
+  "Silica a layer drops from 13.1 g to the centre cassette's 6.7 g (D adds whatever sachets fit 46.1 × 8.4 × 18.3 mm at each end; no particular sachet was checked).",
+  "PrusaSlicer warns about print stability on all the tall, narrow end parts (and on the trays already): use a brim on the PETG parts.",
+  "E: the legs are 5.6 mm PLA columns 18.3 mm tall on the tray; one that breaks means a new tray (8h41). An empty tray no longer lies flat on a shelf. Untested.",
+  "9mm only. The other calibers have the same bands and pins at other sizes; .308 end supports would be 43 mm tall."
+ ],
+ "notes": "Recommended: B, rail columns. The same plastic as C's four props (2.8 g a layer for both ends) but one part per end that sits on both pins and can't tip, and the least print time of the separate parts. A carries the tray above on a little more (526 mm² against 483) for 0.8 g more. D if the ends should keep adding silica. E has the fewest parts (just the tray and the centre cassette) but puts breakable legs on every tray. Built by generator/build_k2.py (it uses build_k1's parts). Times and grams are PrusaSlicer 2.7.2 estimates (PETG parts on the cassette profile; E's tray on the v2 tray profile, which gives the published 8h16 for the v2 tray), not timed prints; the CAD grams are solid volume × 1.27 (PETG) or 1.24 (PLA) g/cm³.",
+ "recommended": "9mm-luger/b-rail-columns"
+}
