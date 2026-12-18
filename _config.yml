@@ -2,6 +2,10 @@
 # viewer.html has its own tags.
 title: Cartridge inserts
 description: 3D-printable storage trays for six calibers in a 90 × 255 mm box, with an interactive 3D viewer and print planner.
-image: /assets/preview.png
-twitter:
-  card: summary_large_image
+url: https://luizschaly.github.io
+baseurl: /cartridge-inserts
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/preview.png
