@@ -4,22 +4,22 @@ Design iterations that are not production models yet. Production models stay in 
 [`config.json`](../config.json); nothing in this folder changes them.
 
 Every iteration gets its own folder and is never overwritten: a series letter and a number (`l1/`, `l2/` …), the next
-round of a series goes in the next number. The [viewer](https://luizschaly.github.io/cartridge-inserts/viewer.html#cartridge-inserts/prototype) finds new folders by itself:
+round of a series goes in the next number. The [viewer](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/prototype) finds new folders by itself:
 **adding an iteration means adding files, nothing else.** You don't edit the viewer or `config.json`.
 
 There are no prototypes in development right now. Earlier iterations are preserved in the repository history:
 
 **H-series (humidity).** H1 compared five concepts. H1-C Band Cassettes became the production design (**v6** in
 `models/v6/`); the other four concepts were retired (H1-E was kept as a reference until v7 and then removed too; its last version is
-in commit [`f2c54e5`](https://github.com/luizschaly/cartridge-inserts/tree/f2c54e5/prototype/h1-e)). Everything H1 contained,
+in commit [`f2c54e5`](https://github.com/luizschaly/gun-3d-accessories/tree/f2c54e5/prototype/h1-e)). Everything H1 contained,
 including the original H1-C files and the five-concept report, is preserved in commit
-[`032227f`](https://github.com/luizschaly/cartridge-inserts/tree/032227f/prototype/h1), the last commit before the clean-up.
+[`032227f`](https://github.com/luizschaly/gun-3d-accessories/tree/032227f/prototype/h1), the last commit before the clean-up.
 
 **L-series (load-bearing cassettes).** L1–L3 tested whether the v6 silica cassettes could lift and space the layers
 instead of the corner posts; L4 (interlocking trays) and L5 (spine carriers) tried substantially different stacking.
 **L2 Distributed Cassette Support became the production design (v7** in `models/v7/`); L1, L3, L4 and L5 were removed.
 All five, with their renders and the six-way comparison, are preserved in commit
-[`a738fb2`](https://github.com/luizschaly/cartridge-inserts/tree/a738fb2/prototype).
+[`a738fb2`](https://github.com/luizschaly/gun-3d-accessories/tree/a738fb2/prototype).
 
 ## Layout
 
@@ -52,7 +52,7 @@ Naming rules:
 
 ## Adding an iteration (L6, H2 …)
 
-1. Create `prototype/l6/` with a `README.md` (as [H1-E's README](https://github.com/luizschaly/cartridge-inserts/blob/f2c54e5/prototype/h1-e/README.md) did): identifier, design
+1. Create `prototype/l6/` with a `README.md` (as [H1-E's README](https://github.com/luizschaly/gun-3d-accessories/blob/f2c54e5/prototype/h1-e/README.md) did): identifier, design
    objective, changes from previous iterations, calibers, status, known limitations.
 2. Add `prototype.json` (below). Without it the viewer still lists the iteration, titled from the README's first heading.
 3. Add one folder per model with its STL files. That's enough for the viewer to show each part and all parts laid out.

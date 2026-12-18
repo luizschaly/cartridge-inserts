@@ -3,7 +3,7 @@
   "units": "mm, grams (PLA)",
   "description": "3D-printable cartridge storage trays sized for a 90 x 255 mm outer box. The STL files in models/ are the source of truth; this file describes them and drives viewer.html. Versions are listed newest first; the first one is the current design.",
   "repository": {
-    "github": "luizschaly/cartridge-inserts",
+    "github": "luizschaly/gun-3d-accessories",
     "branch": "main"
   },
   "box": {

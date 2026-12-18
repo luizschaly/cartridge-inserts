@@ -1,6 +1,6 @@
 # Cartridge inserts
 
-**[Open the 3D viewer →](https://luizschaly.github.io/cartridge-inserts/viewer.html#cartridge-inserts)** (always shows the latest models on `main`)
+**[Open the 3D viewer →](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts)** (always shows the latest models on `main`)
 
 One of the products in this repository; see the [repository README](../../README.md) for the others and the viewer.
 
@@ -124,8 +124,8 @@ Kept for comparison; pick them in the viewer's version menu. All are in `models/
 New design iterations go in [`prototype/`](prototype/), one folder per iteration, and show up in the viewer under
 **Prototypes** without any other change; [`prototype/README.md`](prototype/README.md) explains how. None are in
 development right now. The ones that led here are in the git history: the H1 humidity concepts (H1-C became v6) at
-[`032227f`](https://github.com/luizschaly/cartridge-inserts/tree/032227f/prototype/h1), and the L-series
-(L2 became v7) at [`a738fb2`](https://github.com/luizschaly/cartridge-inserts/tree/a738fb2/prototype).
+[`032227f`](https://github.com/luizschaly/gun-3d-accessories/tree/032227f/prototype/h1), and the L-series
+(L2 became v7) at [`a738fb2`](https://github.com/luizschaly/gun-3d-accessories/tree/a738fb2/prototype).
 
 ## What's here
 
@@ -147,16 +147,16 @@ viewer-meshes/                                        small copies of the STL fi
 Besides what every product has (see the [repository README](../../README.md#viewer)):
 
 - The top bar picks the version, caliber, 1–3 layers and cassettes (posts and grip ridges on older versions).
-- The view is kept in the address: [`#cartridge-inserts/v8/308-win/insert/2`](https://luizschaly.github.io/cartridge-inserts/viewer.html#cartridge-inserts/v8/308-win/insert/2)
-  opens a 2-layer v8 .308 stack, [`#cartridge-inserts/v5/9mm-luger/insert/2/posts/v4`](https://luizschaly.github.io/cartridge-inserts/viewer.html#cartridge-inserts/v5/9mm-luger/insert/2/posts/v4)
+- The view is kept in the address: [`#cartridge-inserts/v8/308-win/insert/2`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/v8/308-win/insert/2)
+  opens a 2-layer v8 .308 stack, [`#cartridge-inserts/v5/9mm-luger/insert/2/posts/v4`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/v5/9mm-luger/insert/2/posts/v4)
   compares v5 and v4 9mm stacks with posts. Add `nocas` to the flags to hide cassettes. Links from before the
   product selector (without `cartridge-inserts/`) still work.
 - **Rounds** (v8) places rounds in the holes, filled front to back on every layer, from none to a full tray. They are
   stand-ins drawn from the rim diameter and overall length in `config.json`, not cartridge models. In the address the
-  count is a flag: [`#cartridge-inserts/v8/9mm-luger/insert/2/r60`](https://luizschaly.github.io/cartridge-inserts/viewer.html#cartridge-inserts/v8/9mm-luger/insert/2/r60).
+  count is a flag: [`#cartridge-inserts/v8/9mm-luger/insert/2/r60`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/v8/9mm-luger/insert/2/r60).
 - **Print planner** takes a number of rounds and lists the trays and cassette parts it needs, with filament, print time
   for the 0.4 or 0.6 mm nozzle, silica gel and stack height. Enter a price per kg to see the filament cost (it is kept
-  in your browser only). The `plan` flag opens it: [`#cartridge-inserts/v8/308-win/insert/1/plan`](https://luizschaly.github.io/cartridge-inserts/viewer.html#cartridge-inserts/v8/308-win/insert/1/plan).
+  in your browser only). The `plan` flag opens it: [`#cartridge-inserts/v8/308-win/insert/1/plan`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/v8/308-win/insert/1/plan).
 
 ## Notes
 

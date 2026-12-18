@@ -1,9 +1,12 @@
-# 3D-printed products
+# Gun 3D accessories
 
-**[Open the 3D viewer →](https://luizschaly.github.io/cartridge-inserts/viewer.html)** (always shows the latest models on `main`)
+**[Open the 3D viewer →](https://luizschaly.github.io/gun-3d-accessories/viewer.html)** (always shows the latest models on `main`)
 
-3D-printable products, each in its own folder with its models, notes and the code that builds them. The viewer shows
-any of them: pick the product in the top-left menu.
+3D-printable storage and display accessories, each product in its own folder with its models, notes and the code that
+builds them. The viewer shows any of them: pick the product in the top-left menu.
+
+The repository was called `cartridge-inserts` until December 2026. GitHub forwards the old repository links, but not the
+old viewer address (`luizschaly.github.io/cartridge-inserts/…`): use the one above.
 
 | Product | What it is | Folder |
 |---|---|---|
@@ -26,14 +29,14 @@ _config.yml                       link preview for the GitHub Pages front page
 
 `viewer.html` is a single file with its own renderer: no libraries, no install. It shows the models of every product.
 
-- **Online:** https://luizschaly.github.io/cartridge-inserts/viewer.html, published by GitHub Pages from `main` a minute
+- **Online:** https://luizschaly.github.io/gun-3d-accessories/viewer.html, published by GitHub Pages from `main` a minute
   or two after every push.
 - **Locally:** run `python3 -m http.server` in this folder and open http://localhost:8000/viewer.html, or double-click
   `viewer.html` and use **Open folder…** to pick this folder (nothing is uploaded).
 - The top-left menu picks the **product**. **Current models** shows its released versions, **Prototypes** its design
   iterations. **Compare with …** shows another version side by side with one camera; **Section** cuts the models.
 - The view is kept in the address, starting with the product:
-  [`#cartridge-inserts/v8/308-win/insert/2`](https://luizschaly.github.io/cartridge-inserts/viewer.html#cartridge-inserts/v8/308-win/insert/2).
+  [`#cartridge-inserts/v8/308-win/insert/2`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/v8/308-win/insert/2).
   A product's README lists what else its address can hold.
 - **On a phone or tablet:** the top bar shows the product's models (swipe sideways) and a ⟲ reset button; ☰ opens the
   other controls, the product menu included. Tap the bar at the bottom for the details. One finger rotates, two fingers
