@@ -1,0 +1,11 @@
+{
+  "repository": {"github": "luizschaly/cartridge-inserts", "branch": "main"},
+  "products": [
+    {
+      "id": "cartridge-inserts",
+      "name": "Cartridge inserts",
+      "path": "products/cartridge-inserts/",
+      "summary": "Stackable storage trays for six calibers in a 90 × 255 mm box, with silica gel cassettes."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+# Cartridge inserts
+
+**[Open the 3D viewer →](https://luizschaly.github.io/cartridge-inserts/viewer.html#cartridge-inserts)** (always shows the latest models on `main`)
+
+One of the products in this repository; see the [repository README](../../README.md) for the others and the viewer.
+
+3D-printable storage trays for **9mm Luger, .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Winchester**, sized to drop
+into a 90 × 255 mm outer box (the box isn't modeled). Every tray is 85 × 250 mm.
+
+## Current design: v8 (L2, cassette-carried, audit fixes)
+
+Each layer is one tray and three silica-gel cassettes. The cassettes sit in the empty bands between the rounds (one
+around the caliber name between the finger notches, one at each end) and are the full gap tall, so they **carry the
+tray above**. Pins locate everything; there are no posts.
+
+- Two short pins on each end band locate the end cassettes; the centre cassette drops into a 0.8 mm pocket in the tray
+  (0.25 mm clearance per side), with the caliber name engraved in the pocket floor.
+- Each cassette has a Ø 3.1 mm pin on each end block that drops into a blind hole under the tray above.
+- Trays: hexagonal holes (1.0 mm over the rim) in two blocks, faceted finger notches, caliber and count on both end
+  faces, fluted sides and a knurled deck.
+
+| Caliber | Rounds per tray | Layout | Tray (PLA) | Silica per layer | Cassettes per layer (PETG) | Box inner height |
+|---|---|---|---|---|---|---|
+| 9mm Luger | 100 | two blocks of 50, rows 6-5-6-5-6-5-6-5-6 | 126.9 g | 13.1 g | 21.7 g | 35.9 / 69.2 mm for 100 / 200 rounds |
+| .45 ACP | 50 | two blocks of 25, rows 4-3-4-3-4-3-4 | 119.9 g | 14.3 g | 23.0 g | 38.6 / 74.6 / 110.6 / 146.6 mm for 50 / 100 / 150 / 200 rounds |
+| .38 TPC (Taurus) | 100 | two blocks of 50, rows 6-5-6-5-6-5-6-5-6 | 127.2 g | 13.1 g | 21.7 g | 35.9 / 69.2 mm for 100 / 200 rounds |
+| .357 Magnum | 75 | two blocks, 8 + 7 staggered rows of 5 (40 + 35) | 150.9 g | 20.7 g | 29.6 g | 46.6 / 90.6 / 134.6 mm for 75 / 150 / 225 rounds |
+| .22 Long Rifle | 150 | two blocks of 75, rows 8-7-8-7-8-7-8-7-8-7 | 152.6 g | 13.5 g | 22.5 g | 31.6 / 60.6 mm for 150 / 300 rounds |
+| .308 Winchester | 50 | two blocks of 25, rows 4-3-4-3-4-3-4 | 222.8 g | 35.3 g | 48.1 g | 77.3 / 152.0 / 226.8 / 301.5 mm for 50 / 100 / 150 / 200 rounds |
+
+The box height includes the 2.4 mm pins on top of the stack. .45 ACP and .308 hold 50 per tray (100 doesn't fit with
+finger notches on both sides); .357 Magnum holds 75 (40 + 35: the back block has one row fewer, spaced a little wider).
+
+**What changed from v7**
+
+| Change | Calibers | Result |
+|---|---|---|
+| Centre cassette has a flat bottom and sits in a 0.8 mm tray pocket, instead of standing on a key ring 0.6 mm below its floor | all | prints flat: 961 mm² on the bed instead of 130; 69 mm² over air instead of 930 (9mm) |
+| Lids exported plate-down, lip up (the way they print) | all | 705 mm² on the bed instead of 121; no overhang warnings (9mm centre lid) |
+| Centre lid label 0.6 mm deep | all | clean filament change at Z = 0.6 for a two-colour label |
+| .38 TPC sized from the Taurus/CBC drawing: rim 9.95, overall length 29.69 mm (max values) | .38 TPC | 1.15 mm taller layer pitch (33.29 instead of 32.14 mm); same 100-round layout |
+| Hollow pockets under the tray reach 0.8 mm higher (1.6 mm deck instead of 2.4 mm) | .308, .357, .22 LR | −12.8 / −3.9 / −2.5 g of plastic (CAD); the cassette bearing area is unchanged |
+| 1.8 mm walls between holes instead of 2.4 mm (columns 0.6 mm closer) | .308 | included in the −12.8 g above |
+
+The .45 ACP keeps its 2.4 mm walls: at 1.8 mm its tray came out 14.7 g *heavier*, because the closer holes leave no
+room for the side windows in the hole walls.
+
+**Using them:** set the end cassettes on the pins of each end band and the centre cassette in its pocket, fill them about
+85 % with silica beads, close the lids, then set the next tray on top so the cassette pins drop into it. Lift a tray to
+reach the lids below it. Trays and cassettes of different versions don't mix.
+
+## Printing
+
+Print every part as exported, with no supports: trays top up, cassettes open side up, **lids plate-down** (lip up).
+
+| | 0.4 mm nozzle (default) | 0.6 mm nozzle (fast) |
+|---|---|---|
+| Layer height | 0.2 mm | 0.3 mm |
+| Line width | 0.45 mm | 0.65 mm |
+| Perimeters | 3 | 2 |
+| Top / bottom layers | 5 / 4 | 5 / 4 |
+| Infill | 15 % gyroid (infill is under 1.5 % of the filament; density and pattern barely matter) | 15 % gyroid |
+| Use for | best detail on the knurled deck and the lettering | about half the time; print one tray first and check the knurl texture and the lettering |
+
+Tray print time and filament (PrusaSlicer 2.7.2 estimates at MK3S-class speeds, PLA, not timed prints):
+
+| Caliber | 0.4 mm nozzle | 0.6 mm nozzle |
+|---|---|---|
+| 9mm Luger | 15 h 46 m · 125.8 g | 7 h 56 m · 128.3 g |
+| .45 ACP | 15 h 50 m · 118.9 g | 7 h 38 m · 121.6 g |
+| .38 TPC | 15 h 47 m · 126.1 g | 7 h 58 m · 128.4 g |
+| .357 Magnum | 20 h 44 m · 151.8 g | 10 h 19 m · 151.4 g |
+| .22 LR | 24 h 03 m · 156.5 g | 11 h 17 m · 155.9 g |
+| .308 Win | 26 h 58 m · 228.2 g | 13 h 36 m · 231.3 g |
+
+Cassette set for one layer (centre cassette and lid, 2 end cassettes and lids), PETG, same estimates:
+
+| Caliber | 0.4 mm nozzle | 0.6 mm nozzle |
+|---|---|---|
+| 9mm Luger, .38 TPC | 2 h 46 m · 21.6 g | 1 h 25 m · 21.8 g |
+| .45 ACP | 2 h 57 m · 22.8 g | 1 h 32 m · 23.1 g |
+| .357 Magnum | 3 h 40 m · 29.5 g | 1 h 55 m · 29.8 g |
+| .22 LR | 2 h 41 m · 22.4 g | 1 h 24 m · 22.5 g |
+| .308 Win | 5 h 35 m · 48.5 g | 2 h 49 m · 48.6 g |
+
+The per-part figures are in `config.json` (`print_estimate`). The viewer's **Print planner** adds them up for any
+number of rounds.
+
+- **Materials:** trays in PLA or PETG (PETG for any set that rides in a car); cassettes and lids in PETG. Dry the
+  silica beads, not the cassettes.
+- **Bed size and brim:** a tray covers 85 × 250 mm of the bed. Measured from the sliced G-code (PrusaSlicer 2.7.2):
+
+  | Tray placed | Brim | Printed area | Fits |
+  |---|---|---|---|
+  | lengthwise | none | 85 × 250 mm | beds at least 250 mm long, e.g. 250 × 210 (turn off the skirt: there is no margin) |
+  | lengthwise | 5 mm | 93 × 258 mm | no bed under 260 mm: **don't** use a brim this way |
+  | at 45° | none | 227 × 227 mm | square beds from 227 mm |
+  | at 45° | 5 mm | 235 × 235 mm | square beds from 235 mm, e.g. 256 × 256 |
+
+  PLA trays print without a brim. For PETG or ASA trays, use the 5 mm brim only with the tray turned 45° on a bed of at
+  least 235 × 235 mm; on a smaller or 250 × 210 bed, print lengthwise with no brim or skirt on a clean, degreased bed.
+  Cassettes and lids are small and take a brim on any bed: 5 mm on the .308 cassettes, 3 mm on PETG lids and end
+  cassettes (the slicer flags low bed adhesion on them). A brim costs 0.2 g (.308 cassette) to 6.4 g (.308 tray).
+- **Colour coding:** print the cassette lids in the caliber's colour (`color` in `config.json`: 9mm blue, .45 red,
+  .38 TPC green, .357 teal, .22 purple, .308 orange). For a two-colour label, add a filament change at **Z = 0.6 mm**
+  on the centre lid (after layer 3 at 0.2 mm, layer 2 at 0.3 mm): the letters, which face the bed, come out in the
+  second colour.
+- Don't iron the trays: it flattens the knurl texture and adds about 2 hours.
+
+## Previous versions
+
+Kept for comparison; pick them in the viewer's version menu. All are in `models/<version>/` and `config.json`.
+
+| Version | Design | Rounds per tray | Stacking | Notes |
+|---|---|---|---|---|
+| v7 | L2 | as v8 | cassettes | centre cassette on a key ring; lids exported lip-down; provisional .38 TPC size (28.54 mm long) |
+| v6 | H1-C silica cassettes | as v7 | 4 hex posts | v5 trays and posts plus the cassettes (not load-bearing); .357 tray of 75 |
+| v5 | P2 Forge | 9mm, .38: 100 · .22: 150 · .45, .308: 50 · .357: 100 | 4 hex posts | the tray design v6 and v7 build on; .357 at 100 needs a tight 0.7 mm clearance and 1.4 mm walls |
+| v4 | 100 rounds | 100 on every caliber | 4 posts | standard and grip-ridged trays; .45 and .308 have their notches at the ends |
+| v3.2 | first release | 60–100 | 4 round posts | square hole grid, round holes, standard and grip-ridged trays |
+
+## Prototypes
+
+New design iterations go in [`prototype/`](prototype/), one folder per iteration, and show up in the viewer under
+**Prototypes** without any other change; [`prototype/README.md`](prototype/README.md) explains how. None are in
+development right now. The ones that led here are in the git history: the H1 humidity concepts (H1-C became v6) at
+[`032227f`](https://github.com/luizschaly/cartridge-inserts/tree/032227f/prototype/h1), and the L-series
+(L2 became v7) at [`a738fb2`](https://github.com/luizschaly/cartridge-inserts/tree/a738fb2/prototype).
+
+## What's here
+
+Paths are relative to this folder, `products/cartridge-inserts/`.
+
+```
+models/v8/<caliber>/<caliber>_insert.stl              tray
+models/v8/<caliber>/<caliber>_centre-cassette.stl     centre cassette, 1 per layer (+ _centre-cassette-lid)
+models/v8/<caliber>/<caliber>_end-cassette.stl        end cassette, 2 per layer (+ _end-cassette-lid)
+models/v7/ … models/v3.2/                             previous versions (v6 reuses the v5 trays and posts)
+prototype/                                            design iterations (empty for now)
+generator/                                            the code that builds v8 (see generator/README.md)
+config.json                                           every dimension, capacity, mass and file path, by version
+viewer-meshes/                                        small copies of the STL files for the viewer (don't print these)
+```
+
+## In the viewer
+
+Besides what every product has (see the [repository README](../../README.md#viewer)):
+
+- The top bar picks the version, caliber, 1–3 layers and cassettes (posts and grip ridges on older versions).
+- The view is kept in the address: [`#cartridge-inserts/v8/308-win/insert/2`](https://luizschaly.github.io/cartridge-inserts/viewer.html#cartridge-inserts/v8/308-win/insert/2)
+  opens a 2-layer v8 .308 stack, [`#cartridge-inserts/v5/9mm-luger/insert/2/posts/v4`](https://luizschaly.github.io/cartridge-inserts/viewer.html#cartridge-inserts/v5/9mm-luger/insert/2/posts/v4)
+  compares v5 and v4 9mm stacks with posts. Add `nocas` to the flags to hide cassettes. Links from before the
+  product selector (without `cartridge-inserts/`) still work.
+- **Rounds** (v8) places rounds in the holes, filled front to back on every layer, from none to a full tray. They are
+  stand-ins drawn from the rim diameter and overall length in `config.json`, not cartridge models. In the address the
+  count is a flag: [`#cartridge-inserts/v8/9mm-luger/insert/2/r60`](https://luizschaly.github.io/cartridge-inserts/viewer.html#cartridge-inserts/v8/9mm-luger/insert/2/r60).
+- **Print planner** takes a number of rounds and lists the trays and cassette parts it needs, with filament, print time
+  for the 0.4 or 0.6 mm nozzle, silica gel and stack height. Enter a price per kg to see the filament cost (it is kept
+  in your browser only). The `plan` flag opens it: [`#cartridge-inserts/v8/308-win/insert/1/plan`](https://luizschaly.github.io/cartridge-inserts/viewer.html#cartridge-inserts/v8/308-win/insert/1/plan).
+
+## Notes
+
+- **.38 TPC** is sized from the Taurus/CBC drawing from v8 on (rim 9.76–9.95 mm, overall length 25.40–29.69 mm; the
+  maximum values are used). v7 and older used a provisional 28.54 mm length.
+- Print one tray of a caliber and check the fit before printing a set.

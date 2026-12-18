@@ -1,0 +1,32 @@
+# Generator
+
+The code that builds the current models (v8) from [`config.json`](../config.json). Only the latest design is kept
+here; older versions stay in `models/` as finished files.
+
+```
+cd products/cartridge-inserts
+pip install -r generator/requirements.txt
+python3 generator/build.py                 # every caliber, about 15 s
+python3 generator/build.py 308-win         # one or more calibers
+```
+
+It writes `models/v8/<caliber>/*.stl`, refreshes the viewer's small copies of them (`viewer-meshes/`, with
+[`tools/viewer_meshes.py`](../../../tools/viewer_meshes.py)) and updates the computed fields of each caliber in `config.json` (sizes,
+layout, hole positions, cassette sizes, masses, file list). It reads each caliber's `cartridge` (rim diameter,
+overall length) and `capacity` from `config.json`, so to change a caliber edit those and run it again. Colours,
+notes and the slicer print estimates are not computed and are left as they are. Every run checks a two-layer stack
+with stand-in rounds for overlaps and that every part is watertight; it exits with an error if a check fails.
+
+| File | What it holds |
+|---|---|
+| `geometry.py` | shapes, text, the tray body (holes, knurl texture, end-face lettering, core pockets), the silica cassette |
+| `layout.py` | the tray outline and notches, the hole layout search, the .357 Magnum's 40 + 35 layout |
+| `build.py` | the v8 tray (centre pocket, bosses, pins), the cassettes, the checks, export and `config.json` update |
+
+Design rules worth knowing before changing anything:
+
+- Holes are hexagons 1.0 mm over the rim across flats, 45 % of the round deep (30 mm at most) on a 1.6 mm floor; the
+  layer pitch is floor + round length + 2 mm.
+- Walls between holes are at least 1.6 mm and grow up to 2.4 mm (1.8 mm on the .308) when there's room.
+- The cassettes carry the tray above on their 6 mm end blocks; don't hollow the tray underside above them.
+- The text is in DejaVu Sans Mono Bold, which comes with matplotlib, so the lettering is identical on any machine.

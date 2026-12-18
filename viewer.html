@@ -21,7 +21,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <!--
   Self-contained STL viewer for this repository: no libraries, no build step.
-  Current products: reads config.json and the STL files in models/.
+  Products: products.json lists them; each has its own folder (products/<id>/) with a config.json, models/ and prototype/.
+  Every path below is relative to the chosen product's folder.
+  Current models: reads config.json and the STL files in models/ (or their small copies in viewer-meshes/, made by
+  tools/viewer_meshes.py, which download about 15 times faster).
   Prototypes: finds the folders under prototype/ by itself (picked folder, local directory listing,
   or the GitHub API when served from GitHub Pages) and reads each iteration's prototype.json and
   each model's model.json when they exist. See prototype/README.md.
@@ -34,7 +37,8 @@
   body { display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); overflow: hidden; overscroll-behavior: none; }
   @supports (height: 100dvh) { body { height: 100dvh; } }
   header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px; background: #fff; border-bottom: 1px solid #dde0e4; }
-  h1 { font-size: 15px; margin: 0 6px 0 0; }
+  #product { font-weight: 700; font-size: 15px; border-color: transparent; padding-left: 4px; }
+  #product:hover, #product:focus { border-color: #c9ced4; }
   .group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .group[hidden], label[hidden] { display: none; }
   button, select, input[type=search] { font: inherit; padding: 5px 10px; border: 1px solid #c9ced4; background: #fff; border-radius: 6px; cursor: pointer; color: inherit; }
@@ -115,6 +119,7 @@
     #menu { order: -1; } #reset { order: 1; }
     header.open #g-proto, header.open #g-tools, header.open #version, header.open #g-current > .group:not(#cals) { order: 2; }
     header.open > .seg { order: 2; flex-basis: 100%; } header.open > .seg button { flex: 1; }
+    header.open > #product { order: 2; flex-basis: 100%; border-color: #c9ced4; }
     #proto-title { order: 0; flex: 1; font-weight: 600; }
     header:not([data-mode="prototype"]) #proto-title { display: none; }
     #touchhint { order: 3; flex-basis: 100%; color: #5b636d; font-size: 12px; }
@@ -158,10 +163,10 @@
 <body>
 <header>
   <button id="menu" class="mob" aria-expanded="false" aria-label="Show all controls">☰</button>
-  <h1>Cartridge inserts</h1>
+  <select id="product" aria-label="Product"></select>
   <span id="proto-title" class="mob">Prototypes</span>
   <div class="seg" role="group" aria-label="Category">
-    <button id="m-current" aria-pressed="true">Current products</button>
+    <button id="m-current" aria-pressed="true">Current models</button>
     <button id="m-proto" aria-pressed="false">Prototypes</button>
   </div>
   <div class="group" id="g-current">
@@ -215,7 +220,7 @@
   <div class="panel" id="hint">Drag: rotate · Right-drag or Shift-drag: pan · Wheel or pinch: zoom · Double-click: reset view</div>
   <div class="panel" id="status"></div>
   <div class="panel" id="open">
-    <p><b>Choose the <code>cartridge-inserts</code> folder</b> to view the models.</p>
+    <p><b>Choose the repository folder</b> (the one with <code>products.json</code>) to view the models.</p>
     <p>Your browser doesn't let a page opened from disk read the files next to it. Picking or dropping the folder works without uploading anything.</p>
     <p><button id="pick2">Open folder…</button></p>
     <p style="color:#5b636d">Or serve the folder: <code>python3 -m http.server</code> in it, then open <code>http://localhost:8000/viewer.html</code>.</p>
@@ -227,39 +232,46 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 // ------------------------------------------------------------------ files
-// read(path) -> Promise<ArrayBuffer>, from the web server or from a picked/dropped folder. Paths are relative to the repository root.
-let read = path => fetch(path).then(r => { if (!r.ok) throw new Error(path + ": " + r.status); return r.arrayBuffer(); });
+// readRoot(path) -> Promise<ArrayBuffer>, from the web server or from a picked/dropped folder, with paths relative to the
+// repository root; read(path) is the same inside the chosen product's folder (BASE).
+let readRoot = path => fetch(path).then(r => { if (!r.ok) throw new Error(path + ": " + r.status); return r.arrayBuffer(); });
+let BASE = "";
+const read = path => readRoot(BASE + path);
 let localFiles = null;                                // [{path, file}] with repo-relative paths, in folder mode
 
 function useFiles(files) {           // files: [{path, file}] with paths relative to anything above the repo
-  const find = p => files.find(f => f.path === p || f.path.endsWith("/" + p));
-  const cfgFile = find("config.json");
-  if (!cfgFile) return null;
-  const root = cfgFile.path.slice(0, -"config.json".length);
+  const idx = files.find(f => f.path === "products.json" || f.path.endsWith("/products.json"));
+  if (!idx) return null;
+  const root = idx.path.slice(0, -"products.json".length);
   localFiles = files.filter(f => f.path.startsWith(root)).map(f => ({ path: f.path.slice(root.length), file: f.file }));
-  const get = p => localFiles.find(f => f.path === p) || find(p);
-  read = p => { const f = get(p); return f ? f.file.arrayBuffer() : Promise.reject(new Error("missing " + p)); };
-  return cfgFile;
+  const byPath = new Map(localFiles.map(f => [f.path, f]));
+  readRoot = p => { const f = byPath.get(p); return f ? f.file.arrayBuffer() : Promise.reject(new Error("missing " + p)); };
+  return idx;
 }
 const readText = p => read(p).then(b => new TextDecoder().decode(b));
 const readJSON = p => readText(p).then(JSON.parse);
 const blobs = new Map();
-function assetURL(path) {                             // URL for an image or a link to a repository file
+function assetURL(path) {                             // URL for an image or a link to a product file
+  path = BASE + path;
   if (!localFiles) return path.split("/").map(encodeURIComponent).join("/");
   if (!blobs.has(path)) { const f = localFiles.find(f => f.path === path); blobs.set(path, f ? URL.createObjectURL(f.file) : "#"); }
   return blobs.get(path);
 }
 
 async function boot() {
-  try { start(JSON.parse(new TextDecoder().decode(await read("config.json")))); }
-  catch { $("open").style.display = "grid"; }
+  try { INDEX = JSON.parse(new TextDecoder().decode(await readRoot("products.json"))); }
+  catch { $("open").style.display = "grid"; return; }
+  $("product").replaceChildren(...INDEX.products.map(p => new Option(p.name, p.id)));
+  $("product").title = "Product";
+  const { prod, rest } = splitHash(location.hash);
+  useProduct(prod, rest);
 }
 
 async function openFiles(list) {
-  if (!useFiles(list)) { status("No config.json in that folder: pick the cartridge-inserts folder.", 4000); return; }
+  if (!useFiles(list)) { status("No products.json in that folder: pick the repository folder.", 4000); return; }
   $("open").style.display = "none";
-  meshes.clear(); P.catalog = null;
-  start(JSON.parse(new TextDecoder().decode(await read("config.json"))));
+  meshes.clear();                                   // the picked files may differ from the server's
+  boot();
 }
 
 $("pick").onclick = $("pick2").onclick = () => $("folder").click();
@@ -295,6 +307,34 @@ function parseSTL(buf) {
     const nums = [...new TextDecoder().decode(buf).matchAll(/vertex\s+(\S+)\s+(\S+)\s+(\S+)/g)].flatMap(m => [+m[1], +m[2], +m[3]]);
     v = new Float32Array(nums);
   }
+  return finish(v);
+}
+// Small copies made by tools/viewer_meshes.py (see its header for the format): quantised vertices and triangle indices
+// as varints, gzipped. Decoded to the same flat triangle arrays as an STL.
+async function gunzip(buf) {
+  const u = new Uint8Array(buf);
+  if (u[0] !== 0x1f || u[1] !== 0x8b) return buf;  // a server may have unpacked it already
+  return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+}
+function parseMesh(buf) {
+  const dv = new DataView(buf), b = new Uint8Array(buf);
+  if (dv.getUint32(0, true) !== 0x3148534d) throw new Error("not a viewer mesh");      // "MSH1"
+  const nv = dv.getUint32(4, true), nt = dv.getUint32(8, true);
+  const lo = [0, 1, 2].map(a => dv.getFloat32(12 + 4 * a, true)), hi = [0, 1, 2].map(a => dv.getFloat32(24 + 4 * a, true));
+  const step = lo.map((l, a) => (hi[a] - l) / 65535);
+  let p = 36;
+  const next = () => { let x = 0, s = 0, c; do { c = b[p++]; x += (c & 127) * 2 ** s; s += 7; } while (c & 128); return x; };
+  const verts = new Float32Array(nv * 3), q = [0, 0, 0];
+  for (let i = 0; i < nv; i++) for (let a = 0; a < 3; a++) { const z = next(); q[a] += (z >>> 1) ^ -(z & 1); verts[3 * i + a] = lo[a] + q[a] * step[a]; }
+  const v = new Float32Array(nt * 9);
+  for (let k = 0, hw = 0; k < nt * 3; k++) {
+    const j = hw - next(); if (j >= hw) hw = j + 1;
+    v[3 * k] = verts[3 * j]; v[3 * k + 1] = verts[3 * j + 1]; v[3 * k + 2] = verts[3 * j + 2];
+  }
+  if (p !== b.length) throw new Error("viewer mesh: bad length");
+  return finish(v);
+}
+function finish(v) {                                // per-face normals and bounds for 9-floats-per-triangle arrays
   const nrm = new Float32Array(v.length), min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < v.length; i += 9) {
     const ax = v[i+3]-v[i], ay = v[i+4]-v[i+1], az = v[i+5]-v[i+2], bx = v[i+6]-v[i], by = v[i+7]-v[i+1], bz = v[i+8]-v[i+2];
@@ -338,11 +378,16 @@ if (gl) {
 const meshes = new Map();                            // path -> Promise<{pos, nrm, count, min, max, tris}>
 // flip: the file is stored in its print pose (from v8 the lids lie plate-down); turn it 180 degrees about X inside
 // its own bounding box to show it assembled.
+// Prefers the product's small copy in viewer-meshes/ when viewer-meshes/index.json lists the file; falls back to the STL.
+let meshIndex = {};
+const small = path => "viewer-meshes/" + path.replace(/\.stl$/i, ".mesh.gz");
+const loadGeometry = path => !meshIndex[path] ? read(path).then(parseSTL)
+  : read(small(path)).then(gunzip).then(parseMesh).catch(err => { console.warn(small(path), err); return read(path).then(parseSTL); });
 function mesh(path, flip = false) {
-  const key = flip ? path + "#flip" : path;
+  const key = BASE + path + (flip ? "#flip" : "");
   if (!meshes.has(key)) {
-    const p = read(path).then(buf => {
-      const m = parseSTL(buf), up = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
+    const p = loadGeometry(path).then(m => {
+      const up = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
       if (flip) {
         const sy = m.min[1] + m.max[1], sz = m.min[2] + m.max[2];
         for (let i = 0; i < m.v.length; i += 3) { m.v[i+1] = sy - m.v[i+1]; m.v[i+2] = sz - m.v[i+2]; m.nrm[i+1] = -m.nrm[i+1]; m.nrm[i+2] = -m.nrm[i+2]; }
@@ -565,26 +610,66 @@ $("m-proto").onclick = () => setMode("prototype");
 // Hash: #<version>/<caliber>/<variant>/<layers>/<flags>[/<compare version>]. flags: "posts" and/or "nocas" (cassettes hidden), comma separated.
 // The versions come from config.json ("versions", newest first: the first is the current design). Links without a version
 // are v3.2 links (from before v4).
-let VERSIONS = [];
+// Every address starts with the product: #<product>/<the rest as above>. Links without a known product are the first
+// product's (all links from before products.json).
+let VERSIONS = [], INDEX = null, PRODUCT = null;
 const versionSet = v => cfg.versions[v];
-const isProtoHash = h => /^#?prototype(\/|\?|$)/.test(decodeURIComponent(h));
+function splitHash(h) {
+  const raw = decodeURIComponent((h || "").replace(/^#/, "")), first = raw.split(/[/?]/)[0];
+  const p = INDEX && INDEX.products.find(x => x.id === first);
+  return p ? { prod: p, rest: "#" + raw.slice(first.length).replace(/^\//, "") } : { prod: INDEX && INDEX.products[0], rest: "#" + raw };
+}
+const isProtoHash = h => /^#?prototype(\/|\?|$)/.test(splitHash(h).rest);
+const withProduct = rest => "#" + PRODUCT.id + (rest.replace(/^#/, "") ? "/" + rest.replace(/^#/, "") : "");
 addEventListener("hashchange", () => {                // a link or the address bar changed the view (replaceState doesn't fire this)
   if (!cfg) return;
-  if (isProtoHash(location.hash)) setMode("prototype", location.hash);
-  else setMode("current", location.hash || "#");
+  const { prod, rest } = splitHash(location.hash);
+  if (prod !== PRODUCT) { useProduct(prod, rest); return; }
+  if (isProtoHash(rest)) setMode("prototype", rest);
+  else setMode("current", rest || "#");
 });
-function start(config) {
+$("product").onchange = () => useProduct(INDEX.products.find(p => p.id === $("product").value), "#");
+
+// Switch to a product: forget the other product's scene and prototype list, read its config.json and show it.
+let productToken = 0;
+async function useProduct(prod, rest) {
+  const t = ++productToken;
+  PRODUCT = prod; BASE = prod.path; $("product").value = prod.id;
+  document.title = `${prod.name}: viewer`;
+  items = []; cmpItems = null; shown = { a: null, b: null }; saved.current = saved.prototype = null; cal = null; cfg = null;
+  Object.assign(P, { catalog: null, source: "", error: "", it: null, model: null, view: "", cmp: "", level: "list", scroll: {} });
+  labels(); $("info").hidden = $("planner").hidden = $("browser").hidden = true; redraw();
+  let config;
+  try {
+    [config, meshIndex] = await Promise.all([readJSON("config.json"), readJSON("viewer-meshes/index.json").catch(() => ({}))]);
+  } catch (e) { if (t === productToken) status(`Could not read ${prod.name}: ${e.message}`, 6000); return; }
+  if (t !== productToken) return;
+  if (mode !== "current") setMode("current");
+  start(config, rest);
+}
+// A product's config.json may use the generic names: "items" for the button row and "files.main" for the model, "parts"
+// for extra parts ({file, at, color, name, flip}) and "specs" ({label: text}) for the info panel.
+function normalise(config) {
+  for (const s of Object.values(config.versions)) {
+    if (!s.calibers) s.calibers = s.items || [];
+    for (const c of s.calibers) { c.files = c.files || {}; if (!c.files.insert && c.files.main) c.files.insert = c.files.main; }
+  }
+  return config;
+}
+function start(config, hash = "#") {
+  config = normalise(config);
   cfg = config;
   VERSIONS = Object.keys(cfg.versions);
   $("version").replaceChildren(...VERSIONS.map(v => new Option(`${v} · ${cfg.versions[v].title}`, v)));
   $("version").hidden = VERSIONS.length < 2;
-  if (isProtoHash(location.hash)) {
+  if (isProtoHash(hash)) {
     applyCurrentHash("", true);
-    setMode("prototype", location.hash);
-  } else applyCurrentHash(location.hash);
+    setMode("prototype", hash);
+  } else applyCurrentHash(hash);
 }
 
 function applyCurrentHash(hash, quiet) {
+  hash = splitHash(hash).rest;
   let parts = decodeURIComponent(hash.replace(/^#/, "")).split("/").filter((x, i) => x || i);
   let version = VERSIONS[0];
   if (VERSIONS.includes(parts[0])) version = parts.shift();
@@ -616,6 +701,8 @@ function useVersion(version, id, variant, quiet) {
   $("variant").hidden = keys.length < 2;                               // only v4 and v3.2 have a ridged variant
   $("casl").hidden = !set.calibers.some(c => c.cassettes);
   $("postsl").hidden = !set.calibers.some(c => c.files.post);          // v7 has no posts
+  $("layers").hidden = !set.calibers.some(c => c.layer_pitch);         // stacking products only
+  $("planbtn").hidden = !set.calibers.some(c => c.capacity && c.mass_g);
   select(set.calibers.some(c => c.id === id) ? id : set.calibers[0].id, quiet);
 }
 $("version").onchange = () => { pendingCmp = $("ccmp").value === $("version").value ? "" : $("ccmp").value; useVersion($("version").value, cal && cal.id, $("variant").value); };
@@ -639,34 +726,35 @@ function select(id, quiet) {
 // The items of a product stack: inserts, posts between the layers (and on top of a single layer when asked) and, from v6,
 // the silica cassettes of each layer (c.cassettes.items, placed relative to the layer's deck at z = height).
 async function productItems(c, variant, layers, posts, cas = true) {
-  const casItems = cas && c.cassettes ? c.cassettes.items : [];
-  const [ins, post, ...cm] = await Promise.all([mesh(c.files[variant]), c.files.post ? mesh(c.files.post) : null, ...casItems.map(i => mesh(i.file, !!i.flip))]);
+  const casItems = cas && c.cassettes ? c.cassettes.items : [], extra = c.parts || [];
+  const [ins, post, ...cm] = await Promise.all([mesh(c.files[variant]), c.files.post ? mesh(c.files.post) : null, ...casItems.concat(extra).map(i => mesh(i.file, !!i.flip))]);
   const col = hex(c.color), dark = [0.18, 0.2, 0.23], floor = c.post_floor_z ?? c.height - c.hole_depth;
   const out = [];
   for (let k = 0; k < layers; k++) {
-    const z = k * c.layer_pitch;
+    const z = k * (c.layer_pitch || 0);
     out.push({ m: ins, off: [0, 0, z], col, name: `Insert, layer ${k + 1}` });
     if (post && c.post_sockets && (k < layers - 1 || (layers === 1 && posts)))
       for (const [x, y] of c.post_sockets) out.push({ m: post, off: [x, y, z + floor], col: dark, name: "Stack post" });
     casItems.forEach((i, n) => out.push({ m: cm[n], off: [i.at[0], i.at[1], z + c.height + i.at[2]], col: hex(i.color), name: `${i.name}, layer ${k + 1}` }));
+    extra.forEach((i, n) => { const at = i.at || [0, 0, 0]; out.push({ m: cm[casItems.length + n], off: [at[0], at[1], z + at[2]], col: hex(i.color || c.color), name: i.name || "Part" }); });
   }
   return out;
 }
 
 function saveCurrentHash(c, cv) {
   const n = roundsWanted(), fl = [$("posts").checked && "posts", !$("cas").checked && "nocas", n && "r" + n, plan.open && "plan"].filter(Boolean);
-  history.replaceState(null, "", "#" + [$("version").value, c.id, $("variant").value, $("layers").value, fl.join(",")].concat(cv ? [cv] : []).join("/"));
+  history.replaceState(null, "", withProduct([$("version").value, c.id, $("variant").value, $("layers").value, fl.join(",")].concat(cv ? [cv] : []).join("/")));
 }
 
 let token = 0, shown = { a: null, b: null };
 async function show(keepAngle) {
   if (mode !== "current") return;
-  const t = ++token, c = cal, chosen = $("variant").value, variant = c.files[chosen] ? chosen : "insert", layers = +$("layers").value, posts = $("posts").checked, cas = $("cas").checked;
+  const t = ++token, c = cal, chosen = $("variant").value, variant = c.files[chosen] ? chosen : "insert", layers = c.layer_pitch ? +$("layers").value : 1, posts = $("posts").checked, cas = $("cas").checked;
   const cv = $("ccmp").value, cset = cv && versionSet(cv), cc = cset && cset.calibers.find(x => x.id === c.id);
   roundsSlider(c);
   saveCurrentHash(c, cc && cv);
   info(c, variant);
-  if (plan.open) planner();
+  if (plan.open && !$("planbtn").hidden) planner(); else $("planner").hidden = true;
   status("Loading " + c.name + "…");
   let list, other = null;
   try {
@@ -684,6 +772,13 @@ async function show(keepAngle) {
 
 function info(c, variant) {
   const row = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
+  if (c.hole_diameter === undefined) {               // another product: its "specs", mass and note
+    $("info").innerHTML = `<h2 style="color:${c.color || "inherit"}"><span>${esc(c.name)} <small style="color:#5b636d;font-weight:400">v${esc(set.version || $("version").value)}</small></span><span class="more"></span></h2><table>` +
+      Object.entries(c.specs || {}).map(([k, v]) => row(esc(k), esc(v))).join("") +
+      (c.mass_g && c.mass_g.insert !== undefined ? row("Mass", `${c.mass_g.insert} g`) : "") + `</table>` + (c.note ? `<div class="note">${esc(c.note)}</div>` : "");
+    $("info").hidden = mode !== "current";
+    return;
+  }
   const n = c.finger_notches, lay = c.layout;
   const hole = c.hole_shape === "hex" ? `Hex ${c.hole_diameter} across flats` : `Ø${c.hole_diameter}`;
   $("info").innerHTML = `<h2 style="color:${c.color}"><span>${c.name} <small style="color:#5b636d;font-weight:400">v${set.version}</small></span><span class="more"></span></h2><table>` +
@@ -737,7 +832,7 @@ function lathe(prof, places, seg = 18) {
 }
 const roundCache = new Map();                        // insert file -> {n, m: [cases, bullets]}: one tray's rounds, rebuilt when n changes
 function roundMeshes(c, n) {
-  const key = c.files.insert, old = roundCache.get(key);
+  const key = BASE + c.files.insert, old = roundCache.get(key);
   if (old && old.n === n) return old.m;
   if (old) for (const m of old.m) { gl.deleteBuffer(m.pos); gl.deleteBuffer(m.nrm); }
   const R = c.cartridge.rim_diameter / 2, L = c.cartridge.overall_length, cl = 0.64 * L, rc = 0.97 * R, rb = 0.9 * R, z = c.height - c.hole_depth;
@@ -841,29 +936,30 @@ const P = { catalog: null, source: "", error: "", it: null, model: null, view: "
 const TREE_TTL = 120e3;
 
 function repoInfo() {
+  const known = (INDEX && INDEX.repository) || (cfg && cfg.repository);
   const m = location.hostname.match(/^([\w-]+)\.github\.io$/i);
-  if (m) { const seg = location.pathname.split("/")[1]; return { owner: m[1], name: seg && !seg.includes(".") ? seg : m[1] + ".github.io", branch: (cfg.repository && cfg.repository.branch) || "main" }; }
-  const r = cfg && cfg.repository;
+  if (m) { const seg = location.pathname.split("/")[1]; return { owner: m[1], name: seg && !seg.includes(".") ? seg : m[1] + ".github.io", branch: (known && known.branch) || "main" }; }
+  const r = known;
   if (r && r.github) { const [owner, name] = r.github.split("/"); return { owner, name, branch: r.branch || "main" }; }
   return null;
 }
-const githubURL = path => { const r = repoInfo(); return r ? `https://github.com/${r.owner}/${r.name}/tree/${r.branch}/${path}` : null; };
+const githubURL = path => { const r = repoInfo(); return r ? `https://github.com/${r.owner}/${r.name}/tree/${r.branch}/${BASE}${path}` : null; };
 
 async function listFromGitHub(force) {
   const r = repoInfo();
   if (!r) throw new Error("no repository to ask");
-  const key = `ci-tree:${r.owner}/${r.name}@${r.branch}`, hit = !force && JSON.parse(sessionStorage.getItem(key) || "null");
+  const key = `ci-tree:${r.owner}/${r.name}@${r.branch}/${BASE}`, hit = !force && JSON.parse(sessionStorage.getItem(key) || "null");
   if (hit && Date.now() - hit.t < TREE_TTL) return hit.paths;
   const res = await fetch(`https://api.github.com/repos/${r.owner}/${r.name}/git/trees/${r.branch}?recursive=1`, { headers: { Accept: "application/vnd.github+json" } });
   if (!res.ok) throw new Error(`GitHub API ${res.status}${res.status === 403 || res.status === 429 ? " (hourly limit reached, try again later)" : ""}`);
   const j = await res.json();
-  const paths = j.tree.filter(e => e.type === "blob" && e.path.startsWith("prototype/")).map(e => e.path);
+  const dir = BASE + "prototype/", paths = j.tree.filter(e => e.type === "blob" && e.path.startsWith(dir)).map(e => e.path.slice(BASE.length));
   try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), paths })); } catch {}
   return paths;
 }
 
 async function listFromServer(dir = "prototype/", depth = 0, out = []) {   // a server's directory listing, e.g. python3 -m http.server
-  const res = await fetch(dir, { cache: "no-store" });
+  const res = await fetch(BASE + dir, { cache: "no-store" });
   if (!res.ok) throw new Error(`${dir}: ${res.status}`);
   const text = await res.text();
   if (!/Directory listing for|Index of \//i.test(text)) throw new Error("the server shows no directory listing");
@@ -880,7 +976,7 @@ async function listFromServer(dir = "prototype/", depth = 0, out = []) {   // a 
 }
 
 async function discover(force) {
-  const tries = localFiles ? [["your folder", async () => localFiles.map(f => f.path).filter(p => p.startsWith("prototype/"))]]
+  const tries = localFiles ? [["your folder", async () => localFiles.map(f => f.path).filter(p => p.startsWith(BASE + "prototype/")).map(p => p.slice(BASE.length))]]
     : /\.github\.io$/i.test(location.hostname) ? [["GitHub", () => listFromGitHub(force)], ["this server", () => listFromServer()]]
     : [["this server", () => listFromServer()], ["GitHub", () => listFromGitHub(force)]];
   const errs = [];
@@ -1038,9 +1134,10 @@ function protoHash() {
   }
   return h;
 }
-const saveHash = () => { if (mode === "prototype") history.replaceState(null, "", protoHash()); };
+const saveHash = () => { if (mode === "prototype") history.replaceState(null, "", withProduct(protoHash())); };
 
 async function protoEnter(hash) {
+  hash = splitHash(hash).rest;
   const [path, query] = decodeURIComponent((hash || "").replace(/^#/, "")).split("?");
   const seg = path.split("/").filter(Boolean).slice(1), q = new URLSearchParams(query || "");
   if (!P.catalog) {
@@ -1195,7 +1292,7 @@ function listPanel() {
   const its = P.catalog || [];
   let h = `<h2>Prototypes</h2><div class="tools"><input type="search" id="pfilter" placeholder="Filter by name, caliber, status…" value="${esc(P.filter)}"><button data-act="refresh" title="Look for new prototypes">↻</button></div>`;
   if (P.error && !its.length) h += `<p class="warn">Couldn't list the prototype folders (${esc(P.error)}).</p><p>Open the repository folder with <b>Open folder…</b>, serve it with <code>python3 -m http.server</code>, or try again in a few minutes.</p>`;
-  else if (!its.length) h += `<p>No prototypes yet. Add a folder such as <code>prototype/l6/</code>; see <code>prototype/README.md</code>.</p>`;
+  else if (!its.length) h += `<p>No prototypes yet. Add a folder such as <code>${esc(BASE)}prototype/l6/</code>; see <code>${esc(BASE)}prototype/README.md</code>.</p>`;
   for (const it of its) {
     const m = it.meta || {}, cal = [...new Set(it.models.map(x => x.caliber).filter(Boolean))], cals = knownCalibers();
     const text = [it.id, it.title, m.status, m.objective, ...cal, ...it.models.map(x => x.name)].join(" ").toLowerCase();
