@@ -225,5 +225,510 @@
   "part": "Sleeve and drawer",
   "rounds": "Rounds (stand-ins)"
  },
+ "animations": {
+  "open": {
+   "name": "Opening, the stop, taking it out",
+   "description": "How the hooks stop the drawer, and how to release them.",
+   "items": [
+    {
+     "id": "sleeve",
+     "file": "9mm-luger_c1c_sleeve.stl",
+     "name": "Sleeve",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "stand": true
+    },
+    {
+     "id": "drawer",
+     "file": "9mm-luger_c1c_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "group": [
+      "drawer"
+     ]
+    },
+    {
+     "id": "rounds",
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      3.6
+     ],
+     "group": [
+      "drawer"
+     ],
+     "role": "rounds"
+    },
+    {
+     "id": "drawer-latch",
+     "file": "_assembly/9mm-luger_c1c_drawer-latch.stl",
+     "name": "Drawer latch",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "group": [
+      "drawer",
+      "latch"
+     ],
+     "overlay": true
+    },
+    {
+     "id": "sleeve-latch",
+     "file": "_assembly/9mm-luger_c1c_sleeve-latch.stl",
+     "name": "Sleeve latch",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "group": [
+      "latch"
+     ],
+     "overlay": true
+    },
+    {
+     "id": "pull",
+     "arrow": [
+      0,
+      -30,
+      0
+     ],
+     "at": [
+      40.12,
+      -7.0,
+      19.25
+     ],
+     "name": "Arrow",
+     "color": "#E8542F",
+     "group": [
+      "drawer"
+     ]
+    },
+    {
+     "id": "push",
+     "arrow": [
+      0,
+      30,
+      0
+     ],
+     "at": [
+      40.12,
+      -39.0,
+      19.25
+     ],
+     "name": "Arrow",
+     "color": "#E8542F",
+     "group": [
+      "drawer"
+     ]
+    },
+    {
+     "id": "press-l",
+     "arrow": [
+      26,
+      0,
+      0
+     ],
+     "at": [
+      -32,
+      24.0,
+      9.48
+     ],
+     "name": "Arrow",
+     "color": "#E8542F"
+    },
+    {
+     "id": "press-r",
+     "arrow": [
+      -26,
+      0,
+      0
+     ],
+     "at": [
+      112.24,
+      24.0,
+      9.48
+     ],
+     "name": "Arrow",
+     "color": "#E8542F"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Shut. An arm in each side of the drawer carries a hook that runs in a groove in the sleeve wall (sleeve shown see-through).",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "latch": {
+       "hl": 1
+      }
+     },
+     "duration": 1.0,
+     "hold": 2.4
+    },
+    {
+     "caption": "Pull the front plate: the drawer slides out freely…",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "drawer": {
+       "move": [
+        0,
+        -76.0,
+        0
+       ]
+      },
+      "pull": {},
+      "drawer-latch": {
+       "hl": 1
+      }
+     },
+     "duration": 2.6,
+     "hold": 0.2
+    },
+    {
+     "caption": "…and stops 82 mm out: the hooks' flat faces meet the ends of the grooves, at the windows. 7 of the 10 rows are out.",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "drawer": {
+       "move": [
+        0,
+        -6,
+        0
+       ]
+      },
+      "pull": {},
+      "latch": {
+       "hl": 1
+      }
+     },
+     "duration": 0.8,
+     "hold": 2.6
+    },
+    {
+     "caption": "To take the drawer out, press both hooks in through the windows in the sleeve's sides…",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "press-l": {},
+      "press-r": {},
+      "drawer-latch": {
+       "hl": 1
+      }
+     },
+     "duration": 0.8,
+     "hold": 2.0
+    },
+    {
+     "caption": "…and pull it out while they're pressed.",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "drawer": {
+       "move": [
+        0,
+        -58.534517900636615,
+        0
+       ]
+      },
+      "pull": {},
+      "drawer-latch": {
+       "hl": 1
+      }
+     },
+     "duration": 2.0,
+     "hold": 1.0
+    },
+    {
+     "caption": "To put it back, push it in: the hooks' ramps flex the arms in as they pass the mouth of the sleeve…",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "drawer": {
+       "move": [
+        0,
+        50.534517900636615,
+        0
+       ]
+      },
+      "push": {},
+      "drawer-latch": {
+       "hl": 1
+      }
+     },
+     "duration": 2.4,
+     "hold": 0.8
+    },
+    {
+     "caption": "…then snap out into the grooves.",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "drawer": {
+       "move": [
+        0,
+        14,
+        0
+       ]
+      },
+      "push": {},
+      "latch": {
+       "hl": 1
+      }
+     },
+     "duration": 0.6,
+     "hold": 1.4
+    },
+    {
+     "caption": "Push it the rest of the way: shut. Only friction holds it shut.",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "drawer": {
+       "move": [
+        0,
+        76.0,
+        0
+       ]
+      },
+      "push": {},
+      "drawer-latch": {
+       "hl": 1
+      }
+     },
+     "duration": 2.2,
+     "hold": 0.6
+    },
+    {
+     "caption": "Shut.",
+     "set": {
+      "sleeve": {
+       "alpha": 1
+      }
+     },
+     "duration": 0.6,
+     "hold": 1.4
+    }
+   ]
+  },
+  "fit": {
+   "name": "Fit test",
+   "description": "How to use the two test pieces.",
+   "items": [
+    {
+     "id": "csleeve",
+     "file": "9mm-luger_c1c_coupon-sleeve.stl",
+     "name": "Coupon sleeve piece",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "stand": true
+    },
+    {
+     "id": "cdrawer",
+     "file": "9mm-luger_c1c_coupon-drawer.stl",
+     "name": "Coupon drawer piece",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      -130.0,
+      2.0
+     ],
+     "group": [
+      "cd"
+     ]
+    },
+    {
+     "id": "drawer-latch",
+     "file": "_assembly/9mm-luger_c1c_drawer-latch.stl",
+     "name": "Drawer latch",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      -130.0,
+      2.0
+     ],
+     "group": [
+      "cd",
+      "latch"
+     ],
+     "overlay": true
+    },
+    {
+     "id": "sleeve-latch",
+     "file": "_assembly/9mm-luger_c1c_coupon-sleeve-latch.stl",
+     "name": "Sleeve latch",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "group": [
+      "latch"
+     ],
+     "overlay": true
+    },
+    {
+     "id": "press-l",
+     "arrow": [
+      26,
+      0,
+      0
+     ],
+     "at": [
+      -32,
+      24.0,
+      9.48
+     ],
+     "name": "Arrow",
+     "color": "#E8542F"
+    },
+    {
+     "id": "press-r",
+     "arrow": [
+      -26,
+      0,
+      0
+     ],
+     "at": [
+      112.24,
+      24.0,
+      9.48
+     ],
+     "name": "Arrow",
+     "color": "#E8542F"
+    }
+   ],
+   "steps": [
+    {
+     "caption": "The fit test: a short piece of the sleeve with the windows, and the hook end of the drawer.",
+     "set": {},
+     "duration": 0.4,
+     "hold": 2.0
+    },
+    {
+     "caption": "Push the hook end into the sleeve piece: the hooks should flex in past the mouth…",
+     "set": {
+      "csleeve": {
+       "alpha": 0.25
+      },
+      "cd": {
+       "move": [
+        0,
+        40.0,
+        0
+       ]
+      },
+      "drawer-latch": {
+       "hl": 1
+      }
+     },
+     "duration": 2.0,
+     "hold": 0.6
+    },
+    {
+     "caption": "…and snap out into the grooves.",
+     "set": {
+      "csleeve": {
+       "alpha": 0.25
+      },
+      "cd": {
+       "move": [
+        0,
+        16,
+        0
+       ]
+      },
+      "latch": {
+       "hl": 1
+      }
+     },
+     "duration": 0.8,
+     "hold": 1.2
+    },
+    {
+     "caption": "Pull it back: it should stop where the grooves end.",
+     "set": {
+      "csleeve": {
+       "alpha": 0.25
+      },
+      "cd": {
+       "move": [
+        0,
+        -8,
+        0
+       ]
+      },
+      "latch": {
+       "hl": 1
+      }
+     },
+     "duration": 0.8,
+     "hold": 1.6
+    },
+    {
+     "caption": "Press the hooks through the windows: it should come out. Too stiff or too loose: change the hook or the groove and reprint the pieces.",
+     "set": {
+      "csleeve": {
+       "alpha": 0.25
+      },
+      "press-l": {},
+      "press-r": {},
+      "drawer-latch": {
+       "hl": 1
+      }
+     },
+     "duration": 0.6,
+     "hold": 1.6
+    },
+    {
+     "caption": "Out.",
+     "set": {
+      "csleeve": {
+       "alpha": 0.25
+      },
+      "cd": {
+       "move": [
+        0,
+        -48.0,
+        0
+       ]
+      }
+     },
+     "duration": 1.6,
+     "hold": 1.0
+    }
+   ]
+  }
+ },
  "thumbnail": "renders/9mm-luger_c1c_thumb.jpg"
 }

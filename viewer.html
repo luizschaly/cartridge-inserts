@@ -111,12 +111,13 @@
     header { padding: 6px max(8px, env(safe-area-inset-right)) 6px max(8px, env(safe-area-inset-left)); gap: 6px; }
     .mob { display: inline-block; }
     #hint { display: none; }
-    header > h1, header:not(.open) > :not(.mob):not(#g-current), header:not(.open) #version, header:not(.open) #g-current > .group:not(#cals) { display: none; }
+    header > h1, header:not(.open) > :not(.mob):not(#g-current):not(#animbtn), header:not(.open) #version, header:not(.open) #g-current > .group:not(#cals) { display: none; }
     #g-current:not([hidden]) { display: contents; }
     #cals { order: 0; flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     #cals::-webkit-scrollbar { display: none; }
     #cals button { white-space: nowrap; flex: none; }
-    #menu { order: -1; } #reset { order: 1; }
+    #menu { order: -1; } #reset { order: 1; } #animbtn { order: 1; padding: 5px 10px; } #animbtn .txt { display: none; }
+    #anim { bottom: max(8px, env(safe-area-inset-bottom)); } #animcap { font-size: 13px; }
     header.open #g-proto, header.open #g-tools, header.open #version, header.open #g-current > .group:not(#cals) { order: 2; }
     header.open > .seg { order: 2; flex-basis: 100%; } header.open > .seg button { flex: 1; }
     header.open > #product { order: 2; flex-basis: 100%; border-color: #c9ced4; }
@@ -157,6 +158,18 @@
   #planner .sum dt { color: #5b636d; } #planner .sum dd { margin: 0; }
   #planner .fine { color: #5b636d; font-size: 12px; margin: 8px 0 0; }
   #planner .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  #anim { left: 50%; bottom: 14px; transform: translateX(-50%); width: min(620px, calc(100% - 24px)); z-index: 3; padding: 8px 12px; }
+  #anim[hidden] { display: none; }
+  #anim .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #anim .ctl { margin-left: auto; display: inline-flex; gap: 4px; }
+  #anim .ctl button { padding: 2px 9px; min-height: 0; }
+  #animstep { color: #5b636d; font-size: 12px; font-variant-numeric: tabular-nums; }
+  #animdots { display: inline-flex; gap: 3px; flex-wrap: wrap; }
+  #animdots button { width: 10px; height: 10px; min-height: 0; padding: 0; border-radius: 50%; background: #d5d9de; border: 0; }
+  #animdots button[aria-current="true"] { background: #E8542F; }
+  #animcap { margin: 6px 0 0; font-size: 14px; min-height: 2.8em; }
+  body.animating #hint, body.animating #info { display: none; }
+  #animbtn { font-weight: 600; }
   #divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #c9ced4; pointer-events: none; }
 </style>
 </head>
@@ -206,6 +219,7 @@
     <button id="pick">Open folder…</button>
     <input type="file" id="folder" webkitdirectory multiple hidden>
   </div>
+  <button id="animbtn" hidden title="Play how it goes together" aria-label="Animate">▶<span class="txt"> Animate</span></button>
   <button id="reset" class="mob" aria-label="Reset view" title="Reset view">⟲</button>
   <div id="touchhint" class="mob">One finger: rotate · Two fingers: zoom and pan · Double-tap: reset view</div>
 </header>
@@ -220,6 +234,11 @@
   <button class="panel" id="showpanel" hidden>☰ Prototypes</button>
   <div class="panel" id="hint">Drag: rotate · Right-drag or Shift-drag: pan · Wheel or pinch: zoom · Double-click: reset view</div>
   <div class="panel" id="status"></div>
+  <div class="panel" id="anim" hidden>
+    <div class="row"><b id="animname"></b><span id="animstep"></span><span id="animdots"></span>
+      <span class="ctl"><button id="animrestart" title="From the start" aria-label="From the start">⏮</button><button id="animplay" aria-label="Play or pause">⏸</button><button id="animspeed" title="Speed">1×</button><button id="animclose" title="Close the animation (Esc)" aria-label="Close the animation">✕</button></span></div>
+    <p id="animcap" aria-live="polite"></p>
+  </div>
   <div class="panel" id="open">
     <p><b>Choose the repository folder</b> (the one with <code>products.json</code>) to view the models.</p>
     <p>Your browser doesn't let a page opened from disk read the files next to it. Picking or dropping the folder works without uploading anything.</p>
@@ -356,6 +375,7 @@ const VS = `attribute vec3 p; attribute vec3 n; uniform mat4 vp; uniform vec3 of
   void main() { vw = p + off; vn = n; gl_Position = vp * vec4(vw, 1.0); }`;
 // clip: section plane (points with dot(p, clip.xyz) > clip.w are cut away); sec = 1 paints the inside faces as the cut colour.
 const FS = `precision highp float; varying vec3 vn; varying vec3 vw; uniform vec3 col; uniform vec3 eye; uniform vec4 clip; uniform float sec;
+  uniform float alpha; uniform float glow;
   void main() {
     if (dot(vw, clip.xyz) > clip.w) discard;
     if (sec > 0.5 && !gl_FrontFacing) { gl_FragColor = vec4(mix(col, vec3(0.78, 0.16, 0.14), 0.55) * 0.8, 1.0); return; }
@@ -363,7 +383,8 @@ const FS = `precision highp float; varying vec3 vn; varying vec3 vw; uniform vec
     vec3 L1 = normalize(vec3(0.45, -0.55, 0.75)), L2 = normalize(vec3(-0.4, 0.5, -0.5));
     float d = 0.72 * max(dot(N, L1), 0.0) + 0.22 * max(dot(N, L2), 0.0);
     float s = 0.18 * pow(max(dot(N, normalize(L1 + V)), 0.0), 48.0);
-    gl_FragColor = vec4(col * (0.32 + 0.22 * (0.5 + 0.5 * N.z) + d) + s, 1.0);
+    vec3 c = mix(col, vec3(1.0, 0.42, 0.17), glow);          // glow: an animation's highlight
+    gl_FragColor = vec4(c * (0.32 + 0.22 * (0.5 + 0.5 * N.z) + d) + s, alpha);
   }`;
 function shader(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
 const prog = gl && gl.createProgram();
@@ -372,8 +393,9 @@ if (gl) {
   gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
   gl.useProgram(prog);
   at = { p: gl.getAttribLocation(prog, "p"), n: gl.getAttribLocation(prog, "n") };
-  un = Object.fromEntries(["vp", "off", "col", "eye", "clip", "sec"].map(k => [k, gl.getUniformLocation(prog, k)]));
-  gl.enable(gl.DEPTH_TEST);
+  un = Object.fromEntries(["vp", "off", "col", "eye", "clip", "sec", "alpha", "glow"].map(k => [k, gl.getUniformLocation(prog, k)]));
+  gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 }
 
 const meshes = new Map();                            // path -> Promise<{pos, nrm, count, min, max, tris}>
@@ -467,14 +489,25 @@ function draw() {
     gl.clearColor(0.933, 0.941, 0.953, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const { eye, vp } = matrices(pw / ph);
     gl.uniformMatrix4fv(un.vp, false, vp); gl.uniform3fv(un.eye, eye);
-    for (const it of list) {
-      if (!visible(it)) continue;
-      gl.bindBuffer(gl.ARRAY_BUFFER, it.m.pos); gl.enableVertexAttribArray(at.p); gl.vertexAttribPointer(at.p, 3, gl.FLOAT, false, 0, 0);
-      gl.bindBuffer(gl.ARRAY_BUFFER, it.m.nrm); gl.enableVertexAttribArray(at.n); gl.vertexAttribPointer(at.n, 3, gl.FLOAT, false, 0, 0);
-      gl.uniform3fv(un.off, it.off); gl.uniform3fv(un.col, it.col);
-      gl.drawArrays(gl.TRIANGLES, 0, it.m.count);
-    }
+    // an animation may fade items (alpha), make them glow, or draw an overlay: a copy of part of an item (a latch, a
+    // rib) shown over it while highlighted
+    const pass = (pick, f) => { for (const it of list) if (visible(it) && pick(it)) { f && f(it); drawItem(it); } };
+    const a = it => it.alpha ?? 1;
+    pass(it => !it.overlay && a(it) > 0.985);
+    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-1, -6);
+    pass(it => it.overlay && a(it) > 0.01);
+    gl.disable(gl.POLYGON_OFFSET_FILL);
+    gl.enable(gl.BLEND); gl.depthMask(false);
+    pass(it => !it.overlay && a(it) > 0.01 && a(it) <= 0.985);
+    gl.depthMask(true); gl.disable(gl.BLEND);
   }
+}
+function drawItem(it) {
+  gl.bindBuffer(gl.ARRAY_BUFFER, it.m.pos); gl.enableVertexAttribArray(at.p); gl.vertexAttribPointer(at.p, 3, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, it.m.nrm); gl.enableVertexAttribArray(at.n); gl.vertexAttribPointer(at.n, 3, gl.FLOAT, false, 0, 0);
+  gl.uniform3fv(un.off, it.off); gl.uniform3fv(un.col, it.col);
+  gl.uniform1f(un.alpha, it.overlay ? 1 : it.alpha ?? 1); gl.uniform1f(un.glow, it.overlay ? Math.max(0.55, it.glow || 0) : it.glow || 0);
+  gl.drawArrays(gl.TRIANGLES, 0, it.m.count);
 }
 const redraw = () => { if (gl && !frame) frame = requestAnimationFrame(draw); };
 // phones have 3x screens and big meshes: 2x is sharp enough and keeps rotating smooth
@@ -496,13 +529,13 @@ function rightInset() {
 }
 function bounds(list, all) {
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
-  for (const it of list) if (all || visible(it)) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], it.m.min[a] + it.off[a]); hi[a] = Math.max(hi[a], it.m.max[a] + it.off[a]); }
+  for (const it of list) if (all || (visible(it) && !it.overlay && (it.alpha ?? 1) > 0.01)) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], it.m.min[a] + it.off[a]); hi[a] = Math.max(hi[a], it.m.max[a] + it.off[a]); }
   return lo[0] <= hi[0] ? [lo, hi] : null;
 }
 const size = b => b ? sub(b[1], b[0]).map(v => +v.toFixed(1)).join(" × ") + " mm" : "";
 
-function frameAll(keepAngle) {
-  const b = bounds(items.concat(cmpItems || [])) || bounds(items.concat(cmpItems || []), true);
+function frameAll(keepAngle, given) {
+  const b = given || bounds(items.concat(cmpItems || [])) || bounds(items.concat(cmpItems || []), true);
   if (!b) { redraw(); return; }
   const [lo, hi] = b;
   cam.target = lo.map((x, a) => (x + hi[a]) / 2);
@@ -588,6 +621,7 @@ let mode = "current";
 const saved = { current: null, prototype: null };
 function setMode(m, hash) {
   if (m === mode && !hash) return;
+  if (A.spec) { stopAnim(false); items = []; }          // an animation isn't kept: coming back shows the view again
   if (m !== mode) saved[mode] = !items.length ? null : { items, cmpItems, cam: JSON.parse(JSON.stringify(cam)), hash: location.hash, lblA: $("lblA").innerHTML, lblB: $("lblB").innerHTML };
   const mode0 = mode;
   mode = m;
@@ -597,6 +631,7 @@ function setMode(m, hash) {
   $("info").hidden = m !== "current" || !cal;
   $("planner").hidden = m !== "current" || !plan.open; $("hint").hidden = !$("planner").hidden;
   $("browser").hidden = m !== "prototype" || P.panelHidden; $("showpanel").hidden = m !== "prototype" || !P.panelHidden;
+  $("animbtn").hidden = m === "current" ? !cal : !(P.model && P.model.views && P.model.views.some(v => v.anim));
   const s = m !== mode0 ? saved[m] : null;
   if (m !== mode0) {
     items = s ? s.items : []; cmpItems = s ? s.cmpItems : null;
@@ -618,6 +653,11 @@ $("menu").onclick = () => {
   $("menu").setAttribute("aria-expanded", open); $("menu").textContent = open ? "✕" : "☰";
 };
 $("reset").onclick = () => frameAll(false);
+$("animbtn").onclick = () => {
+  if (mode === "current") { assemblyAnim(); return; }
+  const m = P.model, a = m && m.views.find(v => v.anim && v.key === P.view) || m && m.views.find(v => v.anim);
+  if (a) { P.view = a.key; $("pview").value = a.key; showProto(true); }
+};
 const phone = () => matchMedia("(max-width: 820px), (max-height: 500px)").matches;
 $("info").classList.toggle("shut", phone());
 $("info").addEventListener("click", e => { if (phone() && e.target.closest("h2")) $("info").classList.toggle("shut"); });
@@ -655,6 +695,7 @@ $("product").onchange = () => useProduct(INDEX.products.find(p => p.id === $("pr
 let productToken = 0;
 async function useProduct(prod, rest) {
   const t = ++productToken;
+  stopAnim(false);
   PRODUCT = prod; BASE = prod.path; $("product").value = prod.id;
   document.title = `${prod.name}: viewer`;
   items = []; cmpItems = null; shown = { a: null, b: null }; saved.current = saved.prototype = null; cal = null; cfg = null;
@@ -737,6 +778,7 @@ const splitOn = c => !!(c && c.split && !$("splitl").hidden && $("split").checke
 
 function select(id, quiet) {
   cal = set.calibers.find(c => c.id === id);
+  $("animbtn").hidden = !cal || mode !== "current";
   for (const b of $("cals").children) {
     b.setAttribute("aria-pressed", b.dataset.id === id);
     if (b.dataset.id === id) b.scrollIntoView({ block: "nearest", inline: "nearest" });   // the phone header scrolls sideways
@@ -761,13 +803,15 @@ async function productItems(c, variant, layers, posts, cas = true, split = false
   const out = [];
   for (let k = 0; k < layers; k++) {
     const z = k * (c.layer_pitch || 0);
-    if (halves) ins.forEach((m, n) => out.push({ m, off: [0, 0, z], col: n ? col.map(v => v * 0.72) : col,
+    // kind and layer: for the assembly animation
+    if (halves) ins.forEach((m, n) => out.push({ m, off: [0, 0, z], col: n ? col.map(v => v * 0.72) : col, kind: "tray", half: n, layer: k,
       name: (sp.same_half ? (n ? "Tray half (second copy, turned)" : "Tray half") : (n ? "Back half" : "Front half")) + `, layer ${k + 1}` }));
-    else out.push({ m: ins, off: [0, 0, z], col, name: `Insert, layer ${k + 1}` });
+    else out.push({ m: ins, off: [0, 0, z], col, name: `Insert, layer ${k + 1}`, kind: "tray", layer: k });
     if (post && c.post_sockets && (k < layers - 1 || (layers === 1 && posts)))
-      for (const [x, y] of c.post_sockets) out.push({ m: post, off: [x, y, z + floor], col: dark, name: "Stack post" });
-    casItems.forEach((i, n) => out.push({ m: cm[n], off: [i.at[0], i.at[1], z + c.height + i.at[2]], col: hex(i.color), name: `${i.name}, layer ${k + 1}` }));
-    extra.forEach((i, n) => { const at = i.at || [0, 0, 0]; out.push({ m: cm[casItems.length + n], off: [at[0], at[1], z + at[2]], col: hex(i.color || c.color), name: i.name || "Part" }); });
+      for (const [x, y] of c.post_sockets) out.push({ m: post, off: [x, y, z + floor], col: dark, name: "Stack post", kind: "post", layer: k });
+    casItems.forEach((i, n) => out.push({ m: cm[n], off: [i.at[0], i.at[1], z + c.height + i.at[2]], col: hex(i.color), name: `${i.name}, layer ${k + 1}`,
+      kind: i.flip || /lid/i.test(i.name) ? "lid" : "cassette", layer: k }));
+    extra.forEach((i, n) => { const at = i.at || [0, 0, 0]; out.push({ m: cm[casItems.length + n], off: [at[0], at[1], z + at[2]], col: hex(i.color || c.color), name: i.name || "Part", kind: "part", layer: k }); });
   }
   return out;
 }
@@ -780,6 +824,7 @@ function saveCurrentHash(c, cv) {
 let token = 0, shown = { a: null, b: null };
 async function show(keepAngle) {
   if (mode !== "current") return;
+  stopAnim(false);
   const t = ++token, c = cal, chosen = $("variant").value, variant = c.files[chosen] ? chosen : "insert", layers = c.layer_pitch ? +$("layers").value : 1, posts = $("posts").checked, cas = $("cas").checked;
   const cv = $("ccmp").value, cset = cv && versionSet(cv), cc = cset && cset.calibers.find(x => x.id === c.id);
   roundsSlider(c);
@@ -848,7 +893,11 @@ function roundsSlider(c) {
   $("nroundsv").textContent = `${s.value} / ${max}`;
 }
 // one lathed surface, copied to every position: prof [[r, z], ...] bottom to top; normals smooth around, flat along
-function lathe(prof, places, seg = 18) {
+function lathe(prof, places, seg = 18, dir = null) {
+  // dir: the lathe's axis (unit vector) instead of +z
+  let B = null;
+  if (dir) { const d = norm(dir), x = norm(cross(d, Math.abs(d[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), y = cross(d, x); B = [x, y, d]; }
+  const put = (arr, o, v0, v1, v2) => { if (!B) { arr[o] = v0; arr[o+1] = v1; arr[o+2] = v2; return; } for (let a = 0; a < 3; a++) arr[o+a] = B[0][a]*v0 + B[1][a]*v1 + B[2][a]*v2; };
   const per = (prof.length - 1) * seg * 6, pos = new Float32Array(places.length * per * 3), nrm = new Float32Array(pos.length);
   const cs = Array.from({ length: seg + 1 }, (_, i) => [Math.cos(2 * Math.PI * i / seg), Math.sin(2 * Math.PI * i / seg)]);
   let o = 0;
@@ -856,13 +905,15 @@ function lathe(prof, places, seg = 18) {
     const [r0, z0] = prof[j], [r1, z1] = prof[j + 1], l = Math.hypot(r1 - r0, z1 - z0) || 1, nr = (z1 - z0) / l, nz = -(r1 - r0) / l;
     for (let i = 0; i < seg; i++) for (const [r, z, k] of [[r0, z0, i], [r1, z1, i], [r1, z1, i + 1], [r0, z0, i], [r1, z1, i + 1], [r0, z0, i + 1]]) {
       const [c, s] = cs[k];
-      pos[o] = px + r * c; pos[o + 1] = py + r * s; pos[o + 2] = pz + z;
-      nrm[o] = nr * c; nrm[o + 1] = nr * s; nrm[o + 2] = nz; o += 3;
+      put(pos, o, r * c, r * s, z); pos[o] += px; pos[o + 1] += py; pos[o + 2] += pz;
+      put(nrm, o, nr * c, nr * s, nz); o += 3;
     }
   }
   const up = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
-  const min = [0, 1, 2].map(a => Math.min(...places.map(p => p[a])) - (a < 2 ? prof[0][0] : 0));
-  const max = [0, 1, 2].map(a => Math.max(...places.map(p => p[a])) + (a < 2 ? prof[0][0] : Math.max(...prof.map(q => q[1]))));
+  let min = [0, 1, 2].map(a => Math.min(...places.map(p => p[a])) - (a < 2 ? prof[0][0] : 0));
+  let max = [0, 1, 2].map(a => Math.max(...places.map(p => p[a])) + (a < 2 ? prof[0][0] : Math.max(...prof.map(q => q[1]))));
+  if (B) { min = [Infinity, Infinity, Infinity]; max = [-Infinity, -Infinity, -Infinity];
+    for (let i = 0; i < o; i += 3) for (let a = 0; a < 3; a++) { min[a] = Math.min(min[a], pos[i+a]); max[a] = Math.max(max[a], pos[i+a]); } }
   return { pos: up(pos), nrm: up(nrm), count: o / 3, min, max };
 }
 const roundCache = new Map();                        // insert file -> {n, m: [cases, bullets]}: one tray's rounds, rebuilt when n changes
@@ -877,13 +928,13 @@ function roundMeshes(c, n) {
   roundCache.set(key, { n, m });
   return m;
 }
-function roundItems(c, layers) {
-  const n = Math.min(roundsWanted(), c && c.holes ? c.holes.length : 0);
+function roundItems(c, layers, want = roundsWanted()) {
+  const n = Math.min(want, c && c.holes ? c.holes.length : 0);
   if (!n || !gl) return [];
   const [cases, bullets] = roundMeshes(c, n), out = [];
   for (let k = 0; k < layers; k++) {
     const off = [0, 0, k * c.layer_pitch];
-    out.push({ m: cases, off, col: BRASS, name: "Rounds", round: true }, { m: bullets, off, col: COPPER, name: "Rounds", round: true });
+    out.push({ m: cases, off, col: BRASS, name: "Rounds", round: true, kind: "rounds", layer: k }, { m: bullets, off: off.slice(), col: COPPER, name: "Rounds", round: true, kind: "rounds", layer: k });
   }
   return out;
 }
@@ -895,6 +946,176 @@ $("nrounds").oninput = () => {
   saveCurrentHash(shown.a.c, shown.b && $("ccmp").value);
   redraw();
 };
+
+// ------------------------------------------------------------------ animations
+// An animation plays the items of a scene through a list of steps, each with a caption: parts move (at, move), fade
+// (alpha: 0 hidden, about 0.2 see-through, 1 solid) and glow (hl: 1 pulses the part orange for that step). Prototypes
+// write theirs in model.json ("animations"); the current products' assembly is built here from config.json.
+// spec: { name, description, items: [{ id, group: [names], m (mesh) or path, at, col, name, role, alpha, overlay, arrow }],
+//         steps: [{ caption, duration, hold, set: { <id or group>: { at, move, alpha, hl } } }] }
+// overlay: a copy of part of another item (a latch, a hook, a rib) drawn over it, shown only while highlighted.
+// arrow: [dx, dy, dz], a pointer (a push, a pull, a press) from at; arrows show only in the steps that set them.
+// Highlights also last only their step.
+const A = { spec: null, list: [], states: [], ends: [], t: 0, total: 0, playing: false, last: 0, speed: 1, raf: 0, restore: null, bounds: null };
+const easeIO = x => x < 0.5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x);
+const arrowMeshes = new Map();
+function arrowMesh(v) {
+  const key = v.join(",");
+  if (!arrowMeshes.has(key)) {
+    const L = Math.hypot(...v) || 1, r = Math.min(2.6, Math.max(1.1, L * 0.045)), head = Math.min(L * 0.45, r * 4.2);
+    arrowMeshes.set(key, lathe([[0, 0], [r, 0], [r, L - head], [r * 2.4, L - head], [0, L]], [[0, 0, 0]], 20, v));
+  }
+  return arrowMeshes.get(key);
+}
+function animStates(spec) {                          // the state of every item after each step (index 0: before the first)
+  const match = (i, k) => i.id === k || (i.group || []).includes(k);
+  const states = [spec.items.map(i => ({ at: i.at.slice(), alpha: i.arrow ? 0 : i.alpha ?? 1, hl: 0 }))];
+  for (const st of spec.steps) {
+    const next = states[states.length - 1].map((s, n) => ({ at: s.at.slice(), alpha: spec.items[n].arrow ? 0 : s.alpha, hl: 0 }));
+    for (const [k, ch] of Object.entries(st.set || {})) spec.items.forEach((i, n) => {
+      if (!match(i, k)) return;
+      const s = next[n];
+      if (ch.at) s.at = ch.at.slice();
+      if (ch.move) s.at = s.at.map((v, a) => v + ch.move[a]);
+      if (ch.alpha !== undefined) s.alpha = ch.alpha;
+      if (ch.hl !== undefined) s.hl = ch.hl;
+      if (i.arrow && ch.alpha === undefined && i.id === k) s.alpha = 1;   // an arrow named in a step shows in it
+    });
+    states.push(next);
+  }
+  return states;
+}
+function animApply() {
+  const { spec, states, ends } = A;
+  let k = ends.findIndex(e => A.t < e.end);
+  if (k < 0) k = ends.length - 1;
+  const e = ends[k], f = e.dur ? easeIO(Math.min(1, Math.max(0, (A.t - e.start) / e.dur))) : 1;
+  const s0 = states[k], s1 = states[k + 1], pulse = 0.62 + 0.38 * Math.sin(A.t * 6.5);
+  A.list.forEach((it, n) => {
+    const a = s0[n], b = s1[n], i = spec.items[n];
+    it.off = a.at.map((v, ax) => v + (b.at[ax] - v) * f);
+    const hl = a.hl + (b.hl - a.hl) * f;
+    if (i.overlay) { it.alpha = hl; it.glow = hl * pulse; }
+    else { it.alpha = a.alpha + (b.alpha - a.alpha) * f; it.glow = hl * pulse * 0.75; }
+    if (i.arrow && it.alpha > 0) {                    // arrows nudge along their direction
+      const L = Math.hypot(...i.arrow) || 1, w = 3 * Math.sin(A.t * 7);
+      it.off = it.off.map((v, ax) => v + i.arrow[ax] / L * w);
+    }
+  });
+  return k;
+}
+function animFrame(ts) {
+  A.raf = 0;
+  if (!A.spec) return;
+  if (A.playing) {
+    A.t += Math.min(0.1, A.last ? (ts - A.last) / 1000 : 0) * A.speed; A.last = ts;
+    if (A.t >= A.total) { A.t = A.total; A.playing = false; }
+  }
+  const k = animApply();
+  animBar(k);
+  draw();
+  if (A.playing) A.raf = requestAnimationFrame(animFrame);
+}
+function animKick() { A.last = 0; if (!A.raf) A.raf = requestAnimationFrame(animFrame); }
+function animBar(k) {
+  const st = A.spec.steps[k] || {};
+  $("animcap").textContent = st.caption || "";
+  $("animstep").textContent = `${k + 1} / ${A.spec.steps.length}`;
+  $("animplay").textContent = A.playing ? "⏸" : A.t >= A.total ? "↻" : "▶";
+  $("animplay").title = A.playing ? "Pause" : A.t >= A.total ? "Play again" : "Play";
+  [...$("animdots").children].forEach((d, i) => d.setAttribute("aria-current", i === k));
+}
+// Play spec on its items (list: the drawn items, one per spec item). restore(): what closing the animation shows again.
+function playAnim(spec, list, restore) {
+  stopAnim(false);
+  A.spec = spec; A.list = list; A.restore = restore; A.states = animStates(spec);
+  let t = 0;
+  A.ends = spec.steps.map(s => { const dur = s.duration ?? 1.2, hold = s.hold ?? 1.2, e = { start: t, dur, end: t + dur + hold }; t = e.end; return e; });
+  A.total = t; A.t = 0; A.playing = true; A.last = 0;
+  items = list; cmpItems = null;
+  // frame every state the animation passes through
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (const st of A.states) list.forEach((it, n) => {
+    const i = spec.items[n];
+    if (i.overlay || i.arrow || st[n].alpha < 0.05) return;
+    for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], it.m.min[a] + st[n].at[a]); hi[a] = Math.max(hi[a], it.m.max[a] + st[n].at[a]); }
+  });
+  $("animname").textContent = spec.name || "Animation";
+  $("animdots").replaceChildren(...spec.steps.map((s, i) => {
+    const b = document.createElement("button"); b.title = s.caption || `Step ${i + 1}`; b.setAttribute("aria-label", `Step ${i + 1}`);
+    b.onclick = () => { A.t = A.ends[i].start; A.playing = true; animKick(); }; return b;
+  }));
+  $("anim").hidden = false; document.body.classList.add("animating");
+  labels(`<b>${esc(spec.name || "Animation")}</b>${spec.label ? " · " + esc(spec.label) : ""}`);
+  animApply();
+  frameAll(true, lo[0] <= hi[0] ? [lo, hi] : null);
+  cam.dist *= 0.82;                                   // the whole path is framed: a little closer still keeps it in view
+  animKick();
+}
+function stopAnim(restore = true) {
+  if (!A.spec) return;
+  if (A.raf) cancelAnimationFrame(A.raf);
+  A.raf = 0; A.spec = null; A.playing = false;
+  $("anim").hidden = true; document.body.classList.remove("animating");
+  const r = A.restore; A.restore = null;
+  if (restore && r) r();
+}
+$("animplay").onclick = () => { if (!A.spec) return; if (A.t >= A.total) A.t = 0; A.playing = !A.playing; animKick(); if (!A.playing) animFrame(performance.now()); };
+$("animrestart").onclick = () => { if (!A.spec) return; A.t = 0; A.playing = true; animKick(); };
+$("animspeed").onclick = () => { A.speed = A.speed === 1 ? 2 : A.speed === 2 ? 0.5 : 1; $("animspeed").textContent = (A.speed === 0.5 ? "½" : A.speed) + "×"; };
+$("animclose").onclick = () => stopAnim(true);
+addEventListener("keydown", e => {
+  if (!A.spec || e.target.closest("input, select, textarea")) return;
+  if (e.key === " ") { e.preventDefault(); $("animplay").click(); } else if (e.key === "Escape") stopAnim(true);
+});
+
+// The current product, assembled layer by layer: each tray (or its two halves, joined), posts, foam pads, rounds,
+// cassettes and lids drop into place; the next layer stacks on top.
+async function assemblyAnim() {
+  const c = cal;
+  if (!c || mode !== "current") return;
+  const chosen = $("variant").value, variant = c.files[chosen] ? chosen : "insert", layers = c.layer_pitch ? +$("layers").value : 1;
+  const split = splitOn(c), sp = split && c.split;
+  status("Loading " + c.name + "…");
+  let list;
+  try { list = await productItems(c, variant, layers, $("posts").checked, $("cas").checked, split); }
+  catch (err) { status("Could not load the models: " + err.message, 6000); return; }
+  status("");
+  list = list.concat(roundItems(c, layers, c.holes ? c.holes.length : 0));
+  const drop = Math.max(40, (c.layer_pitch || c.height || 20) * 1.3), up = v => [v[0], v[1], v[2] + drop];
+  const spec = { name: "Assembly", label: `${c.name}, ${layers} layer${layers > 1 ? "s" : ""}${split ? ", split" : ""}`, items: [], steps: [] };
+  list.forEach((it, n) => { it.id = "i" + n; spec.items.push({ id: it.id, at: up(it.off), alpha: 0 }); });
+  const ids = f => list.filter(f).map(it => it.id);
+  const place = (sel, extra = {}) => Object.fromEntries(sel.map(id => { const it = list.find(x => x.id === id); return [id, { at: it.off, alpha: 1, ...extra }]; }));
+  const step = (caption, set, duration = 1.0, hold = 0.9) => set && Object.keys(set).length && spec.steps.push({ caption, set, duration, hold });
+  for (let k = 0; k < layers; k++) {
+    const st = set.stacking || {}, how = c.post_sockets ? ": it rests on the stack posts" : st.pins_per_layer ? `: the ${st.supports_per_layer || "cassettes"} carry it, located by ${st.pins_per_layer} pins Ø${st.pin_diameter}` : "";
+    const L = f => ids(it => it.layer === k && f(it)), above = k ? `Layer ${k + 1} stacks on top, ${c.layer_pitch} mm higher${how}. ` : "";
+    if (sp) {
+      const j = sp.joining || [[0, 22, 0], [0, 0, 0]], first = L(it => it.kind === "tray" && !it.half), second = L(it => it.kind === "tray" && it.half);
+      const sec = list.find(it => second.includes(it.id)), at0 = sec.off.map((v, a) => v + j[0][a]);
+      spec.items.find(i => i.id === sec.id).at = up(at0);
+      step(above + (sp.same_half ? "The first tray half." : "The front half."), place(first));
+      step(sp.same_half ? `The second copy of the half, turned round, goes end to end with it${j[0][0] ? `, ${Math.abs(j[0][0])} mm out of line` : ""}.`
+                        : `The back half goes end to end with it${j[0][0] ? `, ${Math.abs(j[0][0])} mm out of line` : ""}.`,
+           { [sec.id]: { at: at0, alpha: 1 } });
+      j.slice(1).forEach((d, i) => step(i === 0 ? "Push the halves together…" : "…then slide them into line until the bump clicks.",
+        { [sec.id]: { at: sec.off.map((v, a) => v + d[a]), alpha: 1, hl: 1 } }, 1.2, 0.9));
+    } else step((above + (k ? "" : `Layer 1: the ${c.name} insert.`)).trim(), place(L(it => it.kind === "tray")));
+    step("Stack posts go into the corner sockets; the next layer rests on them.", place(L(it => it.kind === "post")));
+    const parts = list.filter(it => it.layer === k && it.kind === "part");
+    if (parts.length) step(parts.some(it => /foam/i.test(it.name)) ? "The foam pads drop into the recesses over the holes." :
+                           `The ${[...new Set(parts.map(it => it.name.toLowerCase()))].join(" and ")} go${parts.length > 1 ? "" : "es"} in.`, place(parts.map(it => it.id)));
+    const r = L(it => it.kind === "rounds");
+    step(`${c.holes ? c.holes.length : ""} rounds go in, case head down.`, place(r), 1.2, 0.9);
+    step("The silica gel cassettes drop into their pockets.", place(L(it => it.kind === "cassette")));
+    step("Their lids close them.", place(L(it => it.kind === "lid")));
+  }
+  if (!spec.steps.length) return;
+  spec.steps[spec.steps.length - 1].hold = 2.5;
+  const back = () => show(true);
+  playAnim(spec, list, back);
+}
 
 // ------------------------------------------------------------------ print planner
 // How many trays and cassette parts a number of rounds needs, and what printing them takes. Times and filament are the
@@ -1126,6 +1347,14 @@ function modelViews(model) {
     views.push({ key, name: v.name || pretty(key), description: v.description || "",
       items: v.items.map((i, n) => ({ path: resolvePath(model.dir, i.file), name: i.name || partName(model, i.file), color: i.color || colorFor(i.name || i.file, n), at: i.at || [0, 0, 0], role: i.role || "part", flip: !!i.flip, stand: !!i.stand })) });
   }
+  for (const [key, a] of Object.entries(meta.animations || {})) {     // played by playAnim; listed under "Animations"
+    if (!a || !Array.isArray(a.items) || !Array.isArray(a.steps)) continue;
+    views.push({ key: "anim:" + key, name: a.name || pretty(key), description: a.description || "", anim: true, steps: a.steps,
+      items: a.items.map((i, n) => ({ id: i.id || "i" + n, group: [].concat(i.group || []), arrow: i.arrow || null, overlay: !!i.overlay,
+        path: i.file ? resolvePath(model.dir, i.file) : null, name: i.name || (i.file ? partName(model, i.file) : "Arrow"),
+        color: i.color || (i.arrow ? "#E8542F" : colorFor(i.name || i.file || "", n)), at: i.at || [0, 0, 0], role: i.role || "part",
+        flip: !!i.flip, stand: !!i.stand, alpha: i.alpha })) });
+  }
   let parts = (meta.parts || []).filter(p => p && p.file).map(p => ({ path: resolvePath(model.dir, p.file), name: p.name || partName(model, p.file), color: p.color }));
   if (!parts.length) parts = model.files.filter(f => /\.stl$/i.test(f) && !f.includes("/")).map(f => ({ path: model.dir + f, name: partName(model, f) }));
   if (!parts.length) parts = model.files.filter(f => /\.stl$/i.test(f)).map(f => ({ path: model.dir + f, name: partName(model, f) }));
@@ -1233,11 +1462,13 @@ function fillModelSelect() {
 
 function fillViewSelects() {
   const m = P.model, v = $("pview"), c = $("pcmp");
-  if (!m || !m.views) { v.replaceChildren(new Option("View", "")); c.replaceChildren(new Option("Compare: off", "")); v.disabled = c.disabled = true; return; }
+  if (!m || !m.views) { $("animbtn").hidden = true; v.replaceChildren(new Option("View", "")); c.replaceChildren(new Option("Compare: off", "")); v.disabled = c.disabled = true; return; }
   v.disabled = false;
-  const main = m.views.filter(x => !x.single), single = m.views.filter(x => x.single);
+  const main = m.views.filter(x => !x.single && !x.anim), single = m.views.filter(x => x.single), anims = m.views.filter(x => x.anim);
   const opts = main.map(x => new Option(x.name, x.key));
+  if (anims.length) { const g = document.createElement("optgroup"); g.label = "Animations"; g.append(...anims.map(x => new Option("▶ " + x.name, x.key))); opts.push(g); }
   if (single.length) { const g = document.createElement("optgroup"); g.label = "Single part"; g.append(...single.map(x => new Option(x.name, x.key))); opts.push(g); }
+  $("animbtn").hidden = !anims.length;
   v.replaceChildren(...opts); v.value = P.view;
   // compare: the current product of the same caliber, and every other prototype model of that caliber
   const prod = productSpecFor(m), copts = [new Option("Compare: off", "")];
@@ -1284,6 +1515,9 @@ async function showProto(keepAngle) {
   if (!m) return;
   saveHash();
   const view = m.views.find(v => v.key === P.view) || m.views[0];
+  if (view.anim) { await playProtoAnim(m, view, t); return; }
+  stopAnim(false);
+  P.lastView = view.key;
   let other = null, otherLabel = "";
   if (P.cmp === "product") {
     const s = productSpecFor(m);
@@ -1310,6 +1544,22 @@ async function showProto(keepAngle) {
   if (!items.length) status("Nothing to show in this view", 4000);
   frameAll(keepAngle);
   renderBrowser();
+}
+
+async function playProtoAnim(m, view, t) {
+  status("Loading " + (m.code || m.name) + "…");
+  const keep = [], got = await Promise.all(view.items.map(i => i.arrow ? Promise.resolve(arrowMesh(i.arrow))
+    : mesh(i.path, i.flip, null, i.stand).catch(() => null)));
+  if (t !== ptoken || mode !== "prototype") return;
+  const list = [];
+  view.items.forEach((i, n) => { if (!got[n]) return; keep.push(i);
+    list.push({ m: got[n], off: i.at.slice(), col: hex(i.color), name: i.name, role: i.arrow ? "arrow" : i.role, overlay: i.overlay }); });
+  status(keep.length < view.items.length ? `${view.items.length - keep.length} files could not be loaded` : "", 4000);
+  renderBrowser();
+  playAnim({ name: view.name, label: `${m.code || ""} ${m.name}`.trim(), items: keep, steps: view.steps }, list, () => {
+    P.view = P.lastView && m.views.some(v => v.key === P.lastView) ? P.lastView : m.views.find(v => !v.anim).key;
+    $("pview").value = P.view; showProto(true);
+  });
 }
 
 // ------------------------------------------------------------------ prototypes: the browser panel

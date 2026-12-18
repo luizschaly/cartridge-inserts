@@ -225,5 +225,240 @@
   "part": "Sleeve and drawer",
   "rounds": "Rounds (stand-ins)"
  },
+ "animations": {
+  "open": {
+   "name": "Opening and shutting",
+   "description": "Push it out from the back, pull it by the plate, push it shut.",
+   "items": [
+    {
+     "id": "sleeve",
+     "file": "9mm-luger_c1a_sleeve.stl",
+     "name": "Sleeve",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "stand": true
+    },
+    {
+     "id": "drawer",
+     "file": "9mm-luger_c1a_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "group": [
+      "drawer"
+     ]
+    },
+    {
+     "id": "rounds",
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      3.6
+     ],
+     "group": [
+      "drawer"
+     ],
+     "role": "rounds"
+    },
+    {
+     "id": "pull",
+     "arrow": [
+      0,
+      -30,
+      0
+     ],
+     "at": [
+      40.12,
+      -7.0,
+      19.25
+     ],
+     "name": "Arrow",
+     "color": "#E8542F",
+     "group": [
+      "drawer"
+     ]
+    },
+    {
+     "id": "push",
+     "arrow": [
+      0,
+      30,
+      0
+     ],
+     "at": [
+      40.12,
+      -39.0,
+      19.25
+     ],
+     "name": "Arrow",
+     "color": "#E8542F",
+     "group": [
+      "drawer"
+     ]
+    },
+    {
+     "id": "back",
+     "arrow": [
+      0,
+      -30,
+      0
+     ],
+     "at": [
+      40.12,
+      149.53,
+      10.98
+     ],
+     "name": "Arrow",
+     "color": "#E8542F",
+     "group": [
+      "drawer"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Shut. The sleeve is open at both ends; only friction holds the drawer (0.3 mm clearance per side).",
+     "set": {},
+     "duration": 0.4,
+     "hold": 2.0
+    },
+    {
+     "caption": "Push the drawer's back through the open rear end…",
+     "set": {
+      "drawer": {
+       "move": [
+        0,
+        -30,
+        0
+       ]
+      },
+      "back": {}
+     },
+     "duration": 1.6,
+     "hold": 0.6
+    },
+    {
+     "caption": "…then pinch the front plate in the finger notches and pull it out.",
+     "set": {
+      "drawer": {
+       "move": [
+        0,
+        -55.5345179006366,
+        0
+       ]
+      },
+      "pull": {}
+     },
+     "duration": 1.8,
+     "hold": 0.6
+    },
+    {
+     "caption": "Open: 8 of the 10 rows are out of the sleeve.",
+     "set": {},
+     "duration": 0.4,
+     "hold": 2.0
+    },
+    {
+     "caption": "Push it back by the front plate…",
+     "set": {
+      "drawer": {
+       "move": [
+        0,
+        85.5345179006366,
+        0
+       ]
+      },
+      "push": {}
+     },
+     "duration": 2.2,
+     "hold": 0.4
+    },
+    {
+     "caption": "Shut. Tipped over, it can slide open: nothing holds it but friction.",
+     "set": {},
+     "duration": 0.4,
+     "hold": 2.0
+    }
+   ]
+  },
+  "fit": {
+   "name": "Fit test",
+   "description": "How to use the two test pieces.",
+   "items": [
+    {
+     "id": "csleeve",
+     "file": "9mm-luger_c1a_coupon-sleeve.stl",
+     "name": "Coupon sleeve piece",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "stand": true
+    },
+    {
+     "id": "cdrawer",
+     "file": "9mm-luger_c1a_coupon-drawer.stl",
+     "name": "Coupon drawer piece",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      -60.0,
+      2.0
+     ],
+     "group": [
+      "cd"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "caption": "The fit test: a short piece of the sleeve and of the drawer.",
+     "set": {},
+     "duration": 0.4,
+     "hold": 1.8
+    },
+    {
+     "caption": "Slide the drawer piece into the sleeve piece: it should slide without forcing and without rattling. If not, change the 0.3 mm clearance and reprint the pieces.",
+     "set": {
+      "csleeve": {
+       "alpha": 0.25
+      },
+      "cd": {
+       "move": [
+        0,
+        60.0,
+        0
+       ]
+      }
+     },
+     "duration": 2.2,
+     "hold": 2.4
+    },
+    {
+     "caption": "If they fit, print the box.",
+     "set": {
+      "csleeve": {
+       "alpha": 1
+      }
+     },
+     "duration": 0.6,
+     "hold": 1.4
+    }
+   ]
+  }
+ },
  "thumbnail": "renders/9mm-luger_c1a_thumb.jpg"
 }

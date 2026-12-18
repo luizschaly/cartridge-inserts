@@ -59,8 +59,13 @@ room the other copy's features need. Turned 180°, that region gives the other h
 ```
 9mm-luger_s1<x>_half.stl            the half: print 2
 9mm-luger_s1<x>_joint-coupon.stl    the 20 mm round the joint: print 2 first, to test the fit
-_assembly/                          the second copy, already turned, for the viewer's assembled views only
+_assembly/                          the second copy, already turned, and the joint areas that glow in the
+                                    animations: for the viewer only
 model.json, renders/                viewer data and pictures
 ```
+
+Animations (▶ Animate, or the view menu): **Joining the halves** (the second copy turned, brought in the way the
+joint needs, the joint glowing; then the pads, rounds, cassettes and lids) and **Joint test** (the same with the
+coupons).
 
 The foam pads are v1's (`models/v1/9mm-luger/`), one per half.

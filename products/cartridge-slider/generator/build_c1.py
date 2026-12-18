@@ -372,6 +372,212 @@ def coupons(k, box, S, D, extra):
     return dc, sc, sy1
 
 
+# ---------------------------------------------------------------- animations (model.json "animations", played by the viewer)
+def save_raw(m, path, dz=0.0):
+    """Write an overlay in assembled coordinates (no drop to z = 0), moved by dz like the part it belongs to."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    mesh = G.to_mesh(m.translate((0, 0, dz)))
+    assert mesh.is_watertight, path
+    mesh.export(path)
+
+
+def zone(x0, y0, x1, y1, z0, z1):
+    b = ext(rect(x0, y0, x1, y1), z0, z1)
+    return add([b, mirror_box(b, WS / 2)])
+
+
+def overlays(k, box, S, D, extra, folder, stem):
+    """Copies of the parts that do the work (arms and bumps, hooks, dimples, grooves, ribs), drawn over the parts and
+    highlighted while they act. Returns the file names written."""
+    fl, out = box.floor, {}
+    if k == "a":
+        return out
+    if k == "c":
+        y0, y1 = ARM_C
+        g0 = extra["g0"]
+        sl = S ^ add([zone(-1, g0 - 3, WALL + 0.01, g0 + 12, fl - 0.5, fl + HD + 1),
+                      zone(WALL - GROOVE - 0.3, g0 + 12, WALL + 0.01, box.ls - WALL + 0.5, fl - 0.5, fl + HD + 1)])
+    else:
+        y0, y1 = ARM_B
+        yb = y1 - 2.0
+        sl = S ^ zone(-1, yb - 3, WALL + 0.01, yb + 3, fl - 0.5, fl + HD + 1)
+    dl = D ^ zone(X0 - 1.5, y0 - 0.5, X0 + SIDE + 0.01, y1 + SLOT + 0.5, -1, 80)
+    save_raw(dl, folder / "_assembly" / f"{stem}_drawer-latch.stl", -fl)
+    save_raw(sl, folder / "_assembly" / f"{stem}_sleeve-latch.stl")
+    _, _, sy1 = coupons(k, box, S, D, extra)                # the same, cut like the fit test's sleeve piece
+    save_raw(sl ^ ext(rect(-50, -1, WS + 50, sy1), -50, box.hs / 2), folder / "_assembly" / f"{stem}_coupon-sleeve-latch.stl")
+    out["coupon_sleeve"] = "_assembly/" + f"{stem}_coupon-sleeve-latch.stl"
+    out.update(drawer="_assembly/" + f"{stem}_drawer-latch.stl", sleeve="_assembly/" + f"{stem}_sleeve-latch.stl")
+    if k == "d":
+        xs = (WS * 0.25, WS * 0.75)
+        ribs = S ^ add([ext(rect(x - 3.5, -1, x + 3.5, box.ls + 1), box.hs - 0.01, box.hs + 3) for x in xs])
+        grv = S ^ add([ext(rect(x - 4.5, -1, x + 4.5, box.ls + 1), -0.5, RIB[2] + RIB_CLR + 0.6) for x in xs])
+        save_raw(ribs, folder / "_assembly" / f"{stem}_ribs.stl")
+        save_raw(grv, folder / "_assembly" / f"{stem}_grooves.stl")
+        out.update(ribs="_assembly/" + f"{stem}_ribs.stl", grooves="_assembly/" + f"{stem}_grooves.stl")
+    return out
+
+
+def A_item(id_, file, name, color, at=(0, 0, 0), group=(), **kw):
+    d = {"id": id_, "file": file, "name": name, "color": color, "at": [round(v, 2) for v in at]}
+    if group:
+        d["group"] = list(group)
+    d.update(kw)
+    return d
+
+
+def arrow(id_, vec, at, group=()):
+    d = {"id": id_, "arrow": [round(v, 2) for v in vec], "at": [round(v, 2) for v in at], "name": "Arrow", "color": "#E8542F"}
+    if group:
+        d["group"] = list(group)
+    return d
+
+
+def S_(caption, set_=None, duration=1.2, hold=1.2):
+    return {"caption": caption, "set": set_ or {}, "duration": duration, "hold": hold}
+
+
+def rows_out(dy):
+    return sum(1 for r in range(ROWS) if FRONT_GAP + AC / 2 + r * PY < -dy)
+
+
+def animations(k, box, stem, ov, pads, extra):
+    fl, hs, ls = box.floor, box.hs, box.ls
+    rz, zc = box.rounds_z(), (box.floor + box.hs) / 2
+    rounds_f = f"../../_shared/{CID}_rounds.stl"
+    sleeve = A_item("sleeve", f"{stem}_sleeve.stl", "Sleeve", C_SLEEVE, stand=True)
+    drawer = [A_item("drawer", f"{stem}_drawer.stl", "Drawer", C_DRAWER, (0, 0, fl), ["drawer"]),
+              A_item("rounds", rounds_f, "Rounds (stand-ins)", C_ROUND, (0, 0, rz), ["drawer"], role="rounds")]
+    if pads:
+        drawer.append(A_item("pad", f"{stem}_foam-pad.stl", "Foam pad", F.C_FOAM, (0, 0, fl + HD - F.RECESS), ["drawer"]))
+    lat = []
+    if ov.get("drawer"):
+        lat = [A_item("drawer-latch", ov["drawer"], "Drawer latch", C_DRAWER, (0, 0, fl), ["drawer", "latch"], overlay=True),
+               A_item("sleeve-latch", ov["sleeve"], "Sleeve latch", C_SLEEVE, (0, 0, 0), ["latch"], overlay=True)]
+    pull = arrow("pull", (0, -30, 0), (WS / 2, -PLATE - 3, zc), ["drawer"])
+    push = arrow("push", (0, 30, 0), (WS / 2, -PLATE - 35, zc), ["drawer"])
+    ghost, solid = {"sleeve": {"alpha": 0.3}}, {"sleeve": {"alpha": 1}}
+    hl_all, hl_d = {"latch": {"hl": 1}}, {"drawer-latch": {"hl": 1}}
+    anims = {}
+
+    if k == "a":
+        back = arrow("back", (0, -30, 0), (WS / 2, LD + 34, fl + HD * 0.6), ["drawer"])
+        oy = -(LD - 30.0)
+        anims["open"] = {"name": "Opening and shutting", "description": "Push it out from the back, pull it by the plate, push it shut.",
+                         "items": [sleeve] + drawer + [pull, push, back], "steps": [
+            S_("Shut. The sleeve is open at both ends; only friction holds the drawer (0.3 mm clearance per side).", {}, 0.4, 2.0),
+            S_("Push the drawer's back through the open rear end…", {"drawer": {"move": [0, -30, 0]}, "back": {}}, 1.6, 0.6),
+            S_("…then pinch the front plate in the finger notches and pull it out.", {"drawer": {"move": [0, oy + 30, 0]}, "pull": {}}, 1.8, 0.6),
+            S_(f"Open: {rows_out(oy)} of the 10 rows are out of the sleeve.", {}, 0.4, 2.0),
+            S_("Push it back by the front plate…", {"drawer": {"move": [0, -oy, 0]}, "push": {}}, 2.2, 0.4),
+            S_("Shut. Tipped over, it can slide open: nothing holds it but friction.", {}, 0.4, 2.0)]}
+    elif k == "c":
+        g0, T = extra["g0"], TRAVEL_C
+        zp = fl + HD / 2
+        pl = arrow("press-l", (26, 0, 0), (-32, g0 + 2.5, zp))
+        pr = arrow("press-r", (-26, 0, 0), (WS + 32, g0 + 2.5, zp))
+        out = -(LD + 25)
+        anims["open"] = {"name": "Opening, the stop, taking it out", "description": "How the hooks stop the drawer, and how to release them.",
+                         "items": [sleeve] + drawer + lat + [pull, push, pl, pr], "steps": [
+            S_("Shut. An arm in each side of the drawer carries a hook that runs in a groove in the sleeve wall (sleeve shown see-through).",
+               {**ghost, **hl_all}, 1.0, 2.4),
+            S_("Pull the front plate: the drawer slides out freely…", {**ghost, "drawer": {"move": [0, -T + 6, 0]}, "pull": {}, **hl_d}, 2.6, 0.2),
+            S_(f"…and stops {T:g} mm out: the hooks' flat faces meet the ends of the grooves, at the windows. {rows_out(-T)} of the 10 rows are out.",
+               {**ghost, "drawer": {"move": [0, -6, 0]}, "pull": {}, **hl_all}, 0.8, 2.6),
+            S_("To take the drawer out, press both hooks in through the windows in the sleeve's sides…",
+               {**ghost, "press-l": {}, "press-r": {}, **hl_d}, 0.8, 2.0),
+            S_("…and pull it out while they're pressed.", {**ghost, "drawer": {"move": [0, out + T, 0]}, "pull": {}, **hl_d}, 2.0, 1.0),
+            S_("To put it back, push it in: the hooks' ramps flex the arms in as they pass the mouth of the sleeve…",
+               {**ghost, "drawer": {"move": [0, -T - 8 - out, 0]}, "push": {}, **hl_d}, 2.4, 0.8),
+            S_("…then snap out into the grooves.", {**ghost, "drawer": {"move": [0, 14, 0]}, "push": {}, **hl_all}, 0.6, 1.4),
+            S_("Push it the rest of the way: shut. Only friction holds it shut.", {**ghost, "drawer": {"move": [0, T - 6, 0]}, "push": {}, **hl_d}, 2.2, 0.6),
+            S_("Shut.", solid, 0.6, 1.4)]}
+    else:
+        oy, yb = -(LD - 30.0), ARM_B[1] - 2.0
+        anims["open"] = {"name": "Opening and shutting", "description": "How the bumps click the drawer shut.",
+                         "items": [sleeve] + drawer + lat + [pull, push], "steps": [
+            S_(f"Shut. Two arms in the drawer's sides carry {BUMP:g} mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
+               {**ghost, **hl_all}, 1.0, 2.6),
+            S_(f"Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing {BUMP - CLR:.1f} mm. Click.",
+               {**ghost, "drawer": {"move": [0, -4, 0]}, "pull": {}, **hl_all}, 1.0, 1.4),
+            S_(f"The bumps rub lightly on the sleeve walls until they leave the sleeve, {yb:.0f} mm out; then the drawer slides freely.",
+               {**ghost, "drawer": {"move": [0, oy + 4, 0]}, "pull": {}, **hl_d}, 2.4, 0.8),
+            S_(f"Open: {rows_out(oy)} of the 10 rows are out of the sleeve. The drawer comes out completely if you keep pulling.", solid, 0.8, 2.2),
+            S_("Push it back by the front plate…", {**ghost, "drawer": {"move": [0, -oy - 4, 0]}, "push": {}, **hl_d}, 2.4, 0.3),
+            S_("…until the bumps click into the dimples: they hold it shut.", {**ghost, "drawer": {"move": [0, 4, 0]}, "push": {}, **hl_all}, 0.8, 2.0),
+            S_("Shut.", solid, 0.6, 1.4)]}
+
+    if k == "d":
+        rise = hs + 45
+        box2 = [A_item("sleeve2", f"{stem}_sleeve.stl", "Sleeve, box 2", C_SLEEVE, (0, 0, rise), ["box2"], stand=True, alpha=0),
+                A_item("drawer2", f"{stem}_drawer.stl", "Drawer, box 2", C_DRAWER, (0, 0, rise + fl), ["box2"], alpha=0),
+                A_item("rounds2", rounds_f, "Rounds, box 2", C_ROUND, (0, 0, rise + rz), ["box2"], role="rounds", alpha=0),
+                A_item("grooves", ov["grooves"], "Grooves", C_SLEEVE, (0, 0, rise), ["box2"], overlay=True)]
+        box1 = [sleeve] + drawer[:2] + [A_item("ribs", ov["ribs"], "Ribs", C_SLEEVE, overlay=True)]
+        anims["stack"] = {"name": "Stacking", "description": "How the ribs and grooves line up a stack.", "items": box1 + box2, "steps": [
+            S_(f"One box. Two {RIB[2]:g} mm ribs run along its roof.", {"ribs": {"hl": 1}}, 0.6, 2.0),
+            S_("A second box comes down on top…", {"box2": {"alpha": 1, "move": [0, 0, -27]}, "ribs": {"hl": 1}}, 1.4, 0.6),
+            S_(f"…its two grooves underneath fit over the ribs, with {RIB_CLR:g} mm clearance (top box shown see-through)…",
+               {"box2": {"alpha": 0, "move": [0, 0, -18]}, "sleeve2": {"alpha": 0.16}, "ribs": {"hl": 1}, "grooves": {"hl": 1}}, 1.2, 2.2),
+            S_("…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+               {"box2": {"alpha": 0}, "sleeve2": {"alpha": 0.16}, "ribs": {"hl": 1}, "grooves": {"hl": 1}}, 0.4, 3.0),
+            S_("Stacked.", {"box2": {"alpha": 1}}, 0.6, 1.6)]}
+
+    if pads:
+        lift = 40
+        items = [A_item("drawer", f"{stem}_drawer.stl", "Drawer", C_DRAWER, (0, 0, fl)),
+                 A_item("pad", f"{stem}_foam-pad.stl", "Foam pad", F.C_FOAM, (0, 0, fl + HD - F.RECESS + lift), alpha=0),
+                 A_item("rounds", rounds_f, "Rounds (stand-ins)", C_ROUND, (0, 0, rz + lift + 30), role="rounds", alpha=0)]
+        anims["pad"] = {"name": "The foam pad", "description": "The pad goes into the drawer, then the rounds.", "items": items, "steps": [
+            S_(f"The drawer, out of its sleeve: a {F.RECESS:.2f} mm recess over the holes takes the pad.", {}, 0.4, 2.0),
+            S_(f"Cut the pad from {F.SHEET_PAD} mm closed-cell foam (cut sheet included) and drop it into the recess.",
+               {"pad": {"alpha": 1, "move": [0, 0, -lift], "hl": 1}}, 1.4, 1.6),
+            S_(f"The rounds go in through the pad's Ø{pads['dia']:.2f} holes (0.90 × the {V8_BASE} mm case base) into the hexagonal holes "
+               "under it. The foam is there to stop them rattling.", {"rounds": {"alpha": 1, "move": [0, 0, -lift - 30]}}, 1.6, 2.6)]}
+
+    # the fit test: the two short pieces
+    cs = A_item("csleeve", f"{stem}_coupon-sleeve.stl", "Coupon sleeve piece", C_SLEEVE, stand=True)
+    if k == "c":
+        g0 = extra["g0"]
+        start = -130.0
+        cd = [A_item("cdrawer", f"{stem}_coupon-drawer.stl", "Coupon drawer piece", C_DRAWER, (0, start, fl), ["cd"])] + \
+             [{**lat[0], "at": [0, start, round(fl, 2)], "group": ["cd", "latch"]}, {**lat[1], "file": ov["coupon_sleeve"]}]
+        pl = arrow("press-l", (26, 0, 0), (-32, g0 + 2.5, fl + HD / 2))
+        pr = arrow("press-r", (-26, 0, 0), (WS + 32, g0 + 2.5, fl + HD / 2))
+        g = {"csleeve": {"alpha": 0.25}}
+        steps = [
+            S_("The fit test: a short piece of the sleeve with the windows, and the hook end of the drawer.", {}, 0.4, 2.0),
+            S_("Push the hook end into the sleeve piece: the hooks should flex in past the mouth…",
+               {**g, "cd": {"move": [0, -TRAVEL_C - 8 - start, 0]}, "drawer-latch": {"hl": 1}}, 2.0, 0.6),
+            S_("…and snap out into the grooves.", {**g, "cd": {"move": [0, 16, 0]}, "latch": {"hl": 1}}, 0.8, 1.2),
+            S_("Pull it back: it should stop where the grooves end.", {**g, "cd": {"move": [0, -8, 0]}, "latch": {"hl": 1}}, 0.8, 1.6),
+            S_("Press the hooks through the windows: it should come out. Too stiff or too loose: change the hook or the groove and reprint the pieces.",
+               {**g, "press-l": {}, "press-r": {}, "drawer-latch": {"hl": 1}}, 0.6, 1.6),
+            S_("Out.", {**g, "cd": {"move": [0, start + TRAVEL_C, 0]}}, 1.6, 1.0)]
+        items = [cs] + cd + [pl, pr]
+    else:
+        start = -60.0
+        cd = [A_item("cdrawer", f"{stem}_coupon-drawer.stl", "Coupon drawer piece", C_DRAWER, (0, start, fl), ["cd"])]
+        if lat:
+            cd += [{**lat[0], "at": [0, start, round(fl, 2)], "group": ["cd", "latch"]}, {**lat[1], "file": ov["coupon_sleeve"]}]
+        g = {"csleeve": {"alpha": 0.25}}
+        if k == "a":
+            steps = [S_("The fit test: a short piece of the sleeve and of the drawer.", {}, 0.4, 1.8),
+                     S_("Slide the drawer piece into the sleeve piece: it should slide without forcing and without rattling. "
+                        f"If not, change the {CLR} mm clearance and reprint the pieces.", {**g, "cd": {"move": [0, -start, 0]}}, 2.2, 2.4),
+                     S_("If they fit, print the box.", {"csleeve": {"alpha": 1}}, 0.6, 1.4)]
+        else:
+            steps = [S_("The fit test: a short piece of the sleeve and of the drawer, with the arms and bumps.", {}, 0.4, 1.8),
+                     S_("Slide the drawer piece in from the notched end: it should slide without forcing…",
+                        {**g, "cd": {"move": [0, -start - 4, 0]}, "drawer-latch": {"hl": 1}}, 2.2, 0.4),
+                     S_("…and click when its front is flush. Too tight, too loose or no click: change the clearance or the bump and reprint the pieces.",
+                        {**g, "cd": {"move": [0, 4, 0]}, "latch": {"hl": 1}}, 0.8, 2.6),
+                     S_("If they fit, print the box.", {"csleeve": {"alpha": 1}}, 0.6, 1.4)]
+        items = [cs] + cd
+    anims["fit"] = {"name": "Fit test", "description": "How to use the two test pieces.", "items": items, "steps": steps}
+    return anims
+
+
 def main():
     global V8_BASE
     foam = json.loads((ROOT / "products" / "foam-cartridge-inserts" / "config.json").read_text())
@@ -467,6 +673,7 @@ def main():
             meta["specs"]["Foam pad"] = (f"6.35 mm closed-cell foam, holes Ø{pads['dia']:.2f} (0.90 × the {V8_BASE} mm case "
                                          f"base); cut sheet {stem}_foam-pad_6.35mm.svg with a fit strip")
             meta["parts"].append({"file": f"{stem}_foam-pad.stl", "name": "Foam pad (cut, not printed)", "color": F.C_FOAM})
+        meta["animations"] = animations(k, box, stem, overlays(k, box, S, D, extra, folder, stem), pads, extra)
         thumb = folder / "renders" / f"{stem}_thumb.jpg"
         if thumb.exists():
             meta["thumbnail"] = f"renders/{thumb.name}"

@@ -201,6 +201,7 @@ def write(c, front, back, facts, folder, rel, old=None):
         "mass_g": {"half": f["mass_g"]} if facts["same_half"] else {"front": f["mass_g"], "back": b["mass_g"]},
         "clearance": CLR,
         "assembly": ASSEMBLY,
+        "joining": [[DX, 22.0, 0.0], [DX, 0.0, 0.0], [0.0, 0.0, 0.0]],   # the second half's moves, apart to joined (viewer animation)
         "note": ("Both halves are the same part: print it twice and turn the second copy round." if facts["same_half"] else
                  "This tray isn't the same turned round, so the front and back halves are two files; the joint is the same."),
     }

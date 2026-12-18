@@ -44,6 +44,12 @@ _config.yml                       link preview for the GitHub Pages front page
 - **On a phone or tablet:** the top bar shows the product's models (swipe sideways) and a ⟲ reset button; ☰ opens the
   other controls, the product menu included. Tap the bar at the bottom for the details. One finger rotates, two fingers
   zoom and pan, a double-tap resets the view. **Compare with …** stacks the two versions top and bottom in portrait.
+- **Animations:** **▶ Animate** plays how a model goes together, step by step with a caption: for the current
+  models, the trays layer by layer (split halves joined, foam pads, rounds, cassettes and lids dropping in, the next
+  layer stacked on top); for prototypes, what their model files define (the slider drawers opening and shutting, the
+  split trays joining, stacking, fit tests), listed under **Animations** in the view menu. Moving parts glow orange,
+  arrows show where to push, pull or press, and parts in the way turn see-through. Pause, step (the dots), change the
+  speed or close it (Esc).
 - **Small downloads:** the viewer loads small copies of the models from each product's `viewer-meshes/` folder, about
   15 times smaller than the STL files (a 9mm tray: 0.44 MB instead of 6.5 MB) with the same triangles, positions
   rounded to 0.004 mm. They are made by `python3 tools/viewer_meshes.py`, which only redoes the STL files that changed;

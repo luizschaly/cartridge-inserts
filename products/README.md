@@ -55,4 +55,7 @@ relative to the product folder.
 - `split` (optional, per item) adds the **Split in half** switch: the tray drawn as two halves instead of the whole.
   `files.half` is one half printed twice (the viewer turns the second copy 180° about `turn_about`, `[x, y]`), or
   `files.front` and `files.back` are two different halves. `mass_g` (`half`, or `front` and `back`), `size_mm`,
-  `assembly` and `print_estimate` (as the item's own, per half) fill the info panel and the planner.
+  `assembly` and `print_estimate` (as the item's own, per half) fill the info panel and the planner. `joining`
+  (optional) is the second half's moves from apart to joined, `[[x, y, z], …, [0, 0, 0]]` in mm, for the animation.
+- **▶ Animate** builds an assembly animation from these fields by itself: each layer's insert (or halves), `post`s,
+  `parts`, rounds (`holes`), cassettes and lids drop in, layer by layer. Nothing to add.

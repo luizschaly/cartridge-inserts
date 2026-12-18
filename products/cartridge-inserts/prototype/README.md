@@ -123,6 +123,23 @@ Every field is optional. Paths are relative to the model folder.
   Two flags show a part stored in its print pose: `"flip": true` turns it over about X (a lid printed plate-down);
   `"stand": true` lays down a part printed standing on its end (a slider sleeve), its top end to the front at y = 0, z = 0.
   The viewer adds **All parts, laid out** and one view per part from `parts` (or from the STL files in the folder).
+- `animations` (optional): step-by-step animations, listed under **Animations** in the view menu and played by
+  **▶ Animate**. Each has `name`, `description`, `items` and `steps`:
+  ```json
+  "animations": { "open": { "name": "Opening and shutting", "items": [
+      { "id": "sleeve", "file": "x_sleeve.stl", "stand": true, "color": "#7E8A94" },
+      { "id": "drawer", "file": "x_drawer.stl", "at": [0, 0, 2], "group": ["drawer"] },
+      { "id": "latch", "file": "_assembly/x_drawer-latch.stl", "at": [0, 0, 2], "group": ["drawer"], "overlay": true },
+      { "id": "pull", "arrow": [0, -30, 0], "at": [40, -7, 19], "group": ["drawer"] } ],
+    "steps": [
+      { "caption": "Shut.", "set": { "sleeve": { "alpha": 0.3 }, "latch": { "hl": 1 } }, "duration": 1, "hold": 2 },
+      { "caption": "Pull the plate.", "set": { "drawer": { "move": [0, -80, 0] }, "pull": {} } } ] } }
+  ```
+  Items are view items with an `id`, optional `group` names, a starting `alpha` (0 hidden, 1 solid), and two extras:
+  `overlay` (a copy of part of another item, drawn over it and shown only while highlighted) and `arrow` (a vector
+  from `at`, drawn as an orange arrow). Each step changes items by id or group: `at` (absolute), `move` (relative),
+  `alpha`, `hl` (1: glow), over `duration` seconds, then holds for `hold` seconds. Highlights and arrows last only the
+  step that names them. The viewer frames everything the animation passes through.
 - `role` sorts items into groups the viewer can hide: `part` (printed), `product` (production inserts and posts),
   `fill` (silica gel), `accessory` (cards, windows, purchased parts) and `context` (reference objects such as your
   existing box; hidden until ticked).

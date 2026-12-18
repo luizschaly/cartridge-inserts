@@ -253,5 +253,456 @@
   "part": "Sleeve and drawer",
   "rounds": "Rounds (stand-ins)"
  },
+ "animations": {
+  "open": {
+   "name": "Opening and shutting",
+   "description": "How the bumps click the drawer shut.",
+   "items": [
+    {
+     "id": "sleeve",
+     "file": "9mm-luger_c1e_sleeve.stl",
+     "name": "Sleeve",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "stand": true
+    },
+    {
+     "id": "drawer",
+     "file": "9mm-luger_c1e_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "group": [
+      "drawer"
+     ]
+    },
+    {
+     "id": "rounds",
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      3.6
+     ],
+     "group": [
+      "drawer"
+     ],
+     "role": "rounds"
+    },
+    {
+     "id": "pad",
+     "file": "9mm-luger_c1e_foam-pad.stl",
+     "name": "Foam pad",
+     "color": "#3B4550",
+     "at": [
+      0,
+      0,
+      10.51
+     ],
+     "group": [
+      "drawer"
+     ]
+    },
+    {
+     "id": "drawer-latch",
+     "file": "_assembly/9mm-luger_c1e_drawer-latch.stl",
+     "name": "Drawer latch",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      2.0
+     ],
+     "group": [
+      "drawer",
+      "latch"
+     ],
+     "overlay": true
+    },
+    {
+     "id": "sleeve-latch",
+     "file": "_assembly/9mm-luger_c1e_sleeve-latch.stl",
+     "name": "Sleeve latch",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "group": [
+      "latch"
+     ],
+     "overlay": true
+    },
+    {
+     "id": "pull",
+     "arrow": [
+      0,
+      -30,
+      0
+     ],
+     "at": [
+      40.12,
+      -7.0,
+      19.25
+     ],
+     "name": "Arrow",
+     "color": "#E8542F",
+     "group": [
+      "drawer"
+     ]
+    },
+    {
+     "id": "push",
+     "arrow": [
+      0,
+      30,
+      0
+     ],
+     "at": [
+      40.12,
+      -39.0,
+      19.25
+     ],
+     "name": "Arrow",
+     "color": "#E8542F",
+     "group": [
+      "drawer"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "latch": {
+       "hl": 1
+      }
+     },
+     "duration": 1.0,
+     "hold": 2.6
+    },
+    {
+     "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "drawer": {
+       "move": [
+        0,
+        -4,
+        0
+       ]
+      },
+      "pull": {},
+      "latch": {
+       "hl": 1
+      }
+     },
+     "duration": 1.0,
+     "hold": 1.4
+    },
+    {
+     "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "drawer": {
+       "move": [
+        0,
+        -81.5345179006366,
+        0
+       ]
+      },
+      "pull": {},
+      "drawer-latch": {
+       "hl": 1
+      }
+     },
+     "duration": 2.4,
+     "hold": 0.8
+    },
+    {
+     "caption": "Open: 8 of the 10 rows are out of the sleeve. The drawer comes out completely if you keep pulling.",
+     "set": {
+      "sleeve": {
+       "alpha": 1
+      }
+     },
+     "duration": 0.8,
+     "hold": 2.2
+    },
+    {
+     "caption": "Push it back by the front plate…",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "drawer": {
+       "move": [
+        0,
+        81.5345179006366,
+        0
+       ]
+      },
+      "push": {},
+      "drawer-latch": {
+       "hl": 1
+      }
+     },
+     "duration": 2.4,
+     "hold": 0.3
+    },
+    {
+     "caption": "…until the bumps click into the dimples: they hold it shut.",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "drawer": {
+       "move": [
+        0,
+        4,
+        0
+       ]
+      },
+      "push": {},
+      "latch": {
+       "hl": 1
+      }
+     },
+     "duration": 0.8,
+     "hold": 2.0
+    },
+    {
+     "caption": "Shut.",
+     "set": {
+      "sleeve": {
+       "alpha": 1
+      }
+     },
+     "duration": 0.6,
+     "hold": 1.4
+    }
+   ]
+  },
+  "pad": {
+   "name": "The foam pad",
+   "description": "The pad goes into the drawer, then the rounds.",
+   "items": [
+    {
+     "id": "drawer",
+     "file": "9mm-luger_c1e_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      2.0
+     ]
+    },
+    {
+     "id": "pad",
+     "file": "9mm-luger_c1e_foam-pad.stl",
+     "name": "Foam pad",
+     "color": "#3B4550",
+     "at": [
+      0,
+      0,
+      50.51
+     ],
+     "alpha": 0
+    },
+    {
+     "id": "rounds",
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      73.6
+     ],
+     "role": "rounds",
+     "alpha": 0
+    }
+   ],
+   "steps": [
+    {
+     "caption": "The drawer, out of its sleeve: a 6.45 mm recess over the holes takes the pad.",
+     "set": {},
+     "duration": 0.4,
+     "hold": 2.0
+    },
+    {
+     "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+     "set": {
+      "pad": {
+       "alpha": 1,
+       "move": [
+        0,
+        0,
+        -40
+       ],
+       "hl": 1
+      }
+     },
+     "duration": 1.4,
+     "hold": 1.6
+    },
+    {
+     "caption": "The rounds go in through the pad's Ø8.94 holes (0.90 × the 9.93 mm case base) into the hexagonal holes under it. The foam is there to stop them rattling.",
+     "set": {
+      "rounds": {
+       "alpha": 1,
+       "move": [
+        0,
+        0,
+        -70
+       ]
+      }
+     },
+     "duration": 1.6,
+     "hold": 2.6
+    }
+   ]
+  },
+  "fit": {
+   "name": "Fit test",
+   "description": "How to use the two test pieces.",
+   "items": [
+    {
+     "id": "csleeve",
+     "file": "9mm-luger_c1e_coupon-sleeve.stl",
+     "name": "Coupon sleeve piece",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "stand": true
+    },
+    {
+     "id": "cdrawer",
+     "file": "9mm-luger_c1e_coupon-drawer.stl",
+     "name": "Coupon drawer piece",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      -60.0,
+      2.0
+     ],
+     "group": [
+      "cd"
+     ]
+    },
+    {
+     "id": "drawer-latch",
+     "file": "_assembly/9mm-luger_c1e_drawer-latch.stl",
+     "name": "Drawer latch",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      -60.0,
+      2.0
+     ],
+     "group": [
+      "cd",
+      "latch"
+     ],
+     "overlay": true
+    },
+    {
+     "id": "sleeve-latch",
+     "file": "_assembly/9mm-luger_c1e_coupon-sleeve-latch.stl",
+     "name": "Sleeve latch",
+     "color": "#7E8A94",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "group": [
+      "latch"
+     ],
+     "overlay": true
+    }
+   ],
+   "steps": [
+    {
+     "caption": "The fit test: a short piece of the sleeve and of the drawer, with the arms and bumps.",
+     "set": {},
+     "duration": 0.4,
+     "hold": 1.8
+    },
+    {
+     "caption": "Slide the drawer piece in from the notched end: it should slide without forcing…",
+     "set": {
+      "csleeve": {
+       "alpha": 0.25
+      },
+      "cd": {
+       "move": [
+        0,
+        56.0,
+        0
+       ]
+      },
+      "drawer-latch": {
+       "hl": 1
+      }
+     },
+     "duration": 2.2,
+     "hold": 0.4
+    },
+    {
+     "caption": "…and click when its front is flush. Too tight, too loose or no click: change the clearance or the bump and reprint the pieces.",
+     "set": {
+      "csleeve": {
+       "alpha": 0.25
+      },
+      "cd": {
+       "move": [
+        0,
+        4,
+        0
+       ]
+      },
+      "latch": {
+       "hl": 1
+      }
+     },
+     "duration": 0.8,
+     "hold": 2.6
+    },
+    {
+     "caption": "If they fit, print the box.",
+     "set": {
+      "csleeve": {
+       "alpha": 1
+      }
+     },
+     "duration": 0.6,
+     "hold": 1.4
+    }
+   ]
+  }
+ },
  "thumbnail": "renders/9mm-luger_c1e_thumb.jpg"
 }

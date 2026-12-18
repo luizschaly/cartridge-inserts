@@ -65,3 +65,16 @@ more than B. Choose B if the boxes only ever sit flat on a shelf.
 - `../_shared/9mm-luger_rounds.stl`: stand-in rounds for the views.
 
 Views: **Shut**, **Drawer open**, **Stack of 3**, **Fit test**.
+
+## Animations (▶ Animate, or the view menu)
+
+- **Opening and shutting** (A, B, D, E): A is pushed out from the back and pulled by the plate; B, D and E show the
+  bumps riding out of the dimples and clicking back in, with the sleeve see-through.
+- **Opening, the stop, taking it out** (C): the hooks meet the groove ends 82 mm out; pressing them through the
+  windows releases the drawer; putting it back, the ramps flex the arms in and the hooks snap into the grooves.
+- **Stacking** (D): a second box comes down, its grooves over the ribs.
+- **The foam pad** (E): the pad drops into the drawer, then the rounds.
+- **Fit test** (all): how to use the two test pieces.
+
+The glowing parts are copies of the latch areas in each model's `_assembly/` folder (`*_drawer-latch.stl`,
+`*_sleeve-latch.stl`, D's `*_ribs.stl` and `*_grooves.stl`).

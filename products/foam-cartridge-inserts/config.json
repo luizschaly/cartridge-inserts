@@ -690,6 +690,23 @@
       },
       "clearance": 0.15,
       "assembly": "Put the two halves end to end, 13 mm out of line, push them together, then slide them into line until the bump clicks. To separate, slide them back.",
+      "joining": [
+       [
+        13.0,
+        22.0,
+        0.0
+       ],
+       [
+        13.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
       "note": "Both halves are the same part: print it twice and turn the second copy round.",
       "print_estimate": {
        "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA, same settings as the whole trays; not a timed print",
@@ -1242,6 +1259,23 @@
       },
       "clearance": 0.15,
       "assembly": "Put the two halves end to end, 13 mm out of line, push them together, then slide them into line until the bump clicks. To separate, slide them back.",
+      "joining": [
+       [
+        13.0,
+        22.0,
+        0.0
+       ],
+       [
+        13.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
       "note": "Both halves are the same part: print it twice and turn the second copy round.",
       "print_estimate": {
        "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA, same settings as the whole trays; not a timed print",
@@ -1981,6 +2015,23 @@
       },
       "clearance": 0.15,
       "assembly": "Put the two halves end to end, 13 mm out of line, push them together, then slide them into line until the bump clicks. To separate, slide them back.",
+      "joining": [
+       [
+        13.0,
+        22.0,
+        0.0
+       ],
+       [
+        13.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
       "note": "Both halves are the same part: print it twice and turn the second copy round.",
       "print_estimate": {
        "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA, same settings as the whole trays; not a timed print",
@@ -2628,6 +2679,23 @@
       },
       "clearance": 0.15,
       "assembly": "Put the two halves end to end, 13 mm out of line, push them together, then slide them into line until the bump clicks. To separate, slide them back.",
+      "joining": [
+       [
+        13.0,
+        22.0,
+        0.0
+       ],
+       [
+        13.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
       "note": "This tray isn't the same turned round, so the front and back halves are two files; the joint is the same.",
       "print_estimate": {
        "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA, same settings as the whole trays; not a timed print",
@@ -3577,6 +3645,23 @@
       },
       "clearance": 0.15,
       "assembly": "Put the two halves end to end, 13 mm out of line, push them together, then slide them into line until the bump clicks. To separate, slide them back.",
+      "joining": [
+       [
+        13.0,
+        22.0,
+        0.0
+       ],
+       [
+        13.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
       "note": "Both halves are the same part: print it twice and turn the second copy round.",
       "print_estimate": {
        "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA, same settings as the whole trays; not a timed print",
@@ -4131,6 +4216,23 @@
       },
       "clearance": 0.15,
       "assembly": "Put the two halves end to end, 13 mm out of line, push them together, then slide them into line until the bump clicks. To separate, slide them back.",
+      "joining": [
+       [
+        13.0,
+        22.0,
+        0.0
+       ],
+       [
+        13.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
       "note": "This tray isn't the same turned round, so the front and back halves are two files; the joint is the same.",
       "print_estimate": {
        "source": "PrusaSlicer 2.7.2 estimate, MK3S-class speeds, PLA, same settings as the whole trays; not a timed print",

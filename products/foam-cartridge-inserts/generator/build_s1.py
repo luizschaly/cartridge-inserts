@@ -232,6 +232,65 @@ def item(f, nm, col, at=(0, 0, 0), role="part", flip_it=False):
     return it
 
 
+# ---------------------------------------------------------------- animations (model.json "animations", played by the viewer)
+def animations(m, folder, stem, front, back, coupon, layer, extra, zpad, H, off):
+    """Joining the halves (and the joint test pieces), then filling the tray. The joint area of each half is written
+    as an overlay (_assembly/*_joint*.stl) that glows while it acts; joints in the bottom LOCK_Z mm show through the
+    see-through halves."""
+    band = ext(rect(-5, Y0 - 9.8, W + 5, Y0 + 9.8), -1, (LOCK_Z + 0.5) if m["key"] in "bde" else H + 1)
+    F.save(front ^ band, folder / "_assembly" / f"{stem}_joint.stl")
+    F.save(back ^ band, folder / "_assembly" / f"{stem}_joint-turned.stl")
+    j1, j2 = f"_assembly/{stem}_joint.stl", f"_assembly/{stem}_joint-turned.stl"
+    moves = {"down": [(0, 0, 22)], "push": [(0, 22, 0)], "slide": [(13, 22, 0), (13, 0, 0)]}[m["motion"]] + [(0, 0, 0)]
+    if m["motion"] == "slide":
+        caps = ["Push them together…", "…then slide them into line until the bump clicks."]
+    else:
+        caps = [m["assembly"]]
+
+    def st(caption, set_=None, duration=1.2, hold=1.2):
+        return {"caption": caption, "set": set_ or {}, "duration": duration, "hold": hold}
+
+    def join_steps(first, second, what):
+        out = [st(f"The first {what}.", {}, 0.4, 1.4),
+               st(f"The second copy, turned 180°{', goes end to end with it, 13 mm out of line' if m['motion'] == 'slide' else ''}.",
+                  {"second": {"alpha": 1}}, 1.0, 1.0)]
+        ghost = {"first": {"alpha": 0.35}, "second": {"alpha": 0.35}, "joint": {"hl": 1}}
+        for mv, cap in zip(moves[1:], caps):
+            out.append(st(cap + (" The halves are shown see-through." if m["key"] in "bde" and mv == moves[-1] and len(caps) == 1 else ""),
+                          {**ghost, "second": {"alpha": 0.35, "at": list(mv)}}, 1.6, 1.2))
+        out.append(st(f"Joined: held {m['locks']}.", {"first": {"alpha": 1}, "second": {"alpha": 1}, "joint": {"hl": 1}}, 0.6, 2.4))
+        return out
+
+    def it(d, id_, group, **kw):
+        return {**d, "id": id_, "group": group, **kw}
+
+    lift = 30.0
+    half, turned = layer[0], layer[1]
+    items = [it(half, "half", ["first"]), it(turned, "turned", ["second"], at=list(moves[0]), alpha=0),
+             {"id": "j1", "file": j1, "name": "Joint", "color": C_A, "at": [0, 0, 0], "group": ["first", "joint"], "overlay": True},
+             {"id": "j2", "file": j2, "name": "Joint", "color": C_B, "at": list(moves[0]), "group": ["second", "joint"], "overlay": True}]
+    fill = layer[2:] + extra
+    for n, d in enumerate(fill):
+        items.append(it(d, f"f{n}", [], at=[d["at"][0], d["at"][1], round(d["at"][2] + lift, 2)], alpha=0))
+    drop = lambda pick: {f"f{n}": {"alpha": 1, "move": [0, 0, -lift]} for n, d in enumerate(fill) if pick(d)}
+    steps = join_steps("half", "turned", "half")
+    steps += [st("The two foam pads drop into their recesses.", drop(lambda d: "pad" in d["name"].lower()), 1.0, 0.8),
+              st("The rounds go in, case head down.", drop(lambda d: d.get("role") == "rounds"), 1.2, 0.8),
+              st("The silica gel cassettes drop into their pockets…", drop(lambda d: d.get("role") == "silica" and not d.get("flip")), 1.0, 0.6),
+              st("…and their lids close them.", drop(lambda d: d.get("role") == "silica" and d.get("flip")), 1.0, 2.0)]
+    anims = {"join": {"name": "Joining the halves", "description": m["assembly"], "items": items, "steps": steps}}
+
+    citems = [{"id": "c1", "file": f"{stem}_joint-coupon.stl", "name": "Joint coupon", "color": C_A, "at": [0, 0, 0], "group": ["first"]},
+              {"id": "c2", "file": f"_assembly/{stem}_joint-coupon-turned.stl", "name": "Second coupon, turned", "color": C_B,
+               "at": list(moves[0]), "group": ["second"], "alpha": 0},
+              {"id": "j1", "file": j1, "name": "Joint", "color": C_A, "at": [0, 0, 0], "group": ["first", "joint"], "overlay": True},
+              {"id": "j2", "file": j2, "name": "Joint", "color": C_B, "at": list(moves[0]), "group": ["second", "joint"], "overlay": True}]
+    csteps = join_steps("c1", "c2", "joint coupon")
+    csteps[-1]["caption"] += " If it's too tight or too loose, change the clearance and reprint the coupons before the 6 h halves."
+    anims["coupon"] = {"name": "Joint test", "description": "Join two coupons first to check the fit.", "items": citems, "steps": csteps}
+    return anims
+
+
 def main():
     c, p, regions = base_tray()
     cal, H = p["cal"], p["cal"]["H"]
@@ -280,6 +339,7 @@ def main():
                        "items": [item(f"{stem}_joint-coupon.stl", "Joint coupon (print 2)", C_A),
                                  item(f"_assembly/{stem}_joint-coupon-turned.stl", "Second coupon, turned", C_B, off)]},
         }
+        anims = animations(m, folder, stem, front, back, coupon, layer, extra, zpad, H, off)
         sl = SLICED[m["key"]]
         meta = {
             "code": m["code"], "name": m["name"], "status": "chosen" if m["key"] == "d" else "concept", "summary": m["summary"],
@@ -297,6 +357,7 @@ def main():
             "parts": [{"file": half, "name": "Half (print 2)", "color": C_A},
                       {"file": f"{stem}_joint-coupon.stl", "name": "Joint coupon (print 2)", "color": C_A}],
             "views": views,
+            "animations": anims,
             "roles": {"part": "Printed halves and foam", "silica": "v1 silica cassettes", "rounds": "Rounds (stand-ins)"},
         }
         thumb = folder / "renders" / f"{stem}_thumb.jpg"
