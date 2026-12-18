@@ -2,32 +2,89 @@
 
 **[Open in the 3D viewer →](https://luizschaly.github.io/gun-3d-accessories/viewer.html#foam-cartridge-inserts)**
 
-The [cartridge inserts](../cartridge-inserts/) made with foam, with tighter holes: the same 85 × 250 mm envelope for a
-90 × 255 mm box, the same hole positions, finger notches and silica cassettes, but the rounds sit snug in foam instead
-of loose in 1 mm-oversize hexagons.
+The [cartridge inserts](../cartridge-inserts/) with a foam deck and tighter holes: the same 85 × 250 mm trays for a
+90 × 255 mm box, the same hole positions, finger notches, silica cassettes and stacking, but each round sits snug in a
+closed-cell foam pad instead of loose in a 1 mm-oversize hexagon.
 
-**Prototype only.** There is no production version yet, so the viewer opens straight on **Prototypes**.
+## Current design: v1 (F1-C, v8 tray + foam deck)
 
-| Iteration | What it is | Status |
-|---|---|---|
-| [F1](prototype/f1/) | Five ways to do it for 9mm Luger: cut sheet foam, foamed TPU print, v8 tray with foam deck pads, cast silicone foam, TPU ring lattice. Each with a fit strip. | concept, C recommended |
+Each layer is one printed tray, two foam pads and the three v8 silica cassettes.
+
+- The tray is the cartridge inserts' **v8** tray with a 6.45 mm recess over each block of holes (1.2 mm printed wall
+  round it). Under the recess it keeps v8's hex holes, floor openings, stacking pins, centre pocket and cassette bands,
+  so the cassettes carry the next tray exactly as in v8. The cassettes and lids are v8's files, copied unchanged.
+- Two **6.35 mm (1/4 in) pads of closed-cell polyethylene (XLPE) or EVA foam** drop into the recesses, 0.25 mm smaller
+  per side. Their holes are **0.90 × the case diameter just above the rim**, so the foam closes round the case. The
+  pads lift out: a worn pad is recut, not reprinted.
+- Every caliber has one **SVG cut sheet** (both pads and a fit strip, 1:1, red lines cut) and the pads as STL files
+  (for the viewer, or to print the pads in a foaming TPU instead).
+
+| Caliber | Rounds | Pad holes (case base) | Fit strip | Foam per tray | Thinnest foam | Tray (PLA) | Print 0.4 / 0.6 mm |
+|---|---|---|---|---|---|---|---|
+| 9mm Luger | 100 | Ø8.94 (9.93) | 8.34–9.53 | 102.5 cm² | 2.1 mm | 100.7 g | 11h56 / 5h54 |
+| .45 ACP | 50 | Ø10.88 (12.09) | 10.16–11.61 | 118.8 cm² | 2.0 mm | 97.5 g | 12h21 / 5h54 |
+| .38 TPC (Taurus) | 100 | Ø8.94 (9.93*) | 8.34–9.53 | 102.5 cm² | 2.1 mm | 100.9 g | 11h59 / 5h54 |
+| .357 Magnum | 75 | Ø8.67 (9.63) | 8.09–9.24 | 117.0 cm² | 2.8 mm | 127.1 g | 16h38 / 8h13 |
+| .22 Long Rifle | 150 | Ø5.17 (5.74) | 4.82–5.51 | 128.0 cm² | 1.8 mm | 107.1 g | 15h36 / 7h15 |
+| .308 Winchester | 50 | Ø10.76 (11.96) | 10.05–11.48 | 114.0 cm² | 2.0 mm | 201.9 g | 23h43 / 12h00 |
+
+Trays are lighter and quicker to print than v8 (9mm: 100.7 g and 11h56 against 126.9 g and 15h46), because the recess
+replaces most of the knurled deck. Times are PrusaSlicer 2.7.2 estimates (MK3S-class speeds, PLA, 0.2 mm layers with the
+0.4 nozzle, 0.3 mm with the 0.6), not timed prints. Cassettes and box heights are the same as v8: see the
+[cartridge inserts README](../cartridge-inserts/README.md).
+
+### Hole sizes are starting points
+
+The pad holes come from one rule, **0.90 × the case base diameter**, taken from F1-C (8.96 mm for 9mm). It has not been
+tested. Before cutting full pads, cut the **fit strip** from the same sheet with the same settings (it's on the cut
+sheet: five holes from 0.84 to 0.96 × the case), push a round into each by hand and pick the smallest hole that takes
+it without tearing and lets it lift out easily. Then set `GRIP` in `generator/build.py` and rebuild, or scale the hole
+size in your cutting software.
+
+- **Rimmed cases (.357 Magnum, .22 LR):** the pad holds the case body, which is narrower than the rim (.357: 9.63 vs
+  11.18 mm; .22 LR: 5.74 vs 7.06 mm), so the rim has to squeeze through the pad on the way in. Check that on the fit
+  strip in particular.
+- **Kerf:** a laser or knife widens every hole by its kerf (0.2–0.6 mm reported for EVA), which the fit strip includes.
+- **Case diameters** are from published cartridge tables ([.357 Magnum](https://en.wikipedia.org/wiki/.357_Magnum),
+  [.22 LR](https://en.wikipedia.org/wiki/.22_Long_Rifle), [.308 Winchester](https://en.wikipedia.org/wiki/.308_Winchester),
+  [table of handgun and rifle cartridges](https://en.wikipedia.org/wiki/Table_of_handgun_and_rifle_cartridges)), not
+  SAAMI drawings. \* .38 TPC has no published figure: it uses its 9mm Luger parent case (9.93 mm), like its rim.
+- Tapered cases (9mm, .308) are a little narrower where the pad sits than at the base; the fit strip covers that.
+
+### Foam
+
+Closed-cell polyethylene (XLPE) or EVA sheet, 6.35 mm (1/4 in). Closed-cell foam doesn't soak up moisture; open-cell
+polyurethane does. Cut it by laser, CNC drag knife, or a craft knife round a 1:1 paper print of the SVG. For a laser,
+check the sheet's safety data sheet, and never laser foam that contains PVC. The research behind this is in
+[prototype F1](prototype/f1/README.md).
 
 ## What's here
 
 ```
-config.json        product facts for the viewer (no versions yet; caliber names)
-prototype/         design iterations (f1/ …), never overwritten; see prototype/README.md
-generator/         build_f1.py: builds F1 from the cartridge inserts' generator
+config.json        v1 for every caliber: sizes, pads, files, slicer estimates (drives the viewer)
+models/v1/<cal>/   <cal>_insert.stl (tray), <cal>_foam-pad-front/back.stl, <cal>_foam-pads_6.35mm.svg (cut sheet),
+                   <cal>_fit-strip.stl, the four v8 cassette and lid STL files
+prototype/         design iterations, never overwritten: F1 compared five foam concepts (C became v1)
+generator/         build.py (v1) and build_f1.py (F1), both built on the cartridge inserts' generator
 viewer-meshes/     small copies of the STL files for the viewer (tools/viewer_meshes.py)
 ```
+
+## In the viewer
+
+Pick a caliber; the pads show dark grey in the trays. **Stack of 2/3** shows the layers on their cassettes, the rounds
+slider fills the holes, and the **print planner** counts trays, cassettes and foam pads for a number of rounds (sheet
+area included). Prototypes shows F1. Addresses look like
+[`#foam-cartridge-inserts/v1/357-mag/insert/2`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#foam-cartridge-inserts/v1/357-mag/insert/2).
 
 ## Building
 
 ```
 pip install -r ../cartridge-inserts/generator/requirements.txt
-python3 generator/build_f1.py
+python3 generator/build.py            # v1, every caliber (or name some: python3 generator/build.py 22-lr)
+python3 generator/build_f1.py         # the F1 prototypes
 ```
 
-It reads the v8 9mm entry of [`../cartridge-inserts/config.json`](../cartridge-inserts/config.json), reuses that
-product's generator for the layout and the tray, writes `prototype/f1/` and refreshes `viewer-meshes/`. Hole sizes are
-set in `FIT` at the top of the script, relative to the rim.
+`build.py` reads the v8 entries of [`../cartridge-inserts/config.json`](../cartridge-inserts/config.json), builds each
+tray from that product's generator, checks that two stacked layers and the pads overlap nowhere, writes `models/v1/` and
+`config.json`, and refreshes `viewer-meshes/`. It keeps the slicer estimates already in `config.json`; re-slice the
+trays after changing them.

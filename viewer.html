@@ -783,13 +783,14 @@ function info(c, variant) {
     return;
   }
   const n = c.finger_notches, lay = c.layout;
-  const hole = c.hole_shape === "hex" ? `Hex ${c.hole_diameter} across flats` : `Ø${c.hole_diameter}`;
+  const hole = c.hole_label || (c.hole_shape === "hex" ? `Hex ${c.hole_diameter} across flats` : `Ø${c.hole_diameter}`);
   $("info").innerHTML = `<h2 style="color:${c.color}"><span>${c.name} <small style="color:#5b636d;font-weight:400">v${set.version}</small></span><span class="more"></span></h2><table>` +
     (c.grid ? row("Capacity", `${c.capacity} rounds (${c.grid[0]} × ${c.grid[1]})`)
             : row("Capacity", `${c.capacity} rounds (${c.layout.pattern})`)) +
     row("Insert", `${cfg.insert.envelope[0]} × ${cfg.insert.envelope[1]} × ${c.height} mm`) +
     row("Holes", `${hole} × ${c.hole_depth} deep` + (lay ? `, walls ${lay.min_wall_between_holes}` : `, pitch ${c.pitch}`)) +
     (n ? row("Finger notches", n.mode === "end bays" ? `4 end bays, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}` : `2 side${n.shape ? ", " + n.shape : ""}, ${n.width_x_depth[0]} × ${n.width_x_depth[1]}`) : "") +
+    (c.pad ? row("Foam pads", `${c.pad.count} × ${c.pad.thickness} mm per tray, ${c.pad.area_cm2} cm² of sheet; holes Ø${c.pad.hole_diameter} (${c.pad.rule}, case ${c.cartridge.case_base_diameter} mm); fit strip ${c.pad.fit_strip[0]}–${c.pad.fit_strip[c.pad.fit_strip.length - 1]}`) : "") +
     row("Round above insert", `${c.round_exposed_above_insert} mm`) +
     row("Mass (PLA)", `${c.mass_g[variant]} g insert` + (c.mass_g.post ? ` · ${c.mass_g.post} g per post` : "")) +
     (!c.post_sockets ? row("Stacking", `no posts: the ${set.stacking.supports_per_layer || "cassettes"} carry the tray above, located by ${set.stacking.pins_per_layer} pins Ø${set.stacking.pin_diameter}; layer pitch ${c.layer_pitch}`) :
@@ -887,6 +888,7 @@ function planParts(c, trays, nozzle) {
     const e = pe && pe.parts && pe.parts[part];
     rows.push({ name, mat: "petg", qty: n * trays, g: e ? e.filament_g : (c.cassettes.mass_g_petg || {})[part], t: e ? minutes(e.time) : NaN });
   }
+  if (c.pad) rows.push({ name: `Foam pad (cut, ${c.pad.thickness} mm sheet)`, mat: "foam", qty: c.pad.count * trays, g: null, t: NaN });
   return rows.filter(r => r.qty);
 }
 function planner() {
@@ -895,7 +897,7 @@ function planner() {
   const nozzle = est ? plan.nozzle : null, rows = planParts(c, trays, nozzle);
   const price = { tray: parseFloat(stored("planner.price.tray")), petg: parseFloat(stored("planner.price.petg")) };
   const sum = mat => rows.filter(r => !mat || r.mat === mat).reduce((a, r) => a + r.qty * (r.g || 0), 0);
-  const time = rows.reduce((a, r) => a + r.qty * r.t, 0), cost = m => price[m] > 0 ? ` (cost ${(sum(m) / 1000 * price[m]).toFixed(2)})` : "";
+  const printed = rows.filter(r => r.mat !== "foam"), time = printed.reduce((a, r) => a + r.qty * r.t, 0), cost = m => price[m] > 0 ? ` (cost ${(sum(m) / 1000 * price[m]).toFixed(2)})` : "";
   const pin = c.cassettes ? c.cassettes.pin_height || 0 : 0, stack = trays * c.layer_pitch + pin;
   const num = (id, label, v, extra = "") => `<label for="${id}">${label}</label><input type="number" id="${id}" value="${esc(v)}" ${extra}>`;
   el.innerHTML = `<h2><span style="color:${c.color}">Print planner · ${esc(c.name)} <small style="color:#5b636d;font-weight:400">v${esc(set.version)}</small></span><button id="planx" aria-label="Close the planner">✕</button></h2>
@@ -905,9 +907,10 @@ function planner() {
       ${c.cassettes ? num("p-ppetg", "PETG, price / kg", stored("planner.price.petg"), 'min="0" step="any" inputmode="decimal" placeholder="optional"') : ""}</div>
     <table><tr><th>Part</th><th>Qty</th><th>g each</th><th>g total</th><th>Time</th></tr>
     ${rows.map(r => `<tr><td>${esc(r.name)}${r.mat === "petg" ? " <small>PETG</small>" : ""}</td><td>${r.qty}</td><td>${r.g != null ? g1(r.g) : "–"}</td><td>${r.g != null ? g1(r.qty * r.g) : "–"}</td><td>${isNaN(r.t) ? "–" : hm(r.qty * r.t)}</td></tr>`).join("")}
-    <tr class="tot"><td>Total</td><td>${rows.reduce((a, r) => a + r.qty, 0)}</td><td></td><td>${g1(sum())}</td><td>${isNaN(time) ? "–" : hm(time)}</td></tr></table>
+    <tr class="tot"><td>Total printed</td><td>${printed.reduce((a, r) => a + r.qty, 0)}</td><td></td><td>${g1(sum())}</td><td>${isNaN(time) ? "–" : hm(time)}</td></tr></table>
     <dl class="sum">
       <dt>Trays</dt><dd>${trays} × ${cap} rounds${last < cap ? `; the last one holds ${last}` : ""}</dd>
+      ${c.pad ? `<dt>Foam</dt><dd>${c.pad.count * trays} pads, ${(c.pad.area_cm2 * trays).toFixed(0)} cm² of ${c.pad.thickness} mm closed-cell foam sheet, plus waste</dd>` : ""}
       <dt>Filament</dt><dd>${g1(sum("tray"))} g for trays${cost("tray")}${c.cassettes ? ` · ${g1(sum("petg"))} g PETG${cost("petg")}` : ""}</dd>
       ${c.cassettes ? `<dt>Silica gel</dt><dd>${g1(trays * c.cassettes.silica_g_per_layer)} g to fill the cassettes (${c.cassettes.silica_g_per_layer} g per layer)</dd>
       <dt>Stack height</dt><dd>${stack.toFixed(1)} mm with the pins on top; a box needs ${(stack + 0.2).toFixed(1)} mm inside</dd>` : ""}

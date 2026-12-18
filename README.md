@@ -11,7 +11,7 @@ old viewer address (`luizschaly.github.io/cartridge-inserts/…`): use the one a
 | Product | What it is | Folder |
 |---|---|---|
 | **Cartridge inserts** | Stackable storage trays for 9mm Luger, .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Win in a 90 × 255 mm box, with silica gel cassettes | [`products/cartridge-inserts/`](products/cartridge-inserts/) |
-| **Foam cartridge inserts** | The same inserts made with foam and tighter holes. Prototypes only: five 9mm concepts (F1) with fit strips | [`products/foam-cartridge-inserts/`](products/foam-cartridge-inserts/) |
+| **Foam cartridge inserts** | The same trays with a foam deck and tighter holes: drop-in closed-cell foam pads with cut files, all six calibers | [`products/foam-cartridge-inserts/`](products/foam-cartridge-inserts/) |
 
 ## What's here
 
