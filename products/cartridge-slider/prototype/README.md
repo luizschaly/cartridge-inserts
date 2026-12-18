@@ -3,7 +3,7 @@
 Design iterations of the cartridge slider. Each iteration has its own folder (`c1/`, `c2/` …); earlier rounds stay for
 comparison until a design is chosen.
 
-- **C1: sleeve and drawer, five ways** (9mm Luger). See [`c1/README.md`](c1/README.md).
+- **C1: sleeve and drawer, five ways** (9mm Luger). D was chosen and is v1. See [`c1/README.md`](c1/README.md).
 
 The folder layout, `prototype.json` and `model.json` work as in the cartridge inserts; see
 [`../../cartridge-inserts/prototype/README.md`](../../cartridge-inserts/prototype/README.md). One addition: a view item

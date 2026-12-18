@@ -16,8 +16,8 @@ product's folder changes another.
 
 Design iterations go in `products/<id>/prototype/` and show up under **Prototypes** by themselves; see
 [`cartridge-inserts/prototype/README.md`](cartridge-inserts/prototype/README.md) for the layout. A product with
-prototypes only (like the cartridge slider) has a `config.json` without `versions`: the viewer then opens it on its
-prototypes and hides **Current models**.
+prototypes only has a `config.json` without `versions`: the viewer then opens it on its prototypes and hides **Current
+models**.
 
 ## `config.json`
 
@@ -59,3 +59,18 @@ relative to the product folder.
   (optional) is the second half's moves from apart to joined, `[[x, y, z], …, [0, 0, 0]]` in mm, for the animation.
 - **▶ Animate** builds an assembly animation from these fields by itself: each layer's insert (or halves), `post`s,
   `parts`, rounds (`holes`), cassettes and lids drop in, layer by layer. Nothing to add.
+- More for products that aren't trays (the cartridge slider uses them all):
+  - `"variants": {"insert": "Standard drawer", "insert_foam": "Foam drawer"}` at the top of the config names the
+    variant menu's entries: each key is a `files` key holding a main model.
+  - `"unit": "Box"` at the top: what one item is called in the layer menu and the planner (default: tray).
+  - In `parts`: `"variants": [...]` draws a part only with those variants; `"stand": true` lays down a part stored
+    standing on its end (as for prototypes); `"with_drawer": true` moves it with the main model when the drawer is open.
+  - `"open": [x, y, z]`: how far the main model slides out; adds the **Drawer open** switch (the top item of a stack).
+  - `"variant_specs": {"<variant>": {label: text}}`: info panel lines that replace or add to `specs` for that variant.
+  - `"print_parts": [{name, time, g, variants, once, mat}]` and `"print_source"`: the planner's parts per item (`once`:
+    one for the whole order, like a fit test; `mat: "foam"` with `area_cm2` and `thickness` for a cut foam pad);
+    `"stack_extra"`: mm a stack adds on top of `layer_pitch` × items (ribs).
+  - `"animations": [{name, variants, items, steps}]`: **▶ Animate** plays the first one for the chosen variant instead
+    of building an assembly. Items and steps as in a prototype's `model.json` (see
+    [`cartridge-inserts/prototype/README.md`](cartridge-inserts/prototype/README.md)), with files relative to the
+    product folder; an item `{"id": "rounds", "rounds": true, "at": [...]}` is the stand-in rounds of `holes`.

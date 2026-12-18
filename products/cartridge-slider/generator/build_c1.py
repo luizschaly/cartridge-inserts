@@ -245,6 +245,44 @@ def ribs(box):
     return rib, grv
 
 
+def case_base():
+    """The 9mm case base diameter, from the foam cartridge inserts (their pad holes are 0.90 x this)."""
+    foam = json.loads((ROOT / "products" / "foam-cartridge-inserts" / "config.json").read_text())
+    return next(c for c in foam["versions"]["v1"]["calibers"] if c["id"] == CID)["cartridge"]["case_base_diameter"]
+
+
+def foam_pad(box, D):
+    """E (and the slider v1 foam drawer): a recess over the holes for a 6.35 mm closed-cell foam pad, as in the foam
+    cartridge inserts. Returns the drawer with the recess and the pad {cs, solid, dia, web, overlap}."""
+    pts = holes()
+    zt = box.floor + HD
+    rec = rect(X0 + PAD_INSET, 0.8, X0 + WD - PAD_INSET, LD - 1.2)
+    D = D - ext(rec, zt - F.RECESS, zt + 1)
+    dp = round(0.90 * case_base(), 2)
+    pad_cs = rec.offset(-F.PAD_CLR, JoinType.Round) - F.circles(pts, dp)
+    pads = dict(cs=pad_cs, solid=ext(pad_cs, zt - F.RECESS, zt - F.RECESS + F.SHEET_PAD), dia=dp, web=F.min_web(pad_cs))
+    pads["overlap"] = round((pads["solid"] ^ D).volume(), 3)
+    assert pads["overlap"] < 0.5, pads["overlap"]
+    return D, pads
+
+
+def pad_svg(path, pads, tag, title):
+    """The pad and a fit strip (holes 0.84 to 0.96 x the case base), 1:1, as a cut sheet."""
+    base = case_base()
+    w, h, xs, yh = F.strip_layout({"rim": CAL["rim"]}, 5)
+    dias = [round(f * base, 2) for f in (0.84, 0.87, 0.90, 0.93, 0.96)]
+    strip = G.rrect(w, h, 2.0) - union([F.circle(dd / 2, x, yh) for x, dd in zip(xs, dias)])
+    lab = F.labels(xs, h - 3.4, dias)
+    pb = pads["cs"].bounds()
+    sy = pb[1] - h - 8
+    note = F.text2d(f"{tag} pad {pads['dia']:.2f} 6.35 mm closed-cell foam", 3.0).translate(((pb[0] + pb[2]) / 2, sy - 6))
+    F.svg(path, [(pads["cs"], "cut"), (strip.translate((pb[0], sy)), "cut"), (lab.translate((pb[0], sy)), "engrave"), (note, "engrave")],
+          f"{title}: the drawer's foam pad and a fit strip, 1:1, for 6.35 mm (1/4 in) "
+          f"closed-cell polyethylene (XLPE) or EVA foam. Pad holes drawn {pads['dia']:.2f} mm (0.90 x the "
+          f"{base} mm case base); the cut widens them by its kerf. Cut and try the fit strip first.")
+    return dias
+
+
 # ---------------------------------------------------------------- concepts
 CONCEPTS = [
     dict(key="a", folder="a-matchbox", code="C1-A", name="Matchbox", motion="open",
@@ -316,16 +354,8 @@ def build(m):
         extra["rib"] = True
     pads = None
     if k == "e":
-        pts = holes()
-        zt = box.floor + HD
-        rec = rect(X0 + PAD_INSET, 0.8, X0 + WD - PAD_INSET, LD - 1.2)
-        D = D - ext(rec, zt - F.RECESS, zt + 1)
-        dp = round(0.90 * V8_BASE, 2)
-        pad_cs = rec.offset(-F.PAD_CLR, JoinType.Round) - F.circles(pts, dp)
-        pads = dict(cs=pad_cs, solid=ext(pad_cs, zt - F.RECESS, zt - F.RECESS + F.SHEET_PAD), dia=dp,
-                    web=F.min_web(pad_cs))
-        rep["pad_overlap_mm3"] = round((pads["solid"] ^ D).volume(), 3)
-        assert rep["pad_overlap_mm3"] < 0.5, rep
+        D, pads = foam_pad(box, D)
+        rep["pad_overlap_mm3"] = pads["overlap"]
 
     # ---- checks
     for nm, part in (("sleeve", S), ("drawer", D)):
@@ -580,9 +610,7 @@ def animations(k, box, stem, ov, pads, extra):
 
 def main():
     global V8_BASE
-    foam = json.loads((ROOT / "products" / "foam-cartridge-inserts" / "config.json").read_text())
-    fc = next(c for c in foam["versions"]["v1"]["calibers"] if c["id"] == CID)
-    V8_BASE = fc["cartridge"]["case_base_diameter"]
+    V8_BASE = case_base()
     for f in OUT.rglob("*.stl") if OUT.exists() else []:     # renders, README and prototype.json stay
         f.unlink()
     shared = OUT / "_shared"
@@ -602,18 +630,7 @@ def main():
         rep["coupon_g"] = round(grams(dc, PLA) + grams(sc, PLA), 1)
         if pads:
             F.save(pads["solid"], folder / f"{stem}_foam-pad.stl")
-            w, h, xs, yh = F.strip_layout({"rim": CAL["rim"]}, 5)
-            dias = [round(f * V8_BASE, 2) for f in (0.84, 0.87, 0.90, 0.93, 0.96)]
-            strip = G.rrect(w, h, 2.0) - union([F.circle(dd / 2, x, yh) for x, dd in zip(xs, dias)])
-            lab = F.labels(xs, h - 3.4, dias)
-            pb = pads["cs"].bounds()
-            sy = pb[1] - h - 8
-            note = F.text2d(f"9mm Luger slider C1-E pad {pads['dia']:.2f} 6.35 mm closed-cell foam", 3.0).translate(((pb[0] + pb[2]) / 2, sy - 6))
-            F.svg(folder / f"{stem}_foam-pad_6.35mm.svg",
-                  [(pads["cs"], "cut"), (strip.translate((pb[0], sy)), "cut"), (lab.translate((pb[0], sy)), "engrave"), (note, "engrave")],
-                  f"Cartridge slider C1-E, 9mm Luger: the drawer's foam pad and a fit strip, 1:1, for 6.35 mm (1/4 in) "
-                  f"closed-cell polyethylene (XLPE) or EVA foam. Pad holes drawn {pads['dia']:.2f} mm (0.90 x the "
-                  f"{V8_BASE} mm case base); the cut widens them by its kerf. Cut and try the fit strip first.")
+            pad_svg(folder / f"{stem}_foam-pad_6.35mm.svg", pads, "9mm Luger slider C1-E", "Cartridge slider C1-E, 9mm Luger")
             rep["pad_hole"], rep["thinnest_foam_mm"] = pads["dia"], pads["web"]
         report[m["code"]] = rep
         print(m["code"], json.dumps(rep), flush=True)
@@ -648,7 +665,7 @@ def main():
         }
         sizes = f"{rep['box_mm'][0]} × {rep['box_mm'][1]} × {rep['box_mm'][2]} mm"
         meta = {
-            "code": m["code"], "name": m["name"], "status": "concept", "summary": m["summary"],
+            "code": m["code"], "name": m["name"], "status": "chosen" if k == "d" else "concept", "summary": m["summary"],
             "specs": {
                 "Holds": "50 rounds of 9mm Luger, case head down in hexagonal holes (10 rows of 5)",
                 "Box": sizes + (" (with ribs)" if k == "d" else ""),

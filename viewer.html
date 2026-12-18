@@ -194,6 +194,7 @@
       </select>
       <label id="postsl"><input type="checkbox" id="posts"> Posts</label>
       <label id="casl" hidden><input type="checkbox" id="cas" checked> Cassettes</label>
+      <label id="openl" hidden title="The top box's drawer pulled out, so you can see the holes"><input type="checkbox" id="dopen" checked> Drawer open</label>
       <label id="splitl" hidden title="The tray cut in two halves that fit a 180 mm print bed, joined by slide-lock hooks"><input type="checkbox" id="split"> Split in half</label>
       <select id="ccmp" aria-label="Compare with another version"></select>
       <label id="roundsl" hidden title="Place stand-in rounds in the holes, filled front to back, on every layer">Rounds
@@ -608,6 +609,7 @@ canvas.addEventListener("dblclick", () => frameAll(false));
 // ------------------------------------------------------------------ shared UI
 let cfg, set, cal;                                  // set: the chosen version's {version, stacking, calibers}
 const VARIANTS = { insert: "Standard", insert_ridged: "Grip ridges" };
+const variantNames = () => ({ ...VARIANTS, ...(cfg && cfg.variants) });      // a product can name its own: "variants": {file key: name}
 let timer;
 function status(text, ms) { const s = $("status"); s.textContent = text; s.style.display = text ? "block" : "none"; clearTimeout(timer); if (ms) timer = setTimeout(() => status(""), ms); }
 
@@ -654,7 +656,7 @@ $("menu").onclick = () => {
 };
 $("reset").onclick = () => frameAll(false);
 $("animbtn").onclick = () => {
-  if (mode === "current") { assemblyAnim(); return; }
+  if (mode === "current") { if (cal && productAnim(cal)) configAnim(); else assemblyAnim(); return; }
   const m = P.model, a = m && m.views.find(v => v.anim && v.key === P.view) || m && m.views.find(v => v.anim);
   if (a) { P.view = a.key; $("pview").value = a.key; showProto(true); }
 };
@@ -745,6 +747,7 @@ function applyCurrentHash(hash, quiet) {
   $("posts").checked = fl.includes("posts");
   $("cas").checked = !fl.includes("nocas");
   $("split").checked = fl.includes("split");
+  $("dopen").checked = !fl.includes("shut");
   const r = fl.find(f => /^r\d+$/.test(f));
   pendingRounds = r ? +r.slice(1) : 0;
   if (fl.includes("plan")) plan.open = true;
@@ -761,19 +764,21 @@ function useVersion(version, id, variant, quiet) {
     const b = document.createElement("button"); b.className = "cal"; b.textContent = c.name; b.style.setProperty("--c", c.color);
     b.onclick = () => select(c.id); b.dataset.id = c.id; return b;
   }));
-  const keys = Object.keys(VARIANTS).filter(k => set.calibers.some(c => c.files[k]));
-  $("variant").replaceChildren(...keys.map(k => new Option(VARIANTS[k], k)));
+  const names = variantNames(), keys = Object.keys(names).filter(k => set.calibers.some(c => c.files[k]));
+  $("variant").replaceChildren(...keys.map(k => new Option(names[k], k)));
   $("variant").value = keys.includes(variant) ? variant : "insert";
   $("variant").hidden = keys.length < 2;                               // only v4 and v3.2 have a ridged variant
   $("casl").hidden = !set.calibers.some(c => c.cassettes);
   $("splitl").hidden = !set.calibers.some(c => c.split);                // split trays for 180 mm beds
   $("postsl").hidden = !set.calibers.some(c => c.files.post);          // v7 has no posts
   $("layers").hidden = !set.calibers.some(c => c.layer_pitch);         // stacking products only
-  $("planbtn").hidden = !set.calibers.some(c => c.capacity && c.mass_g);
+  $("layers").options[0].text = cfg.unit ? "1 " + cfg.unit.toLowerCase() : "1 layer";
+  $("openl").hidden = !set.calibers.some(c => c.open);                  // a drawer that slides out
+  $("planbtn").hidden = !set.calibers.some(c => c.capacity && (c.mass_g || c.print_parts));
   select(set.calibers.some(c => c.id === id) ? id : set.calibers[0].id, quiet);
 }
 $("version").onchange = () => { pendingCmp = $("ccmp").value === $("version").value ? "" : $("ccmp").value; useVersion($("version").value, cal && cal.id, $("variant").value); };
-for (const id of ["variant", "layers", "posts", "cas", "split", "ccmp"]) $(id).onchange = () => show(true);
+for (const id of ["variant", "layers", "posts", "cas", "split", "dopen", "ccmp"]) $(id).onchange = () => show(true);
 const splitOn = c => !!(c && c.split && !$("splitl").hidden && $("split").checked);
 
 function select(id, quiet) {
@@ -795,29 +800,34 @@ function select(id, quiet) {
 // The items of a product stack: inserts, posts between the layers (and on top of a single layer when asked) and, from v6,
 // the silica cassettes of each layer (c.cassettes.items, placed relative to the layer's deck at z = height).
 // split: the tray as its two halves (c.split): one file drawn twice, the second copy turned round, or front and back files.
+// Other products: c.parts are drawn on every layer; "variants" limits a part to some variants, "stand" lays down a part
+// stored in its print pose, and "with_drawer" moves it with the main model when the drawer is open (c.open: how far).
+const openOn = c => !!(c && c.open && !$("openl").hidden && $("dopen").checked);
+const drawerMove = (c, k, layers) => openOn(c) && k === layers - 1 ? c.open : [0, 0, 0];   // only the top box is open
 async function productItems(c, variant, layers, posts, cas = true, split = false) {
-  const casItems = cas && c.cassettes ? c.cassettes.items : [], extra = c.parts || [], sp = split && c.split;
+  const casItems = cas && c.cassettes ? c.cassettes.items : [], sp = split && c.split;
+  const extra = (c.parts || []).filter(i => !i.variants || i.variants.includes(variant));
   const halves = !sp ? null : sp.files.half ? [mesh(sp.files.half), mesh(sp.files.half, false, sp.turn_about)] : [mesh(sp.files.front), mesh(sp.files.back)];
-  const [ins, post, ...cm] = await Promise.all([halves ? Promise.all(halves) : mesh(c.files[variant]), c.files.post ? mesh(c.files.post) : null, ...casItems.concat(extra).map(i => mesh(i.file, !!i.flip))]);
+  const [ins, post, ...cm] = await Promise.all([halves ? Promise.all(halves) : mesh(c.files[variant]), c.files.post ? mesh(c.files.post) : null, ...casItems.concat(extra).map(i => mesh(i.file, !!i.flip, null, !!i.stand))]);
   const col = hex(c.color), dark = [0.18, 0.2, 0.23], floor = c.post_floor_z ?? c.height - c.hole_depth;
   const out = [];
   for (let k = 0; k < layers; k++) {
-    const z = k * (c.layer_pitch || 0);
+    const z = k * (c.layer_pitch || 0), dm = drawerMove(c, k, layers);
     // kind and layer: for the assembly animation
     if (halves) ins.forEach((m, n) => out.push({ m, off: [0, 0, z], col: n ? col.map(v => v * 0.72) : col, kind: "tray", half: n, layer: k,
       name: (sp.same_half ? (n ? "Tray half (second copy, turned)" : "Tray half") : (n ? "Back half" : "Front half")) + `, layer ${k + 1}` }));
-    else out.push({ m: ins, off: [0, 0, z], col, name: `Insert, layer ${k + 1}`, kind: "tray", layer: k });
+    else out.push({ m: ins, off: [dm[0], dm[1], z + dm[2]], col, name: c.open ? `Drawer, box ${k + 1}` : `Insert, layer ${k + 1}`, kind: "tray", layer: k });
     if (post && c.post_sockets && (k < layers - 1 || (layers === 1 && posts)))
       for (const [x, y] of c.post_sockets) out.push({ m: post, off: [x, y, z + floor], col: dark, name: "Stack post", kind: "post", layer: k });
     casItems.forEach((i, n) => out.push({ m: cm[n], off: [i.at[0], i.at[1], z + c.height + i.at[2]], col: hex(i.color), name: `${i.name}, layer ${k + 1}`,
       kind: i.flip || /lid/i.test(i.name) ? "lid" : "cassette", layer: k }));
-    extra.forEach((i, n) => { const at = i.at || [0, 0, 0]; out.push({ m: cm[casItems.length + n], off: [at[0], at[1], z + at[2]], col: hex(i.color || c.color), name: i.name || "Part", kind: "part", layer: k }); });
+    extra.forEach((i, n) => { const a = i.at || [0, 0, 0], at = i.with_drawer ? a.map((v, ax) => v + dm[ax]) : a; out.push({ m: cm[casItems.length + n], off: [at[0], at[1], z + at[2]], col: hex(i.color || c.color), name: i.name || "Part", kind: "part", layer: k }); });
   }
   return out;
 }
 
 function saveCurrentHash(c, cv) {
-  const n = roundsWanted(), fl = [$("posts").checked && "posts", !$("cas").checked && "nocas", splitOn(c) && "split", n && "r" + n, plan.open && "plan"].filter(Boolean);
+  const n = roundsWanted(), fl = [$("posts").checked && "posts", !$("cas").checked && "nocas", splitOn(c) && "split", c.open && !$("dopen").checked && "shut", n && "r" + n, plan.open && "plan"].filter(Boolean);
   history.replaceState(null, "", withProduct([$("version").value, c.id, $("variant").value, $("layers").value, fl.join(",")].concat(cv ? [cv] : []).join("/")));
 }
 
@@ -848,10 +858,11 @@ async function show(keepAngle) {
 
 function info(c, variant) {
   const row = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
-  if (c.hole_diameter === undefined) {               // another product: its "specs", mass and note
+  if (c.hole_diameter === undefined) {               // another product: its "specs" (and "variant_specs" over them), mass and note
+    const specs = { ...c.specs, ...((c.variant_specs || {})[variant] || {}) };
     $("info").innerHTML = `<h2 style="color:${c.color || "inherit"}"><span>${esc(c.name)} <small style="color:#5b636d;font-weight:400">v${esc(set.version || $("version").value)}</small></span><span class="more"></span></h2><table>` +
-      Object.entries(c.specs || {}).map(([k, v]) => row(esc(k), esc(v))).join("") +
-      (c.mass_g && c.mass_g.insert !== undefined ? row("Mass", `${c.mass_g.insert} g`) : "") + `</table>` + (c.note ? `<div class="note">${esc(c.note)}</div>` : "");
+      Object.entries(specs).map(([k, v]) => row(esc(k), esc(v))).join("") +
+      (c.mass_g && c.mass_g[variant] !== undefined ? row("Mass", `${c.mass_g[variant]} g`) : "") + `</table>` + (c.note ? `<div class="note">${esc(c.note)}</div>` : "");
     $("info").hidden = mode !== "current";
     return;
   }
@@ -933,7 +944,7 @@ function roundItems(c, layers, want = roundsWanted()) {
   if (!n || !gl) return [];
   const [cases, bullets] = roundMeshes(c, n), out = [];
   for (let k = 0; k < layers; k++) {
-    const off = [0, 0, k * c.layer_pitch];
+    const dm = drawerMove(c, k, layers), off = [dm[0], dm[1], k * (c.layer_pitch || 0) + dm[2]];
     out.push({ m: cases, off, col: BRASS, name: "Rounds", round: true, kind: "rounds", layer: k }, { m: bullets, off: off.slice(), col: COPPER, name: "Rounds", round: true, kind: "rounds", layer: k });
   }
   return out;
@@ -1069,6 +1080,30 @@ addEventListener("keydown", e => {
   if (e.key === " ") { e.preventDefault(); $("animplay").click(); } else if (e.key === "Escape") stopAnim(true);
 });
 
+// A product's own animation (config.json "animations": [{name, variants, items, steps}], the first for the chosen variant),
+// in the prototypes' format with files relative to the product; an item with "rounds": true is the stand-in rounds.
+const productAnim = c => (c.animations || []).find(a => !a.variants || a.variants.includes($("variant").value));
+async function configAnim() {
+  const c = cal, a = productAnim(c);
+  if (!a || mode !== "current") return;
+  status("Loading " + c.name + "…");
+  const rounds = c.holes ? roundMeshes(c, c.holes.length) : null;
+  let got;
+  try { got = await Promise.all(a.items.map(i => i.arrow ? arrowMesh(i.arrow) : i.rounds ? rounds : mesh(i.file, !!i.flip, null, !!i.stand))); }
+  catch (err) { status("Could not load the models: " + err.message, 6000); return; }
+  if (mode !== "current" || cal !== c) return;
+  status("");
+  const specItems = [], list = [];
+  a.items.forEach((i, n) => {
+    const base = { id: i.id || "i" + n, group: [].concat(i.group || []), arrow: i.arrow || null, overlay: !!i.overlay, at: i.at || [0, 0, 0], alpha: i.alpha };
+    const add = (m, col, role) => { specItems.push(base); list.push({ m, off: base.at.slice(), col, name: i.name || "", role, overlay: base.overlay }); };
+    if (i.rounds) { if (rounds) { add(rounds[0], BRASS, "rounds"); add(rounds[1], COPPER, "rounds"); } }   // cases and bullets move as one
+    else add(got[n], hex(i.color || (i.arrow ? "#E8542F" : c.color)), i.arrow ? "arrow" : i.role || "part");
+  });
+  playAnim({ name: a.name, label: `${c.name}, ${$("variant").selectedOptions[0] ? $("variant").selectedOptions[0].text.toLowerCase() : ""}`, items: specItems, steps: a.steps },
+           list, () => show(true));
+}
+
 // The current product, assembled layer by layer: each tray (or its two halves, joined), posts, foam pads, rounds,
 // cassettes and lids drop into place; the next layer stacks on top.
 async function assemblyAnim() {
@@ -1127,6 +1162,11 @@ const minutes = t => { const m = /^(\d+)h(\d+)$/.exec(t || ""); return m ? +m[1]
 const hm = m => { m = Math.round(m); return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}`; };
 const g1 = g => g >= 100 ? Math.round(g).toLocaleString() : g.toFixed(1);
 function planParts(c, trays, nozzle, split = false) {
+  if (c.print_parts) {                                // another product: its parts per box, for the chosen variant ("once": not per box)
+    const v = $("variant").value;
+    return c.print_parts.filter(r => !r.variants || r.variants.includes(v))
+      .map(r => ({ name: r.name, mat: r.mat || "tray", qty: r.once ? 1 : trays, g: r.mat === "foam" ? null : r.g, t: minutes(r.time), area: r.area_cm2, thickness: r.thickness }));
+  }
   const pe = c.print_estimate && c.print_estimate["nozzle_" + nozzle], rows = [];
   if (split) {                                       // split trays: halves instead of whole trays
     const sp = c.split, se = sp.print_estimate && sp.print_estimate["nozzle_" + nozzle];
@@ -1150,31 +1190,33 @@ function planParts(c, trays, nozzle, split = false) {
   return rows.filter(r => r.qty);
 }
 function planner() {
-  const c = cal, el = $("planner"), cap = c.capacity, est = !!c.print_estimate;
+  const c = cal, el = $("planner"), cap = c.capacity, est = !!c.print_estimate, unit = cfg.unit || "Tray", units = unit.toLowerCase() + (unit === "Box" ? "es" : "s");
   const R = Math.max(1, Math.round(plan.rounds[c.id] || cap)), trays = Math.ceil(R / cap), last = R - (trays - 1) * cap;
   const nozzle = est ? plan.nozzle : null, split = splitOn(c), rows = planParts(c, trays, nozzle, split);
   const price = { tray: parseFloat(stored("planner.price.tray")), petg: parseFloat(stored("planner.price.petg")) };
   const sum = mat => rows.filter(r => !mat || r.mat === mat).reduce((a, r) => a + r.qty * (r.g || 0), 0);
   const printed = rows.filter(r => r.mat !== "foam"), time = printed.reduce((a, r) => a + r.qty * r.t, 0), cost = m => price[m] > 0 ? ` (cost ${(sum(m) / 1000 * price[m]).toFixed(2)})` : "";
-  const pin = c.cassettes ? c.cassettes.pin_height || 0 : 0, stack = trays * c.layer_pitch + pin;
+  const pin = c.cassettes ? c.cassettes.pin_height || 0 : 0, stack = trays * c.layer_pitch + pin, foam = rows.find(r => r.mat === "foam" && r.area);
   const num = (id, label, v, extra = "") => `<label for="${id}">${label}</label><input type="number" id="${id}" value="${esc(v)}" ${extra}>`;
   el.innerHTML = `<h2><span style="color:${c.color}">Print planner · ${esc(c.name)} <small style="color:#5b636d;font-weight:400">v${esc(set.version)}</small></span><button id="planx" aria-label="Close the planner">✕</button></h2>
     <div class="in">${num("p-rounds", "Rounds to store", R, 'min="1" step="1" inputmode="numeric"')}
       ${est ? `<label for="p-noz">Nozzle</label><select id="p-noz">${Object.keys(cfg.print.profiles).map(k => `<option value="${k}"${k === nozzle ? " selected" : ""}>${k} mm, ${cfg.print.profiles[k].layer_height} mm layers</option>`).join("")}</select>` : ""}
-      ${num("p-ptray", "Tray filament, price / kg", stored("planner.price.tray"), 'min="0" step="any" inputmode="decimal" placeholder="optional"')}
+      ${num("p-ptray", `${c.print_parts ? "PLA" : "Tray filament"}, price / kg`, stored("planner.price.tray"), 'min="0" step="any" inputmode="decimal" placeholder="optional"')}
       ${c.cassettes ? num("p-ppetg", "PETG, price / kg", stored("planner.price.petg"), 'min="0" step="any" inputmode="decimal" placeholder="optional"') : ""}</div>
     <table><tr><th>Part</th><th>Qty</th><th>g each</th><th>g total</th><th>Time</th></tr>
     ${rows.map(r => `<tr><td>${esc(r.name)}${r.mat === "petg" ? " <small>PETG</small>" : ""}</td><td>${r.qty}</td><td>${r.g != null ? g1(r.g) : "–"}</td><td>${r.g != null ? g1(r.qty * r.g) : "–"}</td><td>${isNaN(r.t) ? "–" : hm(r.qty * r.t)}</td></tr>`).join("")}
     <tr class="tot"><td>Total printed</td><td>${printed.reduce((a, r) => a + r.qty, 0)}</td><td></td><td>${g1(sum())}</td><td>${isNaN(time) ? "–" : hm(time)}</td></tr></table>
     <dl class="sum">
-      <dt>Trays</dt><dd>${trays} × ${cap} rounds${last < cap ? `; the last one holds ${last}` : ""}${split ? `; each in two halves for a 180 mm bed` : ""}</dd>
-      ${c.pad ? `<dt>Foam</dt><dd>${c.pad.count * trays} pads, ${(c.pad.area_cm2 * trays).toFixed(0)} cm² of ${c.pad.thickness} mm closed-cell foam sheet, plus waste</dd>` : ""}
-      <dt>Filament</dt><dd>${g1(sum("tray"))} g for trays${cost("tray")}${c.cassettes ? ` · ${g1(sum("petg"))} g PETG${cost("petg")}` : ""}</dd>
+      <dt>${unit === "Tray" ? "Trays" : unit + (trays > 1 ? (unit === "Box" ? "es" : "s") : "")}</dt><dd>${trays} × ${cap} rounds${last < cap ? `; the last one holds ${last}` : ""}${split ? `; each in two halves for a 180 mm bed` : ""}</dd>
+      ${foam ? `<dt>Foam</dt><dd>${foam.qty} pad${foam.qty > 1 ? "s" : ""}, ${(foam.area * foam.qty).toFixed(0)} cm² of ${foam.thickness} mm closed-cell foam sheet, plus waste</dd>` : ""}
+      ${c.print_parts && c.layer_pitch ? `<dt>Stack height</dt><dd>${(trays * c.layer_pitch + (c.stack_extra || 0)).toFixed(1)} mm${trays > 1 ? ` for ${trays} ${units} stacked` : ", one " + unit.toLowerCase()}</dd>` : ""}
+      ${c.pad && !c.print_parts ? `<dt>Foam</dt><dd>${c.pad.count * trays} pads, ${(c.pad.area_cm2 * trays).toFixed(0)} cm² of ${c.pad.thickness} mm closed-cell foam sheet, plus waste</dd>` : ""}
+      <dt>Filament</dt><dd>${g1(sum("tray"))} g ${c.print_parts ? "of PLA" : "for trays"}${cost("tray")}${c.cassettes ? ` · ${g1(sum("petg"))} g PETG${cost("petg")}` : ""}</dd>
       ${c.cassettes ? `<dt>Silica gel</dt><dd>${g1(trays * c.cassettes.silica_g_per_layer)} g to fill the cassettes (${c.cassettes.silica_g_per_layer} g per layer)</dd>
       <dt>Stack height</dt><dd>${stack.toFixed(1)} mm with the pins on top; a box needs ${(stack + 0.2).toFixed(1)} mm inside</dd>` : ""}
       ${est ? `<dt>Colour</dt><dd><span class="swatch" style="background:${c.color}"></span>Lids in the caliber colour; centre lid lettering: filament change at Z 0.6 mm</dd>` : ""}
     </dl>
-    <p class="fine">${est ? `Times and filament: ${esc(c.print_estimate.source)}. Total time is every part printed one after another; brims not included.`
+    <p class="fine">${c.print_parts ? `Times and filament: ${esc(c.print_source || "slicer estimates")}. Total time is every part printed one after another; brims not included.` : est ? `Times and filament: ${esc(c.print_estimate.source)}. Total time is every part printed one after another; brims not included.`
       : "No slicer estimate for this version: grams are CAD masses (PLA 1.24, PETG 1.27 g/cm³). Pick the newest version for print times."}</p>`;
   el.hidden = mode !== "current";
   $("planbtn").setAttribute("aria-pressed", "true"); $("planbtn").setAttribute("aria-expanded", "true"); $("hint").hidden = !el.hidden;

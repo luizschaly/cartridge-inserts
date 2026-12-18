@@ -32,7 +32,8 @@ The rounds stand fully inside the shut box, so a box lies flat and stacks.
 Print times and grams: PrusaSlicer 2.7.2, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; sleeve and
 drawer together.
 
-**Recommended: D.** It clicks shut, and boxes stacked on a shelf or in a bag stay in line; it costs about 1h15 and 9 g
+**Chosen: D**, released as the cartridge slider v1 (`../../models/v1/`), with a second drawer: D's drawer with E's foam
+pad recess. It clicks shut, and boxes stacked on a shelf or in a bag stay in line; it costs about 1h15 and 9 g
 more than B. Choose B if the boxes only ever sit flat on a shelf.
 
 ## Checks (in CAD, every build)

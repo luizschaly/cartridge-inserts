@@ -1,7 +1,7 @@
 {
  "code": "C1-D",
  "name": "Locking stack",
- "status": "concept",
+ "status": "chosen",
  "summary": "The click drawer with two ribs on top and two grooves underneath: boxes stacked on each other line up and can't slide off sideways or along. The floor is 0.8 mm thicker over the grooves.",
  "specs": {
   "Holds": "50 rounds of 9mm Luger, case head down in hexagonal holes (10 rows of 5)",

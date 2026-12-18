@@ -1,7 +1,7 @@
 {
  "id": "C1",
  "title": "Cartridge slider: sleeve and drawer, five ways",
- "status": "concept",
+ "status": "chosen",
  "date": "2026-12-18",
  "revision": 1,
  "based_on": "The cartridge inserts v8 9mm hole (hexagonal, 1.0 mm over the rim, 45 % of the round deep, 1.6 mm floor) and pitch (12.685 × 11.031 mm); the foam inserts v1 pad for E",
@@ -23,6 +23,6 @@
   "Times and grams are PrusaSlicer 2.7.2 estimates (0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA), not timed prints.",
   "Only 9mm Luger so far."
  ],
- "notes": "Built by generator/build_c1.py; geometry checks in checks.json.",
+ "notes": "D (locking stack) was chosen: it is the cartridge slider v1 (models/v1, built by generator/build.py), with a standard drawer and a foam drawer (D's drawer with E's foam pad recess). This iteration stays as it was for comparison; built by generator/build_c1.py, geometry checks in checks.json.",
  "recommended": "9mm-luger/d-locking-stack"
 }
