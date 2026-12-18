@@ -9,7 +9,7 @@ closed-cell foam pad instead of loose in a 1 mm-oversize hexagon.
 ## Current design: v2 (light deck)
 
 v2 is v1 with the plastic under the foam pads taken away. Under each pad there's only the **1.6 mm floor**, with its
-round openings under the rounds, and a few **posts** (Ø3.7–4.0 mm, at most 22 mm apart, in the gaps between three
+round openings under the rounds, and a few **posts** (Ø3.7–4.0 mm, at least 22 mm apart, in the gaps between three
 rounds) that carry the pad at the same height as in v1. The rounds stand on the floor; **the foam alone holds them
 upright**. Everything else is v1's: the same pads and cut sheets, envelope, capacities, cassettes, stacking and split
 halves. The 1 mm band round each pad, where v8's hollow cores reach, is solid up to the pad so nothing is left
@@ -31,7 +31,7 @@ printed:
   each round 6.35 mm deep at the top of the tray; tall rounds (.308: 71 mm) lean the most. Try one block of rounds
   before printing a set.
 - **The posts' size and spacing** are assumptions: the posts are as thick as the gaps between rounds allow (with
-  0.5 mm to each rim) and at most 22 mm apart. The .308 posts are 23.6 mm tall for Ø4 mm and the .357 posts 11.7 mm;
+  0.5 mm to each rim) and at least 22 mm apart. The .308 posts are 23.6 mm tall for Ø4 mm and the .357 posts 11.7 mm;
   slender, so print them a little slower if they wobble.
 - **The floor**, 1.6 mm with an opening under every round, now spans each hole block with nothing above it but the
   rounds. A rough plate estimate (PLA, 100 rounds of 9mm) gives a few tenths of a millimetre of sag between the side

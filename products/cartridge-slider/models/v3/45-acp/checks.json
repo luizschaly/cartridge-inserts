@@ -1,0 +1,23 @@
+{
+ "slide_flex_mm": 0.3,
+ "shut_overlap_mm3": 0.0,
+ "rounds_to_roof_mm": 1.21,
+ "stacked_overlap_mm3": 0.0,
+ "sleeve_print_mm": [
+  95.5,
+  41.0,
+  154.6
+ ],
+ "drawer_print_mm": [
+  95.5,
+  156.1,
+  37.2
+ ],
+ "box_mm": [
+  95.5,
+  158.6,
+  41.0
+ ],
+ "sleeve_g": 117.3,
+ "drawer_g": 148.3
+}

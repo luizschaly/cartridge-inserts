@@ -33,16 +33,30 @@ from common import CrossSection, JoinType, Manifold, OpType, ext, union   # noqa
 import geometry as G                                                 # noqa: E402
 from geometry import PLA, grams                                      # noqa: E402
 
-IT, CID = "c1", "9mm-luger"
-OUT = PROD / "prototype" / IT
+OUT = PROD / "prototype" / "c1"
 
 # ---------------------------------------------------------------- sizes
 CI_CFG = json.loads((ROOT / "products" / "cartridge-inserts" / "config.json").read_text())
-V8 = next(c for c in CI_CFG["versions"]["v8"]["calibers"] if c["id"] == CID)
-CAL = G.caliber(V8)                                    # d 10.96, depth 13.36, H 14.96, oal 29.69, floor 1.6
-PX, PY = V8["layout"]["pitch_x_y"]                     # 12.685 x 11.031, the v8 9mm pitch (walls 1.72 between holes)
 COLS, ROWS = 5, 10                                     # 50 rounds: 10 rows of 5, every other row offset half a pitch
-AF, AC = CAL["d"], CAL["d"] * 2 / 3 ** 0.5             # hex across flats (x), across corners (y)
+
+
+def set_caliber(cid):
+    """Size everything below for one caliber of the cartridge inserts v8: its hole, pitch and block height. Prototype C1
+    is 9mm Luger only (the default); the slider products call this for each caliber."""
+    global CID, V8, CAL, PX, PY, AF, AC, BLOCK_W, BLOCK_L, WD, LD, HD, WS, C_DRAWER
+    CID = cid
+    V8 = next(c for c in CI_CFG["versions"]["v8"]["calibers"] if c["id"] == cid)
+    CAL = G.caliber(V8)                                # 9mm: d 10.96, depth 13.36, H 14.96, oal 29.69, floor 1.6
+    PX, PY = V8["layout"]["pitch_x_y"]                 # 9mm: 12.685 x 11.031 (walls 1.72 between holes)
+    AF, AC = CAL["d"], CAL["d"] * 2 / 3 ** 0.5         # hex across flats (x), across corners (y)
+    BLOCK_W = (COLS - 0.5) * PX + AF                   # hole block across (9mm: 68.04)
+    BLOCK_L = (ROWS - 1) * PY + AC                     # hole block along (9mm: 111.94)
+    WD = BLOCK_W + 2 * SIDE                            # drawer width
+    LD = FRONT_GAP + BLOCK_L + REAR                    # drawer body length (inside the sleeve)
+    HD = CAL["H"]                                      # drawer height = the v8 hole block height (9mm: 14.96)
+    WS = WD + 2 * (CLR + WALL)                         # sleeve outside width
+    C_DRAWER = V8["color"]
+
 
 WALL = 2.0          # sleeve walls, roof, floor and closed end (assumption)
 CLR = 0.3           # drawer to sleeve, per side and over the drawer (assumption for a 0.4 mm nozzle)
@@ -54,12 +68,6 @@ REAR_CLR = 0.5      # drawer rear face to the sleeve's closed end
 HEAD = 1.2          # room between the rounds' tips and the roof (assumption)
 CH = 2.0            # sleeve outer edge chamfer (along y)
 
-BLOCK_W = (COLS - 0.5) * PX + AF                       # hole block across: 68.04
-BLOCK_L = (ROWS - 1) * PY + AC                         # hole block along: 111.94
-WD = BLOCK_W + 2 * SIDE                                # drawer width
-LD = FRONT_GAP + BLOCK_L + REAR                        # drawer body length (inside the sleeve)
-HD = CAL["H"]                                          # drawer height = the v8 hole block height, 14.96
-WS = WD + 2 * (CLR + WALL)                             # sleeve outside width
 X0 = WALL + CLR                                        # drawer's left face
 NOTCH = (30.0, 10.0)                                   # finger notch: 30 long at the edge, 10 deep (v8's notch)
 
@@ -77,7 +85,10 @@ RIB_CLR = 0.3
 FLOOR_D = 2.8       # D: thicker floor over the grooves
 PAD_INSET = 3.6     # E: foam recess this far in from the drawer sides
 
-C_SLEEVE, C_DRAWER, C_ROUND = "#7E8A94", V8["color"], "#C9A54C"
+IT = "c1"
+set_caliber("9mm-luger")
+
+C_SLEEVE, C_ROUND = "#7E8A94", "#C9A54C"
 # PrusaSlicer 2.7.2 estimates (0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA): sleeve standing, drawer
 # flat, the two coupon pieces together, the box (sleeve + drawer). Refreshed by hand after a change (see the README).
 SLICED = {"a": ("6h08", 58.7, "6h40", 65.0, "1h38", 15.9, "12h48", 123.7),
@@ -149,7 +160,7 @@ class Box:
     def notch_cutters(self):
         """Faceted finger notches through both side walls at the open end (both ends for an open sleeve): you pinch
         the front plate and the drawer's sides there."""
-        L, D = NOTCH
+        L, D = min(NOTCH[0], self.hin - 2.0), NOTCH[1]      # shorter in a low sleeve (.22 LR): floor and roof stay whole
         zc = self.hs / 2
         pts = [(-1, zc - L / 2 - 0.8), (0, zc - L / 2), (D, zc - 7), (D, zc + 7), (0, zc + L / 2), (-1, zc + L / 2 + 0.8)]
         cs = poly(pts)                                    # drawn in (y, z)
@@ -172,8 +183,13 @@ class Box:
     def roof_label(self):
         """A recessed panel on the roof, the caliber name standing in it."""
         top = self.hs
-        panel = G.chamfer_rect(32, 12, 1.5, WS / 2 - 16, 8.0)
-        txt = G.text2d(V8["name"].upper(), 5.0, max_w=27).translate((WS / 2, 14.0))
+        pw = min(32.0, WS / 2 - 8.0)                      # 1.5 mm clear of the ribs' feet in a narrow box
+        name = V8["name"].upper()
+        b = G.text2d(name, 5.0).bounds()
+        if (pw - 5) / (b[2] - b[0]) < 0.7:              # a long name would shrink under 3.5 mm: the short label
+            name = V8["label"]
+        panel = G.chamfer_rect(pw, 12, 1.5, WS / 2 - pw / 2, 8.0)
+        txt = G.text2d(name, 5.0, max_w=pw - 5).translate((WS / 2, 14.0))
         return ext(panel - txt, top - 0.6, top + 1)
 
     # drawer ----------------------------------------------------------
@@ -246,7 +262,7 @@ def ribs(box):
 
 
 def case_base():
-    """The 9mm case base diameter, from the foam cartridge inserts (their pad holes are 0.90 x this)."""
+    """The case base diameter, from the foam cartridge inserts (their pad holes are 0.90 x this)."""
     foam = json.loads((ROOT / "products" / "foam-cartridge-inserts" / "config.json").read_text())
     return next(c for c in foam["versions"]["v1"]["calibers"] if c["id"] == CID)["cartridge"]["case_base_diameter"]
 

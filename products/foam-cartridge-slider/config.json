@@ -1,0 +1,4107 @@
+{
+ "title": "Foam cartridge slider",
+ "description": "A stackable box for 50 rounds in six calibers: the cartridge slider's sleeve and click drawer, with a drop-in 6.35 mm closed-cell foam pad. Under the pad only the floor and a few posts that carry it: the rounds stand on the floor and the foam holds them upright.",
+ "variants": {
+  "insert": "Foam drawer"
+ },
+ "unit": "Box",
+ "status": "v1",
+ "calibers": {
+  "9mm-luger": "9mm Luger",
+  "45-acp": ".45 ACP",
+  "38-tpc": ".38 TPC (Taurus)",
+  "357-mag": ".357 Magnum",
+  "22-lr": ".22 Long Rifle",
+  "308-win": ".308 Winchester"
+ },
+ "versions": {
+  "v1": {
+   "title": "Light foam drawer",
+   "version": "1.0",
+   "design": "C1-D",
+   "description": "The cartridge slider's sleeve with the light foam drawer (its v2 foam drawer) for all six calibers, 50 rounds each: a 6.35 mm closed-cell foam pad over the floor and a few posts that carry it.",
+   "calibers": [
+    {
+     "id": "9mm-luger",
+     "name": "9mm Luger",
+     "label": "9MM",
+     "color": "#3E6FB0",
+     "capacity": 50,
+     "cartridge": {
+      "rim_diameter": 9.96,
+      "overall_length": 29.69,
+      "case_base_diameter": 9.93
+     },
+     "height": 14.96,
+     "hole_depth": 13.36,
+     "holes": [
+      [
+       11.58,
+       7.93
+      ],
+      [
+       24.27,
+       7.93
+      ],
+      [
+       36.95,
+       7.93
+      ],
+      [
+       49.63,
+       7.93
+      ],
+      [
+       62.32,
+       7.93
+      ],
+      [
+       17.92,
+       18.96
+      ],
+      [
+       30.61,
+       18.96
+      ],
+      [
+       43.29,
+       18.96
+      ],
+      [
+       55.98,
+       18.96
+      ],
+      [
+       68.66,
+       18.96
+      ],
+      [
+       11.58,
+       29.99
+      ],
+      [
+       24.27,
+       29.99
+      ],
+      [
+       36.95,
+       29.99
+      ],
+      [
+       49.63,
+       29.99
+      ],
+      [
+       62.32,
+       29.99
+      ],
+      [
+       17.92,
+       41.02
+      ],
+      [
+       30.61,
+       41.02
+      ],
+      [
+       43.29,
+       41.02
+      ],
+      [
+       55.98,
+       41.02
+      ],
+      [
+       68.66,
+       41.02
+      ],
+      [
+       11.58,
+       52.05
+      ],
+      [
+       24.27,
+       52.05
+      ],
+      [
+       36.95,
+       52.05
+      ],
+      [
+       49.63,
+       52.05
+      ],
+      [
+       62.32,
+       52.05
+      ],
+      [
+       17.92,
+       63.08
+      ],
+      [
+       30.61,
+       63.08
+      ],
+      [
+       43.29,
+       63.08
+      ],
+      [
+       55.98,
+       63.08
+      ],
+      [
+       68.66,
+       63.08
+      ],
+      [
+       11.58,
+       74.11
+      ],
+      [
+       24.27,
+       74.11
+      ],
+      [
+       36.95,
+       74.11
+      ],
+      [
+       49.63,
+       74.11
+      ],
+      [
+       62.32,
+       74.11
+      ],
+      [
+       17.92,
+       85.14
+      ],
+      [
+       30.61,
+       85.14
+      ],
+      [
+       43.29,
+       85.14
+      ],
+      [
+       55.98,
+       85.14
+      ],
+      [
+       68.66,
+       85.14
+      ],
+      [
+       11.58,
+       96.18
+      ],
+      [
+       24.27,
+       96.18
+      ],
+      [
+       36.95,
+       96.18
+      ],
+      [
+       49.63,
+       96.18
+      ],
+      [
+       62.32,
+       96.18
+      ],
+      [
+       17.92,
+       107.21
+      ],
+      [
+       30.61,
+       107.21
+      ],
+      [
+       43.29,
+       107.21
+      ],
+      [
+       55.98,
+       107.21
+      ],
+      [
+       68.66,
+       107.21
+      ]
+     ],
+     "layer_pitch": 37.3,
+     "open": [
+      0,
+      -85.53,
+      0
+     ],
+     "files": {
+      "insert": "models/v1/9mm-luger/9mm-luger_drawer-foam.stl",
+      "sleeve": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
+      "foam_pad": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
+      "cut_sheet": "models/v1/9mm-luger/9mm-luger_foam-pad_6.35mm.svg",
+      "coupon_sleeve": "models/v1/9mm-luger/9mm-luger_coupon-sleeve.stl",
+      "coupon_drawer": "models/v1/9mm-luger/9mm-luger_coupon-drawer.stl"
+     },
+     "parts": [
+      {
+       "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
+       "name": "Sleeve",
+       "color": "#7E8A94",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "stand": true
+      },
+      {
+       "file": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
+       "name": "Foam pad",
+       "color": "#3B4550",
+       "at": [
+        0,
+        0,
+        8.51
+       ],
+       "with_drawer": true
+      }
+     ],
+     "specs": {
+      "Holds": "50 rounds of 9mm Luger, case head down through a foam pad onto the drawer floor (10 rows of 5)",
+      "Box": "80.2 × 122.0 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
+      "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø7.96 openings and 10 posts (Ø3.7) that carry the pad; the rounds stand on the floor and the foam holds them upright",
+      "Foam pad": "45.5 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.94 (0.90 × the 9.93 mm case base; fit strip 8.34–9.53); cut sheet 9mm-luger_foam-pad_6.35mm.svg",
+      "Print": "about 11h14, 112.0 g PLA: sleeve 7h44, 75.9 g standing on its closed end; foam drawer 3h30, 36.1 g flat (slicer estimates)",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
+      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
+      "Fit test": "print 9mm-luger_coupon-sleeve.stl (standing, with a brim) and 9mm-luger_coupon-drawer.stl first: about 2h59, 29.5 g"
+     },
+     "print_parts": [
+      {
+       "name": "Sleeve",
+       "time": "7h44",
+       "g": 75.9
+      },
+      {
+       "name": "Foam drawer",
+       "time": "3h30",
+       "g": 36.1
+      },
+      {
+       "name": "Foam pad (cut, 6.35 mm sheet)",
+       "mat": "foam",
+       "area_cm2": 45.5,
+       "thickness": 6.35
+      },
+      {
+       "name": "Fit test pieces (once)",
+       "time": "2h59",
+       "g": 29.5,
+       "once": true
+      }
+     ],
+     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "stack_extra": 1.0,
+     "animations": [
+      {
+       "name": "The foam pad, shutting and stacking",
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "models/v1/9mm-luger/9mm-luger_drawer-foam.stl",
+         "name": "Foam drawer",
+         "color": "#3E6FB0",
+         "at": [
+          0,
+          -85.53,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          -85.53,
+          70
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad",
+         "file": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
+         "name": "Foam pad",
+         "color": "#3B4550",
+         "at": [
+          0,
+          -85.53,
+          48.51
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "drawer-latch",
+         "file": "models/v1/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#3E6FB0",
+         "at": [
+          0,
+          -85.53,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "models/v1/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          40.12,
+          -92.53,
+          17.25
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          40.12,
+          -124.53,
+          17.25
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "ribs",
+         "file": "models/v1/9mm-luger/_assembly/9mm-luger_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          79.5
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "models/v1/9mm-luger/9mm-luger_drawer-foam.stl",
+         "name": "Drawer, box 2",
+         "color": "#3E6FB0",
+         "at": [
+          0,
+          0,
+          82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad2",
+         "file": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
+         "name": "Foam pad, box 2",
+         "color": "#3B4550",
+         "at": [
+          0,
+          0,
+          90.81
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "models/v1/9mm-luger/_assembly/9mm-luger_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          79.5
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 10 posts that carry the pad.",
+         "set": {},
+         "duration": 0.4,
+         "hold": 2.2
+        },
+        {
+         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+         "set": {
+          "pad": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -40
+           ],
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The rounds go in through the pad's Ø8.94 holes (0.90 × the 9.93 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
+         "set": {
+          "rounds": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -70
+           ]
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.6
+        },
+        {
+         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            81.5345179006366,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.6
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 37.3 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     ],
+     "note": "The chosen design from prototype C1 (C1-D, locking stack). Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first."
+    },
+    {
+     "id": "45-acp",
+     "name": ".45 ACP",
+     "label": ".45 ACP",
+     "color": "#C8463D",
+     "capacity": 50,
+     "cartridge": {
+      "rim_diameter": 12.19,
+      "overall_length": 32.39,
+      "case_base_diameter": 12.09
+     },
+     "height": 16.18,
+     "hole_depth": 14.58,
+     "holes": [
+      [
+       12.7,
+       9.22
+      ],
+      [
+       28.29,
+       9.22
+      ],
+      [
+       43.88,
+       9.22
+      ],
+      [
+       59.46,
+       9.22
+      ],
+      [
+       75.06,
+       9.22
+      ],
+      [
+       20.49,
+       24.03
+      ],
+      [
+       36.08,
+       24.03
+      ],
+      [
+       51.67,
+       24.03
+      ],
+      [
+       67.26,
+       24.03
+      ],
+      [
+       82.85,
+       24.03
+      ],
+      [
+       12.7,
+       38.84
+      ],
+      [
+       28.29,
+       38.84
+      ],
+      [
+       43.88,
+       38.84
+      ],
+      [
+       59.46,
+       38.84
+      ],
+      [
+       75.06,
+       38.84
+      ],
+      [
+       20.49,
+       53.65
+      ],
+      [
+       36.08,
+       53.65
+      ],
+      [
+       51.67,
+       53.65
+      ],
+      [
+       67.26,
+       53.65
+      ],
+      [
+       82.85,
+       53.65
+      ],
+      [
+       12.7,
+       68.46
+      ],
+      [
+       28.29,
+       68.46
+      ],
+      [
+       43.88,
+       68.46
+      ],
+      [
+       59.46,
+       68.46
+      ],
+      [
+       75.06,
+       68.46
+      ],
+      [
+       20.49,
+       83.28
+      ],
+      [
+       36.08,
+       83.28
+      ],
+      [
+       51.67,
+       83.28
+      ],
+      [
+       67.26,
+       83.28
+      ],
+      [
+       82.85,
+       83.28
+      ],
+      [
+       12.7,
+       98.09
+      ],
+      [
+       28.29,
+       98.09
+      ],
+      [
+       43.88,
+       98.09
+      ],
+      [
+       59.46,
+       98.09
+      ],
+      [
+       75.06,
+       98.09
+      ],
+      [
+       20.49,
+       112.9
+      ],
+      [
+       36.08,
+       112.9
+      ],
+      [
+       51.67,
+       112.9
+      ],
+      [
+       67.26,
+       112.9
+      ],
+      [
+       82.85,
+       112.9
+      ],
+      [
+       12.7,
+       127.71
+      ],
+      [
+       28.29,
+       127.71
+      ],
+      [
+       43.88,
+       127.71
+      ],
+      [
+       59.46,
+       127.71
+      ],
+      [
+       75.06,
+       127.71
+      ],
+      [
+       20.49,
+       142.52
+      ],
+      [
+       36.08,
+       142.52
+      ],
+      [
+       51.67,
+       142.52
+      ],
+      [
+       67.26,
+       142.52
+      ],
+      [
+       82.85,
+       142.52
+      ]
+     ],
+     "layer_pitch": 40.0,
+     "open": [
+      0,
+      -122.14,
+      0
+     ],
+     "files": {
+      "insert": "models/v1/45-acp/45-acp_drawer-foam.stl",
+      "sleeve": "models/v1/45-acp/45-acp_sleeve.stl",
+      "foam_pad": "models/v1/45-acp/45-acp_foam-pad.stl",
+      "cut_sheet": "models/v1/45-acp/45-acp_foam-pad_6.35mm.svg",
+      "coupon_sleeve": "models/v1/45-acp/45-acp_coupon-sleeve.stl",
+      "coupon_drawer": "models/v1/45-acp/45-acp_coupon-drawer.stl"
+     },
+     "parts": [
+      {
+       "file": "models/v1/45-acp/45-acp_sleeve.stl",
+       "name": "Sleeve",
+       "color": "#7E8A94",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "stand": true
+      },
+      {
+       "file": "models/v1/45-acp/45-acp_foam-pad.stl",
+       "name": "Foam pad",
+       "color": "#3B4550",
+       "at": [
+        0,
+        0,
+        9.73
+       ],
+       "with_drawer": true
+      }
+     ],
+     "specs": {
+      "Holds": "50 rounds of .45 ACP, case head down through a foam pad onto the drawer floor (10 rows of 5)",
+      "Box": "95.5 × 158.6 × 41.0 mm with the ribs; boxes stack 40 mm apart",
+      "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø10.19 openings and 15 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
+      "Foam pad": "78.2 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø10.88 (0.90 × the 12.09 mm case base; fit strip 10.16–11.61); cut sheet 45-acp_foam-pad_6.35mm.svg",
+      "Print": "about 16h06, 167.1 g PLA: sleeve 11h17, 115.4 g standing on its closed end; foam drawer 4h49, 51.7 g flat (slicer estimates)",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
+      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
+      "Fit test": "print 45-acp_coupon-sleeve.stl (standing, with a brim) and 45-acp_coupon-drawer.stl first: about 3h15, 33.5 g"
+     },
+     "print_parts": [
+      {
+       "name": "Sleeve",
+       "time": "11h17",
+       "g": 115.4
+      },
+      {
+       "name": "Foam drawer",
+       "time": "4h49",
+       "g": 51.7
+      },
+      {
+       "name": "Foam pad (cut, 6.35 mm sheet)",
+       "mat": "foam",
+       "area_cm2": 78.2,
+       "thickness": 6.35
+      },
+      {
+       "name": "Fit test pieces (once)",
+       "time": "3h15",
+       "g": 33.5,
+       "once": true
+      }
+     ],
+     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "stack_extra": 1.0,
+     "animations": [
+      {
+       "name": "The foam pad, shutting and stacking",
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "models/v1/45-acp/45-acp_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "models/v1/45-acp/45-acp_drawer-foam.stl",
+         "name": "Foam drawer",
+         "color": "#C8463D",
+         "at": [
+          0,
+          -122.14,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          -122.14,
+          70
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad",
+         "file": "models/v1/45-acp/45-acp_foam-pad.stl",
+         "name": "Foam pad",
+         "color": "#3B4550",
+         "at": [
+          0,
+          -122.14,
+          49.73
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "drawer-latch",
+         "file": "models/v1/45-acp/_assembly/45-acp_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#C8463D",
+         "at": [
+          0,
+          -122.14,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "models/v1/45-acp/_assembly/45-acp_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          47.77,
+          -129.14,
+          18.6
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          47.77,
+          -161.14,
+          18.6
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "ribs",
+         "file": "models/v1/45-acp/_assembly/45-acp_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "models/v1/45-acp/45-acp_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          82.2
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "models/v1/45-acp/45-acp_drawer-foam.stl",
+         "name": "Drawer, box 2",
+         "color": "#C8463D",
+         "at": [
+          0,
+          0,
+          85.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad2",
+         "file": "models/v1/45-acp/45-acp_foam-pad.stl",
+         "name": "Foam pad, box 2",
+         "color": "#3B4550",
+         "at": [
+          0,
+          0,
+          94.73
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          85.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "models/v1/45-acp/_assembly/45-acp_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          82.2
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 15 posts that carry the pad.",
+         "set": {},
+         "duration": 0.4,
+         "hold": 2.2
+        },
+        {
+         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+         "set": {
+          "pad": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -40
+           ],
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The rounds go in through the pad's Ø10.88 holes (0.90 × the 12.09 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
+         "set": {
+          "rounds": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -70
+           ]
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.6
+        },
+        {
+         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            118.13850010122232,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.6
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 40 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     ],
+     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first."
+    },
+    {
+     "id": "38-tpc",
+     "name": ".38 TPC (Taurus)",
+     "label": ".38 TPC",
+     "color": "#3F9A5B",
+     "capacity": 50,
+     "cartridge": {
+      "rim_diameter": 9.95,
+      "overall_length": 29.69,
+      "case_base_diameter": 9.93
+     },
+     "height": 14.96,
+     "hole_depth": 13.36,
+     "holes": [
+      [
+       11.57,
+       7.92
+      ],
+      [
+       24.26,
+       7.92
+      ],
+      [
+       36.95,
+       7.92
+      ],
+      [
+       49.64,
+       7.92
+      ],
+      [
+       62.33,
+       7.92
+      ],
+      [
+       17.92,
+       18.95
+      ],
+      [
+       30.61,
+       18.95
+      ],
+      [
+       43.3,
+       18.95
+      ],
+      [
+       55.98,
+       18.95
+      ],
+      [
+       68.67,
+       18.95
+      ],
+      [
+       11.57,
+       29.99
+      ],
+      [
+       24.26,
+       29.99
+      ],
+      [
+       36.95,
+       29.99
+      ],
+      [
+       49.64,
+       29.99
+      ],
+      [
+       62.33,
+       29.99
+      ],
+      [
+       17.92,
+       41.02
+      ],
+      [
+       30.61,
+       41.02
+      ],
+      [
+       43.3,
+       41.02
+      ],
+      [
+       55.98,
+       41.02
+      ],
+      [
+       68.67,
+       41.02
+      ],
+      [
+       11.57,
+       52.05
+      ],
+      [
+       24.26,
+       52.05
+      ],
+      [
+       36.95,
+       52.05
+      ],
+      [
+       49.64,
+       52.05
+      ],
+      [
+       62.33,
+       52.05
+      ],
+      [
+       17.92,
+       63.08
+      ],
+      [
+       30.61,
+       63.08
+      ],
+      [
+       43.3,
+       63.08
+      ],
+      [
+       55.98,
+       63.08
+      ],
+      [
+       68.67,
+       63.08
+      ],
+      [
+       11.57,
+       74.11
+      ],
+      [
+       24.26,
+       74.11
+      ],
+      [
+       36.95,
+       74.11
+      ],
+      [
+       49.64,
+       74.11
+      ],
+      [
+       62.33,
+       74.11
+      ],
+      [
+       17.92,
+       85.15
+      ],
+      [
+       30.61,
+       85.15
+      ],
+      [
+       43.3,
+       85.15
+      ],
+      [
+       55.98,
+       85.15
+      ],
+      [
+       68.67,
+       85.15
+      ],
+      [
+       11.57,
+       96.18
+      ],
+      [
+       24.26,
+       96.18
+      ],
+      [
+       36.95,
+       96.18
+      ],
+      [
+       49.64,
+       96.18
+      ],
+      [
+       62.33,
+       96.18
+      ],
+      [
+       17.92,
+       107.21
+      ],
+      [
+       30.61,
+       107.21
+      ],
+      [
+       43.3,
+       107.21
+      ],
+      [
+       55.98,
+       107.21
+      ],
+      [
+       68.67,
+       107.21
+      ]
+     ],
+     "layer_pitch": 37.3,
+     "open": [
+      0,
+      -85.53,
+      0
+     ],
+     "files": {
+      "insert": "models/v1/38-tpc/38-tpc_drawer-foam.stl",
+      "sleeve": "models/v1/38-tpc/38-tpc_sleeve.stl",
+      "foam_pad": "models/v1/38-tpc/38-tpc_foam-pad.stl",
+      "cut_sheet": "models/v1/38-tpc/38-tpc_foam-pad_6.35mm.svg",
+      "coupon_sleeve": "models/v1/38-tpc/38-tpc_coupon-sleeve.stl",
+      "coupon_drawer": "models/v1/38-tpc/38-tpc_coupon-drawer.stl"
+     },
+     "parts": [
+      {
+       "file": "models/v1/38-tpc/38-tpc_sleeve.stl",
+       "name": "Sleeve",
+       "color": "#7E8A94",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "stand": true
+      },
+      {
+       "file": "models/v1/38-tpc/38-tpc_foam-pad.stl",
+       "name": "Foam pad",
+       "color": "#3B4550",
+       "at": [
+        0,
+        0,
+        8.51
+       ],
+       "with_drawer": true
+      }
+     ],
+     "specs": {
+      "Holds": "50 rounds of .38 TPC (Taurus), case head down through a foam pad onto the drawer floor (10 rows of 5)",
+      "Box": "80.2 × 122.0 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
+      "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø7.95 openings and 10 posts (Ø3.7) that carry the pad; the rounds stand on the floor and the foam holds them upright",
+      "Foam pad": "45.5 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.94 (0.90 × the 9.93 mm case base; fit strip 8.34–9.53); cut sheet 38-tpc_foam-pad_6.35mm.svg",
+      "Print": "about 11h17, 112.0 g PLA: sleeve 7h46, 75.9 g standing on its closed end; foam drawer 3h31, 36.1 g flat (slicer estimates)",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
+      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
+      "Fit test": "print 38-tpc_coupon-sleeve.stl (standing, with a brim) and 38-tpc_coupon-drawer.stl first: about 2h59, 29.5 g"
+     },
+     "print_parts": [
+      {
+       "name": "Sleeve",
+       "time": "7h46",
+       "g": 75.9
+      },
+      {
+       "name": "Foam drawer",
+       "time": "3h31",
+       "g": 36.1
+      },
+      {
+       "name": "Foam pad (cut, 6.35 mm sheet)",
+       "mat": "foam",
+       "area_cm2": 45.5,
+       "thickness": 6.35
+      },
+      {
+       "name": "Fit test pieces (once)",
+       "time": "2h59",
+       "g": 29.5,
+       "once": true
+      }
+     ],
+     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "stack_extra": 1.0,
+     "animations": [
+      {
+       "name": "The foam pad, shutting and stacking",
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "models/v1/38-tpc/38-tpc_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "models/v1/38-tpc/38-tpc_drawer-foam.stl",
+         "name": "Foam drawer",
+         "color": "#3F9A5B",
+         "at": [
+          0,
+          -85.53,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          -85.53,
+          70
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad",
+         "file": "models/v1/38-tpc/38-tpc_foam-pad.stl",
+         "name": "Foam pad",
+         "color": "#3B4550",
+         "at": [
+          0,
+          -85.53,
+          48.51
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "drawer-latch",
+         "file": "models/v1/38-tpc/_assembly/38-tpc_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#3F9A5B",
+         "at": [
+          0,
+          -85.53,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "models/v1/38-tpc/_assembly/38-tpc_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          40.12,
+          -92.53,
+          17.25
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          40.12,
+          -124.53,
+          17.25
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "ribs",
+         "file": "models/v1/38-tpc/_assembly/38-tpc_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "models/v1/38-tpc/38-tpc_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          79.5
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "models/v1/38-tpc/38-tpc_drawer-foam.stl",
+         "name": "Drawer, box 2",
+         "color": "#3F9A5B",
+         "at": [
+          0,
+          0,
+          82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad2",
+         "file": "models/v1/38-tpc/38-tpc_foam-pad.stl",
+         "name": "Foam pad, box 2",
+         "color": "#3B4550",
+         "at": [
+          0,
+          0,
+          90.81
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "models/v1/38-tpc/_assembly/38-tpc_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          79.5
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 10 posts that carry the pad.",
+         "set": {},
+         "duration": 0.4,
+         "hold": 2.2
+        },
+        {
+         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+         "set": {
+          "pad": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -40
+           ],
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The rounds go in through the pad's Ø8.94 holes (0.90 × the 9.93 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
+         "set": {
+          "rounds": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -70
+           ]
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.6
+        },
+        {
+         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            81.5319708952528,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.6
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 37.3 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     ],
+     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first."
+    },
+    {
+     "id": "357-mag",
+     "name": ".357 Magnum",
+     "label": ".357 MAG",
+     "color": "#2B8C93",
+     "capacity": 50,
+     "cartridge": {
+      "rim_diameter": 11.18,
+      "overall_length": 40.39,
+      "case_base_diameter": 9.63
+     },
+     "height": 19.78,
+     "hole_depth": 18.18,
+     "holes": [
+      [
+       12.19,
+       8.63
+      ],
+      [
+       26.59,
+       8.63
+      ],
+      [
+       40.99,
+       8.63
+      ],
+      [
+       55.39,
+       8.63
+      ],
+      [
+       69.79,
+       8.63
+      ],
+      [
+       19.39,
+       20.92
+      ],
+      [
+       33.79,
+       20.92
+      ],
+      [
+       48.19,
+       20.92
+      ],
+      [
+       62.59,
+       20.92
+      ],
+      [
+       76.99,
+       20.92
+      ],
+      [
+       12.19,
+       33.21
+      ],
+      [
+       26.59,
+       33.21
+      ],
+      [
+       40.99,
+       33.21
+      ],
+      [
+       55.39,
+       33.21
+      ],
+      [
+       69.79,
+       33.21
+      ],
+      [
+       19.39,
+       45.51
+      ],
+      [
+       33.79,
+       45.51
+      ],
+      [
+       48.19,
+       45.51
+      ],
+      [
+       62.59,
+       45.51
+      ],
+      [
+       76.99,
+       45.51
+      ],
+      [
+       12.19,
+       57.8
+      ],
+      [
+       26.59,
+       57.8
+      ],
+      [
+       40.99,
+       57.8
+      ],
+      [
+       55.39,
+       57.8
+      ],
+      [
+       69.79,
+       57.8
+      ],
+      [
+       19.39,
+       70.09
+      ],
+      [
+       33.79,
+       70.09
+      ],
+      [
+       48.19,
+       70.09
+      ],
+      [
+       62.59,
+       70.09
+      ],
+      [
+       76.99,
+       70.09
+      ],
+      [
+       12.19,
+       82.38
+      ],
+      [
+       26.59,
+       82.38
+      ],
+      [
+       40.99,
+       82.38
+      ],
+      [
+       55.39,
+       82.38
+      ],
+      [
+       69.79,
+       82.38
+      ],
+      [
+       19.39,
+       94.67
+      ],
+      [
+       33.79,
+       94.67
+      ],
+      [
+       48.19,
+       94.67
+      ],
+      [
+       62.59,
+       94.67
+      ],
+      [
+       76.99,
+       94.67
+      ],
+      [
+       12.19,
+       106.96
+      ],
+      [
+       26.59,
+       106.96
+      ],
+      [
+       40.99,
+       106.96
+      ],
+      [
+       55.39,
+       106.96
+      ],
+      [
+       69.79,
+       106.96
+      ],
+      [
+       19.39,
+       119.25
+      ],
+      [
+       33.79,
+       119.25
+      ],
+      [
+       48.19,
+       119.25
+      ],
+      [
+       62.59,
+       119.25
+      ],
+      [
+       76.99,
+       119.25
+      ]
+     ],
+     "layer_pitch": 48.0,
+     "open": [
+      0,
+      -98.28,
+      0
+     ],
+     "files": {
+      "insert": "models/v1/357-mag/357-mag_drawer-foam.stl",
+      "sleeve": "models/v1/357-mag/357-mag_sleeve.stl",
+      "foam_pad": "models/v1/357-mag/357-mag_foam-pad.stl",
+      "cut_sheet": "models/v1/357-mag/357-mag_foam-pad_6.35mm.svg",
+      "coupon_sleeve": "models/v1/357-mag/357-mag_coupon-sleeve.stl",
+      "coupon_drawer": "models/v1/357-mag/357-mag_coupon-drawer.stl"
+     },
+     "parts": [
+      {
+       "file": "models/v1/357-mag/357-mag_sleeve.stl",
+       "name": "Sleeve",
+       "color": "#7E8A94",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "stand": true
+      },
+      {
+       "file": "models/v1/357-mag/357-mag_foam-pad.stl",
+       "name": "Foam pad",
+       "color": "#3B4550",
+       "at": [
+        0,
+        0,
+        13.33
+       ],
+       "with_drawer": true
+      }
+     ],
+     "specs": {
+      "Holds": "50 rounds of .357 Magnum, case head down through a foam pad onto the drawer floor (10 rows of 5)",
+      "Box": "89.2 × 134.8 × 49.0 mm with the ribs; boxes stack 48 mm apart",
+      "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø9.18 openings and 14 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
+      "Foam pad": "67.2 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.67 (0.90 × the 9.63 mm case base; fit strip 8.09–9.24); cut sheet 357-mag_foam-pad_6.35mm.svg",
+      "Print": "about 14h45, 150.5 g PLA: sleeve 9h49, 99.5 g standing on its closed end; foam drawer 4h56, 51.0 g flat (slicer estimates)",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
+      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
+      "Fit test": "print 357-mag_coupon-sleeve.stl (standing, with a brim) and 357-mag_coupon-drawer.stl first: about 3h33, 35.9 g"
+     },
+     "print_parts": [
+      {
+       "name": "Sleeve",
+       "time": "9h49",
+       "g": 99.5
+      },
+      {
+       "name": "Foam drawer",
+       "time": "4h56",
+       "g": 51.0
+      },
+      {
+       "name": "Foam pad (cut, 6.35 mm sheet)",
+       "mat": "foam",
+       "area_cm2": 67.2,
+       "thickness": 6.35
+      },
+      {
+       "name": "Fit test pieces (once)",
+       "time": "3h33",
+       "g": 35.9,
+       "once": true
+      }
+     ],
+     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "stack_extra": 1.0,
+     "animations": [
+      {
+       "name": "The foam pad, shutting and stacking",
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "models/v1/357-mag/357-mag_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "models/v1/357-mag/357-mag_drawer-foam.stl",
+         "name": "Foam drawer",
+         "color": "#2B8C93",
+         "at": [
+          0,
+          -98.28,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          -98.28,
+          70
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad",
+         "file": "models/v1/357-mag/357-mag_foam-pad.stl",
+         "name": "Foam pad",
+         "color": "#3B4550",
+         "at": [
+          0,
+          -98.28,
+          53.33
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "drawer-latch",
+         "file": "models/v1/357-mag/_assembly/357-mag_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#2B8C93",
+         "at": [
+          0,
+          -98.28,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "models/v1/357-mag/_assembly/357-mag_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          44.59,
+          -105.28,
+          22.6
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          44.59,
+          -137.28,
+          22.6
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "ribs",
+         "file": "models/v1/357-mag/_assembly/357-mag_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "models/v1/357-mag/357-mag_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          90.2
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "models/v1/357-mag/357-mag_drawer-foam.stl",
+         "name": "Drawer, box 2",
+         "color": "#2B8C93",
+         "at": [
+          0,
+          0,
+          93.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad2",
+         "file": "models/v1/357-mag/357-mag_foam-pad.stl",
+         "name": "Foam pad, box 2",
+         "color": "#3B4550",
+         "at": [
+          0,
+          0,
+          106.33
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          93.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "models/v1/357-mag/_assembly/357-mag_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          90.2
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 14 posts that carry the pad.",
+         "set": {},
+         "duration": 0.4,
+         "hold": 2.2
+        },
+        {
+         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+         "set": {
+          "pad": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -40
+           ],
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The rounds go in through the pad's Ø8.67 holes (0.90 × the 9.63 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
+         "set": {
+          "rounds": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -70
+           ]
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.6
+        },
+        {
+         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            94.28325255745926,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.6
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 48 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     ],
+     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first."
+    },
+    {
+     "id": "22-lr",
+     "name": ".22 Long Rifle",
+     "label": ".22 LR",
+     "color": "#8E5BA6",
+     "capacity": 50,
+     "cartridge": {
+      "rim_diameter": 7.06,
+      "overall_length": 25.4,
+      "case_base_diameter": 5.74
+     },
+     "height": 13.03,
+     "hole_depth": 11.43,
+     "holes": [
+      [
+       10.13,
+       6.25
+      ],
+      [
+       20.42,
+       6.25
+      ],
+      [
+       30.71,
+       6.25
+      ],
+      [
+       41.0,
+       6.25
+      ],
+      [
+       51.29,
+       6.25
+      ],
+      [
+       15.28,
+       16.39
+      ],
+      [
+       25.57,
+       16.39
+      ],
+      [
+       35.86,
+       16.39
+      ],
+      [
+       46.15,
+       16.39
+      ],
+      [
+       56.44,
+       16.39
+      ],
+      [
+       10.13,
+       26.52
+      ],
+      [
+       20.42,
+       26.52
+      ],
+      [
+       30.71,
+       26.52
+      ],
+      [
+       41.0,
+       26.52
+      ],
+      [
+       51.29,
+       26.52
+      ],
+      [
+       15.28,
+       36.65
+      ],
+      [
+       25.57,
+       36.65
+      ],
+      [
+       35.86,
+       36.65
+      ],
+      [
+       46.15,
+       36.65
+      ],
+      [
+       56.44,
+       36.65
+      ],
+      [
+       10.13,
+       46.79
+      ],
+      [
+       20.42,
+       46.79
+      ],
+      [
+       30.71,
+       46.79
+      ],
+      [
+       41.0,
+       46.79
+      ],
+      [
+       51.29,
+       46.79
+      ],
+      [
+       15.28,
+       56.92
+      ],
+      [
+       25.57,
+       56.92
+      ],
+      [
+       35.86,
+       56.92
+      ],
+      [
+       46.15,
+       56.92
+      ],
+      [
+       56.44,
+       56.92
+      ],
+      [
+       10.13,
+       67.05
+      ],
+      [
+       20.42,
+       67.05
+      ],
+      [
+       30.71,
+       67.05
+      ],
+      [
+       41.0,
+       67.05
+      ],
+      [
+       51.29,
+       67.05
+      ],
+      [
+       15.28,
+       77.18
+      ],
+      [
+       25.57,
+       77.18
+      ],
+      [
+       35.86,
+       77.18
+      ],
+      [
+       46.15,
+       77.18
+      ],
+      [
+       56.44,
+       77.18
+      ],
+      [
+       10.13,
+       87.32
+      ],
+      [
+       20.42,
+       87.32
+      ],
+      [
+       30.71,
+       87.32
+      ],
+      [
+       41.0,
+       87.32
+      ],
+      [
+       51.29,
+       87.32
+      ],
+      [
+       15.28,
+       97.45
+      ],
+      [
+       25.57,
+       97.45
+      ],
+      [
+       35.86,
+       97.45
+      ],
+      [
+       46.15,
+       97.45
+      ],
+      [
+       56.44,
+       97.45
+      ]
+     ],
+     "layer_pitch": 33.0,
+     "open": [
+      0,
+      -74.1,
+      0
+     ],
+     "files": {
+      "insert": "models/v1/22-lr/22-lr_drawer-foam.stl",
+      "sleeve": "models/v1/22-lr/22-lr_sleeve.stl",
+      "foam_pad": "models/v1/22-lr/22-lr_foam-pad.stl",
+      "cut_sheet": "models/v1/22-lr/22-lr_foam-pad_6.35mm.svg",
+      "coupon_sleeve": "models/v1/22-lr/22-lr_coupon-sleeve.stl",
+      "coupon_drawer": "models/v1/22-lr/22-lr_coupon-drawer.stl"
+     },
+     "parts": [
+      {
+       "file": "models/v1/22-lr/22-lr_sleeve.stl",
+       "name": "Sleeve",
+       "color": "#7E8A94",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "stand": true
+      },
+      {
+       "file": "models/v1/22-lr/22-lr_foam-pad.stl",
+       "name": "Foam pad",
+       "color": "#3B4550",
+       "at": [
+        0,
+        0,
+        6.58
+       ],
+       "with_drawer": true
+      }
+     ],
+     "specs": {
+      "Holds": "50 rounds of .22 Long Rifle, case head down through a foam pad onto the drawer floor (10 rows of 5)",
+      "Box": "66.6 × 110.6 × 34.0 mm with the ribs; boxes stack 33 mm apart",
+      "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø5.06 openings and 9 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
+      "Foam pad": "44.7 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø5.17 (0.90 × the 5.74 mm case base; fit strip 4.82–5.51); cut sheet 22-lr_foam-pad_6.35mm.svg",
+      "Print": "about 8h33, 85.3 g PLA: sleeve 5h50, 56.9 g standing on its closed end; foam drawer 2h43, 28.4 g flat (slicer estimates)",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
+      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.2 mm under the roof",
+      "Fit test": "print 22-lr_coupon-sleeve.stl (standing, with a brim) and 22-lr_coupon-drawer.stl first: about 2h39, 26.3 g"
+     },
+     "print_parts": [
+      {
+       "name": "Sleeve",
+       "time": "5h50",
+       "g": 56.9
+      },
+      {
+       "name": "Foam drawer",
+       "time": "2h43",
+       "g": 28.4
+      },
+      {
+       "name": "Foam pad (cut, 6.35 mm sheet)",
+       "mat": "foam",
+       "area_cm2": 44.7,
+       "thickness": 6.35
+      },
+      {
+       "name": "Fit test pieces (once)",
+       "time": "2h39",
+       "g": 26.3,
+       "once": true
+      }
+     ],
+     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "stack_extra": 1.0,
+     "animations": [
+      {
+       "name": "The foam pad, shutting and stacking",
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "models/v1/22-lr/22-lr_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "models/v1/22-lr/22-lr_drawer-foam.stl",
+         "name": "Foam drawer",
+         "color": "#8E5BA6",
+         "at": [
+          0,
+          -74.1,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          -74.1,
+          70
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad",
+         "file": "models/v1/22-lr/22-lr_foam-pad.stl",
+         "name": "Foam pad",
+         "color": "#3B4550",
+         "at": [
+          0,
+          -74.1,
+          46.58
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "drawer-latch",
+         "file": "models/v1/22-lr/_assembly/22-lr_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#8E5BA6",
+         "at": [
+          0,
+          -74.1,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "models/v1/22-lr/_assembly/22-lr_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          33.28,
+          -81.1,
+          15.1
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          33.28,
+          -113.1,
+          15.1
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "ribs",
+         "file": "models/v1/22-lr/_assembly/22-lr_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "models/v1/22-lr/22-lr_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          75.2
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "models/v1/22-lr/22-lr_drawer-foam.stl",
+         "name": "Drawer, box 2",
+         "color": "#8E5BA6",
+         "at": [
+          0,
+          0,
+          78.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad2",
+         "file": "models/v1/22-lr/22-lr_foam-pad.stl",
+         "name": "Foam pad, box 2",
+         "color": "#3B4550",
+         "at": [
+          0,
+          0,
+          84.58
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          78.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "models/v1/22-lr/_assembly/22-lr_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          75.2
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 9 posts that carry the pad.",
+         "set": {},
+         "duration": 0.4,
+         "hold": 2.2
+        },
+        {
+         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+         "set": {
+          "pad": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -40
+           ],
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The rounds go in through the pad's Ø5.17 holes (0.90 × the 5.74 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
+         "set": {
+          "rounds": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -70
+           ]
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.6
+        },
+        {
+         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            70.10388633933675,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.6
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 33 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     ],
+     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first."
+    },
+    {
+     "id": "308-win",
+     "name": ".308 Winchester",
+     "label": ".308 WIN",
+     "color": "#D9822B",
+     "capacity": 50,
+     "cartridge": {
+      "rim_diameter": 12.01,
+      "overall_length": 71.12,
+      "case_base_diameter": 11.96
+     },
+     "height": 31.6,
+     "hole_depth": 30.0,
+     "holes": [
+      [
+       12.61,
+       9.11
+      ],
+      [
+       27.41,
+       9.11
+      ],
+      [
+       42.23,
+       9.11
+      ],
+      [
+       57.03,
+       9.11
+      ],
+      [
+       71.84,
+       9.11
+      ],
+      [
+       20.01,
+       23.36
+      ],
+      [
+       34.82,
+       23.36
+      ],
+      [
+       49.63,
+       23.36
+      ],
+      [
+       64.44,
+       23.36
+      ],
+      [
+       79.25,
+       23.36
+      ],
+      [
+       12.61,
+       37.6
+      ],
+      [
+       27.41,
+       37.6
+      ],
+      [
+       42.23,
+       37.6
+      ],
+      [
+       57.03,
+       37.6
+      ],
+      [
+       71.84,
+       37.6
+      ],
+      [
+       20.01,
+       51.85
+      ],
+      [
+       34.82,
+       51.85
+      ],
+      [
+       49.63,
+       51.85
+      ],
+      [
+       64.44,
+       51.85
+      ],
+      [
+       79.25,
+       51.85
+      ],
+      [
+       12.61,
+       66.1
+      ],
+      [
+       27.41,
+       66.1
+      ],
+      [
+       42.23,
+       66.1
+      ],
+      [
+       57.03,
+       66.1
+      ],
+      [
+       71.84,
+       66.1
+      ],
+      [
+       20.01,
+       80.34
+      ],
+      [
+       34.82,
+       80.34
+      ],
+      [
+       49.63,
+       80.34
+      ],
+      [
+       64.44,
+       80.34
+      ],
+      [
+       79.25,
+       80.34
+      ],
+      [
+       12.61,
+       94.59
+      ],
+      [
+       27.41,
+       94.59
+      ],
+      [
+       42.23,
+       94.59
+      ],
+      [
+       57.03,
+       94.59
+      ],
+      [
+       71.84,
+       94.59
+      ],
+      [
+       20.01,
+       108.83
+      ],
+      [
+       34.82,
+       108.83
+      ],
+      [
+       49.63,
+       108.83
+      ],
+      [
+       64.44,
+       108.83
+      ],
+      [
+       79.25,
+       108.83
+      ],
+      [
+       12.61,
+       123.08
+      ],
+      [
+       27.41,
+       123.08
+      ],
+      [
+       42.23,
+       123.08
+      ],
+      [
+       57.03,
+       123.08
+      ],
+      [
+       71.84,
+       123.08
+      ],
+      [
+       20.01,
+       137.33
+      ],
+      [
+       34.82,
+       137.33
+      ],
+      [
+       49.63,
+       137.33
+      ],
+      [
+       64.44,
+       137.33
+      ],
+      [
+       79.25,
+       137.33
+      ]
+     ],
+     "layer_pitch": 78.7,
+     "open": [
+      0,
+      -116.84,
+      0
+     ],
+     "files": {
+      "insert": "models/v1/308-win/308-win_drawer-foam.stl",
+      "sleeve": "models/v1/308-win/308-win_sleeve.stl",
+      "foam_pad": "models/v1/308-win/308-win_foam-pad.stl",
+      "cut_sheet": "models/v1/308-win/308-win_foam-pad_6.35mm.svg",
+      "coupon_sleeve": "models/v1/308-win/308-win_coupon-sleeve.stl",
+      "coupon_drawer": "models/v1/308-win/308-win_coupon-drawer.stl"
+     },
+     "parts": [
+      {
+       "file": "models/v1/308-win/308-win_sleeve.stl",
+       "name": "Sleeve",
+       "color": "#7E8A94",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "stand": true
+      },
+      {
+       "file": "models/v1/308-win/308-win_foam-pad.stl",
+       "name": "Foam pad",
+       "color": "#3B4550",
+       "at": [
+        0,
+        0,
+        25.15
+       ],
+       "with_drawer": true
+      }
+     ],
+     "specs": {
+      "Holds": "50 rounds of .308 Winchester, case head down through a foam pad onto the drawer floor (10 rows of 5)",
+      "Box": "91.9 × 153.3 × 79.7 mm with the ribs; boxes stack 78.7 mm apart",
+      "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø10.01 openings and 15 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
+      "Foam pad": "69.4 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø10.76 (0.90 × the 11.96 mm case base; fit strip 10.05–11.48); cut sheet 308-win_foam-pad_6.35mm.svg",
+      "Print": "about 21h39, 225.7 g PLA: sleeve 13h35, 141.9 g standing on its closed end; foam drawer 8h04, 83.8 g flat (slicer estimates)",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
+      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.18 mm under the roof",
+      "Fit test": "print 308-win_coupon-sleeve.stl (standing, with a brim) and 308-win_coupon-drawer.stl first: about 4h35, 46.3 g"
+     },
+     "print_parts": [
+      {
+       "name": "Sleeve",
+       "time": "13h35",
+       "g": 141.9
+      },
+      {
+       "name": "Foam drawer",
+       "time": "8h04",
+       "g": 83.8
+      },
+      {
+       "name": "Foam pad (cut, 6.35 mm sheet)",
+       "mat": "foam",
+       "area_cm2": 69.4,
+       "thickness": 6.35
+      },
+      {
+       "name": "Fit test pieces (once)",
+       "time": "4h35",
+       "g": 46.3,
+       "once": true
+      }
+     ],
+     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "stack_extra": 1.0,
+     "animations": [
+      {
+       "name": "The foam pad, shutting and stacking",
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "models/v1/308-win/308-win_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "models/v1/308-win/308-win_drawer-foam.stl",
+         "name": "Foam drawer",
+         "color": "#D9822B",
+         "at": [
+          0,
+          -116.84,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          -116.84,
+          70
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad",
+         "file": "models/v1/308-win/308-win_foam-pad.stl",
+         "name": "Foam pad",
+         "color": "#3B4550",
+         "at": [
+          0,
+          -116.84,
+          65.15
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "drawer-latch",
+         "file": "models/v1/308-win/_assembly/308-win_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#D9822B",
+         "at": [
+          0,
+          -116.84,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "models/v1/308-win/_assembly/308-win_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          45.93,
+          -123.84,
+          37.95
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          45.93,
+          -155.84,
+          37.95
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "ribs",
+         "file": "models/v1/308-win/_assembly/308-win_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "models/v1/308-win/308-win_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          120.9
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "models/v1/308-win/308-win_drawer-foam.stl",
+         "name": "Drawer, box 2",
+         "color": "#D9822B",
+         "at": [
+          0,
+          0,
+          123.7
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad2",
+         "file": "models/v1/308-win/308-win_foam-pad.stl",
+         "name": "Foam pad, box 2",
+         "color": "#3B4550",
+         "at": [
+          0,
+          0,
+          148.85
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          123.7
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "models/v1/308-win/_assembly/308-win_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          120.9
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 15 posts that carry the pad.",
+         "set": {},
+         "duration": 0.4,
+         "hold": 2.2
+        },
+        {
+         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+         "set": {
+          "pad": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -40
+           ],
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The rounds go in through the pad's Ø10.76 holes (0.90 × the 11.96 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
+         "set": {
+          "rounds": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -70
+           ]
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.6
+        },
+        {
+         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            112.83665400431406,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.6
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 78.7 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     ],
+     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand 71.12 mm high. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first."
+    }
+   ]
+  }
+ }
+}
