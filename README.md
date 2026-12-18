@@ -109,6 +109,7 @@ models/v8/<caliber>/<caliber>_centre-cassette.stl     centre cassette, 1 per lay
 models/v8/<caliber>/<caliber>_end-cassette.stl        end cassette, 2 per layer (+ _end-cassette-lid)
 models/v7/ … models/v3.2/                             previous versions (v6 reuses the v5 trays and posts)
 prototype/                                            design iterations (empty for now)
+generator/                                            the code that builds v8 (see generator/README.md)
 config.json                                           every dimension, capacity, mass and file path, by version
 viewer.html                                           3D viewer
 ```
