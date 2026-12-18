@@ -6,9 +6,32 @@ The [cartridge inserts](../cartridge-inserts/) with a foam deck and tighter hole
 90 × 255 mm box, the same hole positions, finger notches, silica cassettes and stacking, but each round sits snug in a
 closed-cell foam pad instead of loose in a 1 mm-oversize hexagon.
 
-## Current design: v3 (light deck with fins)
+## Current design: v4 (light deck, centre cassette and rail columns)
 
-v3 is v2 with **three hex fins a layer instead of the three silica cassettes**: the same trays, pads and cut sheets
+v4 keeps **one silica cassette a layer**: the v2 centre cassette and its lid, unchanged. The two end cassettes are
+replaced by **rail columns** (prototype [K2-B](prototype/k2/README.md)): at each end, a hexagonal column over each
+end-band pin, ending in the same Ø3.1 mm pin, tied by a 2 mm rail along the deck. The trays, pads, cut sheets, split
+halves and centre cassette are the v2 files (not copied); stacks and box heights are v2's. The rail columns are the
+cartridge inserts' v10 parts, checked here against the foam trays.
+
+| Caliber | PETG per layer: v4 / v2 | Silica per layer: v4 / v2 | Print a layer of supports, 0.4 / 0.6 mm |
+|---|---|---|---|
+| 9mm Luger | 12.3 g / 21.7 g | 6.7 g / 13.1 g | 1h32 / 0h49 |
+| .45 ACP | 13.0 g / 23.0 g | 7.3 g / 14.3 g | 1h39 / 0h52 |
+| .38 TPC (Taurus) | 12.3 g / 21.7 g | 6.7 g / 13.1 g | 1h32 / 0h49 |
+| .357 Magnum | 15.4 g / 29.6 g | 9.1 g / 20.7 g | 1h56 / 1h01 |
+| .22 Long Rifle | 11.1 g / 22.5 g | 5.7 g / 13.5 g | 1h23 / 0h44 |
+| .308 Winchester | 27.3 g / 48.1 g | 16.7 g / 35.3 g | 3h21 / 1h41 |
+
+CAD grams and PrusaSlicer 2.7.2 estimates, not timed prints; v2's cassettes took 2h46 a layer (9mm, 0.4 mm). The v2
+end cassettes still fit the same pins, if a layer should hold more silica. Nothing has been printed; how a tall stack
+loads the columns is untested. Details: the cartridge inserts'
+[README](../cartridge-inserts/README.md#current-design-v10-centre-cassette-and-rail-columns). v3 and v2 are kept below
+(**Compare with …** in the viewer).
+
+## v3 (light deck with fins)
+
+v3 was v2 with **three hex fins a layer instead of the three silica cassettes**: the same trays, pads and cut sheets
 (the v2 files, not copied), split halves, pins, stacks and box heights. The fins are the cartridge inserts' v9 fins,
 chosen from five lighter supports in [prototype K1](prototype/k1/README.md) and checked here against the foam trays.
 Each is an upright PETG plate with hexagonal windows and a tube with a Ø3.1 mm pin at each end: the end fins stand on
@@ -26,8 +49,7 @@ CAD grams (PETG 1.27 g/cm³) and PrusaSlicer 2.7.2 estimates, not timed prints. 
 cassettes still fit the same pins and pocket, so a layer that should hold silica gel takes them instead. Nothing has
 been printed; how a tall stack loads the fins is untested, and PrusaSlicer warns about the stability of these tall,
 thin parts on the bed (use a 3–5 mm brim). Details, thicknesses and the checks: the cartridge inserts'
-[README](../cartridge-inserts/README.md#current-design-v9-fin-carried). v2 is kept below and in `models/v2/`
-(**Compare with v2** in the viewer).
+[README](../cartridge-inserts/README.md#v9-fin-carried).
 
 ## v2 (light deck)
 
@@ -151,21 +173,22 @@ detent fingers, slide-lock hooks, arrow pegs).
 ## What's here
 
 ```
-config.json        v3, v2 and v1 for every caliber: sizes, pads, files, slicer estimates (drives the viewer)
+config.json        v4, v3, v2 and v1 for every caliber: sizes, pads, files, slicer estimates (drives the viewer)
+models/v4/<cal>/   v4: <cal>_rail-columns.stl (2 per layer), checks.json; the trays and centre cassette are v2's
 models/v3/<cal>/   v3: <cal>_end-fin.stl (2 per layer), <cal>_centre-fin.stl, checks.json; the trays are v2's
 models/v2/<cal>/   v2, the same files as v1's below (the pads, cut sheet, fit strip and cassettes are the same)
 models/v1/<cal>/   <cal>_insert.stl (tray), <cal>_insert-half.stl (split tray: print twice; .357 and .308 have
                    -half-front and -half-back), <cal>_foam-pad-front/back.stl, <cal>_foam-pads_6.35mm.svg (cut sheet),
                    <cal>_fit-strip.stl, the four v8 cassette and lid STL files
-prototype/         design iterations: S1, the five split-tray joints (D was chosen); K1, five lighter tray supports (C was chosen); K2, five end supports with the centre cassette kept
-generator/         build.py (v2 and v1), fins.py (v3), build_s1.py (S1), build_k1.py (K1), build_k2.py (K2) and common.py, built on the cartridge inserts' generator
+prototype/         design iterations: S1, the five split-tray joints (D was chosen); K1, five lighter tray supports (C was chosen); K2, five end supports with the centre cassette kept (B was chosen)
+generator/         build.py (v2 and v1), fins.py (v3), rails.py (v4), build_s1.py (S1), build_k1.py (K1), build_k2.py (K2) and common.py, built on the cartridge inserts' generator
 viewer-meshes/     small copies of the STL files for the viewer (tools/viewer_meshes.py)
 ```
 
 ## In the viewer
 
-Pick a caliber; the pads show dark grey in the trays. **Stack of 2/3** shows the layers on their fins (v3) or cassettes, the rounds
-slider fills the holes, and the **print planner** counts trays, fins or cassettes and foam pads for a number of rounds (sheet
+Pick a caliber; the pads show dark grey in the trays. **Stack of 2/3** shows the layers on their supports (centre cassette and rail columns in v4, fins in v3, cassettes before), the rounds
+slider fills the holes, and the **print planner** counts trays, supports and foam pads for a number of rounds (sheet
 area included). **Split in half** shows the trays as their two halves, in the planner too. Prototypes shows S1, K1 and K2. Addresses look like
 [`#foam-cartridge-inserts/v2/357-mag/insert/2`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#foam-cartridge-inserts/v2/357-mag/insert/2).
 
@@ -175,6 +198,7 @@ area included). **Split in half** shows the trays as their two halves, in the pl
 pip install -r ../cartridge-inserts/generator/requirements.txt
 python3 generator/build.py            # v2, every caliber (or: python3 generator/build.py v1 22-lr)
 python3 generator/fins.py             # v3: the v2 trays with the hex fins (run after build.py)
+python3 generator/rails.py            # v4: the v2 trays and centre cassette with rail columns (run after build.py)
 python3 generator/build_s1.py         # the S1 prototypes (split trays, 9mm)
 python3 generator/build_k1.py         # the K1 prototypes (lighter tray supports, 9mm)
 python3 generator/build_k2.py         # the K2 prototypes (end supports, centre cassette kept, 9mm)

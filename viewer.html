@@ -769,7 +769,7 @@ function useVersion(version, id, variant, quiet) {
   $("variant").value = keys.includes(variant) ? variant : "insert";
   $("variant").hidden = keys.length < 2;                               // only v4 and v3.2 have a ridged variant
   $("casl").hidden = !set.calibers.some(sup);
-  $("casn").textContent = set.calibers.some(c => c.supports) ? "Fins" : "Cassettes";
+  $("casn").textContent = set.calibers.some(c => c.supports && !c.supports.silica_g_per_layer) ? "Fins" : set.calibers.some(c => c.supports) ? "Supports" : "Cassettes";
   $("splitl").hidden = !set.calibers.some(c => c.split);                // split trays for 180 mm beds
   $("postsl").hidden = !set.calibers.some(c => c.files.post);          // v7 has no posts
   $("layers").hidden = !set.calibers.some(c => c.layer_pitch);         // stacking products only
@@ -887,7 +887,7 @@ function info(c, variant) {
     : row("Mass (PLA)", `${c.mass_g[variant]} g insert` + (c.mass_g.post ? ` · ${c.mass_g.post} g per post` : ""))) +
     (!c.post_sockets ? row("Stacking", `no posts: the ${set.stacking.supports_per_layer || "cassettes"} carry the tray above, located by ${set.stacking.pins_per_layer} pins Ø${set.stacking.pin_diameter}; layer pitch ${c.layer_pitch}`) :
     row("Stacking", `${set.stacking.posts_per_layer} posts ${c.post_af ? "hex AF " + c.post_af : "Ø" + set.stacking.post_diameter} × ${c.post_length}` + (c.post_mode && c.post_mode.startsWith("notch") ? " in the end bays" : "") + `, layer pitch ${c.layer_pitch}`)) +
-    (c.supports ? row("Fins", `${c.supports.per_layer}; ${c.mass_g.supports_per_layer} g PETG per layer, no silica gel; ${c.supports.height} mm tall, in the bands between the rounds. The silica cassettes of the version before fit the same pins.`) : "") +
+    (c.supports ? row(c.supports.label || "Supports", `${c.supports.per_layer}; ${c.supports.silica_g_per_layer ? c.supports.silica_g_per_layer + " g silica gel and " : ""}${c.mass_g.supports_per_layer} g PETG per layer${c.supports.silica_g_per_layer ? "" : ", no silica gel"}; ${c.supports.height} mm tall, in the bands between the rounds. The cassettes of the version before fit the same pins.`) : "") +
     (c.cassettes ? row("Silica cassettes", `${c.cassettes.per_layer}; ${c.cassettes.silica_g_per_layer} g silica gel and ${c.mass_g.cassettes_per_layer} g PETG per layer; ${c.cassettes.height} mm tall, in the bands between the rounds`) : "") +
     (c.stacks ? row("Rounds by stacking", Object.entries(c.stacks).map(([r, s]) => `${r}: ${s.trays.length > 1 ? s.trays.join(" + ") + " stacked" : "one " + s.trays[0] + "-round tray"}, box ${s.box_inner_height} mm inside`).join("<br>")) : "") +
     row("Box", `${cfg.box.outer[0]} × ${cfg.box.outer[1]} outer`) +
@@ -1149,7 +1149,7 @@ async function assemblyAnim() {
                            `The ${[...new Set(parts.map(it => it.name.toLowerCase()))].join(" and ")} go${parts.length > 1 ? "" : "es"} in.`, place(parts.map(it => it.id)));
     const r = L(it => it.kind === "rounds");
     step(`${c.holes ? c.holes.length : ""} rounds go in, case head down.`, place(r), 1.2, 0.9);
-    step(c.supports ? "The fins go in: the end fins on the end-band pins, the centre fin in its pocket." : "The silica gel cassettes drop into their pockets.", place(L(it => it.kind === "cassette")));
+    step(c.supports ? c.supports.caption || "The fins go in: the end fins on the end-band pins, the centre fin in its pocket." : "The silica gel cassettes drop into their pockets.", place(L(it => it.kind === "cassette")));
     step("Their lids close them.", place(L(it => it.kind === "lid")));
   }
   if (!spec.steps.length) return;
@@ -1218,9 +1218,9 @@ function planner() {
       ${c.print_parts && c.layer_pitch ? `<dt>Stack height</dt><dd>${(trays * c.layer_pitch + (c.stack_extra || 0)).toFixed(1)} mm${trays > 1 ? ` for ${trays} ${units} stacked` : ", one " + unit.toLowerCase()}</dd>` : ""}
       ${c.pad && !c.print_parts ? `<dt>Foam</dt><dd>${c.pad.count * trays} pads, ${(c.pad.area_cm2 * trays).toFixed(0)} cm² of ${c.pad.thickness} mm closed-cell foam sheet, plus waste</dd>` : ""}
       <dt>Filament</dt><dd>${g1(sum("tray"))} g ${c.print_parts ? "of PLA" : "for trays"}${cost("tray")}${sup(c) ? ` · ${g1(sum("petg"))} g PETG${cost("petg")}` : ""}</dd>
-      ${sup(c) ? `${sup(c).silica_g_per_layer ? `<dt>Silica gel</dt><dd>${g1(trays * c.cassettes.silica_g_per_layer)} g to fill the cassettes (${c.cassettes.silica_g_per_layer} g per layer)</dd>` : ""}
+      ${sup(c) ? `${sup(c).silica_g_per_layer ? `<dt>Silica gel</dt><dd>${g1(trays * sup(c).silica_g_per_layer)} g to fill the cassette${c.supports ? "" : "s"} (${sup(c).silica_g_per_layer} g per layer)</dd>` : ""}
       <dt>Stack height</dt><dd>${stack.toFixed(1)} mm with the pins on top; a box needs ${(stack + 0.2).toFixed(1)} mm inside</dd>` : ""}
-      ${est && !c.supports ? `<dt>Colour</dt><dd><span class="swatch" style="background:${c.color}"></span>Lids in the caliber colour; centre lid lettering: filament change at Z 0.6 mm</dd>` : ""}
+      ${est && sup(c) && sup(c).items.some(i => i.flip) ? `<dt>Colour</dt><dd><span class="swatch" style="background:${c.color}"></span>Lids in the caliber colour; centre lid lettering: filament change at Z 0.6 mm</dd>` : ""}
     </dl>
     <p class="fine">${c.print_parts ? `Times and filament: ${esc(c.print_source || "slicer estimates")}. Total time is every part printed one after another; brims not included.` : est ? `Times and filament: ${esc(c.print_estimate.source)}. Total time is every part printed one after another; brims not included.`
       : "No slicer estimate for this version: grams are CAD masses (PLA 1.24, PETG 1.27 g/cm³). Pick the newest version for print times."}</p>`;

@@ -1,4 +1,10 @@
 {
+"models/v10/22-lr/22-lr_rail-columns.stl": "dc3d8c5e40c6125a0a4088dab9570e73678694ab",
+"models/v10/308-win/308-win_rail-columns.stl": "cc5bfc94bed48719bd54cc4ba7fc53065be38df2",
+"models/v10/357-mag/357-mag_rail-columns.stl": "48026896d634d10f411adc5945d8364cf81629b8",
+"models/v10/38-tpc/38-tpc_rail-columns.stl": "4b3d2331f09293fcac13f887be87768f2e49e86f",
+"models/v10/45-acp/45-acp_rail-columns.stl": "60461303f5c2ff71d5bf114cb815809ff14efd1e",
+"models/v10/9mm-luger/9mm-luger_rail-columns.stl": "4b3d2331f09293fcac13f887be87768f2e49e86f",
 "models/v3.2/22-lr/22-lr_insert-ridged.stl": "ec6d199634043f3c56bba0381edb679d52d2ec67",
 "models/v3.2/22-lr/22-lr_insert.stl": "f1727d2801ff870b131143e7e39347da75eb16de",
 "models/v3.2/22-lr/22-lr_stack-post.stl": "0654363a942ece585e11302fae2e3f7a6f2a709b",

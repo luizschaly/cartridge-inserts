@@ -8,13 +8,13 @@
    "id": "foam-cartridge-inserts",
    "name": "Foam cartridge inserts",
    "path": "products/foam-cartridge-inserts/",
-   "summary": "Stackable storage trays for six calibers in a 90 × 255 mm box: v8 trays with drop-in closed-cell foam pads and tighter holes, only the floor and a few posts under the pads; v3 stacks them on light hex fins instead of the silica gel cassettes (v2)."
+   "summary": "Stackable storage trays for six calibers in a 90 × 255 mm box: v8 trays with drop-in closed-cell foam pads and tighter holes, only the floor and a few posts under the pads; v4 keeps the centre silica gel cassette in every layer and carries the tray above on light rail columns at the ends."
   },
   {
    "id": "cartridge-inserts",
    "name": "Cartridge inserts",
    "path": "products/cartridge-inserts/",
-   "summary": "The original trays without foam: stackable storage trays for six calibers in a 90 × 255 mm box; v9 stacks the v8 trays on light hex fins instead of the silica gel cassettes. The foam inserts build on these.",
+   "summary": "The original trays without foam: stackable storage trays for six calibers in a 90 × 255 mm box; v10 keeps the v8 trays and centre silica gel cassette and replaces the end cassettes with light rail columns. The foam inserts build on these.",
    "legacy_links": true
   },
   {

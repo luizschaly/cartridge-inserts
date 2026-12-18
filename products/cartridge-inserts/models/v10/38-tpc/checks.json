@@ -1,0 +1,15 @@
+{
+ "gap": 18.33,
+ "column_af": 5.6,
+ "rail_columns_g": 1.4,
+ "centre_cassette_and_lid_g": 9.5,
+ "g_per_layer": 12.3,
+ "cassettes_g_per_layer": 21.7,
+ "silica_g_per_layer": 6.7,
+ "touches_tray_above_mm2": 479,
+ "size_rail_columns": [
+  57.7,
+  5.6,
+  20.7
+ ]
+}

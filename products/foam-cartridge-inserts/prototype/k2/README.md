@@ -17,7 +17,8 @@ v2 tray, unchanged except in E), is 18.33 mm tall and carries the next tray on t
 The centre cassette alone touches the tray above on 444 mm². E's tray takes 2.5 g more PLA (8h41 and 70.3 g instead of
 8h16 and 67.7 g) and prints 35.7 mm tall; the legs grow straight up from the deck, with no supports.
 
-**Recommended: B.** The same plastic as C's four props but one part per end that sits on both pins and can't tip, and
+**Chosen: B**, released for all six calibers as foam inserts [v4](../../README.md) and cartridge inserts
+[v10](../../../cartridge-inserts/README.md#current-design-v10-centre-cassette-and-rail-columns). The same plastic as C's four props but one part per end that sits on both pins and can't tip, and
 the shortest print of the separate parts. A carries the tray above on a little more for 0.8 g more. D if the ends should
 keep adding silica (a sachet up to 46.1 × 8.4 mm, 18 mm tall, at each end; no particular sachet was checked). E has the
 fewest parts but puts breakable legs on every tray: a broken leg means a new tray.

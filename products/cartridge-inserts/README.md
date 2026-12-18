@@ -7,9 +7,37 @@ One of the products in this repository; see the [repository README](../../README
 3D-printable storage trays for **9mm Luger, .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Winchester**, sized to drop
 into a 90 × 255 mm outer box (the box isn't modeled). Every tray is 85 × 250 mm.
 
-## Current design: v9 (fin-carried)
+## Current design: v10 (centre cassette and rail columns)
 
-v9 is v8 with **three hex fins a layer instead of the three silica cassettes**: the same trays (the v8 files, not
+v10 keeps **one silica cassette a layer**: the v8 centre cassette and its lid, unchanged, with the caliber on the lid.
+The two end cassettes are replaced by **rail columns**: at each end, a hexagonal column over each of the tray's two
+end-band pins, the full gap tall and ending in the same Ø3.1 mm pin, tied by a 2 mm rail along the deck so the part
+can't tip. The trays, centre cassette and lid are the v8 files (not copied); pins, pocket, layer pitch, stacks and box
+heights are v8's. Chosen from five end supports compared in prototype K2 of the foam inserts
+([`../foam-cartridge-inserts/prototype/k2/`](../foam-cartridge-inserts/prototype/k2/README.md)).
+
+| Caliber | PETG per layer (centre cassette and lid + 2 rail columns) | v8 cassettes | Saved | Silica per layer (v8) | Columns across flats | Print a layer of supports, 0.4 / 0.6 mm | Supports on the tray above |
+|---|---|---|---|---|---|---|---|
+| 9mm Luger | 9.5 + 2 × 1.4 g = **12.3 g** | 21.7 g | 43 % | 6.7 g (13.1 g) | 5.6 mm | 1h32 / 0h49 | 483 mm² |
+| .45 ACP | 10.0 + 2 × 1.5 g = **13.0 g** | 23.0 g | 43 % | 7.3 g (14.3 g) | 5.6 mm | 1h39 / 0h52 | 479 mm² |
+| .38 TPC (Taurus) | 9.5 + 2 × 1.4 g = **12.3 g** | 21.7 g | 43 % | 6.7 g (13.1 g) | 5.6 mm | 1h32 / 0h49 | 479 mm² |
+| .357 Magnum | 11.8 + 2 × 1.8 g = **15.4 g** | 29.6 g | 48 % | 9.1 g (20.7 g) | 5.6 mm | 1h56 / 1h01 | 481 mm² |
+| .22 Long Rifle | 8.7 + 2 × 1.2 g = **11.1 g** | 22.5 g | 51 % | 5.7 g (13.5 g) | 5.6 mm | 1h23 / 0h44 | 481 mm² |
+| .308 Winchester | 19.3 + 2 × 4.0 g = **27.3 g** | 48.1 g | 43 % | 16.7 g (35.3 g) | 6.4 mm | 3h21 / 1h41 | 495 mm² |
+
+Grams are CAD masses (PETG 1.27 g/cm³); times are PrusaSlicer 2.7.2 estimates with the cassette settings (v8: a 9mm
+cassette set took 2 h 46 m). The v8 cassettes carry the tray above on 924 mm² (9mm), the centre cassette alone on
+444 mm². The columns are 5.6 mm across flats (1.0 mm round the socket over the tray pin); the .308's, 43 mm tall, are
+6.4 mm (an assumption, for stiffness). Nothing has been printed: how a tall stack loads the columns is untested, so try
+two layers before stacking a set. PrusaSlicer warns about the stability of these tall, slender parts: use a brim.
+
+**Using them:** fill the centre cassette about 85 % with silica beads, close the lid and set it in the pocket; set a
+rail column pair on the pins at each end; then the next tray on top. The v8 end cassettes still fit the same pins, if
+a layer should hold more silica. v9 and v8 are kept below (**Compare with …** in the viewer).
+
+## v9 (fin-carried)
+
+v9 was v8 with **three hex fins a layer instead of the three silica cassettes**: the same trays (the v8 files, not
 copied), the same pins, pocket, layer pitch, stacks and box heights. The fins were chosen from five lighter supports
 compared in prototype K1 of the foam inserts ([`../foam-cartridge-inserts/prototype/k1/`](../foam-cartridge-inserts/prototype/k1/README.md)).
 
@@ -38,7 +66,7 @@ printed: how a tall stack loads the fins is untested, so try two layers before s
 about the stability of these tall, thin parts on the bed: use a 3–5 mm brim.
 
 **Using them:** set an end fin on the pins at each end and the centre fin in the pocket, then the next tray on top so
-the fin pins drop into it. v8 is kept below and in `models/v8/` (**Compare with v8** in the viewer).
+the fin pins drop into it.
 
 ## v8 (L2, cassette-carried, audit fixes)
 
@@ -174,7 +202,8 @@ Kept for comparison; pick them in the viewer's version menu. All are in `models/
 
 | Version | Design | Rounds per tray | Stacking | Notes |
 |---|---|---|---|---|
-| v8 | L2 | as v9 | silica cassettes | described above; v9 uses its trays |
+| v9 | v8 + K1-C fins | as v10 | hex fins, no silica | described above |
+| v8 | L2 | as v10 | silica cassettes | described above; v9 and v10 use its trays |
 | v7 | L2 | as v8 | cassettes | centre cassette on a key ring; lids exported lip-down; provisional .38 TPC size (28.54 mm long) |
 | v6 | H1-C silica cassettes | as v7 | 4 hex posts | v5 trays and posts plus the cassettes (not load-bearing); .357 tray of 75 |
 | v5 | P2 Forge | 9mm, .38: 100 · .22: 150 · .45, .308: 50 · .357: 100 | 4 hex posts | the tray design v6 and v7 build on; .357 at 100 needs a tight 0.7 mm clearance and 1.4 mm walls |
@@ -185,7 +214,7 @@ Kept for comparison; pick them in the viewer's version menu. All are in `models/
 
 New design iterations go in [`prototype/`](prototype/), one folder per iteration, and show up in the viewer under
 **Prototypes** without any other change; [`prototype/README.md`](prototype/README.md) explains how. None are in
-development right now; the v9 fins come from the foam inserts' prototype K1. The ones that led here are in the git history: the H1 humidity concepts (H1-C became v6) at
+development right now; the v9 fins and v10 rail columns come from the foam inserts' prototypes K1 and K2. The ones that led here are in the git history: the H1 humidity concepts (H1-C became v6) at
 [`032227f`](https://github.com/luizschaly/gun-3d-accessories/tree/032227f/prototype/h1), and the L-series
 (L2 became v7) at [`a738fb2`](https://github.com/luizschaly/gun-3d-accessories/tree/a738fb2/prototype).
 
@@ -201,9 +230,10 @@ models/v8/<caliber>/<caliber>_centre-cassette.stl     centre cassette, 1 per lay
 models/v8/<caliber>/<caliber>_end-cassette.stl        end cassette, 2 per layer (+ _end-cassette-lid)
 models/v9/<caliber>/<caliber>_end-fin.stl             v9: end fin, 2 per layer (the trays are v8's)
 models/v9/<caliber>/<caliber>_centre-fin.stl          v9: centre fin, 1 per layer; checks.json: the fins' checks
+models/v10/<caliber>/<caliber>_rail-columns.stl       v10: rail columns, 2 per layer (the trays and centre cassette are v8's)
 models/v7/ … models/v3.2/                             previous versions (v6 reuses the v5 trays and posts)
 prototype/                                            design iterations (empty for now)
-generator/                                            the code that builds v8, the split halves and the v9 fins (see generator/README.md)
+generator/                                            the code that builds v8, the split halves, the v9 fins and the v10 rail columns (see generator/README.md)
 config.json                                           every dimension, capacity, mass and file path, by version
 viewer-meshes/                                        small copies of the STL files for the viewer (don't print these)
 ```
@@ -212,7 +242,7 @@ viewer-meshes/                                        small copies of the STL fi
 
 Besides what every product has (see the [repository README](../../README.md#viewer)):
 
-- The top bar picks the version, caliber, 1–3 layers and fins (v9) or cassettes (posts and grip ridges on older versions).
+- The top bar picks the version, caliber, 1–3 layers and the supports: centre cassette and rail columns (v10), fins (v9) or cassettes (posts and grip ridges on older versions).
 - **Split in half** (v8) shows each tray as its two halves, the second one darker; the info panel and the print planner
   switch to the halves too. The `split` flag turns it on: [`#cartridge-inserts/v8/9mm-luger/insert/1/split`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/v8/9mm-luger/insert/1/split).
 - The view is kept in the address: [`#cartridge-inserts/v8/308-win/insert/2`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/v8/308-win/insert/2)

@@ -246,7 +246,7 @@ def model_json(m, stem, files, rep, base, H, G, P, zpad, gz, cal, tray_file, cen
     parts = [{"file": f["file"], "name": f["name"], "color": K.C_SUP} for f in files.values()]
     if k == "e":
         parts = [{"file": tray_file, "name": "Tray with legs", "color": K.C_TRAY}]
-    return {"code": m["code"], "name": m["name"], "status": "concept", "summary": m["summary"], "specs": specs, "caliber": CID,
+    return {"code": m["code"], "name": m["name"], "status": "chosen" if k == "b" else "concept", "summary": m["summary"], "specs": specs, "caliber": CID,
             "parts": parts, "views": views, "animations": anims,
             "roles": {"support": "End supports (PETG)", "cassette": "Centre cassette (v2)", "tray": "Tray and foam pads",
                       "rounds": "Rounds (stand-ins)", "silica": "Silica"}}

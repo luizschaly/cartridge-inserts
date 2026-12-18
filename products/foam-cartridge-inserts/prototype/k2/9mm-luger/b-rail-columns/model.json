@@ -1,7 +1,7 @@
 {
  "code": "K2-B",
  "name": "Rail columns",
- "status": "concept",
+ "status": "chosen",
  "summary": "The v2 centre cassette and lid, and at each end two hexagonal columns over the end-band pins, tied by a 2 mm rail along the deck: one part per end that can't tip, and open between the columns.",
  "specs": {
   "Print": "about 1h32, 12.3 g PETG a layer: centre cassette and lid 1h06; rail columns 0h13, 1.39 g × 2 (v2 cassettes and lids: 2h46, 21.7 g) (slicer estimates, not timed prints)",
