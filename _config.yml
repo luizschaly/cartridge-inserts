@@ -9,3 +9,6 @@ defaults:
       path: ""
     values:
       image: /assets/preview.png
+# Jekyll leaves out folders starting with "_"; prototypes keep files several models use in _shared/ (any depth).
+include:
+  - _shared

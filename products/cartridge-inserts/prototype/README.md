@@ -49,7 +49,8 @@ Naming rules:
   groups models by caliber and shows the caliber's name. A model can also sit straight in the iteration folder.
 - Files: `<caliber>_<iteration><letter>_<part>.stl`, lowercase with hyphens, for example `9mm-luger_h2b_drawer-cover.stl`.
 - Folders or files starting with `_` or `.` are ignored at any depth (use `_drafts/` for work in progress, `_shared/` for
-  files several models use).
+  files several models use;
+  `_config.yml` lists `_shared` so GitHub Pages publishes it).
 
 ## Adding an iteration (L6, H2 …)
 
