@@ -261,6 +261,13 @@
       -99.53,
       0
      ],
+     "explode": {
+      "drawer": [
+       0,
+       -159.53,
+       0
+      ]
+     },
      "files": {
       "insert": "models/v3/9mm-luger/9mm-luger_drawer-foam.stl",
       "sleeve": "../cartridge-slider/models/v5/9mm-luger/9mm-luger_sleeve.stl",
@@ -294,7 +301,12 @@
         0,
         -2.8
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        -30.0,
+        0
+       ]
       },
       {
        "file": "../cartridge-slider/models/v5/9mm-luger/_assembly/9mm-luger_foam-strip.stl",
@@ -305,7 +317,12 @@
         0,
         -2.8
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        -11.0,
+        0
+       ]
       },
       {
        "file": "models/v3/9mm-luger/9mm-luger_foam-pad.stl",
@@ -316,7 +333,12 @@
         0,
         8.51
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        0,
+        30.0
+       ]
       },
       {
        "file": "../cartridge-slider/models/v5/9mm-luger/_assembly/9mm-luger_silica-cassette.stl",
@@ -326,6 +348,11 @@
         0,
         0,
         0.6
+       ],
+       "explode": [
+        0,
+        41.0,
+        0
        ]
       },
       {
@@ -337,22 +364,27 @@
         0,
         28.8
        ],
-       "flip": true
+       "flip": true,
+       "explode": [
+        0,
+        41.0,
+        30.0
+       ]
       }
      ],
      "specs": {
       "Holds": "50 rounds of 9mm Luger, case head down through a foam pad onto the drawer floor (10 rows of 5)",
-      "Box": "88.2 × 142.9 × 38.3 mm with the ribs, the front and its ears; boxes stack 37.3 mm apart",
-      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a 6 × 3 mm self-adhesive closed-cell foam strip (about 201 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Box": "80.2 × 142.9 × 38.3 mm with the ribs and the front; boxes stack 37.3 mm apart",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 201 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø7.96 openings and 10 posts (Ø3.7) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "45.5 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.94 (0.90 × the 9.93 mm case base; fit strip 8.34–9.53); cut sheet 9mm-luger_foam-pad_6.35mm.svg",
-      "Print": "about 13h29, 138.8 g PLA: sleeve 9h03, 91.4 g standing on its closed end; foam drawer 3h26, 35.2 g flat; sealing front 1h00, 12.2 g face down (slicer estimates); with a 0.6 mm nozzle about 6h46",
-      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the front by its grip ears; push it in until it clicks. Stack the boxes rib into groove.",
+      "Print": "about 13h33, 138.8 g PLA: sleeve 9h03, 91.4 g standing on its closed end; foam drawer 3h26, 35.2 g flat; sealing front 1h04, 12.2 g face down (slicer estimates); with a 0.6 mm nozzle about 6h49",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
       "Fit test": "print 9mm-luger_coupon-sleeve.stl (standing, with a brim) and 9mm-luger_coupon-drawer.stl (a 3 mm brim) first: about 3h10, 30.4 g",
-      "Seal test": "optional: 9mm-luger_seal-test-cup.stl is the sleeve's mouth closed at the back (2h41, 31.8 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
+      "Seal test": "optional: 9mm-luger_seal-test-cup.stl is the sleeve's mouth closed at the back (1h27, 18.2 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
       "Silica": "optional: a cassette of about 6.5 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h01, 6.6 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h08, 1.2 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 6.5,
@@ -377,11 +409,11 @@
       },
       {
        "name": "Sealing front",
-       "time": "1h00",
+       "time": "1h04",
        "g": 12.2,
        "nozzle_0.6": {
-        "time": "0h30",
-        "g": 13.4
+        "time": "0h33",
+        "g": 13.2
        }
       },
       {
@@ -427,12 +459,12 @@
       },
       {
        "name": "Seal test cup (once, optional)",
-       "time": "2h41",
-       "g": 31.8,
+       "time": "1h27",
+       "g": 18.2,
        "once": true,
        "nozzle_0.6": {
-        "time": "1h18",
-        "g": 32.1
+        "time": "0h44",
+        "g": 18.7
        }
       }
      ],
@@ -883,7 +915,7 @@
          "hold": 0.3
         },
         {
-         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front by its grip ears to open it again.",
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull it by the finger pull in the front to open it again.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -1003,14 +1035,24 @@
      "note": "From prototypes C1 (concept D, locking stack) and C2 (A, the foam strip sealing front), prototyped in 9mm Luger. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. The seal's foam squeeze and the hooks' barbs are assumptions too: print the seal test cup and one front before a set. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
      "print_files": [
       {
-       "name": "Box: sleeve, foam drawer and sealing front",
+       "name": "Box: sleeve and foam drawer",
        "file": "models/v3/9mm-luger/9mm-luger_print-box.3mf",
        "material": "PLA",
        "bed_mm": [
         180,
         180
        ],
-       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact), the front face down"
+       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact)"
+      },
+      {
+       "name": "Sealing front, two colours",
+       "file": "../cartridge-slider/models/v5/9mm-luger/9mm-luger_print-front.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "face down; filament change at Z 0.6 mm: the engraved caliber shows in the second colour (one colour: skip the change)"
       },
       {
        "name": "Silica cassette",
@@ -1275,6 +1317,13 @@
       -136.14,
       0
      ],
+     "explode": {
+      "drawer": [
+       0,
+       -196.14,
+       0
+      ]
+     },
      "files": {
       "insert": "models/v3/45-acp/45-acp_drawer-foam.stl",
       "sleeve": "../cartridge-slider/models/v5/45-acp/45-acp_sleeve.stl",
@@ -1308,7 +1357,12 @@
         0,
         -2.8
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        -30.0,
+        0
+       ]
       },
       {
        "file": "../cartridge-slider/models/v5/45-acp/_assembly/45-acp_foam-strip.stl",
@@ -1319,7 +1373,12 @@
         0,
         -2.8
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        -11.0,
+        0
+       ]
       },
       {
        "file": "models/v3/45-acp/45-acp_foam-pad.stl",
@@ -1330,7 +1389,12 @@
         0,
         9.73
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        0,
+        30.0
+       ]
       },
       {
        "file": "../cartridge-slider/models/v5/45-acp/_assembly/45-acp_silica-cassette.stl",
@@ -1340,6 +1404,11 @@
         0,
         0,
         0.6
+       ],
+       "explode": [
+        0,
+        41.0,
+        0
        ]
       },
       {
@@ -1351,22 +1420,27 @@
         0,
         31.5
        ],
-       "flip": true
+       "flip": true,
+       "explode": [
+        0,
+        41.0,
+        30.0
+       ]
       }
      ],
      "specs": {
       "Holds": "50 rounds of .45 ACP, case head down through a foam pad onto the drawer floor (10 rows of 5)",
-      "Box": "103.5 × 179.5 × 41.0 mm with the ribs, the front and its ears; boxes stack 40 mm apart",
-      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a 6 × 3 mm self-adhesive closed-cell foam strip (about 237 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Box": "95.5 × 179.5 × 41.0 mm with the ribs and the front; boxes stack 40 mm apart",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 237 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø10.19 openings and 15 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "78.2 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø10.88 (0.90 × the 12.09 mm case base; fit strip 10.16–11.61); cut sheet 45-acp_foam-pad_6.35mm.svg",
-      "Print": "about 19h07, 198.8 g PLA: sleeve 13h14, 133.3 g standing on its closed end; foam drawer 4h42, 50.6 g flat; sealing front 1h11, 14.9 g face down (slicer estimates); with a 0.6 mm nozzle about 9h30",
-      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the front by its grip ears; push it in until it clicks. Stack the boxes rib into groove.",
+      "Print": "about 19h13, 198.9 g PLA: sleeve 13h14, 133.3 g standing on its closed end; foam drawer 4h42, 50.6 g flat; sealing front 1h17, 15.0 g face down (slicer estimates); with a 0.6 mm nozzle about 9h33",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
       "Fit test": "print 45-acp_coupon-sleeve.stl (standing, with a brim) and 45-acp_coupon-drawer.stl (a 3 mm brim) first: about 3h24, 34.5 g",
-      "Seal test": "optional: 45-acp_seal-test-cup.stl is the sleeve's mouth closed at the back (3h08, 37.9 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
+      "Seal test": "optional: 45-acp_seal-test-cup.stl is the sleeve's mouth closed at the back (1h44, 22.1 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
       "Silica": "optional: a cassette of about 8.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h20, 8.6 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h10, 1.5 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 8.6,
@@ -1391,11 +1465,11 @@
       },
       {
        "name": "Sealing front",
-       "time": "1h11",
-       "g": 14.9,
+       "time": "1h17",
+       "g": 15.0,
        "nozzle_0.6": {
-        "time": "0h36",
-        "g": 16.6
+        "time": "0h39",
+        "g": 16.4
        }
       },
       {
@@ -1441,12 +1515,12 @@
       },
       {
        "name": "Seal test cup (once, optional)",
-       "time": "3h08",
-       "g": 37.9,
+       "time": "1h44",
+       "g": 22.1,
        "once": true,
        "nozzle_0.6": {
-        "time": "1h33",
-        "g": 38.4
+        "time": "0h51",
+        "g": 22.7
        }
       }
      ],
@@ -1897,7 +1971,7 @@
          "hold": 0.3
         },
         {
-         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front by its grip ears to open it again.",
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull it by the finger pull in the front to open it again.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -2017,14 +2091,24 @@
      "note": "From prototypes C1 (concept D, locking stack) and C2 (A, the foam strip sealing front), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. The seal's foam squeeze and the hooks' barbs are assumptions too: print the seal test cup and one front before a set. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
      "print_files": [
       {
-       "name": "Box: sleeve, foam drawer and sealing front",
+       "name": "Box: sleeve and foam drawer",
        "file": "models/v3/45-acp/45-acp_print-box.3mf",
        "material": "PLA",
        "bed_mm": [
         250,
         210
        ],
-       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact), the front face down"
+       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact)"
+      },
+      {
+       "name": "Sealing front, two colours",
+       "file": "../cartridge-slider/models/v5/45-acp/45-acp_print-front.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "face down; filament change at Z 0.6 mm: the engraved caliber shows in the second colour (one colour: skip the change)"
       },
       {
        "name": "Silica cassette",
@@ -2289,6 +2373,13 @@
       -99.53,
       0
      ],
+     "explode": {
+      "drawer": [
+       0,
+       -159.53,
+       0
+      ]
+     },
      "files": {
       "insert": "models/v3/38-tpc/38-tpc_drawer-foam.stl",
       "sleeve": "../cartridge-slider/models/v5/38-tpc/38-tpc_sleeve.stl",
@@ -2322,7 +2413,12 @@
         0,
         -2.8
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        -30.0,
+        0
+       ]
       },
       {
        "file": "../cartridge-slider/models/v5/38-tpc/_assembly/38-tpc_foam-strip.stl",
@@ -2333,7 +2429,12 @@
         0,
         -2.8
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        -11.0,
+        0
+       ]
       },
       {
        "file": "models/v3/38-tpc/38-tpc_foam-pad.stl",
@@ -2344,7 +2445,12 @@
         0,
         8.51
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        0,
+        30.0
+       ]
       },
       {
        "file": "../cartridge-slider/models/v5/38-tpc/_assembly/38-tpc_silica-cassette.stl",
@@ -2354,6 +2460,11 @@
         0,
         0,
         0.6
+       ],
+       "explode": [
+        0,
+        41.0,
+        0
        ]
       },
       {
@@ -2365,22 +2476,27 @@
         0,
         28.8
        ],
-       "flip": true
+       "flip": true,
+       "explode": [
+        0,
+        41.0,
+        30.0
+       ]
       }
      ],
      "specs": {
       "Holds": "50 rounds of .38 TPC (Taurus), case head down through a foam pad onto the drawer floor (10 rows of 5)",
-      "Box": "88.2 × 142.9 × 38.3 mm with the ribs, the front and its ears; boxes stack 37.3 mm apart",
-      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a 6 × 3 mm self-adhesive closed-cell foam strip (about 201 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Box": "80.2 × 142.9 × 38.3 mm with the ribs and the front; boxes stack 37.3 mm apart",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 201 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø7.95 openings and 10 posts (Ø3.7) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "45.5 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.94 (0.90 × the 9.93 mm case base; fit strip 8.34–9.53); cut sheet 38-tpc_foam-pad_6.35mm.svg",
-      "Print": "about 13h31, 138.8 g PLA: sleeve 9h05, 91.4 g standing on its closed end; foam drawer 3h26, 35.2 g flat; sealing front 1h00, 12.2 g face down (slicer estimates); with a 0.6 mm nozzle about 6h50",
-      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the front by its grip ears; push it in until it clicks. Stack the boxes rib into groove.",
+      "Print": "about 13h36, 138.9 g PLA: sleeve 9h05, 91.4 g standing on its closed end; foam drawer 3h26, 35.2 g flat; sealing front 1h05, 12.3 g face down (slicer estimates); with a 0.6 mm nozzle about 6h53",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
       "Fit test": "print 38-tpc_coupon-sleeve.stl (standing, with a brim) and 38-tpc_coupon-drawer.stl (a 3 mm brim) first: about 3h10, 30.4 g",
-      "Seal test": "optional: 38-tpc_seal-test-cup.stl is the sleeve's mouth closed at the back (2h40, 31.8 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
+      "Seal test": "optional: 38-tpc_seal-test-cup.stl is the sleeve's mouth closed at the back (1h28, 18.2 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
       "Silica": "optional: a cassette of about 6.5 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h02, 6.6 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h08, 1.2 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 6.5,
@@ -2405,11 +2521,11 @@
       },
       {
        "name": "Sealing front",
-       "time": "1h00",
-       "g": 12.2,
+       "time": "1h05",
+       "g": 12.3,
        "nozzle_0.6": {
-        "time": "0h30",
-        "g": 13.5
+        "time": "0h33",
+        "g": 13.3
        }
       },
       {
@@ -2455,12 +2571,12 @@
       },
       {
        "name": "Seal test cup (once, optional)",
-       "time": "2h40",
-       "g": 31.8,
+       "time": "1h28",
+       "g": 18.2,
        "once": true,
        "nozzle_0.6": {
-        "time": "1h18",
-        "g": 32.1
+        "time": "0h44",
+        "g": 18.7
        }
       }
      ],
@@ -2911,7 +3027,7 @@
          "hold": 0.3
         },
         {
-         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front by its grip ears to open it again.",
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull it by the finger pull in the front to open it again.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -3031,14 +3147,24 @@
      "note": "From prototypes C1 (concept D, locking stack) and C2 (A, the foam strip sealing front), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. The seal's foam squeeze and the hooks' barbs are assumptions too: print the seal test cup and one front before a set. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
      "print_files": [
       {
-       "name": "Box: sleeve, foam drawer and sealing front",
+       "name": "Box: sleeve and foam drawer",
        "file": "models/v3/38-tpc/38-tpc_print-box.3mf",
        "material": "PLA",
        "bed_mm": [
         180,
         180
        ],
-       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact), the front face down"
+       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact)"
+      },
+      {
+       "name": "Sealing front, two colours",
+       "file": "../cartridge-slider/models/v5/38-tpc/38-tpc_print-front.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "face down; filament change at Z 0.6 mm: the engraved caliber shows in the second colour (one colour: skip the change)"
       },
       {
        "name": "Silica cassette",
@@ -3303,6 +3429,13 @@
       -112.28,
       0
      ],
+     "explode": {
+      "drawer": [
+       0,
+       -172.28,
+       0
+      ]
+     },
      "files": {
       "insert": "models/v3/357-mag/357-mag_drawer-foam.stl",
       "sleeve": "../cartridge-slider/models/v5/357-mag/357-mag_sleeve.stl",
@@ -3336,7 +3469,12 @@
         0,
         -2.8
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        -30.0,
+        0
+       ]
       },
       {
        "file": "../cartridge-slider/models/v5/357-mag/_assembly/357-mag_foam-strip.stl",
@@ -3347,7 +3485,12 @@
         0,
         -2.8
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        -11.0,
+        0
+       ]
       },
       {
        "file": "models/v3/357-mag/357-mag_foam-pad.stl",
@@ -3358,7 +3501,12 @@
         0,
         13.33
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        0,
+        30.0
+       ]
       },
       {
        "file": "../cartridge-slider/models/v5/357-mag/_assembly/357-mag_silica-cassette.stl",
@@ -3368,6 +3516,11 @@
         0,
         0,
         0.6
+       ],
+       "explode": [
+        0,
+        41.0,
+        0
        ]
       },
       {
@@ -3379,22 +3532,27 @@
         0,
         39.5
        ],
-       "flip": true
+       "flip": true,
+       "explode": [
+        0,
+        41.0,
+        30.0
+       ]
       }
      ],
      "specs": {
       "Holds": "50 rounds of .357 Magnum, case head down through a foam pad onto the drawer floor (10 rows of 5)",
-      "Box": "97.2 × 155.7 × 49.0 mm with the ribs, the front and its ears; boxes stack 48 mm apart",
-      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a 6 × 3 mm self-adhesive closed-cell foam strip (about 240 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Box": "89.2 × 155.7 × 49.0 mm with the ribs and the front; boxes stack 48 mm apart",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 240 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø9.18 openings and 14 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "67.2 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.67 (0.90 × the 9.63 mm case base; fit strip 8.09–9.24); cut sheet 357-mag_foam-pad_6.35mm.svg",
-      "Print": "about 17h41, 183.3 g PLA: sleeve 11h35, 117.3 g standing on its closed end; foam drawer 4h50, 49.9 g flat; sealing front 1h16, 16.1 g face down (slicer estimates); with a 0.6 mm nozzle about 8h50",
-      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the front by its grip ears; push it in until it clicks. Stack the boxes rib into groove.",
+      "Print": "about 17h46, 183.4 g PLA: sleeve 11h35, 117.3 g standing on its closed end; foam drawer 4h50, 49.9 g flat; sealing front 1h21, 16.2 g face down (slicer estimates); with a 0.6 mm nozzle about 8h53",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
       "Fit test": "print 357-mag_coupon-sleeve.stl (standing, with a brim) and 357-mag_coupon-drawer.stl (a 3 mm brim) first: about 3h44, 37.0 g",
-      "Seal test": "optional: 357-mag_seal-test-cup.stl is the sleeve's mouth closed at the back (3h10, 39.0 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
+      "Seal test": "optional: 357-mag_seal-test-cup.stl is the sleeve's mouth closed at the back (1h48, 23.2 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
       "Silica": "optional: a cassette of about 10 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h26, 10.1 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h09, 1.4 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 10.0,
@@ -3419,11 +3577,11 @@
       },
       {
        "name": "Sealing front",
-       "time": "1h16",
-       "g": 16.1,
+       "time": "1h21",
+       "g": 16.2,
        "nozzle_0.6": {
-        "time": "0h39",
-        "g": 18.1
+        "time": "0h42",
+        "g": 17.9
        }
       },
       {
@@ -3469,12 +3627,12 @@
       },
       {
        "name": "Seal test cup (once, optional)",
-       "time": "3h10",
-       "g": 39.0,
+       "time": "1h48",
+       "g": 23.2,
        "once": true,
        "nozzle_0.6": {
-        "time": "1h34",
-        "g": 39.6
+        "time": "0h54",
+        "g": 23.9
        }
       }
      ],
@@ -3925,7 +4083,7 @@
          "hold": 0.3
         },
         {
-         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front by its grip ears to open it again.",
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull it by the finger pull in the front to open it again.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -4045,14 +4203,24 @@
      "note": "From prototypes C1 (concept D, locking stack) and C2 (A, the foam strip sealing front), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. The seal's foam squeeze and the hooks' barbs are assumptions too: print the seal test cup and one front before a set. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
      "print_files": [
       {
-       "name": "Box: sleeve, foam drawer and sealing front",
+       "name": "Box: sleeve and foam drawer",
        "file": "models/v3/357-mag/357-mag_print-box.3mf",
        "material": "PLA",
        "bed_mm": [
         250,
         210
        ],
-       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact), the front face down"
+       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact)"
+      },
+      {
+       "name": "Sealing front, two colours",
+       "file": "../cartridge-slider/models/v5/357-mag/357-mag_print-front.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "face down; filament change at Z 0.6 mm: the engraved caliber shows in the second colour (one colour: skip the change)"
       },
       {
        "name": "Silica cassette",
@@ -4317,6 +4485,13 @@
       -88.1,
       0
      ],
+     "explode": {
+      "drawer": [
+       0,
+       -148.1,
+       0
+      ]
+     },
      "files": {
       "insert": "models/v3/22-lr/22-lr_drawer-foam.stl",
       "sleeve": "../cartridge-slider/models/v5/22-lr/22-lr_sleeve.stl",
@@ -4350,7 +4525,12 @@
         0,
         -2.8
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        -30.0,
+        0
+       ]
       },
       {
        "file": "../cartridge-slider/models/v5/22-lr/_assembly/22-lr_foam-strip.stl",
@@ -4361,7 +4541,12 @@
         0,
         -2.8
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        -11.0,
+        0
+       ]
       },
       {
        "file": "models/v3/22-lr/22-lr_foam-pad.stl",
@@ -4372,7 +4557,12 @@
         0,
         6.58
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        0,
+        30.0
+       ]
       },
       {
        "file": "../cartridge-slider/models/v5/22-lr/_assembly/22-lr_silica-cassette.stl",
@@ -4382,6 +4572,11 @@
         0,
         0,
         0.6
+       ],
+       "explode": [
+        0,
+        41.0,
+        0
        ]
       },
       {
@@ -4393,22 +4588,27 @@
         0,
         24.5
        ],
-       "flip": true
+       "flip": true,
+       "explode": [
+        0,
+        41.0,
+        30.0
+       ]
       }
      ],
      "specs": {
       "Holds": "50 rounds of .22 Long Rifle, case head down through a foam pad onto the drawer floor (10 rows of 5)",
-      "Box": "74.6 × 131.5 × 34.0 mm with the ribs, the front and its ears; boxes stack 33 mm apart",
-      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a 6 × 3 mm self-adhesive closed-cell foam strip (about 165 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Box": "66.6 × 131.5 × 34.0 mm with the ribs and the front; boxes stack 33 mm apart",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (23.4 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 165 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø5.06 openings and 9 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "44.7 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø5.17 (0.90 × the 5.74 mm case base; fit strip 4.82–5.51); cut sheet 22-lr_foam-pad_6.35mm.svg",
-      "Print": "about 10h43, 107.0 g PLA: sleeve 7h15, 70.0 g standing on its closed end; foam drawer 2h39, 27.5 g flat; sealing front 0h49, 9.5 g face down (slicer estimates); with a 0.6 mm nozzle about 5h21",
-      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the front by its grip ears; push it in until it clicks. Stack the boxes rib into groove.",
+      "Print": "about 10h47, 107.1 g PLA: sleeve 7h15, 70.0 g standing on its closed end; foam drawer 2h39, 27.5 g flat; sealing front 0h53, 9.6 g face down (slicer estimates); with a 0.6 mm nozzle about 5h23",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.2 mm under the roof",
       "Fit test": "print 22-lr_coupon-sleeve.stl (standing, with a brim) and 22-lr_coupon-drawer.stl (a 3 mm brim) first: about 2h48, 27.2 g",
-      "Seal test": "optional: 22-lr_seal-test-cup.stl is the sleeve's mouth closed at the back (2h13, 25.9 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
+      "Seal test": "optional: 22-lr_seal-test-cup.stl is the sleeve's mouth closed at the back (1h12, 14.5 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
       "Silica": "optional: a cassette of about 4.5 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 0h46, 4.6 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h07, 1.0 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 4.5,
@@ -4433,11 +4633,11 @@
       },
       {
        "name": "Sealing front",
-       "time": "0h49",
-       "g": 9.5,
+       "time": "0h53",
+       "g": 9.6,
        "nozzle_0.6": {
-        "time": "0h25",
-        "g": 10.5
+        "time": "0h27",
+        "g": 10.2
        }
       },
       {
@@ -4483,12 +4683,12 @@
       },
       {
        "name": "Seal test cup (once, optional)",
-       "time": "2h13",
-       "g": 25.9,
+       "time": "1h12",
+       "g": 14.5,
        "once": true,
        "nozzle_0.6": {
-        "time": "1h06",
-        "g": 26.1
+        "time": "0h36",
+        "g": 14.9
        }
       }
      ],
@@ -4939,7 +5139,7 @@
          "hold": 0.3
         },
         {
-         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front by its grip ears to open it again.",
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull it by the finger pull in the front to open it again.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -5059,14 +5259,24 @@
      "note": "From prototypes C1 (concept D, locking stack) and C2 (A, the foam strip sealing front), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. The seal's foam squeeze and the hooks' barbs are assumptions too: print the seal test cup and one front before a set. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
      "print_files": [
       {
-       "name": "Box: sleeve, foam drawer and sealing front",
+       "name": "Box: sleeve and foam drawer",
        "file": "models/v3/22-lr/22-lr_print-box.3mf",
        "material": "PLA",
        "bed_mm": [
         180,
         180
        ],
-       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact), the front face down"
+       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact)"
+      },
+      {
+       "name": "Sealing front, two colours",
+       "file": "../cartridge-slider/models/v5/22-lr/22-lr_print-front.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "face down; filament change at Z 0.6 mm: the engraved caliber shows in the second colour (one colour: skip the change)"
       },
       {
        "name": "Silica cassette",
@@ -5331,6 +5541,13 @@
       -130.84,
       0
      ],
+     "explode": {
+      "drawer": [
+       0,
+       -190.84,
+       0
+      ]
+     },
      "files": {
       "insert": "models/v3/308-win/308-win_drawer-foam.stl",
       "sleeve": "../cartridge-slider/models/v5/308-win/308-win_sleeve.stl",
@@ -5364,7 +5581,12 @@
         0,
         -2.8
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        -30.0,
+        0
+       ]
       },
       {
        "file": "../cartridge-slider/models/v5/308-win/_assembly/308-win_foam-strip.stl",
@@ -5375,7 +5597,12 @@
         0,
         -2.8
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        -11.0,
+        0
+       ]
       },
       {
        "file": "models/v3/308-win/308-win_foam-pad.stl",
@@ -5386,7 +5613,12 @@
         0,
         25.15
        ],
-       "with_drawer": true
+       "with_drawer": true,
+       "explode": [
+        0,
+        0,
+        30.0
+       ]
       },
       {
        "file": "../cartridge-slider/models/v5/308-win/_assembly/308-win_silica-cassette.stl",
@@ -5396,6 +5628,11 @@
         0,
         0,
         0.6
+       ],
+       "explode": [
+        0,
+        41.0,
+        0
        ]
       },
       {
@@ -5407,22 +5644,27 @@
         0,
         70.2
        ],
-       "flip": true
+       "flip": true,
+       "explode": [
+        0,
+        41.0,
+        30.0
+       ]
       }
      ],
      "specs": {
       "Holds": "50 rounds of .308 Winchester, case head down through a foam pad onto the drawer floor (10 rows of 5)",
-      "Box": "99.9 × 174.2 × 79.7 mm with the ribs, the front and its ears; boxes stack 78.7 mm apart",
-      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a 6 × 3 mm self-adhesive closed-cell foam strip (about 307 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Box": "91.9 × 174.2 × 79.7 mm with the ribs and the front; boxes stack 78.7 mm apart",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 307 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø10.01 openings and 15 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "69.4 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø10.76 (0.90 × the 11.96 mm case base; fit strip 10.05–11.48); cut sheet 308-win_foam-pad_6.35mm.svg",
-      "Print": "about 25h22, 270.7 g PLA: sleeve 15h39, 163.4 g standing on its closed end; foam drawer 7h54, 82.5 g flat; sealing front 1h49, 24.8 g face down (slicer estimates); with a 0.6 mm nozzle about 12h42",
-      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the front by its grip ears; push it in until it clicks. Stack the boxes rib into groove.",
+      "Print": "about 25h27, 270.8 g PLA: sleeve 15h39, 163.4 g standing on its closed end; foam drawer 7h54, 82.5 g flat; sealing front 1h54, 24.9 g face down (slicer estimates); with a 0.6 mm nozzle about 12h45",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.18 mm under the roof",
       "Fit test": "print 308-win_coupon-sleeve.stl (standing, with a brim) and 308-win_coupon-drawer.stl (a 3 mm brim) first: about 4h46, 47.5 g",
-      "Seal test": "optional: 308-win_seal-test-cup.stl is the sleeve's mouth closed at the back (4h11, 52.6 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
+      "Seal test": "optional: 308-win_seal-test-cup.stl is the sleeve's mouth closed at the back (2h28, 33.1 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
       "Silica": "optional: a cassette of about 18.3 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 2h22, 18.6 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h09, 1.4 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 18.3,
@@ -5447,11 +5689,11 @@
       },
       {
        "name": "Sealing front",
-       "time": "1h49",
-       "g": 24.8,
+       "time": "1h54",
+       "g": 24.9,
        "nozzle_0.6": {
-        "time": "0h56",
-        "g": 28.3
+        "time": "0h59",
+        "g": 28.1
        }
       },
       {
@@ -5497,12 +5739,12 @@
       },
       {
        "name": "Seal test cup (once, optional)",
-       "time": "4h11",
-       "g": 52.6,
+       "time": "2h28",
+       "g": 33.1,
        "once": true,
        "nozzle_0.6": {
-        "time": "2h04",
-        "g": 53.8
+        "time": "1h14",
+        "g": 34.5
        }
       }
      ],
@@ -5953,7 +6195,7 @@
          "hold": 0.3
         },
         {
-         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front by its grip ears to open it again.",
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull it by the finger pull in the front to open it again.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -6073,14 +6315,24 @@
      "note": "From prototypes C1 (concept D, locking stack) and C2 (A, the foam strip sealing front), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand 71.12 mm high. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. The seal's foam squeeze and the hooks' barbs are assumptions too: print the seal test cup and one front before a set. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
      "print_files": [
       {
-       "name": "Box: sleeve, foam drawer and sealing front",
+       "name": "Box: sleeve and foam drawer",
        "file": "models/v3/308-win/308-win_print-box.3mf",
        "material": "PLA",
        "bed_mm": [
         250,
         210
        ],
-       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact), the front face down"
+       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact)"
+      },
+      {
+       "name": "Sealing front, two colours",
+       "file": "../cartridge-slider/models/v5/308-win/308-win_print-front.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "face down; filament change at Z 0.6 mm: the engraved caliber shows in the second colour (one colour: skip the change)"
       },
       {
        "name": "Silica cassette",

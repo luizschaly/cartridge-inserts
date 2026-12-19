@@ -9,8 +9,8 @@ shut in a sleeve, and a drop-in 6.35 mm closed-cell foam pad that holds the roun
 
 - The sleeve and the sealing front are the cartridge slider's (prototype C1-D, the locking stack, with C2-A's sealing
   front): a closed end, dimples for the drawer's two 0.6 mm click bumps, two 1 mm ribs on the roof and two grooves
-  underneath so stacked boxes line up, a 14 mm mouth that a **sealing front** with a foam strip closes (it clicks onto
-  the drawer once; see the [cartridge slider](../cartridge-slider/README.md#sealing-front)), two **rails** along the
+  underneath so stacked boxes line up, a 14 mm mouth that a **sealing front** with a foam strip and a finger pull
+  closes (it clicks onto the drawer once; see the [cartridge slider](../cartridge-slider/README.md#sealing-front)), two **rails** along the
   floor that the drawer runs on, and a bay at the closed end for an optional **silica cassette** (1.2 mm PETG walls, 1.0 mm vent slots, a vented lid with the caliber
   engraved, tabs that click it in place, print pads to snip off; see the
   [cartridge slider](../cartridge-slider/README.md#silica-cassette)). The silica mass is an estimate (0.70 g/cm³ beads
@@ -26,12 +26,12 @@ shut in a sleeve, and a drop-in 6.35 mm closed-cell foam pad that holds the roun
 
 | Caliber | Box (with front and ribs), mm | Posts | Pad | Sleeve | Foam drawer | Sealing front | Cassette + lid (PETG) | Foam strip | Silica | A box with the cassette | 0.6 mm nozzle | Fit test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 9mm Luger | 88.2 × 142.9 × 38.3 | 10 | 45.5 cm², holes Ø8.94 | 9h03, 91.4 g | 3h26, 35.2 g | 1h00, 12.2 g | 1h09, 7.8 g | 201 mm | 6.5 g | 14h38, 146.6 g | 7h26, 147.3 g | 3h10, 30.4 g |
-| .45 ACP | 103.5 × 179.5 × 41.0 | 15 | 78.2 cm², holes Ø10.88 | 13h14, 133.3 g | 4h42, 50.6 g | 1h11, 14.9 g | 1h30, 10.1 g | 237 mm | 8.6 g | 20h37, 208.9 g | 10h21, 209.7 g | 3h24, 34.5 g |
-| .38 TPC | 88.2 × 142.9 × 38.3 | 10 | 45.5 cm², holes Ø8.94 | 9h05, 91.4 g | 3h26, 35.2 g | 1h00, 12.2 g | 1h10, 7.8 g | 201 mm | 6.5 g | 14h41, 146.6 g | 7h30, 147.4 g | 3h10, 30.4 g |
-| .357 Magnum | 97.2 × 155.7 × 49.0 | 14 | 67.2 cm², holes Ø8.67 | 11h35, 117.3 g | 4h50, 49.9 g | 1h16, 16.1 g | 1h35, 11.5 g | 240 mm | 10.0 g | 19h16, 194.8 g | 9h44, 196.7 g | 3h44, 37.0 g |
-| .22 LR | 74.6 × 131.5 × 34.0 | 9 | 44.7 cm², holes Ø5.17 | 7h15, 70.0 g | 2h39, 27.5 g | 0h49, 9.5 g | 0h53, 5.6 g | 165 mm | 4.5 g | 11h36, 112.6 g | 5h51, 113.2 g | 2h48, 27.2 g |
-| .308 Win | 99.9 × 174.2 × 79.7 | 15 | 69.4 cm², holes Ø10.76 | 15h39, 163.4 g | 7h54, 82.5 g | 1h49, 24.8 g | 2h31, 20.0 g | 307 mm | 18.3 g | 27h53, 290.7 g | 14h05, 293.5 g | 4h46, 47.5 g |
+| 9mm Luger | 80.2 × 142.9 × 38.3 | 10 | 45.5 cm², holes Ø8.94 | 9h03, 91.4 g | 3h26, 35.2 g | 1h04, 12.2 g | 1h09, 7.8 g | 201 mm | 6.5 g | 14h42, 146.6 g | 7h29, 147.1 g | 3h10, 30.4 g |
+| .45 ACP | 95.5 × 179.5 × 41.0 | 15 | 78.2 cm², holes Ø10.88 | 13h14, 133.3 g | 4h42, 50.6 g | 1h17, 15.0 g | 1h30, 10.1 g | 237 mm | 8.6 g | 20h43, 209.0 g | 10h24, 209.5 g | 3h24, 34.5 g |
+| .38 TPC | 80.2 × 142.9 × 38.3 | 10 | 45.5 cm², holes Ø8.94 | 9h05, 91.4 g | 3h26, 35.2 g | 1h05, 12.3 g | 1h10, 7.8 g | 201 mm | 6.5 g | 14h46, 146.7 g | 7h33, 147.2 g | 3h10, 30.4 g |
+| .357 Magnum | 89.2 × 155.7 × 49.0 | 14 | 67.2 cm², holes Ø8.67 | 11h35, 117.3 g | 4h50, 49.9 g | 1h21, 16.2 g | 1h35, 11.5 g | 240 mm | 10.0 g | 19h21, 194.9 g | 9h47, 196.5 g | 3h44, 37.0 g |
+| .22 LR | 66.6 × 131.5 × 34.0 | 9 | 44.7 cm², holes Ø5.17 | 7h15, 70.0 g | 2h39, 27.5 g | 0h53, 9.6 g | 0h53, 5.6 g | 165 mm | 4.5 g | 11h40, 112.7 g | 5h53, 112.9 g | 2h48, 27.2 g |
+| .308 Win | 91.9 × 174.2 × 79.7 | 15 | 69.4 cm², holes Ø10.76 | 15h39, 163.4 g | 7h54, 82.5 g | 1h54, 24.9 g | 2h31, 20.0 g | 307 mm | 18.3 g | 27h58, 290.8 g | 14h08, 293.3 g | 4h46, 47.5 g |
 
 PrusaSlicer 2.7.2 estimates, MK3S-class speeds: 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid; "0.6 mm
 nozzle" is the whole box with the front and the cassette at 0.3 mm layers and 2 perimeters. PLA, the cassette and lid PETG; not timed
@@ -55,7 +55,7 @@ Files (in `models/v3/<caliber>/` or, when shared, in the cartridge slider's fold
 | `<caliber>_silica-cassette.stl`, `<caliber>_silica-cassette-lid.stl` | the silica cassette (standing, on four print pads to snip off) and its lid (plate down: the label is in its bed face) |
 | `<caliber>_coupon-sleeve.stl`, `<caliber>_coupon-drawer.stl` | fit test: a short sleeve piece (standing, use a brim) and the drawer's latch end. Print these first |
 | `_assembly/` | copies of the latches, ribs and grooves, the front and its foam strip as assembled, and the cassette without its pads, for the viewer |
-| `<caliber>_print-box.3mf` (sleeve, foam drawer and sealing front, PLA), `_print-cassette.3mf`, `_print-lid.3mf`, `_print-fit-test.3mf`, `_print-seal-test.3mf` | print-ready PrusaSlicer projects, as the [cartridge slider's](../cartridge-slider/README.md); the last four are its files |
+| `<caliber>_print-box.3mf` (sleeve and foam drawer, PLA), `_print-front.3mf`, `_print-cassette.3mf`, `_print-lid.3mf`, `_print-fit-test.3mf`, `_print-seal-test.3mf` | print-ready PrusaSlicer projects, as the [cartridge slider's](../cartridge-slider/README.md); the last five are its files |
 | `checks.json` | the build's checks: no overlap shut or stacked, the seal, hooks and rails, pad, rounds and cassette clear, the posts' positions |
 
 ## What's here
@@ -76,11 +76,11 @@ repository's history, last in commit
 sealed) in [`0bf1bb3`](https://github.com/luizschaly/gun-3d-accessories/tree/0bf1bb3/products/foam-cartridge-slider).
 
 In the viewer: the caliber buttons pick the caliber, **1 box / Stack of 2 / 3** stacks them, **Drawer open** pulls the
-top drawer out, **Rounds** fills it, **Print planner** counts boxes, time, PLA, PETG, foam and silica for a number of
+top drawer out, **Exploded** takes the top box apart, **Rounds** fills it, **Print planner** counts boxes, time, PLA, PETG, foam and silica for a number of
 rounds, and **▶ Animate** shows the silica cassette and the pad going in, the drawer shutting, the seal and the boxes
 stacking.
 
 Scope: storage and presentation only. The drawer holds rounds standing in a foam pad; nothing here feeds, loads or
 retains ammunition for use.
 
-Viewer address: `#foam-cartridge-slider/v3/<caliber>/insert/<boxes>/<flags>` (flags: `shut`, `r<rounds>`, `plan`).
+Viewer address: `#foam-cartridge-slider/v3/<caliber>/insert/<boxes>/<flags>` (flags: `shut`, `exploded`, `r<rounds>`, `plan`).

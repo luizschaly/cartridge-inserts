@@ -3,17 +3,17 @@
     python3 tools/print_3mf.py          (tools/build_all.py runs it after the generators)
 
 One 3MF per print: the parts of one material laid out on the bed in their print pose, with per-object settings that
-PrusaSlicer keeps (the brims, 15 % gyroid infill) and, for the lids, the filament change for the two-colour label at
-Z = 0.6 mm. The files hold no printer, filament or print profile: PrusaSlicer uses the ones selected when the project is
-opened (pick PETG for the PETG files). Each is laid out for a 180 x 180 mm bed when it fits (config.json "bed_mm"),
+PrusaSlicer keeps (the brims, 15 % gyroid infill) and, for the lids and the sliders' fronts, the filament change for
+the two-colour label at Z = 0.6 mm. The files hold no printer, filament or print profile: PrusaSlicer uses the ones
+selected when the project is opened (pick PETG for the PETG files). Each is laid out for a 180 x 180 mm bed when it fits (config.json "bed_mm"),
 else for a 250 x 210 mm bed (MK3S / MK4 class), centred on the 250 x 210 bed either way. On another bed, press A
 (arrange) after opening. Other slicers import the parts and the layout.
 
 Plates per caliber:
   trays            tray (PLA);  tray halves (PLA);  supports: centre cassette and two rail column parts (PETG);
                    centre cassette lid (PETG, two colours)
-  sliders          box: sleeve, drawer and sealing front (PLA);  silica cassette (PETG);  its lid (PETG, two colours);
-                   fit test (PLA);  seal test cup (PLA)
+  sliders          box: sleeve and drawer (PLA);  sealing front (PLA, two colours);  silica cassette (PETG);
+                   its lid (PETG, two colours);  fit test (PLA);  seal test cup (PLA)
 
 Written next to the caliber's STL files as <caliber>_print-<plate>.3mf, byte for byte the same on every run (fixed zip
 dates), so tools/dedupe.py stores the plates two products share once. config.json gets "print_files": [{name, file,
@@ -46,10 +46,12 @@ def plates(c):
     if c.get("print_parts"):                                         # a slider
         drawer = "Foam drawer" if "foam" in f["insert"] else "Drawer"
         return [
-            ("box", "Box: sleeve, " + drawer.lower() + " and sealing front", "PLA",
-             [(f["sleeve"], "Sleeve", 0), (f["insert"], drawer, 3), (f["front"], "Sealing front", 0)], False,
+            ("box", "Box: sleeve and " + drawer.lower(), "PLA", [(f["sleeve"], "Sleeve", 0), (f["insert"], drawer, 3)], False,
              "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take "
-             "some of its bed contact), the front face down"),
+             "some of its bed contact)"),
+            ("front", "Sealing front, two colours", "PLA", [(f["front"], "Sealing front", 0)], True,
+             f"face down; filament change at Z {COLOUR_Z} mm: the engraved caliber shows in the second colour (one colour: "
+             "skip the change)"),
             ("cassette", "Silica cassette", "PETG", [(f["silica_cassette"], "Silica cassette", 0)], False,
              "standing on its four print pads: snip them off"),
             ("lid", "Silica cassette lid, two colours", "PETG", [(f["silica_cassette_lid"], "Silica cassette lid", 3)], True,

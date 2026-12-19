@@ -14,7 +14,7 @@
   32.2
  ],
  "box_mm": [
-  88.2,
+  80.2,
   142.9,
   38.3
  ],
@@ -33,11 +33,19 @@
  "barbs_catch_pulled_mm3": 3.08,
  "skirt_stops_pushed_mm3": 60.32,
  "flexed_hooks_through_slots_mm3": 0.0,
+ "pull_cuts_hooks_mm3": 0.0,
+ "flexed_hooks_to_pull_mm3": 0.0,
+ "pull_mm": [
+  30.0,
+  11.0,
+  3.5
+ ],
+ "front_in_cup_overlap_mm3": 0.0,
  "hook_arm_strain_pct": 0.89,
  "drawer_out_overlap_mm3": 0.0,
  "stacked_with_fronts_overlap_mm3": 0.0,
  "rail_flank_clearance_mm": 0.15,
- "front_g": 13.3,
+ "front_g": 13.1,
  "strip_length_mm": 201,
  "cassette_sleeve_overlap_mm3": 0.0,
  "cassette_drawer_overlap_mm3": 0.0,

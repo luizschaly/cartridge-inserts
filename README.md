@@ -67,7 +67,8 @@ whose file has changed since. Slice those again, update the estimate, then `pyth
   `viewer.html` and use **Open folder…** to pick this folder (nothing is uploaded).
 - The top-left menu picks the **product**. **Current models** shows its current version, **Prototypes** its design
   iterations when there are any. **Compare with …** (when a product has more than one version, or between prototypes)
-  shows two side by side with one camera; **Section** cuts the models.
+  shows two side by side with one camera; **Section** cuts the models. On the sliders, **Drawer open** pulls the top
+  drawer out and **Exploded** takes the top box apart.
 - The view is kept in the address, starting with the product:
   [`#cartridge-inserts/v10/308-win/insert/2`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/v10/308-win/insert/2).
   Older links without the product (`#v8/…`) still open the cartridge inserts; a version that is gone opens the current one.

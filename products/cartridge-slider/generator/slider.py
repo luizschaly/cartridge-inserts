@@ -4,9 +4,9 @@ cartridge inserts. Used by generator/build.py here and by the foam cartridge sli
 The drawer is a tray with our hexagonal holes (the cartridge inserts' hole: 1.0 mm over the rim, 45 % of the round
 deep, flats facing the sides, round opening in the floor) in 10 staggered rows of 5, at the cartridge inserts' pitch. The
 sleeve has our chamfered edges, 0.8 mm flutes and lettering, and a mouth at its open end. A sealing front clicks onto the
-drawer's plate once and stays there (two hooks): it carries the caliber name and two grip ears to pull the drawer out
-by, and seals inside the mouth with a self-adhesive closed-cell foam strip in a channel round its skirt, so the silica
-cassette dries a closed box. Two low rails along the sleeve floor run in grooves under the drawer and carry the cassette.
+drawer's plate once and stays there (two hooks): it carries the caliber name and a finger pull to pull the drawer out
+by (nothing sticks out at the sides: the box is as wide as the sleeve), and seals inside the mouth with a self-adhesive
+closed-cell foam strip in a channel round its skirt, so the silica cassette dries a closed box. Two low rails along the sleeve floor run in grooves under the drawer and carry the cassette.
 
 Coordinates of the assembled box: x across, y along (the open end at y = 0, the closed end at y = LS), z up. The drawer's
 front plate sits in front of y = 0. The sleeve prints standing on its closed end; its STL is stored in that pose and
@@ -85,7 +85,8 @@ POCKET = 14.0       # the mouth: the sleeve this much longer in front of the dra
 LEAD = 0.8          # lead-in chamfer at the mouth
 FACE_T = 2.4        # sealing front: face thickness
 GAP = 0.4           # ... its skirt to the sleeve's bore, per side
-EAR = (4.0, 20.0)   # ... grip ears on its sides: out, tall
+PULL = (11.0, 3.5, 30.0)   # ... finger pull in its face: opening tall, undercut behind the lip above it, widest (assumptions)
+PULL_WALL = 1.2     # ... the pull's walls behind the face
 PLATE_IN = 0.3      # drawer plate to the bore, per side (the drawer's own clearance)
 FOAM = (6.0, 3.0)   # self-adhesive closed-cell foam strip, wide x thick (a common weatherstrip size)
 CHAN_D = 1.7        # its channel's depth: the strip stands FOAM[1] - (GAP + CHAN_D) = 0.9 mm proud of the bore (30 %)
@@ -94,7 +95,7 @@ HOOK = (1.6, 8.0)   # hooks: arm thickness (x, the way it flexes), height
 BARB = 0.8          # the barb stands this far out of the arm: the arm flexes this much going through the plate
 HOOK_CLR = 0.25     # hook to slot, barb to the plate's back, skirt to the plate's front
 SKIRT_END = -PLATE - HOOK_CLR                          # the front's play on the drawer: 2 x HOOK_CLR along the box
-CUP_IN = 26.0       # seal test cup: the box goes on this far behind y = 0, then a WALL back
+CUP_IN = 4.0        # seal test cup: room behind y = 0 for the front's hooks (they reach 1.45 mm), then a WALL back
 # floor rails, in grooves under the drawer's side walls; the silica cassette rides on them
 RAIL = (2.6, 1.4, 0.6)   # base, top, height (45 degree flanks)
 RAIL_CLR = 0.15     # rail to groove, per flank and over the rail: less than CLR, so the rails steer the drawer
@@ -121,6 +122,11 @@ def add(ms):
 def along_y(cs, y0, y1):
     """A cross-section drawn in (x, z), extruded along y from y0 to y1."""
     return Manifold.extrude(cs, y1 - y0).rotate((90, 0, 0)).translate((0, y1, 0))
+
+
+def along_x(cs, x0, x1):
+    """A cross-section drawn in (y, z), extruded along x from x0 to x1."""
+    return Manifold.extrude(cs, x1 - x0).transform([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0]])
 
 
 def mirror_box(m, xc):
@@ -251,17 +257,44 @@ class Box:
             slots.append(along_y(poly([(lo, z0 - c), (hi, z0 - c), (hi, top), ((lo + hi) / 2, top + (hi - lo) / 2), (lo, top)]), -PLATE - 1, 0.01))
         return add(out), add(slots)
 
+    def layout(self):
+        """Where the finger pull and the caliber go on the front: (pull bottom a, its opening's top b, label centre,
+        label height). Pull and label are centred on the face as a group, the pull's walls inside the skirt."""
+        hs, fl = self.hs, self.floor
+        o, u, _ = PULL
+        hh = o + u                                         # the pull's height behind the face
+        lab = min(8.0, hs - CH - fl - 5.0 - hh - 2.0)      # the label above it, 2 mm clear of the lip
+        a = max(fl + 5.0, (fl + hs) / 2 - (hh + 2.0 + lab) / 2)
+        top = fl + self.hin - GAP - SKIRT                  # the inside of the skirt
+        assert a - PULL_WALL > fl + GAP + SKIRT + 0.2 and a + hh + PULL_WALL < top - 0.2 and lab >= 5.0, (CID, a, lab)
+        return a, a + o, a + hh + 2.0 + lab / 2, lab
+
+    def pull(self):
+        """The finger pull: an opening through the face with an undercut behind the lip above it, for a fingertip to
+        hook behind and pull. Behind the face its walls close at 45 degrees (it prints face down: no bridge), between the
+        hooks (clear of them flexed). Returns (cavity, walls)."""
+        a, b, _, _ = self.layout()
+        o, u, wmax = PULL
+        t, yf = PULL_WALL, -POCKET - FACE_T                # the front's face
+        hw = min(wmax / 2, WD / 4 - HOOK[0] / 2 - BARB - 1.0 - t)   # the hooks' inner faces, flexed, 1 mm and the wall clear
+        hh = o + u
+        yb = yf + FACE_T                                   # the face's back
+        tri = poly([(yb, a), (yb, a + hh), (yb + hh / 2, a + hh / 2)])
+        hole = rect(yf - 1, a, yb + 0.01, b)
+        x0, x1 = WS / 2 - hw, WS / 2 + hw
+        cav = along_x(tri, x0, x1) + along_x(hole, x0, x1)
+        walls = along_x(tri.offset(t, JoinType.Miter) ^ rect(yb - 0.01, -100, 100, 300), x0 - t, x1 + t)
+        return cav, walls
+
     def face(self):
-        """The front's face: the sleeve's end from the floor up (as the drawer: it stands on the table with it), a grip
-        ear on each side, 0.6 mm chamfer round the front, the caliber engraved 0.6 mm deep (it prints face down: the
+        """The front's face: the sleeve's end from the floor up (as the drawer: it stands on the table with it), 0.6 mm
+        chamfer round the front, the caliber engraved 0.6 mm deep above the finger pull (it prints face down: the
         letters are in its bed face)."""
         hs, fl = self.hs, self.floor
-        w, h = EAR
-        cs = G.chamfer_rect(WS, hs, CH) + G.chamfer_rect(w + 2, h, 1.5, -w, hs / 2 - h / 2) + G.chamfer_rect(w + 2, h, 1.5, WS - 2, hs / 2 - h / 2)
-        cs = cs ^ rect(-w - 1, fl, WS + w + 1, hs + 1)
+        cs = G.chamfer_rect(WS, hs, CH) ^ rect(-1, fl, WS + 1, hs + 1)
         f = G.prism(cs, 0, FACE_T, top=("chamfer", 0.6)).rotate((90, 0, 0)).translate((0, -POCKET, 0))   # z = FACE_T -> the front
-        zc = (fl + hs) / 2
-        txt = G.text2d(INS["label"], min(10.0, (hs - fl) * 0.3), max_w=36).translate((WS / 2, zc))
+        _, _, zl, lab = self.layout()
+        txt = G.text2d(INS["label"], lab, max_w=min(40.0, WS - 12)).translate((WS / 2, zl))
         return f - along_y(txt, -POCKET - FACE_T - 1, -POCKET - FACE_T + 0.6)
 
     def front(self):
@@ -277,7 +310,8 @@ class Box:
         chan = along_y(out.offset(1, JoinType.Miter), y0, y1 + CHAN_D) - core
         skirt = (solid - chan) - along_y(out.offset(-SKIRT, JoinType.Miter), -POCKET, SKIRT_END + 1)
         strip = along_y(floor_cs.offset(FOAM[1], JoinType.Miter) - floor_cs, y0 + 0.1, y0 + 0.1 + FOAM[0])
-        return self.face() + skirt + self.hooks()[0], strip
+        cav, walls = self.pull()
+        return self.face() + skirt + walls + self.hooks()[0] - cav, strip
 
     def seal_cup(self):
         """The seal test cup: the sleeve's mouth (POCKET + CUP_IN long, with the lead-in) closed by a WALL back."""
@@ -402,7 +436,7 @@ def build():
     bd = D.bounding_box()
     rep["drawer_print_mm"] = [round(bd[3] - bd[0], 1), round(bd[4] - bd[1], 1), round(bd[5] - bd[2], 1)]
     assert max(rep["sleeve_print_mm"][:2] + rep["drawer_print_mm"][:2]) <= 180 and rep["sleeve_print_mm"][2] <= 180, rep
-    rep["box_mm"] = [round(WS + 2 * EAR[0], 1), round(box.ls + POCKET + FACE_T, 1), round(box.hs + RIB[2], 1)]
+    rep["box_mm"] = [round(WS, 1), round(box.ls + POCKET + FACE_T, 1), round(box.hs + RIB[2], 1)]
     rep["sleeve_g"], rep["drawer_g"] = grams(S, PLA), grams(D, PLA)
     rails = box.rails()                                # the rails steer: the drawer moved sideways less than CLR hits them
     rep["rails_steer_mm3"] = round((rails ^ D.translate((RAIL_CLR + 0.05, 0, 0))).volume(), 2)
@@ -437,6 +471,15 @@ def seal_checks(box, S, D, plain, rep):
     flexed = add([h.translate((BARB if h.bounding_box()[0] < WS / 2 else -BARB, 0, 0)) for h in hk.decompose()])
     rep["flexed_hooks_through_slots_mm3"] = round((D ^ flexed).volume(), 3)
     assert rep["flexed_hooks_through_slots_mm3"] < 0.01, rep
+    cav, walls = box.pull()
+    rep["pull_cuts_hooks_mm3"] = round((cav ^ hk).volume(), 3)
+    rep["flexed_hooks_to_pull_mm3"] = round((flexed ^ walls).volume(), 3)
+    assert rep["pull_cuts_hooks_mm3"] < 0.01 and rep["flexed_hooks_to_pull_mm3"] < 0.01, rep
+    pb = cav.bounding_box()
+    rep["pull_mm"] = [round(pb[3] - pb[0], 1), PULL[0], PULL[1]]           # opening wide, tall; undercut
+    cup, _ = box.seal_cup()
+    rep["front_in_cup_overlap_mm3"] = round((cup ^ front).volume(), 3)     # the front alone, pushed in to its face
+    assert rep["front_in_cup_overlap_mm3"] < 0.01, rep
     rep["hook_arm_strain_pct"] = round(100 * 1.5 * HOOK[0] * BARB / (POCKET + HOOK_CLR + 0.4) ** 2, 2)   # cantilever root
     unit = plain + front
     rep["drawer_out_overlap_mm3"] = max(round((S ^ unit.translate((0, -dy, 0))).volume(), 3) for dy in range(0, int(LD + POCKET) + 6, 5))

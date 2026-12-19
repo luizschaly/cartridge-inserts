@@ -26,12 +26,12 @@ product, the [foam cartridge slider](../foam-cartridge-slider/).
 
 | Caliber | Box (with front and ribs), mm | Stack pitch | Sleeve | Drawer | Sealing front | Cassette (PETG) | Lid (PETG) | Foam strip | Silica | A box with the cassette | 0.6 mm nozzle | Fit test | Seal test cup |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 9mm Luger | 88.2 × 142.9 × 38.3 | 37.3 | 9h03, 91.4 g | 6h55, 66.0 g | 1h00, 12.2 g | 1h01, 6.6 g | 0h08, 1.2 g | 201 mm | 6.5 g | 18h07, 177.4 g | 9h20, 180.3 g | 3h10, 30.4 g | 2h41, 31.8 g |
-| .45 ACP | 103.5 × 179.5 × 41.0 | 40 | 13h14, 133.3 g | 10h08, 109.9 g | 1h11, 14.9 g | 1h20, 8.6 g | 0h10, 1.5 g | 237 mm | 8.6 g | 26h03, 268.2 g | 13h06, 272.7 g | 3h24, 34.5 g | 3h08, 37.9 g |
-| .38 TPC | 88.2 × 142.9 × 38.3 | 37.3 | 9h05, 91.4 g | 6h52, 66.2 g | 1h00, 12.2 g | 1h02, 6.6 g | 0h08, 1.2 g | 201 mm | 6.5 g | 18h07, 177.6 g | 9h25, 180.8 g | 3h10, 30.4 g | 2h40, 31.8 g |
-| .357 Magnum | 97.2 × 155.7 × 49.0 | 48 | 11h35, 117.3 g | 11h14, 103.2 g | 1h16, 16.1 g | 1h26, 10.1 g | 0h09, 1.4 g | 240 mm | 10.0 g | 25h40, 248.1 g | 12h53, 251.4 g | 3h44, 37.0 g | 3h10, 39.0 g |
-| .22 LR | 74.6 × 131.5 × 34.0 | 33 | 7h15, 70.0 g | 6h01, 55.9 g | 0h49, 9.5 g | 0h46, 4.6 g | 0h07, 1.0 g | 165 mm | 4.5 g | 14h58, 141.0 g | 7h28, 143.3 g | 2h48, 27.2 g | 2h13, 25.9 g |
-| .308 Win | 99.9 × 174.2 × 79.7 | 78.7 | 15h39, 163.4 g | 17h25, 188.5 g | 1h49, 24.8 g | 2h22, 18.6 g | 0h09, 1.4 g | 307 mm | 18.3 g | 37h24, 396.7 g | 19h15, 399.9 g | 4h46, 47.5 g | 4h11, 52.6 g |
+| 9mm Luger | 80.2 × 142.9 × 38.3 | 37.3 | 9h03, 91.4 g | 6h55, 66.0 g | 1h04, 12.2 g | 1h01, 6.6 g | 0h08, 1.2 g | 201 mm | 6.5 g | 18h11, 177.4 g | 9h23, 180.1 g | 3h10, 30.4 g | 1h27, 18.2 g |
+| .45 ACP | 95.5 × 179.5 × 41.0 | 40 | 13h14, 133.3 g | 10h08, 109.9 g | 1h17, 15.0 g | 1h20, 8.6 g | 0h10, 1.5 g | 237 mm | 8.6 g | 26h09, 268.3 g | 13h09, 272.5 g | 3h24, 34.5 g | 1h44, 22.1 g |
+| .38 TPC | 80.2 × 142.9 × 38.3 | 37.3 | 9h05, 91.4 g | 6h52, 66.2 g | 1h05, 12.3 g | 1h02, 6.6 g | 0h08, 1.2 g | 201 mm | 6.5 g | 18h12, 177.7 g | 9h28, 180.6 g | 3h10, 30.4 g | 1h28, 18.2 g |
+| .357 Magnum | 89.2 × 155.7 × 49.0 | 48 | 11h35, 117.3 g | 11h14, 103.2 g | 1h21, 16.2 g | 1h26, 10.1 g | 0h09, 1.4 g | 240 mm | 10.0 g | 25h45, 248.2 g | 12h56, 251.2 g | 3h44, 37.0 g | 1h48, 23.2 g |
+| .22 LR | 66.6 × 131.5 × 34.0 | 33 | 7h15, 70.0 g | 6h01, 55.9 g | 0h53, 9.6 g | 0h46, 4.6 g | 0h07, 1.0 g | 165 mm | 4.5 g | 15h02, 141.1 g | 7h30, 143.0 g | 2h48, 27.2 g | 1h12, 14.5 g |
+| .308 Win | 91.9 × 174.2 × 79.7 | 78.7 | 15h39, 163.4 g | 17h25, 188.5 g | 1h54, 24.9 g | 2h22, 18.6 g | 0h09, 1.4 g | 307 mm | 18.3 g | 37h29, 396.8 g | 19h18, 399.7 g | 4h46, 47.5 g | 2h28, 33.1 g |
 
 PrusaSlicer 2.7.2 estimates, MK3S-class speeds: 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid; "0.6 mm
 nozzle" is the whole box with the front and the cassette at 0.3 mm layers and 2 perimeters (about half the time; the viewer's print
@@ -40,7 +40,8 @@ cassette settings; not timed prints. Every part fits a 180 mm
 bed (the tallest, the .45 sleeve standing, is 177.1 mm).
 
 **Print files (3MF).** One PrusaSlicer project per print, the parts laid out in their print pose:
-`<caliber>_print-box.3mf` (PLA: the sleeve standing, the drawer flat, the front face down), `_print-cassette.3mf` (PETG, on its pads),
+`<caliber>_print-box.3mf` (PLA: the sleeve standing, the drawer flat with a 3 mm brim), `_print-front.3mf` (PLA, face
+down, two colours as the lid), `_print-cassette.3mf` (PETG, on its pads),
 `_print-lid.3mf` (PETG, 3 mm brim, with the filament change for the two-colour label: the bottom 0.6 mm in the first
 colour), `_print-fit-test.3mf` (PLA, a 5 mm brim on the standing piece, 3 mm on the drawer piece) and
 `_print-seal-test.3mf` (PLA, the seal test cup). Brims and 15 % gyroid infill are
@@ -57,14 +58,20 @@ The sleeve is 14 mm longer at its open end than the drawer: a mouth with a 0.8 m
 - **Seal.** A 6 × 3 mm self-adhesive closed-cell foam strip (weatherstrip) goes in a 1.7 mm channel round the front's
   skirt; shut, it is squeezed 0.9 mm (30 %) against the mouth's walls all the way round. The build checks that the strip
   closes the whole perimeter. About 165 mm (.22 LR) to 307 mm (.308 Win) of strip per box.
-- **Opening.** Pull the front by its two grip ears (4 mm, on its sides); push it in until the drawer clicks shut. The
-  front carries the caliber name, engraved; the drawer and front come out through the mouth together.
+- **Opening.** A finger pull under the engraved caliber name: an 11 mm opening (30 mm wide, 23.4 mm on the .22 LR,
+  between the hooks) with a 3.5 mm lip above it that a fingertip hooks behind. Pull; push the front in until the
+  drawer clicks shut. The drawer and front come out through the mouth together. Behind the face the pull's walls close
+  at 45 degrees, so the front still prints face down without bridges, and they close it off from the inside of the box.
+  Nothing sticks out at the sides: the box is as wide as the sleeve (the first v5 had 4 mm grip ears).
+- **Two colours.** `_print-front.3mf` has a filament change at Z 0.6 mm: the engraved caliber shows in the second
+  colour, as on the cassette lids. Skip the change for one colour.
 - **Why a separate front:** the drawer prints flat, so a seal channel round its plate would cross the plate's bottom
   edge, on the bed. The front prints face down and its channel runs all the way round.
-- **Seal test cup.** `<caliber>_seal-test-cup.stl` is the sleeve's mouth closed at the back: push a front with its strip
-  in and feel how it seals before printing a set.
+- **Seal test cup.** `<caliber>_seal-test-cup.stl` is the sleeve's mouth closed 4 mm behind it (room for the hooks):
+  push a front with its strip in, on its own, and feel how it seals before printing a set. 1h27 and 18.2 g for the
+  9mm (it was 2h41 and 31.8 g with 26 mm behind the mouth).
 - **Stacking:** the fronts stand level with the drawers, so stacked boxes line up with them on.
-- **Assumptions:** the strip's 30 % squeeze, the 0.4 mm skirt gap and the hooks' 0.8 mm barbs. Whether the closed box
+- **Assumptions:** the strip's 30 % squeeze, the 0.4 mm skirt gap, the hooks' 0.8 mm barbs and the pull's size. Whether the closed box
   keeps humidity out, and for how long, is not measured.
 
 ## Rails
@@ -107,11 +114,11 @@ In `models/v5/<caliber>/`:
 | `<caliber>_sleeve.stl` | sleeve, stored standing on its closed end, as it prints |
 | `<caliber>_drawer.stl` | drawer, flat |
 | `<caliber>_sealing-front.stl` | sealing front, face down (the caliber is engraved in its bed face); the foam strip is bought |
-| `<caliber>_seal-test-cup.stl` | seal test: the sleeve's mouth closed at the back, standing on its back |
+| `<caliber>_seal-test-cup.stl` | seal test: the sleeve's mouth closed 4 mm behind it, standing on its back |
 | `<caliber>_silica-cassette.stl`, `<caliber>_silica-cassette-lid.stl` | the silica cassette (standing, as it prints, with its four print pads) and its lid (plate down: the label is in its bed face) |
 | `<caliber>_coupon-sleeve.stl`, `<caliber>_coupon-drawer.stl` | fit test: a short sleeve piece (standing, use a brim) and the drawer's latch end (3 mm brim), with a stretch of the rails. Print these first |
 | `_assembly/` | copies of the latches, ribs and grooves, the front and its foam strip as assembled, and the cassette without its pads, for the viewer |
-| `<caliber>_print-box.3mf`, `_print-cassette.3mf`, `_print-lid.3mf`, `_print-fit-test.3mf`, `_print-seal-test.3mf` | print-ready PrusaSlicer projects (above) |
+| `<caliber>_print-box.3mf`, `_print-front.3mf`, `_print-cassette.3mf`, `_print-lid.3mf`, `_print-fit-test.3mf`, `_print-seal-test.3mf` | print-ready PrusaSlicer projects (above) |
 | `checks.json` | the build's checks: no overlap shut or stacked, rounds to roof, the seal closing all round, hooks catching and passing their slots, rails steering, cassette clearances, print sizes |
 
 **Not printed yet.** The 0.3 mm clearance per side, the 0.6 mm bumps and the 1.6 mm arms, the rails' 0.15 mm, and the
@@ -142,11 +149,12 @@ commit [`a538232`](https://github.com/luizschaly/gun-3d-accessories/tree/a538232
 notches, not sealed) and prototype C2 in [`0bf1bb3`](https://github.com/luizschaly/gun-3d-accessories/tree/0bf1bb3/products/cartridge-slider).
 
 In the viewer: the caliber buttons pick the caliber, **1 box / Stack of 2 / 3** stacks them, **Drawer open** pulls the
-top drawer out, **Rounds** fills it, **Print planner** counts boxes, time, PLA, the cassettes' PETG and silica for a
+top drawer out, **Exploded** takes the top box apart (drawer, front, foam strip, cassette and lid pulled away from the
+sleeve), **Rounds** fills it, **Print planner** counts boxes, time, PLA, the cassettes' PETG and silica for a
 number of rounds (with the foam strip), and **▶ Animate** shows the silica cassette going in, the seal, opening,
 shutting and stacking.
 
 Scope: storage and presentation only. The drawer holds rounds standing in their holes; nothing here feeds, loads or
 retains ammunition for use.
 
-Viewer addresses: `#cartridge-slider/v5/<caliber>/insert/<boxes>/<flags>` (flags: `shut`, `r<rounds>`, `plan`).
+Viewer addresses: `#cartridge-slider/v5/<caliber>/insert/<boxes>/<flags>` (flags: `shut`, `exploded`, `r<rounds>`, `plan`).

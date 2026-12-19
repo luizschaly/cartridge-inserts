@@ -52,33 +52,34 @@ POST_SPACING = 22.0                                    # light drawer: posts at 
 # cassette and lid (standing on its pads). PrusaSlicer's stability check flags: the tall, thin cassette (print it with a
 # brim); the drawers and the drawer fit test piece, whose rail grooves take some of the bed contact (low bed adhesion,
 # mostly at 0.6: gone with a 3 mm brim, which the 3MF files have); the front, cup and lid for the short bridges over
-# the letters engraved in their bed face. Brims are not in the estimates. Refreshed by hand after a change (see the README;
+# the letters engraved in their bed face (checked: without the letters the front slices clean). Brims are not in the
+# estimates. Refreshed by hand after a change (see the README;
 # tools/estimates.py tells which).
 SLICED = {"0.4": {
-    "9mm-luger": {"sleeve": ("9h03", 91.4), "drawer": ("6h55", 66.0), "drawer-light": ("3h26", 35.2), "front": ("1h00", 12.2), "seal-cup": ("2h41", 31.8),
+    "9mm-luger": {"sleeve": ("9h03", 91.4), "drawer": ("6h55", 66.0), "drawer-light": ("3h26", 35.2), "front": ("1h04", 12.2), "seal-cup": ("1h27", 18.2),
                "coupon-sleeve": ("1h42", 17.2), "coupon-drawer": ("1h28", 13.2), "cassette": ("1h01", 6.6), "cassette-lid": ("0h08", 1.2)},
-    "45-acp": {"sleeve": ("13h14", 133.3), "drawer": ("10h08", 109.9), "drawer-light": ("4h42", 50.6), "front": ("1h11", 14.9), "seal-cup": ("3h08", 37.9),
+    "45-acp": {"sleeve": ("13h14", 133.3), "drawer": ("10h08", 109.9), "drawer-light": ("4h42", 50.6), "front": ("1h17", 15.0), "seal-cup": ("1h44", 22.1),
             "coupon-sleeve": ("1h55", 20.2), "coupon-drawer": ("1h29", 14.3), "cassette": ("1h20", 8.6), "cassette-lid": ("0h10", 1.5)},
-    "38-tpc": {"sleeve": ("9h05", 91.4), "drawer": ("6h52", 66.2), "drawer-light": ("3h26", 35.2), "front": ("1h00", 12.2), "seal-cup": ("2h40", 31.8),
+    "38-tpc": {"sleeve": ("9h05", 91.4), "drawer": ("6h52", 66.2), "drawer-light": ("3h26", 35.2), "front": ("1h05", 12.3), "seal-cup": ("1h28", 18.2),
             "coupon-sleeve": ("1h42", 17.2), "coupon-drawer": ("1h28", 13.2), "cassette": ("1h02", 6.6), "cassette-lid": ("0h08", 1.2)},
-    "357-mag": {"sleeve": ("11h35", 117.3), "drawer": ("11h14", 103.2), "drawer-light": ("4h50", 49.9), "front": ("1h16", 16.1), "seal-cup": ("3h10", 39.0),
+    "357-mag": {"sleeve": ("11h35", 117.3), "drawer": ("11h14", 103.2), "drawer-light": ("4h50", 49.9), "front": ("1h21", 16.2), "seal-cup": ("1h48", 23.2),
              "coupon-sleeve": ("1h56", 20.1), "coupon-drawer": ("1h48", 16.9), "cassette": ("1h26", 10.1), "cassette-lid": ("0h09", 1.4)},
-    "22-lr": {"sleeve": ("7h15", 70.0), "drawer": ("6h01", 55.9), "drawer-light": ("2h39", 27.5), "front": ("0h49", 9.5), "seal-cup": ("2h13", 25.9),
+    "22-lr": {"sleeve": ("7h15", 70.0), "drawer": ("6h01", 55.9), "drawer-light": ("2h39", 27.5), "front": ("0h53", 9.6), "seal-cup": ("1h12", 14.5),
            "coupon-sleeve": ("1h27", 14.3), "coupon-drawer": ("1h21", 12.9), "cassette": ("0h46", 4.6), "cassette-lid": ("0h07", 1.0)},
-    "308-win": {"sleeve": ("15h39", 163.4), "drawer": ("17h25", 188.5), "drawer-light": ("7h54", 82.5), "front": ("1h49", 24.8), "seal-cup": ("4h11", 52.6),
+    "308-win": {"sleeve": ("15h39", 163.4), "drawer": ("17h25", 188.5), "drawer-light": ("7h54", 82.5), "front": ("1h54", 24.9), "seal-cup": ("2h28", 33.1),
              "coupon-sleeve": ("2h18", 24.3), "coupon-drawer": ("2h28", 23.2), "cassette": ("2h22", 18.6), "cassette-lid": ("0h09", 1.4)},
 }, "0.6": {
-    "9mm-luger": {"sleeve": ("4h33", 90.9), "drawer": ("3h37", 68.2), "drawer-light": ("1h43", 35.2), "front": ("0h30", 13.4), "seal-cup": ("1h18", 32.1),
+    "9mm-luger": {"sleeve": ("4h33", 90.9), "drawer": ("3h37", 68.2), "drawer-light": ("1h43", 35.2), "front": ("0h33", 13.2), "seal-cup": ("0h44", 18.7),
                "coupon-sleeve": ("0h52", 17.1), "coupon-drawer": ("0h42", 13.2), "cassette": ("0h35", 6.5), "cassette-lid": ("0h05", 1.3)},
-    "45-acp": {"sleeve": ("6h33", 132.5), "drawer": ("5h06", 113.6), "drawer-light": ("2h21", 50.6), "front": ("0h36", 16.6), "seal-cup": ("1h33", 38.4),
+    "45-acp": {"sleeve": ("6h33", 132.5), "drawer": ("5h06", 113.6), "drawer-light": ("2h21", 50.6), "front": ("0h39", 16.4), "seal-cup": ("0h51", 22.7),
             "coupon-sleeve": ("0h59", 20.1), "coupon-drawer": ("0h41", 13.4), "cassette": ("0h45", 8.5), "cassette-lid": ("0h06", 1.5)},
-    "38-tpc": {"sleeve": ("4h37", 90.9), "drawer": ("3h38", 68.6), "drawer-light": ("1h43", 35.2), "front": ("0h30", 13.5), "seal-cup": ("1h18", 32.1),
+    "38-tpc": {"sleeve": ("4h37", 90.9), "drawer": ("3h38", 68.6), "drawer-light": ("1h43", 35.2), "front": ("0h33", 13.3), "seal-cup": ("0h44", 18.7),
             "coupon-sleeve": ("0h52", 17.1), "coupon-drawer": ("0h43", 13.3), "cassette": ("0h35", 6.5), "cassette-lid": ("0h05", 1.3)},
-    "357-mag": {"sleeve": ("5h45", 117.0), "drawer": ("5h35", 105.0), "drawer-light": ("2h26", 50.3), "front": ("0h39", 18.1), "seal-cup": ("1h34", 39.6),
+    "357-mag": {"sleeve": ("5h45", 117.0), "drawer": ("5h35", 105.0), "drawer-light": ("2h26", 50.3), "front": ("0h42", 17.9), "seal-cup": ("0h54", 23.9),
              "coupon-sleeve": ("0h59", 20.0), "coupon-drawer": ("0h53", 16.9), "cassette": ("0h49", 9.9), "cassette-lid": ("0h05", 1.4)},
-    "22-lr": {"sleeve": ("3h35", 69.5), "drawer": ("2h58", 57.6), "drawer-light": ("1h21", 27.5), "front": ("0h25", 10.5), "seal-cup": ("1h06", 26.1),
+    "22-lr": {"sleeve": ("3h35", 69.5), "drawer": ("2h58", 57.6), "drawer-light": ("1h21", 27.5), "front": ("0h27", 10.2), "seal-cup": ("0h36", 14.9),
            "coupon-sleeve": ("0h45", 14.2), "coupon-drawer": ("0h38", 12.2), "cassette": ("0h26", 4.6), "cassette-lid": ("0h04", 1.1)},
-    "308-win": {"sleeve": ("7h51", 163.3), "drawer": ("9h05", 188.5), "drawer-light": ("3h55", 82.1), "front": ("0h56", 28.3), "seal-cup": ("2h04", 53.8),
+    "308-win": {"sleeve": ("7h51", 163.3), "drawer": ("9h05", 188.5), "drawer-light": ("3h55", 82.1), "front": ("0h59", 28.1), "seal-cup": ("1h14", 34.5),
              "coupon-sleeve": ("1h10", 24.1), "coupon-drawer": ("1h12", 23.4), "cassette": ("1h18", 18.3), "cassette-lid": ("0h05", 1.5)},
 }}
 # The nozzle profiles above, for the viewer's planner (the cartridge inserts' print profiles, PLA).
@@ -241,6 +242,7 @@ def silica_intro(box, rel, cas_at, gel_g, end_y):
 
 
 GHOST, SOLID = {"sleeve": {"alpha": 0.3}}, {"sleeve": {"alpha": 1}}
+EXPLODE = 30.0                                         # exploded view: the gap between parts pulled apart
 FIT = 30.0                                             # the animations start with the sealing front this far off the drawer
 HL_ALL, HL_D = {"latch": {"hl": 1}}, {"drawer-latch": {"hl": 1}}
 SHUT = C.S_("Shut and sealed.", {**SOLID, "strip": {"hl": 1}}, 0.6, 1.4)
@@ -260,7 +262,7 @@ def std_animation(box, ov, rel, silica):
         SEALED,
         S_(f"Shut. Two arms in the drawer's sides carry {C.BUMP:g} mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
            {**GHOST, **HL_ALL}, 1.0, 2.6),
-        S_(f"Pull the front by its two grip ears: the bumps ride out of the dimples, each arm flexing {C.BUMP - C.CLR:.1f} mm. Click.",
+        S_(f"Hook a finger behind the lip of the pull under the caliber name and pull: the bumps ride out of the dimples, each arm flexing {C.BUMP - C.CLR:.1f} mm. Click.",
            {**GHOST, "drawer": {"move": [0, -4, 0]}, "pull": {}, **HL_ALL}, 1.0, 1.4),
         S_(f"The bumps rub lightly on the sleeve walls until they leave the sleeve, {yb + C.POCKET:.0f} mm out; then the drawer slides freely "
            "on the two floor rails.",
@@ -289,7 +291,7 @@ def foam_animation(box, ov, rel, pads, posts, silica):
            {"rounds": {"alpha": 1, "move": [0, 0, -lift - 30]}}, 1.6, 2.6),
         S_("Push the drawer in by its front (sleeve shown see-through)…", {**GHOST, "drawer": {"move": [0, -oy - 4, 0]}, "push": {}, **HL_D}, 2.4, 0.3),
         S_(f"…until the {C.BUMP:g} mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. "
-           "Pull the front by its grip ears to open it again.", {**GHOST, "drawer": {"move": [0, 4, 0]}, "push": {}, **HL_ALL}, 0.8, 2.6),
+           "Pull it by the finger pull in the front to open it again.", {**GHOST, "drawer": {"move": [0, 4, 0]}, "push": {}, **HL_ALL}, 0.8, 2.6),
         SEALED] + ssteps}
 
 
@@ -366,13 +368,15 @@ def build_caliber(prod, ver, spec, cid):
     rows, n = f"{C.ROWS} rows of {C.COLS}", len(C.holes())
     area = round(pads["cs"].area() / 100, 1) if pads else None
     use = ("Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the "
-           "front by its grip ears; push it in until it clicks. Stack the boxes rib into groove.")
+           "drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes "
+           "rib into groove.")
     bay = SILICA_T + SILICA_CLR
     specs = {
         "Holds": (f"{n} rounds of {INS['name']}, case head down through a foam pad onto the drawer floor ({rows})" if foam else
                   f"{n} rounds of {INS['name']}, case head down in hexagonal holes ({rows})"),
-        "Box": f"{rep['box_mm'][0]} × {rep['box_mm'][1]} × {rep['box_mm'][2]} mm with the ribs, the front and its ears; boxes stack {pitch:g} mm apart",
+        "Box": f"{rep['box_mm'][0]} × {rep['box_mm'][1]} × {rep['box_mm'][2]} mm with the ribs and the front; boxes stack {pitch:g} mm apart",
         "Seal": (f"a sealing front clicks onto the drawer's plate (two hooks, {C.BARB:g} mm barbs) and fills the sleeve's {C.POCKET:g} mm mouth; "
+                 f"a finger pull ({rep['pull_mm'][0]:g} × {C.PULL[0]:g} mm, {C.PULL[1]:g} mm lip) under the engraved caliber; "
                  f"a {C.FOAM[0]:g} × {C.FOAM[1]:g} mm self-adhesive closed-cell foam strip (about {rep['strip_length_mm']} mm) in a channel "
                  f"round its skirt is squeezed {rep['foam_reach_mm']} mm ({rep['foam_squeeze_pct']} %) against the mouth all round"),
         "Rails": (f"two {C.RAIL[2]:g} mm rails along the sleeve floor run in grooves under the drawer ({C.RAIL_CLR:g} mm per flank) and "
@@ -403,13 +407,20 @@ def build_caliber(prod, ver, spec, cid):
                    f"Cassette {T['cassette'][0]}, {T['cassette'][1]} g (standing, on four {PAD_T:g} mm corner pads to snip off) and lid "
                    f"{T['cassette-lid'][0]}, {T['cassette-lid'][1]} g PETG. The ribs stop short of the bay: boxes with and without it stack, "
                    "fronts in line")})
+    # exploded view: the drawer out of the mouth, the front off it with the strip between, the pad above the drawer, the
+    # cassette behind the sleeve and its lid above it
+    ex_front, ex_back = -EXPLODE, round(box.ls - C.LD + EXPLODE, 2)
     parts = [{"file": files["sleeve"], "name": "Sleeve", "color": C.C_SLEEVE, "at": [0, -C.POCKET, -round(fl, 2)], "stand": True},
-             {"file": rel + f"_assembly/{st}_sealing-front.stl", "name": "Sealing front", "color": C.C_FRONT, "at": [0, 0, -round(fl, 2)], "with_drawer": True},
-             {"file": rel + f"_assembly/{st}_foam-strip.stl", "name": "Foam strip", "color": C.C_STRIP, "at": [0, 0, -round(fl, 2)], "with_drawer": True}]
+             {"file": rel + f"_assembly/{st}_sealing-front.stl", "name": "Sealing front", "color": C.C_FRONT, "at": [0, 0, -round(fl, 2)],
+              "with_drawer": True, "explode": [0, ex_front, 0]},
+             {"file": rel + f"_assembly/{st}_foam-strip.stl", "name": "Foam strip", "color": C.C_STRIP, "at": [0, 0, -round(fl, 2)],
+              "with_drawer": True, "explode": [0, round(ex_front / 2 + 4, 2), 0]}]
     if foam:
-        parts.append({"file": files["foam_pad"], "name": "Foam pad", "color": C_PAD, "at": [0, 0, round(C.HD - F.RECESS, 2)], "with_drawer": True})
-    parts += [{"file": rel + f"_assembly/{st}_silica-cassette.stl", "name": "Silica cassette", "color": C_CAS, "at": [0, 0, cas_z]},
-              {"file": files["silica_cassette_lid"], "name": "Silica cassette lid", "color": C_LID, "at": [0, 0, lid_z], "flip": True}]
+        parts.append({"file": files["foam_pad"], "name": "Foam pad", "color": C_PAD, "at": [0, 0, round(C.HD - F.RECESS, 2)], "with_drawer": True,
+                      "explode": [0, 0, EXPLODE]})
+    parts += [{"file": rel + f"_assembly/{st}_silica-cassette.stl", "name": "Silica cassette", "color": C_CAS, "at": [0, 0, cas_z], "explode": [0, ex_back, 0]},
+              {"file": files["silica_cassette_lid"], "name": "Silica cassette lid", "color": C_LID, "at": [0, 0, lid_z], "flip": True,
+               "explode": [0, ex_back, EXPLODE]}]
     def pp(name, k, **kw):                             # a printed part: the 0.4 mm estimate, and the 0.6 mm one beside it
         return {"name": name, "time": T[k][0], "g": T[k][1], **kw, "nozzle_0.6": {"time": T6[k][0], "g": T6[k][1]}}
     print_parts = [pp("Sleeve", "sleeve"), pp("Foam drawer" if foam else "Drawer", "drawer"), pp("Sealing front", "front"),
@@ -438,6 +449,7 @@ def build_caliber(prod, ver, spec, cid):
         "holes": [[round(x, 2), round(y, 2)] for x, y in C.holes()],
         "layer_pitch": pitch,
         "open": [0, oy, 0],
+        "explode": {"drawer": [0, round(-(C.LD + C.POCKET + EXPLODE), 2), 0]},
         "files": files,
         "parts": parts,
         "specs": specs,

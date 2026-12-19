@@ -195,6 +195,7 @@
       <label id="postsl"><input type="checkbox" id="posts"> Posts</label>
       <label id="casl" hidden><input type="checkbox" id="cas" checked> <span id="casn">Cassettes</span></label>
       <label id="openl" hidden title="The top box's drawer pulled out, so you can see the holes"><input type="checkbox" id="dopen" checked> Drawer open</label>
+      <label id="explodel" hidden title="The top box taken apart: every part pulled away from the others"><input type="checkbox" id="explode"> Exploded</label>
       <label id="splitl" hidden title="The tray cut in two halves that fit a 180 mm print bed, joined by slide-lock hooks"><input type="checkbox" id="split"> Split in half</label>
       <select id="ccmp" aria-label="Compare with another version"></select>
       <label id="roundsl" hidden title="Place stand-in rounds in the holes, filled front to back, on every layer">Rounds
@@ -760,6 +761,7 @@ function applyCurrentHash(hash, quiet) {
   $("cas").checked = !fl.includes("nocas");
   $("split").checked = fl.includes("split");
   $("dopen").checked = !fl.includes("shut");
+  $("explode").checked = fl.includes("exploded");
   const r = fl.find(f => /^r\d+$/.test(f));
   pendingRounds = r ? +r.slice(1) : 0;
   if (fl.includes("plan")) plan.open = true;
@@ -787,11 +789,12 @@ function useVersion(version, id, variant, quiet) {
   $("layers").hidden = !set.calibers.some(c => c.layer_pitch);         // stacking products only
   $("layers").options[0].text = cfg.unit ? "1 " + cfg.unit.toLowerCase() : "1 layer";
   $("openl").hidden = !set.calibers.some(c => c.open);                  // a drawer that slides out
+  $("explodel").hidden = !set.calibers.some(c => c.explode);           // parts that can be pulled apart
   $("planbtn").hidden = !set.calibers.some(c => c.capacity && (c.mass_g || c.print_parts));
   select(set.calibers.some(c => c.id === id) ? id : set.calibers[0].id, quiet);
 }
 $("version").onchange = () => { pendingCmp = $("ccmp").value === $("version").value ? "" : $("ccmp").value; useVersion($("version").value, cal && cal.id, $("variant").value); };
-for (const id of ["variant", "layers", "posts", "cas", "split", "dopen", "ccmp"]) $(id).onchange = () => show(true);
+for (const id of ["variant", "layers", "posts", "cas", "split", "dopen", "explode", "ccmp"]) $(id).onchange = () => show(true);
 const splitOn = c => !!(c && c.split && !$("splitl").hidden && $("split").checked);
 
 function select(id, quiet) {
@@ -815,10 +818,13 @@ function select(id, quiet) {
 // split: the tray as its two halves (c.split): one file drawn twice, the second copy turned round, or front and back files.
 // Other products: c.parts are drawn on every layer; "variants" limits a part to some variants, "stand" lays down a part
 // stored in its print pose, and "with_drawer" moves it with the main model when the drawer is open (c.open: how far).
+// Exploded (c.explode): the top box taken apart, its drawer moved by c.explode.drawer instead of c.open and each part
+// by its own "explode" on top of that (a part "with_drawer") or of its place.
 // The parts between two layers: the silica cassettes (v6 to v8) or, from v10, c.supports (the centre cassette and other supports, same shape of entry).
 const sup = c => c && (c.supports || c.cassettes);
 const openOn = c => !!(c && c.open && !$("openl").hidden && $("dopen").checked);
-const drawerMove = (c, k, layers) => openOn(c) && k === layers - 1 ? c.open : [0, 0, 0];   // only the top box is open
+const explodeOn = c => !!(c && c.explode && !$("explodel").hidden && $("explode").checked);
+const drawerMove = (c, k, layers) => k !== layers - 1 ? [0, 0, 0] : explodeOn(c) ? c.explode.drawer : openOn(c) ? c.open : [0, 0, 0];   // only the top box
 async function productItems(c, variant, layers, posts, cas = true, split = false) {
   const casItems = cas && sup(c) ? sup(c).items : [], sp = split && c.split;
   const extra = (c.parts || []).filter(i => !i.variants || i.variants.includes(variant));
@@ -827,7 +833,7 @@ async function productItems(c, variant, layers, posts, cas = true, split = false
   const col = hex(c.color), dark = [0.18, 0.2, 0.23], floor = c.post_floor_z ?? c.height - c.hole_depth;
   const out = [];
   for (let k = 0; k < layers; k++) {
-    const z = k * (c.layer_pitch || 0), dm = drawerMove(c, k, layers);
+    const z = k * (c.layer_pitch || 0), dm = drawerMove(c, k, layers), ex = explodeOn(c) && k === layers - 1;
     // kind and layer: for the assembly animation
     if (halves) ins.forEach((m, n) => out.push({ m, off: [0, 0, z], col: n ? col.map(v => v * 0.72) : col, kind: "tray", half: n, layer: k,
       name: (sp.same_half ? (n ? "Tray half (second copy, turned)" : "Tray half") : (n ? "Back half" : "Front half")) + `, layer ${k + 1}` }));
@@ -836,13 +842,13 @@ async function productItems(c, variant, layers, posts, cas = true, split = false
       for (const [x, y] of c.post_sockets) out.push({ m: post, off: [x, y, z + floor], col: dark, name: "Stack post", kind: "post", layer: k });
     casItems.forEach((i, n) => out.push({ m: cm[n], off: [i.at[0], i.at[1], z + c.height + i.at[2]], col: hex(i.color), name: `${i.name}, layer ${k + 1}`,
       kind: i.flip || /lid/i.test(i.name) ? "lid" : "cassette", layer: k }));
-    extra.forEach((i, n) => { const a = i.at || [0, 0, 0], at = i.with_drawer ? a.map((v, ax) => v + dm[ax]) : a; out.push({ m: cm[casItems.length + n], off: [at[0], at[1], z + at[2]], col: hex(i.color || c.color), name: i.name || "Part", kind: "part", layer: k }); });
+    extra.forEach((i, n) => { const a = i.at || [0, 0, 0], e = ex && i.explode || [0, 0, 0], at = a.map((v, ax) => v + (i.with_drawer ? dm[ax] : 0) + e[ax]); out.push({ m: cm[casItems.length + n], off: [at[0], at[1], z + at[2]], col: hex(i.color || c.color), name: i.name || "Part", kind: "part", layer: k }); });
   }
   return out;
 }
 
 function saveCurrentHash(c, cv) {
-  const n = roundsWanted(), fl = [$("posts").checked && "posts", !$("cas").checked && "nocas", splitOn(c) && "split", c.open && !$("dopen").checked && "shut", n && "r" + n, plan.open && "plan"].filter(Boolean);
+  const n = roundsWanted(), fl = [$("posts").checked && "posts", !$("cas").checked && "nocas", splitOn(c) && "split", c.open && !$("dopen").checked && "shut", explodeOn(c) && "exploded", n && "r" + n, plan.open && "plan"].filter(Boolean);
   history.replaceState(null, "", withProduct([$("version").value, c.id, $("variant").value, $("layers").value, fl.join(",")].concat(cv ? [cv] : []).join("/")));
 }
 
