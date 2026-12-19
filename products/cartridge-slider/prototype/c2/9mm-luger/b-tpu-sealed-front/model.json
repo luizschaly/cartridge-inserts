@@ -1,17 +1,18 @@
 {
  "code": "C2-B",
- "name": "TPU wiper cap",
+ "name": "TPU-sealed front",
  "status": "concept",
- "summary": "The cap printed in TPU 95A, two wiper lips round its skirt pressing 0.4 mm into the walls. Nothing to buy, but it needs a printer that handles TPU.",
+ "summary": "The front printed in TPU 95A, two wiper lips round its skirt pressing 0.4 mm into the walls. Nothing to buy, but it needs a printer that handles TPU, and its hooks are TPU too.",
  "specs": {
   "Holds": "50 rounds of 9mm Luger, case head down in hexagonal holes (10 rows of 5), and the product's silica cassette (6.6 g of silica gel)",
-  "Box": "88.2 × 142.9 × 38.3 mm with the cap's grip ears and the ribs (80.2 wide without the ears); boxes stack 37.3 mm apart",
-  "Seal": "two wiper lips round the TPU cap's skirt, 1.6 mm at the base, 45° flanks, 0.4 mm into the walls",
-  "Print": "sleeve 8h54, 90.8 g PLA standing on its closed end; drawer 6h52, 65.9 g PLA flat (slicer estimates, 0.4 mm nozzle); cap about 12.7 g TPU 95A face down (at an assumed 1.21 g/cm³), 1h00 at PLA speeds: longer at the slow speeds TPU needs",
-  "Use": "Pull the cap off by its grip ears; pinch the pull fin and pull the drawer (it clicks, as the product's). Push the drawer in until it clicks, then the cap until its face meets the sleeve.",
-  "Holds shut": "the cap: only the seal's grip (no latch; how firmly is untested); the drawer: the product's two click bumps",
-  "Fit": "cap skirt 0.4 mm per side inside the sleeve; drawer plate 0.3 mm per side; the rest as the product",
-  "Seal test": "9mm-luger_c2_seal-test-cup.stl, the sleeve's mouth on a 26 mm closed box (2h41, 31.8 g PLA standing, with a brim): try the cap's fit and pull, then leave it capped with indicator silica inside"
+  "Box": "88.2 × 142.9 × 38.3 mm with the front's grip ears and the ribs (80.2 wide without the ears); boxes stack 37.3 mm apart",
+  "Seal": "two wiper lips round the TPU front's skirt, 1.6 mm at the base, 45° flanks, 0.4 mm into the walls",
+  "Front on the drawer": "two hooks (1.6 × 8 mm arms) through slots in the drawer's plate; their barbs catch 0.55 mm behind it. Push the front on once: each arm flexes 0.8 mm and clicks. It stays on, with 0.5 mm of play so it lines up in the mouth; to take it off, press the barbs in from above through the pockets behind the plate",
+  "Print": "sleeve 8h54, 90.8 g PLA standing on its closed end; drawer 6h53, 65.7 g PLA flat (slicer estimates, 0.4 mm nozzle); front about 12.9 g TPU 95A face down (at an assumed 1.21 g/cm³), 1h05 at PLA speeds: longer at the slow speeds TPU needs",
+  "Use": "Pull the front by its grip ears: the drawer comes with it (it clicks out, as the product's). Push it back by the front until the face meets the sleeve and it clicks.",
+  "Holds shut": "the product's two click bumps, plus the seal's grip on the walls",
+  "Fit": "front skirt 0.4 mm per side inside the sleeve; drawer plate 0.3 mm per side; hooks 0.25 mm; the rest as the product",
+  "Seal test": "9mm-luger_c2_seal-test-cup.stl, the sleeve's mouth on a 26 mm closed box (2h41, 31.8 g PLA standing, with a brim): try the front's fit and pull, then leave it in with indicator silica inside"
  },
  "caliber": "9mm-luger",
  "parts": [
@@ -26,8 +27,8 @@
    "color": "#3E6FB0"
   },
   {
-   "file": "9mm-luger_c2b_cap.stl",
-   "name": "Cap (prints face down), TPU 95A",
+   "file": "9mm-luger_c2b_front.stl",
+   "name": "Sealing front (prints face down), TPU 95A",
    "color": "#2F3A44"
   },
   {
@@ -49,7 +50,7 @@
  "views": {
   "sealed": {
    "name": "Sealed",
-   "description": "Cap in, drawer shut, rounds and the silica cassette inside.",
+   "description": "Drawer shut, its front in the sleeve's mouth; rounds and the silica cassette inside.",
    "items": [
     {
      "file": "../../_shared/9mm-luger_c2_sleeve.stl",
@@ -86,31 +87,8 @@
      "role": "rounds"
     },
     {
-     "file": "../../../../models/v4/9mm-luger/_assembly/9mm-luger_silica-cassette.stl",
-     "name": "Silica cassette",
-     "color": "#E3A33B",
-     "at": [
-      0,
-      0,
-      2.8
-     ],
-     "role": "accessory"
-    },
-    {
-     "file": "../../../../models/v4/9mm-luger/9mm-luger_silica-cassette-lid.stl",
-     "name": "Silica cassette lid",
-     "color": "#C98A2A",
-     "at": [
-      0,
-      0,
-      31.6
-     ],
-     "role": "accessory",
-     "flip": true
-    },
-    {
-     "file": "_assembly/9mm-luger_c2b_cap.stl",
-     "name": "Cap",
+     "file": "_assembly/9mm-luger_c2b_front.stl",
+     "name": "Sealing front",
      "color": "#2F3A44",
      "at": [
       0,
@@ -118,46 +96,6 @@
       0
      ],
      "role": "part"
-    }
-   ]
-  },
-  "capoff": {
-   "name": "Cap off",
-   "description": "The cap pulled off: the drawer's plate sits 10 mm inside the mouth, the pull fin in front of it.",
-   "items": [
-    {
-     "file": "../../_shared/9mm-luger_c2_sleeve.stl",
-     "name": "Sleeve",
-     "color": "#7E8A94",
-     "at": [
-      0,
-      -14.0,
-      0
-     ],
-     "role": "part",
-     "stand": true
-    },
-    {
-     "file": "../../_shared/9mm-luger_c2_drawer.stl",
-     "name": "Drawer",
-     "color": "#3E6FB0",
-     "at": [
-      0,
-      0,
-      2.8
-     ],
-     "role": "part"
-    },
-    {
-     "file": "../../_shared/9mm-luger_rounds.stl",
-     "name": "Rounds (stand-ins)",
-     "color": "#C9A54C",
-     "at": [
-      0,
-      0,
-      4.4
-     ],
-     "role": "rounds"
     },
     {
      "file": "../../../../models/v4/9mm-luger/_assembly/9mm-luger_silica-cassette.stl",
@@ -181,23 +119,12 @@
      ],
      "role": "accessory",
      "flip": true
-    },
-    {
-     "file": "_assembly/9mm-luger_c2b_cap.stl",
-     "name": "Cap",
-     "color": "#2F3A44",
-     "at": [
-      0,
-      -45,
-      0
-     ],
-     "role": "part"
     }
    ]
   },
   "open": {
    "name": "Drawer open",
-   "description": "Cap off, drawer pulled out, 30 mm left in the sleeve.",
+   "description": "Pulled out by the front's grip ears, 30 mm left in the sleeve: the front comes with the drawer.",
    "items": [
     {
      "file": "../../_shared/9mm-luger_c2_sleeve.stl",
@@ -234,6 +161,17 @@
      "role": "rounds"
     },
     {
+     "file": "_assembly/9mm-luger_c2b_front.stl",
+     "name": "Sealing front",
+     "color": "#2F3A44",
+     "at": [
+      0,
+      -85.53,
+      0
+     ],
+     "role": "part"
+    },
+    {
      "file": "../../../../models/v4/9mm-luger/_assembly/9mm-luger_silica-cassette.stl",
      "name": "Silica cassette",
      "color": "#E3A33B",
@@ -255,14 +193,42 @@
      ],
      "role": "accessory",
      "flip": true
+    }
+   ]
+  },
+  "fit": {
+   "name": "Fitting the front",
+   "description": "Once, out of the sleeve: the front pushes onto the drawer's plate and its two hooks click behind it.",
+   "items": [
+    {
+     "file": "../../_shared/9mm-luger_c2_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      2.8
+     ],
+     "role": "part"
     },
     {
-     "file": "_assembly/9mm-luger_c2b_cap.stl",
-     "name": "Cap",
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      4.4
+     ],
+     "role": "rounds"
+    },
+    {
+     "file": "_assembly/9mm-luger_c2b_front.stl",
+     "name": "Sealing front",
      "color": "#2F3A44",
      "at": [
       0,
-      -130.53,
+      -25,
       0
      ],
      "role": "part"
@@ -271,7 +237,7 @@
   },
   "stack": {
    "name": "Stack of 3",
-   "description": "Three capped boxes, ribs in grooves.",
+   "description": "Three sealed boxes, ribs in grooves.",
    "items": [
     {
      "file": "../../_shared/9mm-luger_c2_sleeve.stl",
@@ -297,8 +263,8 @@
      "role": "part"
     },
     {
-     "file": "_assembly/9mm-luger_c2b_cap.stl",
-     "name": "Cap",
+     "file": "_assembly/9mm-luger_c2b_front.stl",
+     "name": "Sealing front",
      "color": "#2F3A44",
      "at": [
       0,
@@ -331,8 +297,8 @@
      "role": "part"
     },
     {
-     "file": "_assembly/9mm-luger_c2b_cap.stl",
-     "name": "Cap",
+     "file": "_assembly/9mm-luger_c2b_front.stl",
+     "name": "Sealing front",
      "color": "#2F3A44",
      "at": [
       0,
@@ -365,8 +331,8 @@
      "role": "part"
     },
     {
-     "file": "_assembly/9mm-luger_c2b_cap.stl",
-     "name": "Cap",
+     "file": "_assembly/9mm-luger_c2b_front.stl",
+     "name": "Sealing front",
      "color": "#2F3A44",
      "at": [
       0,
@@ -379,7 +345,7 @@
   },
   "seal-test": {
    "name": "Seal test",
-   "description": "The seal test cup and the cap: try the fit and the seal before a whole box.",
+   "description": "The seal test cup and the front: try the fit and the seal before a whole box.",
    "items": [
     {
      "file": "../../_shared/9mm-luger_c2_seal-test-cup.stl",
@@ -394,8 +360,8 @@
      "stand": true
     },
     {
-     "file": "_assembly/9mm-luger_c2b_cap.stl",
-     "name": "Cap",
+     "file": "_assembly/9mm-luger_c2b_front.stl",
+     "name": "Sealing front",
      "color": "#2F3A44",
      "at": [
       0,
@@ -408,14 +374,14 @@
   }
  },
  "roles": {
-  "part": "Box and cap",
+  "part": "Box",
   "rounds": "Rounds (stand-ins)",
   "accessory": "Silica cassette"
  },
  "animations": {
   "open": {
    "name": "Opening and sealing",
-   "description": "Cap off, drawer out, drawer in, cap on.",
+   "description": "Pull by the front, the drawer comes with it; push it back in.",
    "items": [
     {
      "file": "../../_shared/9mm-luger_c2_sleeve.stl",
@@ -484,6 +450,37 @@
      ]
     },
     {
+     "file": "_assembly/9mm-luger_c2b_front.stl",
+     "name": "Sealing front",
+     "color": "#2F3A44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "role": "part",
+     "id": "front",
+     "group": [
+      "drawer",
+      "front"
+     ]
+    },
+    {
+     "id": "hooks",
+     "file": "../../_shared/_assembly/9mm-luger_c2_hooks.stl",
+     "name": "Hooks",
+     "color": "#2F3A44",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "group": [
+      "drawer"
+     ],
+     "overlay": true
+    },
+    {
      "id": "drawer-latch",
      "file": "../../../../models/v4/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
      "name": "Drawer latch",
@@ -515,57 +512,6 @@
      "overlay": true
     },
     {
-     "file": "_assembly/9mm-luger_c2b_cap.stl",
-     "name": "Cap",
-     "color": "#2F3A44",
-     "at": [
-      0,
-      0,
-      0
-     ],
-     "role": "part",
-     "id": "cap",
-     "group": [
-      "cap"
-     ]
-    },
-    {
-     "id": "pull-cap",
-     "arrow": [
-      0,
-      -30,
-      0
-     ],
-     "at": [
-      40.12,
-      -19.4,
-      18.65
-     ],
-     "name": "Arrow",
-     "color": "#E8542F",
-     "group": [
-      "cap"
-     ]
-    },
-    {
-     "id": "push-cap",
-     "arrow": [
-      0,
-      30,
-      0
-     ],
-     "at": [
-      40.12,
-      -51.4,
-      18.65
-     ],
-     "name": "Arrow",
-     "color": "#E8542F",
-     "group": [
-      "cap"
-     ]
-    },
-    {
      "id": "pull",
      "arrow": [
       0,
@@ -574,8 +520,8 @@
      ],
      "at": [
       40.12,
-      -15.0,
-      17.8
+      -19.4,
+      20.05
      ],
      "name": "Arrow",
      "color": "#E8542F",
@@ -592,8 +538,8 @@
      ],
      "at": [
       40.12,
-      -47.0,
-      17.8
+      -51.4,
+      20.05
      ],
      "name": "Arrow",
      "color": "#E8542F",
@@ -604,12 +550,12 @@
    ],
    "steps": [
     {
-     "caption": "Sealed. The cap's skirt goes 9.4 mm into the sleeve's mouth; two TPU wiper lips round it press 0.4 mm into the walls all round (sleeve shown see-through).",
+     "caption": "Sealed. The drawer's front sits in the sleeve's mouth: its skirt goes 9.75 mm in and two TPU wiper lips round its skirt press 0.4 mm into the walls all round (sleeve shown see-through).",
      "set": {
       "sleeve": {
        "alpha": 0.3
       },
-      "cap": {
+      "front": {
        "hl": 1
       }
      },
@@ -617,25 +563,26 @@
      "hold": 3.0
     },
     {
-     "caption": "Hold the cap by its two grip ears and pull it off.",
+     "caption": "The front is locked onto the drawer: two hooks go through its plate and their barbs catch 0.55 mm behind it (front shown see-through).",
      "set": {
       "sleeve": {
        "alpha": 0.3
       },
-      "cap": {
-       "move": [
-        0,
-        -110,
-        0
-       ]
+      "front": {
+       "alpha": 0.35
       },
-      "pull-cap": {}
+      "strip": {
+       "alpha": 0.35
+      },
+      "hooks": {
+       "hl": 1
+      }
      },
-     "duration": 1.6,
-     "hold": 0.8
+     "duration": 0.6,
+     "hold": 2.6
     },
     {
-     "caption": "Behind it, the drawer's plate fills the opening, 10 mm inside the mouth. Pinch the pull fin and pull: the 0.6 mm bumps click out of their dimples, as in the product.",
+     "caption": "Pull the front by its two grip ears: the drawer comes with it, and its 0.6 mm bumps click out of their dimples.",
      "set": {
       "sleeve": {
        "alpha": 0.3
@@ -647,16 +594,22 @@
         0
        ]
       },
+      "front": {
+       "alpha": 1
+      },
+      "strip": {
+       "alpha": 1
+      },
       "pull": {},
       "latch": {
        "hl": 1
       }
      },
      "duration": 1.0,
-     "hold": 2.2
+     "hold": 1.8
     },
     {
-     "caption": "The drawer slides out through the mouth.",
+     "caption": "The seal leaves the mouth and the drawer slides out.",
      "set": {
       "sleeve": {
        "alpha": 0.3
@@ -684,7 +637,7 @@
      "hold": 2.2
     },
     {
-     "caption": "Push the drawer back until it clicks…",
+     "caption": "Push it back by the front: the seal slides into the mouth…",
      "set": {
       "sleeve": {
        "alpha": 0.3
@@ -692,7 +645,28 @@
       "drawer": {
        "move": [
         0,
-        85.5345179006366,
+        81.5345179006366,
+        0
+       ]
+      },
+      "push": {},
+      "front": {
+       "hl": 1
+      }
+     },
+     "duration": 2.4,
+     "hold": 0.6
+    },
+    {
+     "caption": "…until the front's face meets the sleeve and the bumps click: sealed.",
+     "set": {
+      "sleeve": {
+       "alpha": 0.3
+      },
+      "drawer": {
+       "move": [
+        0,
+        4,
         0
        ]
       },
@@ -701,30 +675,11 @@
        "hl": 1
       }
      },
-     "duration": 2.4,
-     "hold": 0.8
+     "duration": 0.8,
+     "hold": 1.8
     },
     {
-     "caption": "…then push the cap in until its face meets the sleeve: the seal slides along the walls and closes the box.",
-     "set": {
-      "sleeve": {
-       "alpha": 0.3
-      },
-      "cap": {
-       "move": [
-        0,
-        110,
-        0
-       ],
-       "hl": 1
-      },
-      "push-cap": {}
-     },
-     "duration": 1.6,
-     "hold": 2.0
-    },
-    {
-     "caption": "Sealed: the silica now dries the air in the box, not the room's.",
+     "caption": "Shut: the silica dries the air in the box, not the room's.",
      "set": {
       "sleeve": {
        "alpha": 1
@@ -732,6 +687,164 @@
      },
      "duration": 0.6,
      "hold": 2.0
+    }
+   ]
+  },
+  "fit": {
+   "name": "Fitting the front",
+   "description": "Once: the front clicks onto the drawer.",
+   "items": [
+    {
+     "file": "../../_shared/9mm-luger_c2_drawer.stl",
+     "name": "Drawer",
+     "color": "#3E6FB0",
+     "at": [
+      0,
+      0,
+      2.8
+     ],
+     "role": "part",
+     "id": "drawer"
+    },
+    {
+     "file": "../../_shared/9mm-luger_rounds.stl",
+     "name": "Rounds (stand-ins)",
+     "color": "#C9A54C",
+     "at": [
+      0,
+      0,
+      4.4
+     ],
+     "role": "rounds",
+     "id": "rounds"
+    },
+    {
+     "file": "_assembly/9mm-luger_c2b_front.stl",
+     "name": "Sealing front",
+     "color": "#2F3A44",
+     "at": [
+      0,
+      -25,
+      0
+     ],
+     "role": "part",
+     "id": "front",
+     "group": [
+      "front"
+     ]
+    },
+    {
+     "id": "hooks",
+     "file": "../../_shared/_assembly/9mm-luger_c2_hooks.stl",
+     "name": "Hooks",
+     "color": "#2F3A44",
+     "at": [
+      0,
+      -25,
+      0
+     ],
+     "group": [
+      "front"
+     ],
+     "overlay": true
+    },
+    {
+     "id": "on",
+     "arrow": [
+      0,
+      20,
+      0
+     ],
+     "at": [
+      40.12,
+      -66.4,
+      20.05
+     ],
+     "name": "Arrow",
+     "color": "#E8542F",
+     "group": [
+      "front"
+     ]
+    }
+   ],
+   "steps": [
+    {
+     "caption": "Once, before the first use: the drawer, out of its sleeve, and its sealing front.",
+     "set": {},
+     "duration": 0.4,
+     "hold": 1.8
+    },
+    {
+     "caption": "Push the front straight onto the drawer's plate. Its two hooks go through the slots in the plate, each flexing 0.8 mm…",
+     "set": {
+      "front": {
+       "move": [
+        0,
+        24.0,
+        0
+       ],
+       "alpha": 0.4
+      },
+      "strip": {
+       "alpha": 0.4
+      },
+      "on": {},
+      "hooks": {
+       "hl": 1
+      }
+     },
+     "duration": 1.8,
+     "hold": 0.8
+    },
+    {
+     "caption": "…and click behind it: the barbs catch on the plate's back, 0.55 mm each. The front stays on the drawer for good, with 0.5 mm of play so it lines up in the mouth by itself.",
+     "set": {
+      "front": {
+       "move": [
+        0,
+        1.0,
+        0
+       ],
+       "alpha": 0.4
+      },
+      "strip": {
+       "alpha": 0.4
+      },
+      "hooks": {
+       "hl": 1
+      }
+     },
+     "duration": 0.6,
+     "hold": 2.8
+    },
+    {
+     "caption": "To take it off, press the two barbs in from above, through the pockets behind the plate, and pull.",
+     "set": {
+      "front": {
+       "alpha": 0.4
+      },
+      "strip": {
+       "alpha": 0.4
+      },
+      "hooks": {
+       "hl": 1
+      }
+     },
+     "duration": 0.4,
+     "hold": 2.6
+    },
+    {
+     "caption": "On.",
+     "set": {
+      "front": {
+       "alpha": 1
+      },
+      "strip": {
+       "alpha": 1
+      }
+     },
+     "duration": 0.6,
+     "hold": 1.2
     }
    ]
   }
