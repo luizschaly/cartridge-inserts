@@ -111,7 +111,8 @@ than the whole tray because the 18 mm round the joint is solid (no hollow pocket
 name in the centre pocket is engraved twice, small, once on each half.
 
 The fit is untested: sliding faces have 0.15 mm clearance (for a 0.4 mm nozzle). Use elephant-foot compensation,
-since the hooks and tunnels start on the first layer. Print one tray and check the slide before printing a set.
+since the hooks and tunnels start on the first layer. Print the [calibration plate](../../calibration/) (the joint,
+the pin sockets and the cassette pocket at three clearances), then one tray, before printing a set.
 
 The hooks were chosen from five joints compared in prototype S1 (jigsaw knobs, latch arms, detent fingers, slide-lock
 hooks, arrow pegs; in the repository's history).

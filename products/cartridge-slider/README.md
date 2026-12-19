@@ -74,7 +74,8 @@ In `models/v4/<caliber>/`:
 | `checks.json` | the build's checks: no overlap shut or stacked, rounds to roof, cassette clearances, print sizes |
 
 **Not printed yet.** The 0.3 mm clearance per side, the 0.6 mm bumps and the 1.6 mm arms are assumptions for a 0.4 mm
-nozzle in PLA: print the fit test first and change them if the drawer is too tight, too loose or doesn't click.
+nozzle in PLA: print the fit test first (or the [calibration plate](../../calibration/), which has a narrow one) and
+change them if the drawer is too tight, too loose or doesn't click.
 
 ## What's here
 

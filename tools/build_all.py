@@ -4,7 +4,8 @@
 
 Order: the cartridge inserts first (trays, centre cassettes and rail columns, then their split halves), because the foam
 cartridge inserts use their cassettes and rail columns and reuse their geometry; then the foam inserts; then the
-cartridge slider, whose generator the foam cartridge slider calls. After the generators:
+cartridge slider, whose generator the foam cartridge slider calls; last the calibration plate, cut from all of them. After
+the generators:
 
     tools/dedupe.py        the generators write every file again: store each identical file once
     tools/viewer_meshes.py the viewer's small copies (the generators skip it while this runs)
@@ -28,6 +29,7 @@ GENERATORS = [
     (P + "foam-cartridge-inserts/generator/build.py", []),
     (P + "cartridge-slider/generator/build.py", []),
     (P + "foam-cartridge-slider/generator/build.py", []),
+    ("calibration/build.py", []),
 ]
 AFTER = [
     ("tools/dedupe.py", []),

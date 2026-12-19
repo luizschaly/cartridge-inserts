@@ -1,0 +1,43 @@
+# Calibration print
+
+One plate that checks every printed fit of the products before you print a set: pins in sockets, the centre cassette
+in its pocket, the split trays' joint and the slider's drawer. Each fit with a clearance is printed at the products'
+value and one step tighter and one looser, so the print says what to change.
+
+![The calibration plate](calibration.png)
+
+**Not printed yet.** Every clearance here is an assumption for a 0.4 mm nozzle; this plate is how to find out.
+
+## Print
+
+`calibration-plate.stl`, as laid out: 142 × 96 mm, the tallest piece 50 mm. PrusaSlicer 2.7.2 estimates, PLA, 15 %
+gyroid, MK3S-class speeds: **3h17, 35.7 g** with a 0.4 mm nozzle (0.2 mm layers, 3 perimeters); 1h38, 37.0 g with a
+0.6 mm nozzle (0.3 mm layers, 2 perimeters). Not timed prints. PrusaSlicer warns about stability: put a brim on the
+standing sleeve piece (the U-shaped one), as on the slider's own fit test.
+
+The support plug (the orange one) stands in for parts printed in PETG: print it in PETG if your cassettes will be, or
+everything in PLA to check the printer first. To print it apart, split the plate to objects in the slicer.
+
+| Piece | Tests | How to read it | What to change |
+|---|---|---|---|
+| **Tray plate** (PLA), 114 × 19 mm | The tray's Ø3.1 pin (from the end bands), and the centre cassette pocket at 0.15, 0.25 and 0.35 mm clearance per side, 0.8 mm deep, the value engraved in its floor | The plug should drop into the **0.25** pocket by its own weight and sit flat, without rocking. | `POCKET_CLR` in `products/cartridge-inserts/generator/build.py`: the smallest pocket the plug drops into |
+| **Support plug** (PETG), 30 × 12 × 6 mm | Three blind sockets in its bed face, Ø3.4, 3.6 and 3.8 (the size on top), 2.6 mm deep, over the tray plate's pin | The **3.6** socket (the rail columns') should go over the pin with a light push, all the way down, and lift off by hand. The tray's holes under the support pins are Ø3.7. | `SOCKET_R` (rail columns) and the Ø3.7 holes under the tray (`1.85` in `parts()`), same file |
+| **Split joint** (PLA), two 68 × 20 × 10 mm halves | The split trays' slide-lock hooks (S1-D), 0.15 mm clearance, cut from a short block: same hooks, same click | Put them end to end 13 mm out of line, push together, slide into line: they should slide by hand and click at the end. | `CLR` in `products/cartridge-inserts/generator/split.py` (the bump: `joint()`) |
+| **Drawer slide** (PLA), a drawer piece 20 × 46 mm and a standing sleeve piece | The cartridge slider's latch: 0.3 mm clearance per side, 1.6 mm arms, 0.6 mm bumps, dimples. The .22 LR fit test (the lowest drawer) with its middle taken out: 23.6 mm wide | Slide the drawer piece into the sleeve piece: it should run freely, then click into the dimples and hold. | `CLR`, `BUMP`, `DIMPLE`, `ARM_T` in `products/cartridge-slider/generator/slider.py` |
+
+After a change, rebuild (`python3 tools/build_all.py`) and print the plate again: the pieces come from the same code.
+The caliber's own slider fit test (`<caliber>_coupon-sleeve.stl` and `_coupon-drawer.stl`) is still there, for the
+full width of one caliber's box.
+
+**Not on the plate:** the hexagonal holes (the rounds' fit depends on the caliber: print one tray, or a split half), the
+silica cassette's click in the slider (print one cassette with one sleeve) and the foam fit strip, which is foam: cut it
+from the foam product's cut sheet.
+
+## Files
+
+```
+build.py                  builds the plate from the products' generators (python3 calibration/build.py)
+calibration-plate.stl     every piece, laid out as it prints
+checks.json               the build's checks: sizes, masses, the joint sliding, the drawer shut and riding on its bumps
+calibration.png           the picture above
+```

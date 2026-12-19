@@ -20,6 +20,7 @@ old viewer address (`luizschaly.github.io/cartridge-inserts/…`): use the one a
 ```
 products.json                     the list of products: id, name, folder (the viewer's product menu)
 products/<product>/               one folder per product: README.md, config.json, models/, prototype/, its own code
+calibration/                      one print that checks every fit (pins, pocket, split joint, drawer) before a set
 viewer.html                       3D viewer for every product
 tools/viewer_meshes.py            makes the small copies of the models the viewer downloads
 tools/dedupe.py                   stores each identical file once (see below); --check lists missing files
@@ -42,7 +43,7 @@ files in its config.json, or download them from the viewer. `python3 tools/dedup
 write every file again).
 
 **Rebuilding.** `python3 tools/build_all.py` runs every generator in the order they depend on each other (cartridge
-inserts and their split halves; foam inserts; cartridge slider; foam slider), then `tools/dedupe.py`,
+inserts and their split halves; foam inserts; cartridge slider; foam slider; the calibration plate), then `tools/dedupe.py`,
 `tools/viewer_meshes.py`, `tools/estimates.py` and `tools/dedupe.py --check`. With nothing changed it leaves
 `git status` clean (1.5 min here). The generators need manifold3d, trimesh, numpy and matplotlib.
 

@@ -38,7 +38,7 @@ sleeves, silica cassettes, lids and fit tests are the same files as the cartridg
 in `../cartridge-slider/models/`; config.json gives every path.
 
 **Not printed yet.** The 0.3 mm clearance per side, the 0.6 mm bumps and the 1.6 mm arms are assumptions for a 0.4 mm
-nozzle in PLA: print the fit test first. Whether the foam alone keeps the rounds upright is untested: cut the fit strip
+nozzle in PLA: print the fit test first (or the [calibration plate](../../calibration/)). Whether the foam alone keeps the rounds upright is untested: cut the fit strip
 first.
 
 Files (in `models/v2/<caliber>/` or, when shared, in the cartridge slider's folder):
