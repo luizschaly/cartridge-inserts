@@ -59,28 +59,28 @@ POST_SPACING = 22.0                                    # light drawer: posts at 
 # estimates. Refreshed by hand after a change (see the README;
 # tools/estimates.py tells which).
 SLICED = {"0.4": {
-    "9mm-luger": {"sleeve": ("13h43", 131.7), "drawer": ("9h17", 100.7), "drawer-light": ("4h24", 49.4), "front": ("1h12", 14.3), "seal-cup": ("1h40", 21.1),
+    "9mm-luger": {"sleeve": ("13h43", 131.7), "drawer": ("9h17", 100.7), "drawer-light": ("4h24", 49.4), "front": ("1h14", 14.3), "seal-cup": ("1h40", 21.1),
                 "coupon-sleeve": ("1h53", 19.5), "coupon-drawer": ("1h20", 13.5), "cassette": ("1h15", 8.0), "cassette-lid": ("0h09", 1.4)},
-    "45-acp": {"sleeve": ("13h56", 131.7), "drawer": ("10h39", 101.8), "drawer-light": ("4h33", 48.0), "front": ("1h14", 14.3), "seal-cup": ("1h40", 21.1),
+    "45-acp": {"sleeve": ("13h56", 131.7), "drawer": ("10h39", 101.8), "drawer-light": ("4h33", 48.0), "front": ("1h15", 14.4), "seal-cup": ("1h40", 21.1),
              "coupon-sleeve": ("1h53", 19.5), "coupon-drawer": ("1h38", 15.1), "cassette": ("1h14", 8.0), "cassette-lid": ("0h09", 1.4)},
-    "38-tpc": {"sleeve": ("13h43", 131.7), "drawer": ("9h17", 100.7), "drawer-light": ("4h25", 49.4), "front": ("1h14", 14.3), "seal-cup": ("1h40", 21.1),
+    "38-tpc": {"sleeve": ("13h43", 131.7), "drawer": ("9h17", 100.7), "drawer-light": ("4h25", 49.4), "front": ("1h15", 14.4), "seal-cup": ("1h40", 21.1),
              "coupon-sleeve": ("1h53", 19.5), "coupon-drawer": ("1h21", 13.5), "cassette": ("1h15", 8.0), "cassette-lid": ("0h09", 1.4)},
-    "357-mag": {"sleeve": ("17h04", 170.2), "drawer": ("12h34", 138.7), "drawer-light": ("6h07", 67.0), "front": ("1h54", 24.9), "seal-cup": ("2h28", 33.1),
+    "357-mag": {"sleeve": ("17h04", 170.2), "drawer": ("12h34", 138.7), "drawer-light": ("6h07", 67.0), "front": ("1h56", 25.0), "seal-cup": ("2h28", 33.1),
               "coupon-sleeve": ("2h18", 24.3), "coupon-drawer": ("1h42", 16.7), "cassette": ("2h24", 18.6), "cassette-lid": ("0h09", 1.4)},
-    "22-lr": {"sleeve": ("13h56", 131.7), "drawer": ("15h02", 121.2), "drawer-light": ("4h24", 47.1), "front": ("1h13", 14.3), "seal-cup": ("1h40", 21.1),
+    "22-lr": {"sleeve": ("13h56", 131.7), "drawer": ("15h02", 121.2), "drawer-light": ("4h24", 47.1), "front": ("1h15", 14.4), "seal-cup": ("1h40", 21.1),
             "coupon-sleeve": ("1h53", 19.5), "coupon-drawer": ("1h34", 14.0), "cassette": ("1h15", 8.0), "cassette-lid": ("0h09", 1.4)},
-    "308-win": {"sleeve": ("17h04", 170.1), "drawer": ("17h25", 188.5), "drawer-light": ("7h54", 82.5), "front": ("1h54", 24.9), "seal-cup": ("2h28", 33.1),
+    "308-win": {"sleeve": ("17h04", 170.1), "drawer": ("17h25", 188.5), "drawer-light": ("7h54", 82.5), "front": ("1h55", 25.0), "seal-cup": ("2h28", 33.1),
              "coupon-sleeve": ("2h18", 24.3), "coupon-drawer": ("2h28", 23.2), "cassette": ("2h22", 18.6), "cassette-lid": ("0h09", 1.4)},
 }, "0.6": {
     "9mm-luger": {"sleeve": ("7h00", 131.5), "drawer": ("4h46", 106.2), "drawer-light": ("2h12", 48.5), "front": ("0h37", 15.6), "seal-cup": ("0h50", 21.7),
                 "coupon-sleeve": ("0h58", 19.4), "coupon-drawer": ("0h40", 13.7), "cassette": ("0h42", 7.9), "cassette-lid": ("0h05", 1.5)},
-    "45-acp": {"sleeve": ("6h52", 131.5), "drawer": ("5h30", 104.1), "drawer-light": ("2h14", 47.3), "front": ("0h37", 15.6), "seal-cup": ("0h50", 21.7),
+    "45-acp": {"sleeve": ("6h52", 131.5), "drawer": ("5h30", 104.1), "drawer-light": ("2h14", 47.3), "front": ("0h38", 15.6), "seal-cup": ("0h50", 21.7),
              "coupon-sleeve": ("0h58", 19.4), "coupon-drawer": ("0h49", 15.0), "cassette": ("0h42", 7.9), "cassette-lid": ("0h05", 1.5)},
-    "38-tpc": {"sleeve": ("7h00", 131.5), "drawer": ("4h46", 106.2), "drawer-light": ("2h12", 48.5), "front": ("0h37", 15.6), "seal-cup": ("0h50", 21.7),
+    "38-tpc": {"sleeve": ("7h00", 131.5), "drawer": ("4h46", 106.2), "drawer-light": ("2h12", 48.5), "front": ("0h38", 15.6), "seal-cup": ("0h50", 21.7),
              "coupon-sleeve": ("0h58", 19.4), "coupon-drawer": ("0h40", 13.7), "cassette": ("0h42", 7.9), "cassette-lid": ("0h05", 1.5)},
     "357-mag": {"sleeve": ("8h33", 170.6), "drawer": ("6h19", 142.6), "drawer-light": ("3h03", 66.8), "front": ("0h59", 28.1), "seal-cup": ("1h14", 34.5),
               "coupon-sleeve": ("1h10", 24.2), "coupon-drawer": ("0h48", 15.8), "cassette": ("1h18", 18.3), "cassette-lid": ("0h05", 1.5)},
-    "22-lr": {"sleeve": ("6h53", 131.5), "drawer": ("7h28", 124.7), "drawer-light": ("2h13", 46.1), "front": ("0h37", 15.6), "seal-cup": ("0h50", 21.7),
+    "22-lr": {"sleeve": ("6h53", 131.5), "drawer": ("7h28", 124.7), "drawer-light": ("2h13", 46.1), "front": ("0h38", 15.6), "seal-cup": ("0h50", 21.7),
             "coupon-sleeve": ("0h58", 19.4), "coupon-drawer": ("0h45", 13.7), "cassette": ("0h42", 7.9), "cassette-lid": ("0h05", 1.5)},
     "308-win": {"sleeve": ("8h39", 170.6), "drawer": ("9h05", 188.5), "drawer-light": ("3h55", 82.1), "front": ("0h59", 28.1), "seal-cup": ("1h14", 34.5),
              "coupon-sleeve": ("1h10", 24.1), "coupon-drawer": ("1h12", 23.4), "cassette": ("1h18", 18.3), "cassette-lid": ("0h05", 1.5)},
@@ -414,7 +414,7 @@ def build_caliber(prod, ver, spec, cid):
                        f"all round) until the channel's closed end stops it with the fronts in line; {C.DOVE_Z:g} mm up on every caliber, "
                        "so different calibers join too"),
         "Seal": (f"a sealing front clicks onto the drawer's plate (two hooks, {C.BARB:g} mm barbs) and fills the sleeve's {C.POCKET:g} mm mouth; "
-                 f"a finger pull ({rep['pull_mm'][0]:g} × {C.PULL[0]:g} mm, {C.PULL[1]:g} mm lip) under the engraved caliber; "
+                 f"a finger pull ({rep['pull_mm'][0]:g} × {C.PULL[0]:g} mm, {C.PULL[1]:g} mm lip) under the engraved caliber and round count ({C.front_label()}); "
                  f"a {C.FOAM[0]:g} × {C.FOAM[1]:g} mm self-adhesive closed-cell foam strip (about {rep['strip_length_mm']} mm) in a channel "
                  f"round its skirt is squeezed {rep['foam_reach_mm']} mm ({rep['foam_squeeze_pct']} %) against the mouth all round"),
         "Rails": (f"two {C.RAIL[2]:g} mm rails along the sleeve floor run in grooves under the drawer ({C.RAIL_CLR:g} mm per flank) and "

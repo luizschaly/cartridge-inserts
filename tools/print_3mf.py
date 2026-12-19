@@ -49,7 +49,7 @@ def plates(c):
              "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take "
              "some of its bed contact)"),
             ("front", "Sealing front, two colours", "PLA", [(f["front"], "Sealing front", 0)], True,
-             f"face down; filament change at Z {COLOUR_Z} mm: the engraved caliber shows in the second colour (one colour: "
+             f"face down; filament change at Z {COLOUR_Z} mm: the engraved caliber and round count show in the second colour (one colour: "
              "skip the change)"),
             ("cassette", "Silica cassette", "PETG", [(f["silica_cassette"], "Silica cassette", 0)], False,
              "standing on its four print pads: snip them off"),

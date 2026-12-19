@@ -389,11 +389,11 @@
       "Box": "97.9 × 174.2 × 40.4 mm with the ribs, the side joint and the front; boxes stack 39.35 mm apart, or sit side by side 95.35 mm apart",
       "Module": "width 1 × depth 1 × height 1/2 of the .308 box: 95.36 × 174.24 × 39.35 mm, without the side rail and the ribs, which nest into the next box. Any boxes stack (two half-height boxes are one full-height box) and join side by side",
       "Side joint": "a dovetail rail on the right side (2.5 mm out, 5 mm at the root, 8 mm at the tip, in two 30 mm pieces) slides from the front into the channel on the next box's left side (0.2 mm all round) until the channel's closed end stops it with the fronts in line; 8.5 mm up on every caliber, so different calibers join too",
-      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 228 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber and round count (9MM · 50); a 6 × 3 mm self-adhesive closed-cell foam strip (about 228 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø7.96 openings and 15 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "83.5 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.94 (0.90 × the 9.93 mm case base; fit strip 8.34–9.53); cut sheet 9mm-luger_foam-pad_6.35mm.svg",
-      "Print": "about 19h19, 195.4 g PLA: sleeve 13h43, 131.7 g standing on its closed end; foam drawer 4h24, 49.4 g flat; sealing front 1h12, 14.3 g face down (slicer estimates); with a 0.6 mm nozzle about 9h49",
+      "Print": "about 19h21, 195.4 g PLA: sleeve 13h43, 131.7 g standing on its closed end; foam drawer 4h24, 49.4 g flat; sealing front 1h14, 14.3 g face down (slicer estimates); with a 0.6 mm nozzle about 9h49",
       "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 3.26 mm under the roof",
@@ -423,7 +423,7 @@
       },
       {
        "name": "Sealing front",
-       "time": "1h12",
+       "time": "1h14",
        "g": 14.3,
        "nozzle_0.6": {
         "time": "0h37",
@@ -1244,7 +1244,7 @@
         180,
         180
        ],
-       "note": "face down; filament change at Z 0.6 mm: the engraved caliber shows in the second colour (one colour: skip the change)"
+       "note": "face down; filament change at Z 0.6 mm: the engraved caliber and round count show in the second colour (one colour: skip the change)"
       },
       {
        "name": "Silica cassette",
@@ -1637,11 +1637,11 @@
       "Box": "97.9 × 174.2 × 40.4 mm with the ribs, the side joint and the front; boxes stack 39.35 mm apart, or sit side by side 95.35 mm apart",
       "Module": "width 1 × depth 1 × height 1/2 of the .308 box: 95.36 × 174.24 × 39.35 mm, without the side rail and the ribs, which nest into the next box. Any boxes stack (two half-height boxes are one full-height box) and join side by side",
       "Side joint": "a dovetail rail on the right side (2.5 mm out, 5 mm at the root, 8 mm at the tip, in two 30 mm pieces) slides from the front into the channel on the next box's left side (0.2 mm all round) until the channel's closed end stops it with the fronts in line; 8.5 mm up on every caliber, so different calibers join too",
-      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 228 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber and round count (.45 ACP · 50); a 6 × 3 mm self-adhesive closed-cell foam strip (about 228 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø10.19 openings and 16 posts (Ø3.9) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "68.4 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø10.88 (0.90 × the 12.09 mm case base; fit strip 10.16–11.61); cut sheet 45-acp_foam-pad_6.35mm.svg",
-      "Print": "about 19h43, 194.0 g PLA: sleeve 13h56, 131.7 g standing on its closed end; foam drawer 4h33, 48.0 g flat; sealing front 1h14, 14.3 g face down (slicer estimates); with a 0.6 mm nozzle about 9h43",
+      "Print": "about 19h44, 194.1 g PLA: sleeve 13h56, 131.7 g standing on its closed end; foam drawer 4h33, 48.0 g flat; sealing front 1h15, 14.4 g face down (slicer estimates); with a 0.6 mm nozzle about 9h44",
       "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 0.56 mm under the roof",
@@ -1671,10 +1671,10 @@
       },
       {
        "name": "Sealing front",
-       "time": "1h14",
-       "g": 14.3,
+       "time": "1h15",
+       "g": 14.4,
        "nozzle_0.6": {
-        "time": "0h37",
+        "time": "0h38",
         "g": 15.6
        }
       },
@@ -2492,7 +2492,7 @@
         180,
         180
        ],
-       "note": "face down; filament change at Z 0.6 mm: the engraved caliber shows in the second colour (one colour: skip the change)"
+       "note": "face down; filament change at Z 0.6 mm: the engraved caliber and round count show in the second colour (one colour: skip the change)"
       },
       {
        "name": "Silica cassette",
@@ -2885,11 +2885,11 @@
       "Box": "97.9 × 174.2 × 40.4 mm with the ribs, the side joint and the front; boxes stack 39.35 mm apart, or sit side by side 95.35 mm apart",
       "Module": "width 1 × depth 1 × height 1/2 of the .308 box: 95.36 × 174.24 × 39.35 mm, without the side rail and the ribs, which nest into the next box. Any boxes stack (two half-height boxes are one full-height box) and join side by side",
       "Side joint": "a dovetail rail on the right side (2.5 mm out, 5 mm at the root, 8 mm at the tip, in two 30 mm pieces) slides from the front into the channel on the next box's left side (0.2 mm all round) until the channel's closed end stops it with the fronts in line; 8.5 mm up on every caliber, so different calibers join too",
-      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 228 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber and round count (.38 TPC · 50); a 6 × 3 mm self-adhesive closed-cell foam strip (about 228 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø7.95 openings and 15 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "83.5 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.94 (0.90 × the 9.93 mm case base; fit strip 8.34–9.53); cut sheet 38-tpc_foam-pad_6.35mm.svg",
-      "Print": "about 19h22, 195.4 g PLA: sleeve 13h43, 131.7 g standing on its closed end; foam drawer 4h25, 49.4 g flat; sealing front 1h14, 14.3 g face down (slicer estimates); with a 0.6 mm nozzle about 9h49",
+      "Print": "about 19h23, 195.5 g PLA: sleeve 13h43, 131.7 g standing on its closed end; foam drawer 4h25, 49.4 g flat; sealing front 1h15, 14.4 g face down (slicer estimates); with a 0.6 mm nozzle about 9h50",
       "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 3.26 mm under the roof",
@@ -2919,10 +2919,10 @@
       },
       {
        "name": "Sealing front",
-       "time": "1h14",
-       "g": 14.3,
+       "time": "1h15",
+       "g": 14.4,
        "nozzle_0.6": {
-        "time": "0h37",
+        "time": "0h38",
         "g": 15.6
        }
       },
@@ -3740,7 +3740,7 @@
         180,
         180
        ],
-       "note": "face down; filament change at Z 0.6 mm: the engraved caliber shows in the second colour (one colour: skip the change)"
+       "note": "face down; filament change at Z 0.6 mm: the engraved caliber and round count show in the second colour (one colour: skip the change)"
       },
       {
        "name": "Silica cassette",
@@ -4133,11 +4133,11 @@
       "Box": "97.9 × 174.2 × 79.7 mm with the ribs, the side joint and the front; boxes stack 78.7 mm apart, or sit side by side 95.35 mm apart",
       "Module": "width 1 × depth 1 × height 1 of the .308 box: 95.36 × 174.24 × 78.70 mm, without the side rail and the ribs, which nest into the next box. Any boxes stack (two half-height boxes are one full-height box) and join side by side",
       "Side joint": "a dovetail rail on the right side (2.5 mm out, 5 mm at the root, 8 mm at the tip, in two 30 mm pieces) slides from the front into the channel on the next box's left side (0.2 mm all round) until the channel's closed end stops it with the fronts in line; 8.5 mm up on every caliber, so different calibers join too",
-      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 307 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber and round count (.357 MAG · 50); a 6 × 3 mm self-adhesive closed-cell foam strip (about 307 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø9.18 openings and 15 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "85.4 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.67 (0.90 × the 9.63 mm case base; fit strip 8.09–9.24); cut sheet 357-mag_foam-pad_6.35mm.svg",
-      "Print": "about 25h05, 262.1 g PLA: sleeve 17h04, 170.2 g standing on its closed end; foam drawer 6h07, 67.0 g flat; sealing front 1h54, 24.9 g face down (slicer estimates); with a 0.6 mm nozzle about 12h35",
+      "Print": "about 25h07, 262.2 g PLA: sleeve 17h04, 170.2 g standing on its closed end; foam drawer 6h07, 67.0 g flat; sealing front 1h56, 25.0 g face down (slicer estimates); with a 0.6 mm nozzle about 12h35",
       "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 31.91 mm under the roof",
@@ -4167,8 +4167,8 @@
       },
       {
        "name": "Sealing front",
-       "time": "1h54",
-       "g": 24.9,
+       "time": "1h56",
+       "g": 25.0,
        "nozzle_0.6": {
         "time": "0h59",
         "g": 28.1
@@ -4988,7 +4988,7 @@
         180,
         180
        ],
-       "note": "face down; filament change at Z 0.6 mm: the engraved caliber shows in the second colour (one colour: skip the change)"
+       "note": "face down; filament change at Z 0.6 mm: the engraved caliber and round count show in the second colour (one colour: skip the change)"
       },
       {
        "name": "Silica cassette",
@@ -5581,11 +5581,11 @@
       "Box": "97.9 × 174.2 × 40.4 mm with the ribs, the side joint and the front; boxes stack 39.35 mm apart, or sit side by side 95.35 mm apart",
       "Module": "width 1 × depth 1 × height 1/2 of the .308 box: 95.36 × 174.24 × 39.35 mm, without the side rail and the ribs, which nest into the next box. Any boxes stack (two half-height boxes are one full-height box) and join side by side",
       "Side joint": "a dovetail rail on the right side (2.5 mm out, 5 mm at the root, 8 mm at the tip, in two 30 mm pieces) slides from the front into the channel on the next box's left side (0.2 mm all round) until the channel's closed end stops it with the fronts in line; 8.5 mm up on every caliber, so different calibers join too",
-      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 228 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber and round count (.22 LR · 100); a 6 × 3 mm self-adhesive closed-cell foam strip (about 228 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø5.06 openings and 18 posts (Ø2.5) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "93.9 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø5.17 (0.90 × the 5.74 mm case base; fit strip 4.82–5.51); cut sheet 22-lr_foam-pad_6.35mm.svg",
-      "Print": "about 19h33, 193.1 g PLA: sleeve 13h56, 131.7 g standing on its closed end; foam drawer 4h24, 47.1 g flat; sealing front 1h13, 14.3 g face down (slicer estimates); with a 0.6 mm nozzle about 9h43",
+      "Print": "about 19h35, 193.2 g PLA: sleeve 13h56, 131.7 g standing on its closed end; foam drawer 4h24, 47.1 g flat; sealing front 1h15, 14.4 g face down (slicer estimates); with a 0.6 mm nozzle about 9h44",
       "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 7.55 mm under the roof",
@@ -5615,10 +5615,10 @@
       },
       {
        "name": "Sealing front",
-       "time": "1h13",
-       "g": 14.3,
+       "time": "1h15",
+       "g": 14.4,
        "nozzle_0.6": {
-        "time": "0h37",
+        "time": "0h38",
         "g": 15.6
        }
       },
@@ -6436,7 +6436,7 @@
         180,
         180
        ],
-       "note": "face down; filament change at Z 0.6 mm: the engraved caliber shows in the second colour (one colour: skip the change)"
+       "note": "face down; filament change at Z 0.6 mm: the engraved caliber and round count show in the second colour (one colour: skip the change)"
       },
       {
        "name": "Silica cassette",
@@ -6829,11 +6829,11 @@
       "Box": "97.9 × 174.2 × 79.7 mm with the ribs, the side joint and the front; boxes stack 78.7 mm apart, or sit side by side 95.35 mm apart",
       "Module": "width 1 × depth 1 × height 1 of the .308 box: 95.36 × 174.24 × 78.70 mm, without the side rail and the ribs, which nest into the next box. Any boxes stack (two half-height boxes are one full-height box) and join side by side",
       "Side joint": "a dovetail rail on the right side (2.5 mm out, 5 mm at the root, 8 mm at the tip, in two 30 mm pieces) slides from the front into the channel on the next box's left side (0.2 mm all round) until the channel's closed end stops it with the fronts in line; 8.5 mm up on every caliber, so different calibers join too",
-      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 307 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber and round count (.308 WIN · 50); a 6 × 3 mm self-adhesive closed-cell foam strip (about 307 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø10.01 openings and 15 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "69.4 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø10.76 (0.90 × the 11.96 mm case base; fit strip 10.05–11.48); cut sheet 308-win_foam-pad_6.35mm.svg",
-      "Print": "about 26h52, 277.5 g PLA: sleeve 17h04, 170.1 g standing on its closed end; foam drawer 7h54, 82.5 g flat; sealing front 1h54, 24.9 g face down (slicer estimates); with a 0.6 mm nozzle about 13h33",
+      "Print": "about 26h53, 277.6 g PLA: sleeve 17h04, 170.1 g standing on its closed end; foam drawer 7h54, 82.5 g flat; sealing front 1h55, 25.0 g face down (slicer estimates); with a 0.6 mm nozzle about 13h33",
       "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.18 mm under the roof",
@@ -6863,8 +6863,8 @@
       },
       {
        "name": "Sealing front",
-       "time": "1h54",
-       "g": 24.9,
+       "time": "1h55",
+       "g": 25.0,
        "nozzle_0.6": {
         "time": "0h59",
         "g": 28.1
@@ -7684,7 +7684,7 @@
         180,
         180
        ],
-       "note": "face down; filament change at Z 0.6 mm: the engraved caliber shows in the second colour (one colour: skip the change)"
+       "note": "face down; filament change at Z 0.6 mm: the engraved caliber and round count show in the second colour (one colour: skip the change)"
       },
       {
        "name": "Silica cassette",

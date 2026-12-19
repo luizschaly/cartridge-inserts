@@ -29,12 +29,12 @@ shut in a sleeve, and a drop-in 6.35 mm closed-cell foam pad that holds the roun
 
 | Caliber | Rounds | Module (width × height) | Box (with front, ribs and side joint), mm | Posts | Pad | Sleeve | Foam drawer | Sealing front | Cassette + lid (PETG) | Foam strip | Silica | A box with the cassette | 0.6 mm nozzle | Fit test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 9mm Luger | 50 | 1 × 1/2 | 97.9 × 174.2 × 40.4 | 15 | 83.5 cm², holes Ø8.94 | 13h43, 131.7 g | 4h24, 49.4 g | 1h12, 14.3 g | 1h24, 9.4 g | 228 mm | 8.0 g | 20h43, 204.8 g | 10h36, 205.0 g | 3h13, 33.0 g |
-| .45 ACP | 50 | 1 × 1/2 | 97.9 × 174.2 × 40.4 | 16 | 68.4 cm², holes Ø10.88 | 13h56, 131.7 g | 4h33, 48.0 g | 1h14, 14.3 g | 1h23, 9.4 g | 228 mm | 8.0 g | 21h06, 203.4 g | 10h30, 203.8 g | 3h31, 34.6 g |
-| .38 TPC | 50 | 1 × 1/2 | 97.9 × 174.2 × 40.4 | 15 | 83.5 cm², holes Ø8.94 | 13h43, 131.7 g | 4h25, 49.4 g | 1h14, 14.3 g | 1h24, 9.4 g | 228 mm | 8.0 g | 20h46, 204.8 g | 10h36, 205.0 g | 3h14, 33.0 g |
-| .357 Magnum | 50 | 1 × 1 | 97.9 × 174.2 × 79.7 | 15 | 85.4 cm², holes Ø8.67 | 17h04, 170.2 g | 6h07, 67.0 g | 1h54, 24.9 g | 2h33, 20.0 g | 307 mm | 18.3 g | 27h38, 282.1 g | 13h58, 285.3 g | 4h00, 41.0 g |
-| .22 LR | 100 | 1 × 1/2 | 97.9 × 174.2 × 40.4 | 18 | 93.9 cm², holes Ø5.17 | 13h56, 131.7 g | 4h24, 47.1 g | 1h13, 14.3 g | 1h24, 9.4 g | 228 mm | 8.0 g | 20h57, 202.5 g | 10h30, 202.6 g | 3h27, 33.5 g |
-| .308 Win | 50 | 1 × 1 | 97.9 × 174.2 × 79.7 | 15 | 69.4 cm², holes Ø10.76 | 17h04, 170.1 g | 7h54, 82.5 g | 1h54, 24.9 g | 2h31, 20.0 g | 307 mm | 18.3 g | 29h23, 297.5 g | 14h56, 300.6 g | 4h46, 47.5 g |
+| 9mm Luger | 50 | 1 × 1/2 | 97.9 × 174.2 × 40.4 | 15 | 83.5 cm², holes Ø8.94 | 13h43, 131.7 g | 4h24, 49.4 g | 1h14, 14.3 g | 1h24, 9.4 g | 228 mm | 8.0 g | 20h45, 204.8 g | 10h36, 205.0 g | 3h13, 33.0 g |
+| .45 ACP | 50 | 1 × 1/2 | 97.9 × 174.2 × 40.4 | 16 | 68.4 cm², holes Ø10.88 | 13h56, 131.7 g | 4h33, 48.0 g | 1h15, 14.4 g | 1h23, 9.4 g | 228 mm | 8.0 g | 21h07, 203.5 g | 10h31, 203.8 g | 3h31, 34.6 g |
+| .38 TPC | 50 | 1 × 1/2 | 97.9 × 174.2 × 40.4 | 15 | 83.5 cm², holes Ø8.94 | 13h43, 131.7 g | 4h25, 49.4 g | 1h15, 14.4 g | 1h24, 9.4 g | 228 mm | 8.0 g | 20h47, 204.9 g | 10h37, 205.0 g | 3h14, 33.0 g |
+| .357 Magnum | 50 | 1 × 1 | 97.9 × 174.2 × 79.7 | 15 | 85.4 cm², holes Ø8.67 | 17h04, 170.2 g | 6h07, 67.0 g | 1h56, 25.0 g | 2h33, 20.0 g | 307 mm | 18.3 g | 27h40, 282.2 g | 13h58, 285.3 g | 4h00, 41.0 g |
+| .22 LR | 100 | 1 × 1/2 | 97.9 × 174.2 × 40.4 | 18 | 93.9 cm², holes Ø5.17 | 13h56, 131.7 g | 4h24, 47.1 g | 1h15, 14.4 g | 1h24, 9.4 g | 228 mm | 8.0 g | 20h59, 202.6 g | 10h31, 202.6 g | 3h27, 33.5 g |
+| .308 Win | 50 | 1 × 1 | 97.9 × 174.2 × 79.7 | 15 | 69.4 cm², holes Ø10.76 | 17h04, 170.1 g | 7h54, 82.5 g | 1h55, 25.0 g | 2h31, 20.0 g | 307 mm | 18.3 g | 29h24, 297.6 g | 14h56, 300.6 g | 4h46, 47.5 g |
 
 PrusaSlicer 2.7.2 estimates, MK3S-class speeds: 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid; "0.6 mm
 nozzle" is the whole box with the front and the cassette at 0.3 mm layers and 2 perimeters. PLA, the cassette and lid PETG; not timed

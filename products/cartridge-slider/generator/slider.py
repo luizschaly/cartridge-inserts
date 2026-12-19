@@ -169,6 +169,11 @@ def holes():
     return pts
 
 
+def front_label():
+    """What the sealing front says: the caliber and how many rounds the drawer holds."""
+    return f"{INS['label']} · {len(holes())}"
+
+
 def layout_text():
     """The arrangement in words: "10 staggered rows of 5", "11 staggered rows of 5 and 4"."""
     return f"{NROWS} staggered rows of {NCOLS}" + (f" and {NCOLS - 1}" if ALT else "")
@@ -353,13 +358,13 @@ class Box:
 
     def face(self):
         """The front's face: the sleeve's end from the floor up (as the drawer: it stands on the table with it), 0.6 mm
-        chamfer round the front, the caliber engraved 0.6 mm deep above the finger pull (it prints face down: the
-        letters are in its bed face)."""
+        chamfer round the front, the caliber and the round count ("9MM · 50") engraved 0.6 mm deep above the finger pull,
+        8 mm clear of the sides (it prints face down: the letters are in its bed face)."""
         hs, fl = self.hs, self.floor
         cs = G.chamfer_rect(WS, hs, CH) ^ rect(-1, fl, WS + 1, hs + 1)
         f = G.prism(cs, 0, FACE_T, top=("chamfer", 0.6)).rotate((90, 0, 0)).translate((0, -POCKET, 0))   # z = FACE_T -> the front
         _, _, zl, lab = self.layout()
-        txt = G.text2d(INS["label"], lab, max_w=min(40.0, WS - 12)).translate((WS / 2, zl))
+        txt = G.text2d(front_label(), lab, max_w=WS - 16).translate((WS / 2, zl))
         return f - along_y(txt, -POCKET - FACE_T - 1, -POCKET - FACE_T + 0.6)
 
     def front(self):
