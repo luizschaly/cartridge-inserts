@@ -20,11 +20,39 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build as B                                                  # noqa: E402
-import fins as FN                                                  # noqa: E402
-from geometry import L, PETG, circle, ext, grams, hexagon, prism   # noqa: E402
-from manifold3d import Manifold                                    # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+import configlib                                                   # noqa: E402
+from geometry import L, PETG, circle, ext, grams, hexagon, prism, to_mesh   # noqa: E402
+from manifold3d import CrossSection, Manifold, Mesh, OpType        # noqa: E402
+import trimesh                                                     # noqa: E402
 
-PROD = FN.PROD
+
+PROD = Path(__file__).resolve().parent.parent                       # products/cartridge-inserts
+ROOT = PROD.parent.parent
+PIN_R, SOCKET_R = 1.55, 1.8          # pins as the cassettes' (Ø3.1); sockets over the tray's end-band pins
+
+
+def add(ms):
+    return Manifold.batch_boolean([m for m in ms if m is not None], OpType.Add)
+
+
+def rect(x0, y0, x1, y1):
+    return CrossSection.square((x1 - x0, y1 - y0)).translate((x0, y0))
+
+
+def load(path):
+    m = trimesh.load(path)
+    return Manifold(Mesh(vert_properties=np.asarray(m.vertices, np.float32), tri_verts=np.asarray(m.faces, np.uint32)))
+
+
+def save(m, path):
+    """Write a part resting on z = 0; return the z it came from."""
+    b = m.bounding_box()
+    mesh = to_mesh(m.translate((0, 0, -b[2])))
+    assert mesh.is_watertight, path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    mesh.export(path)
+    return round(b[2], 2)
 RAIL_T, RAIL_H = 1.2, 2.0            # the rail: 1.2 mm wide (three lines of a 0.4 mm nozzle), 2 mm tall
 
 
@@ -37,10 +65,10 @@ def col_af(G):
 def rail_columns(pins, G):
     (xa, y), (xb, _) = sorted(pins)
     af = col_af(G)
-    m = FN.add([ext(hexagon(af, xa, y, 0.0), 0.0, G), ext(hexagon(af, xb, y, 0.0), 0.0, G),
-                ext(FN.rect(xa, y - RAIL_T / 2, xb, y + RAIL_T / 2), 0.0, RAIL_H)])
-    m -= FN.add([ext(circle(FN.SOCKET_R, x, y0), -1, 2.6) for x, y0 in pins])
-    return m + FN.add([prism(circle(FN.PIN_R, x, y0), G - 0.01, G + B.PIN_H, top=("chamfer", 0.5)) for x, y0 in pins])
+    m = add([ext(hexagon(af, xa, y, 0.0), 0.0, G), ext(hexagon(af, xb, y, 0.0), 0.0, G),
+                ext(rect(xa, y - RAIL_T / 2, xb, y + RAIL_T / 2), 0.0, RAIL_H)])
+    m -= add([ext(circle(SOCKET_R, x, y0), -1, 2.6) for x, y0 in pins])
+    return m + add([prism(circle(PIN_R, x, y0), G - 0.01, G + B.PIN_H, top=("chamfer", 0.5)) for x, y0 in pins])
 
 
 def check(p, tray, rails, back):
@@ -48,7 +76,7 @@ def check(p, tray, rails, back):
     each part is one piece. Returns the area the supports' tops meet the tray above (mm², pins left out)."""
     cal, H, P = p["cal"], p["cal"]["H"], p["cal"]["layer_pitch"]
     r = cal["rim"] / 2
-    rnd = FN.add([Manifold.cylinder(cal["oal"], r, r, 32).translate((x, y, cal["floor"])) for x, y in p["d"].holes])
+    rnd = add([Manifold.cylinder(cal["oal"], r, r, 32).translate((x, y, cal["floor"])) for x, y in p["d"].holes])
     cb, cl, _ = p["centre"]
     placed = [("rails", rails.translate((0, 0, H))), ("rails_back", rails.translate((0, back, H))),
               ("centre", cb.translate((0, 0, H))), ("lid", cl.translate((0, 0, H)))]
@@ -60,8 +88,8 @@ def check(p, tray, rails, back):
             v = (solids[i][1] ^ solids[j][1]).volume()
             assert v < 0.05, (cal["id"], solids[i][0], solids[j][0], v)
     assert len(rails.decompose()) == 1
-    pins = FN.add([ext(circle(FN.PIN_R + 0.01, x, y), P - 0.5, P + 5) for x, y in p["tray_pins"] + p["pins_cen"]])
-    top = (FN.add([m for _, m in placed]) - pins) ^ ext(FN.rect(-50, -50, 300, 300), P - 0.05, P + 0.05)
+    pins = add([ext(circle(PIN_R + 0.01, x, y), P - 0.5, P + 5) for x, y in p["tray_pins"] + p["pins_cen"]])
+    top = (add([m for _, m in placed]) - pins) ^ ext(rect(-50, -50, 300, 300), P - 0.05, P + 0.05)
     return round(top.volume() / 0.1)
 
 
@@ -81,8 +109,9 @@ def write_version(prod, new, base, title, description):
     """Add version `new` to prod/config.json: `base`'s calibers with their trays and centre cassette (the same files),
     rail columns instead of the end cassettes. Writes prod/models/<new>/<caliber>/ (the rail columns and checks.json)."""
     cfg_p = prod / "config.json"
-    cfg = json.loads(cfg_p.read_text())
-    v8 = {c["id"]: c for c in json.loads((PROD / "config.json").read_text())["versions"]["v8"]["calibers"]}
+    raw = json.loads(cfg_p.read_text())
+    cfg = configlib.resolve(raw)
+    v8 = {c["id"]: c for c in configlib.load(PROD / "config.json")["versions"]["v8"]["calibers"]}
     src = cfg["versions"][base]
     cals, report = [], {}
     for c0 in src["calibers"]:
@@ -91,12 +120,12 @@ def write_version(prod, new, base, title, description):
         G, end = p["G"], p["bd"]["end"]
         back = L - end[2] - end[3]
         rails = rail_columns(p["tray_pins"][:2], G)
-        tray = FN.load(prod / c0["files"]["insert"])
+        tray = load(prod / c0["files"]["insert"])
         bearing = check(p, tray, rails, back)
         out, rel = prod / "models" / new / cid, f"models/{new}/{cid}/"
         for f in out.glob("*") if out.exists() else []:
             f.unlink()
-        zr = FN.save(rails, out / f"{cid}_rail-columns.stl")
+        zr = save(rails, out / f"{cid}_rail-columns.stl")
         cas = c0["cassettes"]
         mg = cas["mass_g_petg"]
         g_rail = grams(rails, PETG)
@@ -152,10 +181,10 @@ def write_version(prod, new, base, title, description):
     entry = {"title": title, "version": f"{float(new[1:]):.1f}", "design": (src.get("design", "") + " + K2-B rail columns").strip(" +"),
              "description": description,
              "stacking": dict(src.get("stacking", {}), mode="centre cassette + rail columns", supports_per_layer="centre cassette + 2 rail column pairs"),
-             "calibers": cals}
-    cfg["versions"] = {new: entry, **{k: v for k, v in cfg["versions"].items() if k != new}}
-    cfg_p.write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n")
-    subprocess.run([sys.executable, str(FN.ROOT / "tools" / "viewer_meshes.py")], check=True, cwd=FN.ROOT)
+             "inherits": base, "calibers": configlib.compact(raw, base, cals)}   # stored as differences from base
+    raw["versions"] = {new: entry, **{k: v for k, v in raw["versions"].items() if k != new}}
+    cfg_p.write_text(json.dumps(raw, indent=1, ensure_ascii=False) + "\n")
+    subprocess.run([sys.executable, str(ROOT / "tools" / "viewer_meshes.py")], check=True, cwd=ROOT)
     return report
 
 

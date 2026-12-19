@@ -713,7 +713,29 @@ async function useProduct(prod, rest) {
 }
 // A product's config.json may use the generic names: "items" for the button row and "files.main" for the model, "parts"
 // for extra parts ({file, at, color, name, flip}) and "specs" ({label: text}) for the info panel.
+// A version with "inherits": "<version>" lists, for each caliber, only what differs from that version's caliber (a key set
+// to null is removed); tools/configlib.py does the same in Python.
+function inherit(config) {
+  const vs = config.versions || {}, done = new Set();
+  const expand = (v, seen = []) => {
+    const e = vs[v];
+    if (done.has(v) || !e) return;
+    if (e.inherits && vs[e.inherits] && !seen.includes(e.inherits)) {
+      expand(e.inherits, [...seen, v]);
+      const parent = Object.fromEntries((vs[e.inherits].calibers || []).map(c => [c.id, c]));
+      e.calibers = (e.calibers || []).map(o => {
+        const c = structuredClone(parent[o.id] || {});
+        for (const [k, val] of Object.entries(o)) if (val === null) delete c[k]; else c[k] = val;
+        return c;
+      });
+    }
+    done.add(v);
+  };
+  Object.keys(vs).forEach(v => expand(v));
+  return config;
+}
 function normalise(config) {
+  inherit(config);
   for (const s of Object.values(config.versions || {})) {
     if (!s.calibers) s.calibers = s.items || [];
     for (const c of s.calibers) { c.files = c.files || {}; if (!c.files.insert && c.files.main) c.files.insert = c.files.main; }
@@ -769,7 +791,7 @@ function useVersion(version, id, variant, quiet) {
   $("variant").value = keys.includes(variant) ? variant : "insert";
   $("variant").hidden = keys.length < 2;                               // only v4 and v3.2 have a ridged variant
   $("casl").hidden = !set.calibers.some(sup);
-  $("casn").textContent = set.calibers.some(c => c.supports && !c.supports.silica_g_per_layer) ? "Fins" : set.calibers.some(c => c.supports) ? "Supports" : "Cassettes";
+  $("casn").textContent = set.calibers.some(c => c.supports) ? "Supports" : "Cassettes";
   $("splitl").hidden = !set.calibers.some(c => c.split);                // split trays for 180 mm beds
   $("postsl").hidden = !set.calibers.some(c => c.files.post);          // v7 has no posts
   $("layers").hidden = !set.calibers.some(c => c.layer_pitch);         // stacking products only
@@ -803,7 +825,7 @@ function select(id, quiet) {
 // split: the tray as its two halves (c.split): one file drawn twice, the second copy turned round, or front and back files.
 // Other products: c.parts are drawn on every layer; "variants" limits a part to some variants, "stand" lays down a part
 // stored in its print pose, and "with_drawer" moves it with the main model when the drawer is open (c.open: how far).
-// The parts between two layers: the silica cassettes (v6 to v8) or, from v9, the fins (c.supports, same shape of entry).
+// The parts between two layers: the silica cassettes (v6 to v8) or, from v10, c.supports (the centre cassette and other supports, same shape of entry).
 const sup = c => c && (c.supports || c.cassettes);
 const openOn = c => !!(c && c.open && !$("openl").hidden && $("dopen").checked);
 const drawerMove = (c, k, layers) => openOn(c) && k === layers - 1 ? c.open : [0, 0, 0];   // only the top box is open
@@ -1149,7 +1171,7 @@ async function assemblyAnim() {
                            `The ${[...new Set(parts.map(it => it.name.toLowerCase()))].join(" and ")} go${parts.length > 1 ? "" : "es"} in.`, place(parts.map(it => it.id)));
     const r = L(it => it.kind === "rounds");
     step(`${c.holes ? c.holes.length : ""} rounds go in, case head down.`, place(r), 1.2, 0.9);
-    step(c.supports ? c.supports.caption || "The fins go in: the end fins on the end-band pins, the centre fin in its pocket." : "The silica gel cassettes drop into their pockets.", place(L(it => it.kind === "cassette")));
+    step(c.supports ? c.supports.caption || "The supports go in." : "The silica gel cassettes drop into their pockets.", place(L(it => it.kind === "cassette")));
     step("Their lids close them.", place(L(it => it.kind === "lid")));
   }
   if (!spec.steps.length) return;

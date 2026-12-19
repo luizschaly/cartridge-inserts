@@ -57,6 +57,11 @@ relative to the product folder.
   `files.front` and `files.back` are two different halves. `mass_g` (`half`, or `front` and `back`), `size_mm`,
   `assembly` and `print_estimate` (as the item's own, per half) fill the info panel and the planner. `joining`
   (optional) is the second half's moves from apart to joined, `[[x, y, z], …, [0, 0, 0]]` in mm, for the animation.
+- `inherits` (optional, per version): `"inherits": "v8"` makes each item of the version list only what differs from the
+  item with the same `id` in that version. A key given replaces the inherited one; a key set to `null` removes it. Keys
+  of the version itself (`title`, `stacking`, …) are not inherited. The viewer and `tools/configlib.py` resolve it the
+  same way. Use it only on a version the generators never rewrite, or one whose generator writes both (cartridge
+  inserts v10 inherits from v8, whose trays it uses). Remove a version only after no other version inherits from it.
 - **▶ Animate** builds an assembly animation from these fields by itself: each layer's insert (or halves), `post`s,
   `parts`, rounds (`holes`), cassettes and lids drop in, layer by layer. Nothing to add.
 - `light_deck` (per item; the foam inserts v2): `{posts, post_diameter_min, floor, saves_g}` adds an **Under the pads**

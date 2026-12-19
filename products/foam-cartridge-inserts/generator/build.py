@@ -229,7 +229,7 @@ def main(args):
     built = {"title": spec["title"], "version": spec["version"], "design": spec["design"], "description": spec["description"],
              "stacking": v8["stacking"], "calibers": cals}
     have = cfg.get("versions", {})
-    later = {v: e for v, e in have.items() if v not in VERSIONS}      # versions other generators add (v3: generator/fins.py)
+    later = {v: e for v, e in have.items() if v not in VERSIONS}      # versions other generators add (v4: generator/rails.py)
     cfg["versions"] = {**later, **{v: built if v == ver else have[v] for v in VERSIONS if v == ver or v in have}}
     cfg["calibers"] = {c["id"]: c["name"] for c in cals}
     path.write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n")
