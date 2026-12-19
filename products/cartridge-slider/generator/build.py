@@ -56,30 +56,30 @@ POST_SPACING = 22.0                                    # light drawer: posts at 
 # estimates. Refreshed by hand after a change (see the README;
 # tools/estimates.py tells which).
 SLICED = {"0.4": {
-    "9mm-luger": {"sleeve": ("9h03", 91.4), "drawer": ("6h55", 66.0), "drawer-light": ("3h26", 35.2), "front": ("1h04", 12.2), "seal-cup": ("1h27", 18.2),
+    "9mm-luger": {"sleeve": ("10h14", 97.2), "drawer": ("6h55", 66.0), "drawer-light": ("3h26", 35.2), "front": ("1h04", 12.2), "seal-cup": ("1h27", 18.2),
                "coupon-sleeve": ("1h42", 17.2), "coupon-drawer": ("1h28", 13.2), "cassette": ("1h01", 6.6), "cassette-lid": ("0h08", 1.2)},
-    "45-acp": {"sleeve": ("13h14", 133.3), "drawer": ("10h08", 109.9), "drawer-light": ("4h42", 50.6), "front": ("1h17", 15.0), "seal-cup": ("1h44", 22.1),
-            "coupon-sleeve": ("1h55", 20.2), "coupon-drawer": ("1h29", 14.3), "cassette": ("1h20", 8.6), "cassette-lid": ("0h10", 1.5)},
-    "38-tpc": {"sleeve": ("9h05", 91.4), "drawer": ("6h52", 66.2), "drawer-light": ("3h26", 35.2), "front": ("1h05", 12.3), "seal-cup": ("1h28", 18.2),
+    "45-acp": {"sleeve": ("14h33", 140.3), "drawer": ("10h08", 109.9), "drawer-light": ("4h42", 50.6), "front": ("1h17", 15.0), "seal-cup": ("1h44", 22.1),
+            "coupon-sleeve": ("1h57", 20.2), "coupon-drawer": ("1h29", 14.3), "cassette": ("1h20", 8.6), "cassette-lid": ("0h10", 1.5)},
+    "38-tpc": {"sleeve": ("10h15", 97.2), "drawer": ("6h52", 66.2), "drawer-light": ("3h26", 35.2), "front": ("1h05", 12.3), "seal-cup": ("1h28", 18.2),
             "coupon-sleeve": ("1h42", 17.2), "coupon-drawer": ("1h28", 13.2), "cassette": ("1h02", 6.6), "cassette-lid": ("0h08", 1.2)},
-    "357-mag": {"sleeve": ("11h35", 117.3), "drawer": ("11h14", 103.2), "drawer-light": ("4h50", 49.9), "front": ("1h21", 16.2), "seal-cup": ("1h48", 23.2),
+    "357-mag": {"sleeve": ("12h53", 123.5), "drawer": ("11h14", 103.2), "drawer-light": ("4h50", 49.9), "front": ("1h21", 16.2), "seal-cup": ("1h48", 23.2),
              "coupon-sleeve": ("1h56", 20.1), "coupon-drawer": ("1h48", 16.9), "cassette": ("1h26", 10.1), "cassette-lid": ("0h09", 1.4)},
-    "22-lr": {"sleeve": ("7h15", 70.0), "drawer": ("6h01", 55.9), "drawer-light": ("2h39", 27.5), "front": ("0h53", 9.6), "seal-cup": ("1h12", 14.5),
+    "22-lr": {"sleeve": ("8h13", 75.4), "drawer": ("6h01", 55.9), "drawer-light": ("2h39", 27.5), "front": ("0h53", 9.6), "seal-cup": ("1h12", 14.5),
            "coupon-sleeve": ("1h27", 14.3), "coupon-drawer": ("1h21", 12.9), "cassette": ("0h46", 4.6), "cassette-lid": ("0h07", 1.0)},
-    "308-win": {"sleeve": ("15h39", 163.4), "drawer": ("17h25", 188.5), "drawer-light": ("7h54", 82.5), "front": ("1h54", 24.9), "seal-cup": ("2h28", 33.1),
+    "308-win": {"sleeve": ("17h04", 170.1), "drawer": ("17h25", 188.5), "drawer-light": ("7h54", 82.5), "front": ("1h54", 24.9), "seal-cup": ("2h28", 33.1),
              "coupon-sleeve": ("2h18", 24.3), "coupon-drawer": ("2h28", 23.2), "cassette": ("2h22", 18.6), "cassette-lid": ("0h09", 1.4)},
 }, "0.6": {
-    "9mm-luger": {"sleeve": ("4h33", 90.9), "drawer": ("3h37", 68.2), "drawer-light": ("1h43", 35.2), "front": ("0h33", 13.2), "seal-cup": ("0h44", 18.7),
+    "9mm-luger": {"sleeve": ("5h08", 97.0), "drawer": ("3h37", 68.2), "drawer-light": ("1h43", 35.2), "front": ("0h33", 13.2), "seal-cup": ("0h44", 18.7),
                "coupon-sleeve": ("0h52", 17.1), "coupon-drawer": ("0h42", 13.2), "cassette": ("0h35", 6.5), "cassette-lid": ("0h05", 1.3)},
-    "45-acp": {"sleeve": ("6h33", 132.5), "drawer": ("5h06", 113.6), "drawer-light": ("2h21", 50.6), "front": ("0h39", 16.4), "seal-cup": ("0h51", 22.7),
+    "45-acp": {"sleeve": ("7h08", 139.9), "drawer": ("5h06", 113.6), "drawer-light": ("2h21", 50.6), "front": ("0h39", 16.4), "seal-cup": ("0h51", 22.7),
             "coupon-sleeve": ("0h59", 20.1), "coupon-drawer": ("0h41", 13.4), "cassette": ("0h45", 8.5), "cassette-lid": ("0h06", 1.5)},
-    "38-tpc": {"sleeve": ("4h37", 90.9), "drawer": ("3h38", 68.6), "drawer-light": ("1h43", 35.2), "front": ("0h33", 13.3), "seal-cup": ("0h44", 18.7),
+    "38-tpc": {"sleeve": ("5h08", 97.0), "drawer": ("3h38", 68.6), "drawer-light": ("1h43", 35.2), "front": ("0h33", 13.3), "seal-cup": ("0h44", 18.7),
             "coupon-sleeve": ("0h52", 17.1), "coupon-drawer": ("0h43", 13.3), "cassette": ("0h35", 6.5), "cassette-lid": ("0h05", 1.3)},
-    "357-mag": {"sleeve": ("5h45", 117.0), "drawer": ("5h35", 105.0), "drawer-light": ("2h26", 50.3), "front": ("0h42", 17.9), "seal-cup": ("0h54", 23.9),
+    "357-mag": {"sleeve": ("6h29", 123.5), "drawer": ("5h35", 105.0), "drawer-light": ("2h26", 50.3), "front": ("0h42", 17.9), "seal-cup": ("0h54", 23.9),
              "coupon-sleeve": ("0h59", 20.0), "coupon-drawer": ("0h53", 16.9), "cassette": ("0h49", 9.9), "cassette-lid": ("0h05", 1.4)},
-    "22-lr": {"sleeve": ("3h35", 69.5), "drawer": ("2h58", 57.6), "drawer-light": ("1h21", 27.5), "front": ("0h27", 10.2), "seal-cup": ("0h36", 14.9),
+    "22-lr": {"sleeve": ("4h07", 75.2), "drawer": ("2h58", 57.6), "drawer-light": ("1h21", 27.5), "front": ("0h27", 10.2), "seal-cup": ("0h36", 14.9),
            "coupon-sleeve": ("0h45", 14.2), "coupon-drawer": ("0h38", 12.2), "cassette": ("0h26", 4.6), "cassette-lid": ("0h04", 1.1)},
-    "308-win": {"sleeve": ("7h51", 163.3), "drawer": ("9h05", 188.5), "drawer-light": ("3h55", 82.1), "front": ("0h59", 28.1), "seal-cup": ("1h14", 34.5),
+    "308-win": {"sleeve": ("8h39", 170.6), "drawer": ("9h05", 188.5), "drawer-light": ("3h55", 82.1), "front": ("0h59", 28.1), "seal-cup": ("1h14", 34.5),
              "coupon-sleeve": ("1h10", 24.1), "coupon-drawer": ("1h12", 23.4), "cassette": ("1h18", 18.3), "cassette-lid": ("0h05", 1.5)},
 }}
 # The nozzle profiles above, for the viewer's planner (the cartridge inserts' print profiles, PLA).
@@ -140,6 +140,32 @@ def stack_part(box, ov, rel, foam):
         S_("…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
            {"box2": {"alpha": 0}, "sleeve2": {"alpha": 0.16}, "ribs": {"hl": 1}, "grooves": {"hl": 1}}, 0.4, 3.0),
         S_(f"Stacked: one box every {hs:g} mm.", {"box2": {"alpha": 1}}, 0.6, 2.0)]
+    return items, steps
+
+
+def row_part(box, ov, rel, foam):
+    """A third box joined beside the first: it slides back along the side dovetail from a box length ahead."""
+    fl, cid, pitch, slide = box.floor, C.CID, C.WS + C.DOVE_Q, box.ls + C.POCKET + 20
+    main = rel + f"{cid}_drawer{'-foam' if foam else ''}.stl"
+    items = [C.A_item("rail", rel + ov["rail"], "Side rail", C.C_SLEEVE, (0, 0, -fl), overlay=True),
+             C.A_item("sleeve3", rel + f"{cid}_sleeve.stl", "Sleeve, box 3", C.C_SLEEVE, (pitch, -C.POCKET - slide, -fl), ["box3"], stand=True, alpha=0),
+             C.A_item("drawer3", main, "Drawer, box 3", C.C_DRAWER, (pitch, -slide, 0), ["box3"], alpha=0),
+             C.A_item("front3", rel + f"_assembly/{cid}_sealing-front.stl", "Sealing front, box 3", C.C_FRONT, (pitch, -slide, -fl), ["box3"], alpha=0),
+             {"id": "rounds3", "rounds": True, "name": "Rounds, box 3", "at": [round(pitch, 2), round(-slide, 2), 0], "group": ["box3"], "alpha": 0},
+             C.A_item("channel3", rel + ov["channel"], "Side channel", C.C_SLEEVE, (pitch, -slide, -fl), ["box3"], overlay=True)]
+    if foam:
+        items.insert(3, C.A_item("pad3", rel + f"{cid}_foam-pad.stl", "Foam pad, box 3", C_PAD, (pitch, -slide, C.HD - F.RECESS), ["box3"], alpha=0))
+    S_, see = C.S_, {"box3": {"alpha": 0}, "sleeve3": {"alpha": 0.16}, "rail": {"hl": 1}, "channel3": {"hl": 1}}
+    steps = [
+        S_(f"Side by side: a dovetail rail on each box's right side, in two {C.DOVE_SEG:g} mm pieces.", {"rail": {"hl": 1}}, 0.6, 2.0),
+        S_("Another box goes beside it, a box length ahead, the channel on its left side lined up with the rail…",
+           {"box3": {"alpha": 1}, "rail": {"hl": 1}}, 1.0, 1.0),
+        S_(f"…and slides back along the rail, {C.DOVE_CLR:g} mm clear all round (box shown see-through)…",
+           {**see, "box3": {"alpha": 0, "move": [0, slide, 0]}}, 2.6, 0.6),
+        S_("…until the channel's closed end stops it with the fronts in line. It can't come away sideways or lift off; it "
+           "slides off only to the front.", see, 0.4, 3.0),
+        S_(f"Side by side: one box every {pitch:.1f} mm. The joint is at the same height on every caliber, so different "
+           "calibers join too.", {"box3": {"alpha": 1}}, 0.6, 2.4)]
     return items, steps
 
 
@@ -256,9 +282,10 @@ def std_animation(box, ov, rel, silica):
     start, xitems, xsteps = silica_intro(box, rel, *silica, 0.0)
     sleeve, d, lat, arrows = anim_items(box, ov, rel, start)
     sitems, ssteps = stack_part(box, ov, rel, False)
+    ritems, rsteps = row_part(box, ov, rel, False)
     yb = C.ARM_B[1] - 2.0
-    return {"name": "The sealing front, the silica cassette, opening, shutting and stacking",
-            "items": [sleeve] + d + lat + arrows + xitems + sitems, "steps": xsteps + [
+    return {"name": "The sealing front, the silica cassette, opening, shutting, stacking and side by side",
+            "items": [sleeve] + d + lat + arrows + xitems + sitems + ritems, "steps": xsteps + [
         SEALED,
         S_(f"Shut. Two arms in the drawer's sides carry {C.BUMP:g} mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
            {**GHOST, **HL_ALL}, 1.0, 2.6),
@@ -270,7 +297,7 @@ def std_animation(box, ov, rel, silica):
         S_(f"Open: {C.rows_out(oy)} of the {C.ROWS} rows are out of the sleeve. The drawer comes out completely if you keep pulling.", SOLID, 0.8, 2.2),
         S_("Push it back by the front…", {**GHOST, "drawer": {"move": [0, -oy - 4, 0]}, "push": {}, **HL_D}, 2.4, 0.3),
         S_("…until the bumps click into the dimples: they hold it shut.", {**GHOST, "drawer": {"move": [0, 4, 0]}, "push": {}, **HL_ALL}, 0.8, 2.0),
-        SHUT] + ssteps}
+        SHUT] + ssteps + rsteps}
 
 
 def foam_animation(box, ov, rel, pads, posts, silica):
@@ -281,8 +308,9 @@ def foam_animation(box, ov, rel, pads, posts, silica):
     pad = C.A_item("pad", rel + f"{C.CID}_foam-pad.stl", "Foam pad", C_PAD, (0, start, C.HD - F.RECESS + lift), ["drawer"], alpha=0)
     d[1] = {**d[1], "at": [0, round(start, 2), lift + 30], "alpha": 0}
     sitems, ssteps = stack_part(box, ov, rel, True)
-    return {"name": "The sealing front, the silica cassette, the foam pad, shutting and stacking",
-            "items": [sleeve] + d + [pad] + lat + arrows + xitems + sitems, "steps": xsteps + [
+    ritems, rsteps = row_part(box, ov, rel, True)
+    return {"name": "The sealing front, the silica cassette, the foam pad, shutting, stacking and side by side",
+            "items": [sleeve] + d + [pad] + lat + arrows + xitems + sitems + ritems, "steps": xsteps + [
         S_(f"The foam drawer, pulled out of its sleeve: under the pad there's only the floor and {len(posts)} posts that carry the pad.", {}, 0.4, 2.2),
         S_(f"Cut the pad from {F.SHEET_PAD} mm closed-cell foam (cut sheet included) and drop it into the recess.",
            {"pad": {"alpha": 1, "move": [0, 0, -lift], "hl": 1}}, 1.4, 1.6),
@@ -292,7 +320,7 @@ def foam_animation(box, ov, rel, pads, posts, silica):
         S_("Push the drawer in by its front (sleeve shown see-through)…", {**GHOST, "drawer": {"move": [0, -oy - 4, 0]}, "push": {}, **HL_D}, 2.4, 0.3),
         S_(f"…until the {C.BUMP:g} mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. "
            "Pull it by the finger pull in the front to open it again.", {**GHOST, "drawer": {"move": [0, 4, 0]}, "push": {}, **HL_ALL}, 0.8, 2.6),
-        SEALED] + ssteps}
+        SEALED] + ssteps + rsteps}
 
 
 def build_caliber(prod, ver, spec, cid):
@@ -374,7 +402,12 @@ def build_caliber(prod, ver, spec, cid):
     specs = {
         "Holds": (f"{n} rounds of {INS['name']}, case head down through a foam pad onto the drawer floor ({rows})" if foam else
                   f"{n} rounds of {INS['name']}, case head down in hexagonal holes ({rows})"),
-        "Box": f"{rep['box_mm'][0]} × {rep['box_mm'][1]} × {rep['box_mm'][2]} mm with the ribs and the front; boxes stack {pitch:g} mm apart",
+        "Box": (f"{rep['box_mm'][0]} × {rep['box_mm'][1]} × {rep['box_mm'][2]} mm with the ribs, the side joint and the front; boxes stack "
+                f"{pitch:g} mm apart, or sit side by side {rep['row_pitch_mm']:g} mm apart"),
+        "Side joint": (f"a dovetail rail on the right side ({C.DOVE[0]:g} mm out, {C.DOVE[1]:g} mm at the root, {C.DOVE[2]:g} mm at the tip, in two "
+                       f"{C.DOVE_SEG:g} mm pieces) slides from the front into the channel on the next box's left side ({C.DOVE_CLR:g} mm "
+                       f"all round) until the channel's closed end stops it with the fronts in line; {C.DOVE_Z:g} mm up on every caliber, "
+                       "so different calibers join too"),
         "Seal": (f"a sealing front clicks onto the drawer's plate (two hooks, {C.BARB:g} mm barbs) and fills the sleeve's {C.POCKET:g} mm mouth; "
                  f"a finger pull ({rep['pull_mm'][0]:g} × {C.PULL[0]:g} mm, {C.PULL[1]:g} mm lip) under the engraved caliber; "
                  f"a {C.FOAM[0]:g} × {C.FOAM[1]:g} mm self-adhesive closed-cell foam strip (about {rep['strip_length_mm']} mm) in a channel "
@@ -449,6 +482,7 @@ def build_caliber(prod, ver, spec, cid):
         "holes": [[round(x, 2), round(y, 2)] for x, y in C.holes()],
         "layer_pitch": pitch,
         "open": [0, oy, 0],
+        "row_pitch": round(C.WS + C.DOVE_Q, 2), "row_extra": C.DOVE[0],
         "explode": {"drawer": [0, round(-(C.LD + C.POCKET + EXPLODE), 2), 0]},
         "files": files,
         "parts": parts,

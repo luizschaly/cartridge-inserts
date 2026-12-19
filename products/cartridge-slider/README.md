@@ -15,23 +15,25 @@ product, the [foam cartridge slider](../foam-cartridge-slider/).
 - **Rails:** two 0.6 mm rails along the sleeve floor run in grooves under the drawer and steer it; the silica cassette
   stands on them.
 - Two 1 mm ribs on the roof and two grooves underneath: stacked boxes line up and can't slide off.
+- **Side by side:** a dovetail rail on each sleeve's right side slides into a channel on the next box's left side, so
+  boxes also join in a row, fronts in line (below). The same height on every caliber: different calibers join too.
 - 50 rounds in every caliber, 10 staggered rows of 5, in the cartridge inserts' hole (hexagonal, 1.0 mm over the rim),
   at their pitch and block height. Only the 9mm was prototyped (C1, concept D: locking stack); the other calibers are
   the same box resized, so the clearances, bumps and ribs are the same.
 - A bay at the closed end for an optional **silica cassette** (below).
 - **.308 Win:** 50 rounds like the others (a .308 box usually holds 20), so the box is 79.7 mm tall and heavy (about
-  35 h and 377 g of PLA for the sleeve, drawer and front). Design choice, easy to change (`ROWS` in `generator/slider.py`).
+  36 h and 384 g of PLA for the sleeve, drawer and front). Design choice, easy to change (`ROWS` in `generator/slider.py`).
 - One thing changes with the caliber besides the size: the roof label shows the short label (".22 LR") where the full
   name would shrink under 3.5 mm, in a panel narrowed to stay clear of the ribs.
 
-| Caliber | Box (with front and ribs), mm | Stack pitch | Sleeve | Drawer | Sealing front | Cassette (PETG) | Lid (PETG) | Foam strip | Silica | A box with the cassette | 0.6 mm nozzle | Fit test | Seal test cup |
+| Caliber | Box (with front, ribs and side joint), mm | Stack / row pitch | Sleeve | Drawer | Sealing front | Cassette (PETG) | Lid (PETG) | Foam strip | Silica | A box with the cassette | 0.6 mm nozzle | Fit test | Seal test cup |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 9mm Luger | 80.2 × 142.9 × 38.3 | 37.3 | 9h03, 91.4 g | 6h55, 66.0 g | 1h04, 12.2 g | 1h01, 6.6 g | 0h08, 1.2 g | 201 mm | 6.5 g | 18h11, 177.4 g | 9h23, 180.1 g | 3h10, 30.4 g | 1h27, 18.2 g |
-| .45 ACP | 95.5 × 179.5 × 41.0 | 40 | 13h14, 133.3 g | 10h08, 109.9 g | 1h17, 15.0 g | 1h20, 8.6 g | 0h10, 1.5 g | 237 mm | 8.6 g | 26h09, 268.3 g | 13h09, 272.5 g | 3h24, 34.5 g | 1h44, 22.1 g |
-| .38 TPC | 80.2 × 142.9 × 38.3 | 37.3 | 9h05, 91.4 g | 6h52, 66.2 g | 1h05, 12.3 g | 1h02, 6.6 g | 0h08, 1.2 g | 201 mm | 6.5 g | 18h12, 177.7 g | 9h28, 180.6 g | 3h10, 30.4 g | 1h28, 18.2 g |
-| .357 Magnum | 89.2 × 155.7 × 49.0 | 48 | 11h35, 117.3 g | 11h14, 103.2 g | 1h21, 16.2 g | 1h26, 10.1 g | 0h09, 1.4 g | 240 mm | 10.0 g | 25h45, 248.2 g | 12h56, 251.2 g | 3h44, 37.0 g | 1h48, 23.2 g |
-| .22 LR | 66.6 × 131.5 × 34.0 | 33 | 7h15, 70.0 g | 6h01, 55.9 g | 0h53, 9.6 g | 0h46, 4.6 g | 0h07, 1.0 g | 165 mm | 4.5 g | 15h02, 141.1 g | 7h30, 143.0 g | 2h48, 27.2 g | 1h12, 14.5 g |
-| .308 Win | 91.9 × 174.2 × 79.7 | 78.7 | 15h39, 163.4 g | 17h25, 188.5 g | 1h54, 24.9 g | 2h22, 18.6 g | 0h09, 1.4 g | 307 mm | 18.3 g | 37h29, 396.8 g | 19h18, 399.7 g | 4h46, 47.5 g | 2h28, 33.1 g |
+| 9mm Luger | 86.2 × 142.9 × 38.3 | 37.3 / 83.74 | 10h14, 97.2 g | 6h55, 66.0 g | 1h04, 12.2 g | 1h01, 6.6 g | 0h08, 1.2 g | 201 mm | 6.5 g | 19h22, 183.2 g | 9h58, 186.2 g | 3h10, 30.4 g | 1h27, 18.2 g |
+| .45 ACP | 101.5 × 179.5 × 41.0 | 40 / 99.04 | 14h33, 140.3 g | 10h08, 109.9 g | 1h17, 15.0 g | 1h20, 8.6 g | 0h10, 1.5 g | 237 mm | 8.6 g | 27h28, 275.3 g | 13h44, 279.9 g | 3h26, 34.5 g | 1h44, 22.1 g |
+| .38 TPC | 86.2 × 142.9 × 38.3 | 37.3 / 83.75 | 10h15, 97.2 g | 6h52, 66.2 g | 1h05, 12.3 g | 1h02, 6.6 g | 0h08, 1.2 g | 201 mm | 6.5 g | 19h22, 183.5 g | 9h59, 186.7 g | 3h10, 30.4 g | 1h28, 18.2 g |
+| .357 Magnum | 95.2 × 155.7 × 49.0 | 48 / 92.68 | 12h53, 123.5 g | 11h14, 103.2 g | 1h21, 16.2 g | 1h26, 10.1 g | 0h09, 1.4 g | 240 mm | 10.0 g | 27h03, 254.4 g | 13h40, 257.7 g | 3h44, 37.0 g | 1h48, 23.2 g |
+| .22 LR | 72.6 × 131.5 × 34.0 | 33 / 70.07 | 8h13, 75.4 g | 6h01, 55.9 g | 0h53, 9.6 g | 0h46, 4.6 g | 0h07, 1.0 g | 165 mm | 4.5 g | 16h00, 146.5 g | 8h02, 148.7 g | 2h48, 27.2 g | 1h12, 14.5 g |
+| .308 Win | 97.9 × 174.2 × 79.7 | 78.7 / 95.35 | 17h04, 170.1 g | 17h25, 188.5 g | 1h54, 24.9 g | 2h22, 18.6 g | 0h09, 1.4 g | 307 mm | 18.3 g | 38h54, 403.5 g | 20h06, 407.0 g | 4h46, 47.5 g | 2h28, 33.1 g |
 
 PrusaSlicer 2.7.2 estimates, MK3S-class speeds: 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid; "0.6 mm
 nozzle" is the whole box with the front and the cassette at 0.3 mm layers and 2 perimeters (about half the time; the viewer's print
@@ -82,6 +84,29 @@ skirt) and run to the closed end. The drawer has matching grooves underneath, 0.
 drawer's 0.3 mm side clearance, so the rails steer the drawer and its sides don't rub. The grooves have a peaked 45
 degree roof, so the drawer still prints flat without bridges. The silica cassette stands on the rails.
 
+## Side by side
+
+A sliding dovetail joins boxes in a row. On the sleeve's right side a rail stands out 2.5 mm, 5.0 mm wide at the wall
+and 8.0 mm at its tip, in two 30 mm pieces (one at the front, one at the back: less to slide), their ends at 45
+degrees. On the left side a block stands out 3.3 mm along the whole sleeve, with the matching channel in it, 0.2 mm
+clear of the rail all round, open at the back and closed at the front.
+
+- **Joining:** put the new box beside the row, its front a box length ahead, line its channel up with the rail on the
+  last box's right side and slide it back until the channel's closed end stops it: the fronts are then in line (within
+  the 0.2 mm). Boxes sit side by side at the "row pitch" in the table; a row of n boxes is n × the row pitch + 2.5 mm
+  wide.
+- Joined, a box can't come away sideways or lift off its neighbour; it slides off only to the front. The build checks
+  this: a box sliding on along the whole length touches nothing, and moved 0.5 mm apart, up, down or further back it
+  hits the other one (`side_joint_*` in `checks.json`).
+- The joint is 2.3 to 14.7 mm up on every caliber, under the side flutes, so a .22 LR box joins a .308 Win box.
+  Their fronts line up; their heights differ.
+- The sleeve prints standing on its closed end, so the rail and channel print upright, with no overhang (the rail
+  pieces' 45 degree ends and the channel's 45 degree closed end see to that). It adds about 6 g and 1 h 10 min to
+  a 9mm sleeve at 0.4 mm.
+- Rows and stacks mix: the ribs on the roof and the joint on the sides don't meet.
+- **Assumption:** the 0.2 mm clearance is not printed yet. If it is tight, sand the rail's flanks; if it is loose, the
+  boxes still can't come apart sideways, only rattle. `DOVE_CLR` in `generator/slider.py` changes it.
+
 ## Silica cassette
 
 The sleeve is 8.5 mm longer at its closed end than the drawer needs; behind the shut drawer that leaves a bay for a
@@ -117,9 +142,9 @@ In `models/v5/<caliber>/`:
 | `<caliber>_seal-test-cup.stl` | seal test: the sleeve's mouth closed 4 mm behind it, standing on its back |
 | `<caliber>_silica-cassette.stl`, `<caliber>_silica-cassette-lid.stl` | the silica cassette (standing, as it prints, with its four print pads) and its lid (plate down: the label is in its bed face) |
 | `<caliber>_coupon-sleeve.stl`, `<caliber>_coupon-drawer.stl` | fit test: a short sleeve piece (standing, use a brim) and the drawer's latch end (3 mm brim), with a stretch of the rails. Print these first |
-| `_assembly/` | copies of the latches, ribs and grooves, the front and its foam strip as assembled, and the cassette without its pads, for the viewer |
+| `_assembly/` | copies of the latches, ribs and grooves, the side rail and channel, the front and its foam strip as assembled, and the cassette without its pads, for the viewer |
 | `<caliber>_print-box.3mf`, `_print-front.3mf`, `_print-cassette.3mf`, `_print-lid.3mf`, `_print-fit-test.3mf`, `_print-seal-test.3mf` | print-ready PrusaSlicer projects (above) |
-| `checks.json` | the build's checks: no overlap shut or stacked, rounds to roof, the seal closing all round, hooks catching and passing their slots, rails steering, cassette clearances, print sizes |
+| `checks.json` | the build's checks: no overlap shut, stacked or side by side, rounds to roof, the seal closing all round, hooks catching and passing their slots, rails steering, cassette clearances, print sizes |
 
 **Not printed yet.** The 0.3 mm clearance per side, the 0.6 mm bumps and the 1.6 mm arms, the rails' 0.15 mm, and the
 front's hooks and foam squeeze are assumptions for a 0.4 mm nozzle in PLA: print the fit test first (or the
@@ -148,13 +173,13 @@ says which ones a change made out of date, and `tools/build_all.py` rebuilds eve
 commit [`a538232`](https://github.com/luizschaly/gun-3d-accessories/tree/a538232/products/cartridge-slider); v4 (finger
 notches, not sealed) and prototype C2 in [`0bf1bb3`](https://github.com/luizschaly/gun-3d-accessories/tree/0bf1bb3/products/cartridge-slider).
 
-In the viewer: the caliber buttons pick the caliber, **1 box / Stack of 2 / 3** stacks them, **Drawer open** pulls the
+In the viewer: the caliber buttons pick the caliber, **1 box / Stack of 2 / 3** stacks them (**Side by side** puts them in a row instead), **Drawer open** pulls the
 top drawer out, **Exploded** takes the top box apart (drawer, front, foam strip, cassette and lid pulled away from the
 sleeve), **Rounds** fills it, **Print planner** counts boxes, time, PLA, the cassettes' PETG and silica for a
 number of rounds (with the foam strip), and **▶ Animate** shows the silica cassette going in, the seal, opening,
-shutting and stacking.
+shutting, stacking and a box sliding on beside another along the side joint.
 
 Scope: storage and presentation only. The drawer holds rounds standing in their holes; nothing here feeds, loads or
 retains ammunition for use.
 
-Viewer addresses: `#cartridge-slider/v5/<caliber>/insert/<boxes>/<flags>` (flags: `shut`, `exploded`, `r<rounds>`, `plan`).
+Viewer addresses: `#cartridge-slider/v5/<caliber>/insert/<boxes>/<flags>` (flags: `shut`, `exploded`, `row`, `r<rounds>`, `plan`).

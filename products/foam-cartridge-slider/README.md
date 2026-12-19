@@ -11,7 +11,8 @@ shut in a sleeve, and a drop-in 6.35 mm closed-cell foam pad that holds the roun
   front): a closed end, dimples for the drawer's two 0.6 mm click bumps, two 1 mm ribs on the roof and two grooves
   underneath so stacked boxes line up, a 14 mm mouth that a **sealing front** with a foam strip and a finger pull
   closes (it clicks onto the drawer once; see the [cartridge slider](../cartridge-slider/README.md#sealing-front)), two **rails** along the
-  floor that the drawer runs on, and a bay at the closed end for an optional **silica cassette** (1.2 mm PETG walls, 1.0 mm vent slots, a vented lid with the caliber
+  floor that the drawer runs on, a **side joint** (a dovetail rail on the right, a channel on the left) that joins
+  boxes side by side (see the [cartridge slider](../cartridge-slider/README.md#side-by-side)), and a bay at the closed end for an optional **silica cassette** (1.2 mm PETG walls, 1.0 mm vent slots, a vented lid with the caliber
   engraved, tabs that click it in place, print pads to snip off; see the
   [cartridge slider](../cartridge-slider/README.md#silica-cassette)). The silica mass is an estimate (0.70 g/cm³ beads
   filled to 85 %); how much 50 rounds in the sealed box need is not measured.
@@ -24,14 +25,14 @@ shut in a sleeve, and a drop-in 6.35 mm closed-cell foam pad that holds the roun
 - 50 rounds in 10 staggered rows of 5, at the cartridge inserts' pitch. Only the 9mm was prototyped (C1); the other
   calibers are the same box resized. The .308 Win box holds 50 like the others, so it is 79.7 mm tall.
 
-| Caliber | Box (with front and ribs), mm | Posts | Pad | Sleeve | Foam drawer | Sealing front | Cassette + lid (PETG) | Foam strip | Silica | A box with the cassette | 0.6 mm nozzle | Fit test |
+| Caliber | Box (with front, ribs and side joint), mm | Posts | Pad | Sleeve | Foam drawer | Sealing front | Cassette + lid (PETG) | Foam strip | Silica | A box with the cassette | 0.6 mm nozzle | Fit test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 9mm Luger | 80.2 × 142.9 × 38.3 | 10 | 45.5 cm², holes Ø8.94 | 9h03, 91.4 g | 3h26, 35.2 g | 1h04, 12.2 g | 1h09, 7.8 g | 201 mm | 6.5 g | 14h42, 146.6 g | 7h29, 147.1 g | 3h10, 30.4 g |
-| .45 ACP | 95.5 × 179.5 × 41.0 | 15 | 78.2 cm², holes Ø10.88 | 13h14, 133.3 g | 4h42, 50.6 g | 1h17, 15.0 g | 1h30, 10.1 g | 237 mm | 8.6 g | 20h43, 209.0 g | 10h24, 209.5 g | 3h24, 34.5 g |
-| .38 TPC | 80.2 × 142.9 × 38.3 | 10 | 45.5 cm², holes Ø8.94 | 9h05, 91.4 g | 3h26, 35.2 g | 1h05, 12.3 g | 1h10, 7.8 g | 201 mm | 6.5 g | 14h46, 146.7 g | 7h33, 147.2 g | 3h10, 30.4 g |
-| .357 Magnum | 89.2 × 155.7 × 49.0 | 14 | 67.2 cm², holes Ø8.67 | 11h35, 117.3 g | 4h50, 49.9 g | 1h21, 16.2 g | 1h35, 11.5 g | 240 mm | 10.0 g | 19h21, 194.9 g | 9h47, 196.5 g | 3h44, 37.0 g |
-| .22 LR | 66.6 × 131.5 × 34.0 | 9 | 44.7 cm², holes Ø5.17 | 7h15, 70.0 g | 2h39, 27.5 g | 0h53, 9.6 g | 0h53, 5.6 g | 165 mm | 4.5 g | 11h40, 112.7 g | 5h53, 112.9 g | 2h48, 27.2 g |
-| .308 Win | 91.9 × 174.2 × 79.7 | 15 | 69.4 cm², holes Ø10.76 | 15h39, 163.4 g | 7h54, 82.5 g | 1h54, 24.9 g | 2h31, 20.0 g | 307 mm | 18.3 g | 27h58, 290.8 g | 14h08, 293.3 g | 4h46, 47.5 g |
+| 9mm Luger | 86.2 × 142.9 × 38.3 | 10 | 45.5 cm², holes Ø8.94 | 10h14, 97.2 g | 3h26, 35.2 g | 1h04, 12.2 g | 1h09, 7.8 g | 201 mm | 6.5 g | 15h53, 152.4 g | 8h04, 153.2 g | 3h10, 30.4 g |
+| .45 ACP | 101.5 × 179.5 × 41.0 | 15 | 78.2 cm², holes Ø10.88 | 14h33, 140.3 g | 4h42, 50.6 g | 1h17, 15.0 g | 1h30, 10.1 g | 237 mm | 8.6 g | 22h02, 216.0 g | 10h59, 216.9 g | 3h26, 34.5 g |
+| .38 TPC | 86.2 × 142.9 × 38.3 | 10 | 45.5 cm², holes Ø8.94 | 10h15, 97.2 g | 3h26, 35.2 g | 1h05, 12.3 g | 1h10, 7.8 g | 201 mm | 6.5 g | 15h56, 152.5 g | 8h04, 153.3 g | 3h10, 30.4 g |
+| .357 Magnum | 95.2 × 155.7 × 49.0 | 14 | 67.2 cm², holes Ø8.67 | 12h53, 123.5 g | 4h50, 49.9 g | 1h21, 16.2 g | 1h35, 11.5 g | 240 mm | 10.0 g | 20h39, 201.1 g | 10h31, 203.0 g | 3h44, 37.0 g |
+| .22 LR | 72.6 × 131.5 × 34.0 | 9 | 44.7 cm², holes Ø5.17 | 8h13, 75.4 g | 2h39, 27.5 g | 0h53, 9.6 g | 0h53, 5.6 g | 165 mm | 4.5 g | 12h38, 118.1 g | 6h25, 118.6 g | 2h48, 27.2 g |
+| .308 Win | 97.9 × 174.2 × 79.7 | 15 | 69.4 cm², holes Ø10.76 | 17h04, 170.1 g | 7h54, 82.5 g | 1h54, 24.9 g | 2h31, 20.0 g | 307 mm | 18.3 g | 29h23, 297.5 g | 14h56, 300.6 g | 4h46, 47.5 g |
 
 PrusaSlicer 2.7.2 estimates, MK3S-class speeds: 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid; "0.6 mm
 nozzle" is the whole box with the front and the cassette at 0.3 mm layers and 2 perimeters. PLA, the cassette and lid PETG; not timed
@@ -75,12 +76,12 @@ repository's history, last in commit
 [`a538232`](https://github.com/luizschaly/gun-3d-accessories/tree/a538232/products/foam-cartridge-slider); v2 (not
 sealed) in [`0bf1bb3`](https://github.com/luizschaly/gun-3d-accessories/tree/0bf1bb3/products/foam-cartridge-slider).
 
-In the viewer: the caliber buttons pick the caliber, **1 box / Stack of 2 / 3** stacks them, **Drawer open** pulls the
+In the viewer: the caliber buttons pick the caliber, **1 box / Stack of 2 / 3** stacks them (**Side by side** puts them in a row instead), **Drawer open** pulls the
 top drawer out, **Exploded** takes the top box apart, **Rounds** fills it, **Print planner** counts boxes, time, PLA, PETG, foam and silica for a number of
-rounds, and **▶ Animate** shows the silica cassette and the pad going in, the drawer shutting, the seal and the boxes
-stacking.
+rounds, and **▶ Animate** shows the silica cassette and the pad going in, the drawer shutting, the seal, the boxes
+stacking and a box joining side by side.
 
 Scope: storage and presentation only. The drawer holds rounds standing in a foam pad; nothing here feeds, loads or
 retains ammunition for use.
 
-Viewer address: `#foam-cartridge-slider/v3/<caliber>/insert/<boxes>/<flags>` (flags: `shut`, `exploded`, `r<rounds>`, `plan`).
+Viewer address: `#foam-cartridge-slider/v3/<caliber>/insert/<boxes>/<flags>` (flags: `shut`, `exploded`, `row`, `r<rounds>`, `plan`).

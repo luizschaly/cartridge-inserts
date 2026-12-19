@@ -100,6 +100,15 @@ CUP_IN = 4.0        # seal test cup: room behind y = 0 for the front's hooks (th
 RAIL = (2.6, 1.4, 0.6)   # base, top, height (45 degree flanks)
 RAIL_CLR = 0.15     # rail to groove, per flank and over the rail: less than CLR, so the rails steer the drawer
 RAIL_RAMP = 3.0     # the rails start at the drawer plate's front with a ramp this long
+# side joint: boxes join side by side, a dovetail rail on the right side sliding into a channel on the left side of the
+# next box (assumptions; the same height for every caliber, so mixed calibers join too)
+DOVE = (2.5, 5.0, 8.0)  # rail: stands out, neck (at the wall), tip
+DOVE_CLR = 0.2          # rail to channel, per side
+DOVE_Z = 8.5            # its centre over the table
+DOVE_LIP = 2.0          # the channel's lips over the rail's tip
+DOVE_BACK = 0.8         # the channel block behind the rail's tip
+DOVE_SEG = 30.0         # the rail in two pieces this long, at the front and the back (less to slide)
+DOVE_Q = DOVE[0] + DOVE_CLR + DOVE_BACK                # the channel block stands out this far: boxes this far apart
 set_caliber("9mm-luger")
 
 C_SLEEVE, C_ROUND = "#7E8A94", "#C9A54C"
@@ -170,6 +179,37 @@ class Box:
         body += along_y(G.chamfer_rect(WS, hs, CH) - self.bore(), -POCKET, 0.5)          # the mouth
         body -= self.lead_in()
         return body + self.rails()
+
+    def dovetail(self):
+        """The side joint: (rail, channel block, channel) in sleeve coordinates. The rail stands out of the right side in
+        two pieces; the channel block stands out of the left side, its channel open at the back and closed at the front
+        by a 45 degree end (the sleeve prints standing on its closed end: no bridge), which stops the next box's rail with
+        the fronts in line. The rail pieces' ends are 45 degrees too (they find the channel, and print without overhang). All
+        along y: upright in print."""
+        P, n, t = DOVE
+        c, zc, q = DOVE_CLR, DOVE_Z, DOVE_Q
+        assert zc + t / 2 + c + DOVE_LIP + 0.6 < self.hs / 2 + 0.5, (CID, self.hs)   # under the flutes
+        prof = poly([(WS - 0.01, zc - n / 2), (WS + P, zc - t / 2), (WS + P, zc + t / 2), (WS - 0.01, zc + n / 2)])
+        root = rect(WS - 0.01, zc - n / 2, WS + 0.01, zc + n / 2)
+        y_c = -POCKET + 1.0                                  # the channel's end at the face (its 45 degree end from here)
+        y_r = y_c + c                                        # the rail's front: on the channel's end, fronts in line
+
+        def seg(y0, y1):                                     # 45 degrees at both ends: no overhang either way up
+            return (Manifold.batch_hull([along_y(root, y0, y0 + 0.01), along_y(prof, y0 + P, y0 + P + 0.01)]) + along_y(prof, y0 + P, y1 - P)
+                    + Manifold.batch_hull([along_y(prof, y1 - P - 0.01, y1 - P), along_y(root, y1 - 0.01, y1)]))
+        y_end = self.ls - 1.0
+        rail = seg(y_r, y_end) if y_end - y_r < 2 * DOVE_SEG + 10 else seg(y_r, y_r + DOVE_SEG) + seg(y_end - DOVE_SEG, y_end)
+        h0 = zc - t / 2 - c - DOVE_LIP
+        block = along_y(G.chamfer_rect(q + 1.0, t + 2 * c + 2 * DOVE_LIP, 0.6, -q, h0), -POCKET, self.ls)
+        x0 = -q                                              # the block's face: the neighbour's wall
+        cav = poly([(x0 - 1, zc - n / 2 - c), (x0, zc - n / 2 - c), (x0 + P + c, zc - t / 2 - c), (x0 + P + c, zc + t / 2 + c),
+                    (x0, zc + n / 2 + c), (x0 - 1, zc + n / 2 + c)])
+        mouth = rect(x0 - 1, zc - n / 2 - c, x0 + 0.01, zc + n / 2 + c)
+        flare = cav.offset(0.5, JoinType.Miter)
+        chan = (Manifold.batch_hull([along_y(mouth, y_c, y_c + 0.01), along_y(cav, y_c + P + c, y_c + P + c + 0.01)])
+                + along_y(cav, y_c + P + c, self.ls + 1)
+                + Manifold.batch_hull([along_y(cav, self.ls - 0.6, self.ls - 0.59), along_y(flare, self.ls + 0.01, self.ls + 1)]))
+        return rail, block, chan
 
     def bore(self):
         return rect(WALL, self.floor, WS - WALL, self.floor + self.hin)
@@ -419,6 +459,9 @@ def build():
     rep["slide_flex_mm"] = round(BUMP - CLR, 2)
     rib, grv = ribs(box)
     S = S + rib - grv
+    box.no_joint = S                                   # the fit-test piece is cut from this
+    rail, block, chan = box.dovetail()
+    S = S + rail + block - chan
 
     # ---- checks
     for nm, part in (("sleeve", S), ("drawer", D)):
@@ -430,19 +473,35 @@ def build():
     assert rep["rounds_to_roof_mm"] >= 1.0, rep
     rep["stacked_overlap_mm3"] = round((S ^ S.translate((0, 0, box.hs))).volume(), 3)
     assert rep["stacked_overlap_mm3"] < 0.01, rep
+    side_checks(box, S, rep)
     sp = stand_pose(S, box.ls)
     b = sp.bounding_box()
     rep["sleeve_print_mm"] = [round(b[3] - b[0], 1), round(b[4] - b[1], 1), round(b[5] - b[2], 1)]
     bd = D.bounding_box()
     rep["drawer_print_mm"] = [round(bd[3] - bd[0], 1), round(bd[4] - bd[1], 1), round(bd[5] - bd[2], 1)]
     assert max(rep["sleeve_print_mm"][:2] + rep["drawer_print_mm"][:2]) <= 180 and rep["sleeve_print_mm"][2] <= 180, rep
-    rep["box_mm"] = [round(WS, 1), round(box.ls + POCKET + FACE_T, 1), round(box.hs + RIB[2], 1)]
+    rep["box_mm"] = [round(WS + DOVE[0] + DOVE_Q, 1), round(box.ls + POCKET + FACE_T, 1), round(box.hs + RIB[2], 1)]
     rep["sleeve_g"], rep["drawer_g"] = grams(S, PLA), grams(D, PLA)
     rails = box.rails()                                # the rails steer: the drawer moved sideways less than CLR hits them
     rep["rails_steer_mm3"] = round((rails ^ D.translate((RAIL_CLR + 0.05, 0, 0))).volume(), 2)
     assert rep["rails_steer_mm3"] > 0.5 and (rails ^ D).volume() < 0.01, rep
     box.front, box.strip = seal_checks(box, S, D, D - bump, rep)
     return box, S, D, rep
+
+
+def side_checks(box, S, rep):
+    """Two boxes side by side: the next box (to the right, DOVE_Q apart) slides on from the front without touching and
+    stops with the fronts in line; once on, it can't come away sideways or up, or go further back."""
+    pitch = WS + DOVE_Q
+    nxt = S.translate((pitch, 0, 0))
+    rep["row_pitch_mm"] = round(pitch, 2)
+    rep["side_joint_overlap_mm3"] = max(round((S ^ nxt.translate((0, -dy, 0))).volume(), 3) for dy in range(0, int(box.ls + POCKET) + 6, 5))
+    assert rep["side_joint_overlap_mm3"] < 0.01, rep
+    held = {k: round((S ^ nxt.translate(v)).volume(), 2) for k, v in
+            (("apart", (0.5, 0, 0)), ("up", (0, 0, 0.5)), ("down", (0, 0, -0.5)), ("back", (0, 0.5, 0)))}
+    rep["side_joint_held_mm3"] = held
+    assert min(held.values()) > 0.5, held
+    rep["side_joint_clearance_mm"] = DOVE_CLR
 
 
 def seal_checks(box, S, D, plain, rep):
@@ -507,7 +566,8 @@ def coupons(box, S, D):
     sy0, sy1 = -1, dy1 + 4
     dc = D ^ ext(rect(-big, max(dy0, 0.5), big, dy1), -1, 80)       # no front plate: the coupon slides right through
     dc -= ext(rect(X0 + 9.0, -big, X0 + WD - 9.0, big), box.floor + 1.6, 80)   # keep 9 mm side bands on a 1.6 mm floor
-    sc = S ^ ext(rect(-big, sy0, big, sy1), -50, box.hs / 2)   # the lower half: floor, sides, latch (the flutes start above)
+    sc = box.no_joint ^ ext(rect(0, sy0, WS, sy1), -50, box.hs / 2)   # the lower half: floor, sides, latch (the flutes
+    #                                                                   start above); not the side joint
     return dc, sc, sy1
 
 
@@ -526,7 +586,7 @@ def zone(x0, y0, x1, y1, z0, z1):
 
 
 def overlays(box, S, D, folder, stem):
-    """Copies of the parts that do the work (arms and bumps, dimples, ribs and grooves), drawn over the parts and
+    """Copies of the parts that do the work (arms and bumps, dimples, ribs and grooves, the side joint), drawn over the parts and
     highlighted while they act. Returns the file names written."""
     fl = box.floor
     y0, y1 = ARM_B
@@ -542,6 +602,11 @@ def overlays(box, S, D, folder, stem):
     save_raw(ribs_, folder / "_assembly" / f"{stem}_ribs.stl")
     save_raw(grv, folder / "_assembly" / f"{stem}_grooves.stl")
     out.update(ribs="_assembly/" + f"{stem}_ribs.stl", grooves="_assembly/" + f"{stem}_grooves.stl")
+    rail = S ^ zone(WS + 0.01, -POCKET - 1, WS + DOVE[0] + 1, box.ls + 1, -1, box.hs / 2)
+    chan = S ^ zone(-DOVE_Q - 1, -POCKET - 1, -0.01, box.ls + 1, -1, box.hs / 2)
+    save_raw(rail, folder / "_assembly" / f"{stem}_side-rail.stl")
+    save_raw(chan, folder / "_assembly" / f"{stem}_side-channel.stl")
+    out.update(rail="_assembly/" + f"{stem}_side-rail.stl", channel="_assembly/" + f"{stem}_side-channel.stl")
     return out
 
 

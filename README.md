@@ -12,8 +12,8 @@ old viewer address (`luizschaly.github.io/cartridge-inserts/…`): use the one a
 |---|---|---|
 | **Foam cartridge inserts** (v4, main) | Stackable storage trays for 9mm Luger, .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Win in a 90 × 255 mm box: a foam deck with tighter holes (drop-in closed-cell foam pads with cut files; nothing under the pads but the floor and a few posts); each layer carries the next on a silica gel cassette in the middle and light rail columns at the ends. Every tray also comes split in two halves for 180 mm print beds. The viewer opens it first | [`products/foam-cartridge-inserts/`](products/foam-cartridge-inserts/) |
 | **Cartridge inserts** (v10) | The same trays without foam, with the same silica cassette and rail columns, also split in two halves for 180 mm beds; the base the foam inserts are built from | [`products/cartridge-inserts/`](products/cartridge-inserts/) |
-| **Cartridge slider** (v5) | A stackable, sealed 50-round box for the same six calibers: a drawer with our hexagonal holes runs on floor rails and clicks shut in a sleeve; a sealing front with a foam strip closes it; ribs and grooves line up a stack; an optional silica cassette fits behind the drawer | [`products/cartridge-slider/`](products/cartridge-slider/) |
-| **Foam cartridge slider** (v3) | The cartridge slider with a light foam drawer, six calibers: a drop-in closed-cell foam pad over the drawer floor holds the 50 rounds upright; the same sealing front and rails; an optional silica cassette fits behind the drawer | [`products/foam-cartridge-slider/`](products/foam-cartridge-slider/) |
+| **Cartridge slider** (v5) | A stackable, sealed 50-round box for the same six calibers: a drawer with our hexagonal holes runs on floor rails and clicks shut in a sleeve; a sealing front with a foam strip closes it; ribs and grooves line up a stack and a side dovetail joins boxes in a row; an optional silica cassette fits behind the drawer | [`products/cartridge-slider/`](products/cartridge-slider/) |
+| **Foam cartridge slider** (v3) | The cartridge slider with a light foam drawer, six calibers: a drop-in closed-cell foam pad over the drawer floor holds the 50 rounds upright; the same sealing front, rails and side joint; an optional silica cassette fits behind the drawer | [`products/foam-cartridge-slider/`](products/foam-cartridge-slider/) |
 
 **Printing.** Start with the [calibration plate](calibration/): one print that checks every fit at three clearances.
 Then each caliber has print-ready 3MF projects for PrusaSlicer next to its STL files (`<caliber>_print-*.3mf`): one per
@@ -68,7 +68,7 @@ whose file has changed since. Slice those again, update the estimate, then `pyth
 - The top-left menu picks the **product**. **Current models** shows its current version, **Prototypes** its design
   iterations when there are any. **Compare with …** (when a product has more than one version, or between prototypes)
   shows two side by side with one camera; **Section** cuts the models. On the sliders, **Drawer open** pulls the top
-  drawer out and **Exploded** takes the top box apart.
+  drawer out, **Exploded** takes the top box apart and **Side by side** joins the boxes in a row.
 - The view is kept in the address, starting with the product:
   [`#cartridge-inserts/v10/308-win/insert/2`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-inserts/v10/308-win/insert/2).
   Older links without the product (`#v8/…`) still open the cartridge inserts; a version that is gone opens the current one.
@@ -78,7 +78,7 @@ whose file has changed since. Slice those again, update the estimate, then `pyth
   zoom and pan, a double-tap resets the view. **Compare with …** stacks the two models top and bottom in portrait.
 - **Animations:** **▶ Animate** plays how a model goes together, step by step with a caption: for the current
   models, the trays layer by layer (split halves joined, foam pads, rounds, cassettes, lids and the other supports dropping in, the next
-  layer stacked on top) and the sliders opening, shutting, sealing and stacking (with a foam drawer, the pad going in, and the silica cassette); for prototypes, what their model files define, listed under **Animations** in the view menu. Moving parts glow orange,
+  layer stacked on top) and the sliders opening, shutting, sealing, stacking and joining side by side (with a foam drawer, the pad going in, and the silica cassette); for prototypes, what their model files define, listed under **Animations** in the view menu. Moving parts glow orange,
   arrows show where to push, pull or press, and parts in the way turn see-through. Pause, step (the dots), change the
   speed or close it (Esc).
 - **Small downloads:** the viewer loads small copies of the models from each product's `viewer-meshes/` folder, about

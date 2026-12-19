@@ -261,6 +261,8 @@
       -99.53,
       0
      ],
+     "row_pitch": 83.74,
+     "row_extra": 2.5,
      "explode": {
       "drawer": [
        0,
@@ -356,11 +358,12 @@
      ],
      "specs": {
       "Holds": "50 rounds of 9mm Luger, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "80.2 × 142.9 × 38.3 mm with the ribs and the front; boxes stack 37.3 mm apart",
+      "Box": "86.2 × 142.9 × 38.3 mm with the ribs, the side joint and the front; boxes stack 37.3 mm apart, or sit side by side 83.74 mm apart",
+      "Side joint": "a dovetail rail on the right side (2.5 mm out, 5 mm at the root, 8 mm at the tip, in two 30 mm pieces) slides from the front into the channel on the next box's left side (0.2 mm all round) until the channel's closed end stops it with the fronts in line; 8.5 mm up on every caliber, so different calibers join too",
       "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 201 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "hexagonal holes 10.96 across flats × 13.36 deep (the cartridge inserts' hole), 10 rows of 5 at 12.685 × 11.031 mm",
-      "Print": "about 17h02, 169.6 g PLA: sleeve 9h03, 91.4 g standing on its closed end; drawer 6h55, 66.0 g flat; sealing front 1h04, 12.2 g face down (slicer estimates); with a 0.6 mm nozzle about 8h43",
+      "Print": "about 18h13, 175.4 g PLA: sleeve 10h14, 97.2 g standing on its closed end; drawer 6h55, 66.0 g flat; sealing front 1h04, 12.2 g face down (slicer estimates); with a 0.6 mm nozzle about 9h18",
       "Use": "Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
@@ -372,11 +375,11 @@
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "9h03",
-       "g": 91.4,
+       "time": "10h14",
+       "g": 97.2,
        "nozzle_0.6": {
-        "time": "4h33",
-        "g": 90.9
+        "time": "5h08",
+        "g": 97.0
        }
       },
       {
@@ -447,7 +450,7 @@
      "stack_extra": 1.0,
      "animations": [
       {
-       "name": "The sealing front, the silica cassette, opening, shutting and stacking",
+       "name": "The sealing front, the silica cassette, opening, shutting, stacking and side by side",
        "items": [
         {
          "id": "sleeve",
@@ -699,6 +702,93 @@
          ],
          "group": [
           "box2"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "rail",
+         "file": "models/v5/9mm-luger/_assembly/9mm-luger_side-rail.stl",
+         "name": "Side rail",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve3",
+         "file": "models/v5/9mm-luger/9mm-luger_sleeve.stl",
+         "name": "Sleeve, box 3",
+         "color": "#7E8A94",
+         "at": [
+          83.74,
+          -174.53,
+          -2.8
+         ],
+         "group": [
+          "box3"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer3",
+         "file": "models/v5/9mm-luger/9mm-luger_drawer.stl",
+         "name": "Drawer, box 3",
+         "color": "#3E6FB0",
+         "at": [
+          83.74,
+          -160.53,
+          0
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "front3",
+         "file": "models/v5/9mm-luger/_assembly/9mm-luger_sealing-front.stl",
+         "name": "Sealing front, box 3",
+         "color": "#5E6B75",
+         "at": [
+          83.74,
+          -160.53,
+          -2.8
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds3",
+         "rounds": true,
+         "name": "Rounds, box 3",
+         "at": [
+          83.74,
+          -160.53,
+          0
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "channel3",
+         "file": "models/v5/9mm-luger/_assembly/9mm-luger_side-channel.stl",
+         "name": "Side channel",
+         "color": "#7E8A94",
+         "at": [
+          83.74,
+          -160.53,
+          -2.8
+         ],
+         "group": [
+          "box3"
          ],
          "overlay": true
         }
@@ -1013,6 +1103,82 @@
          },
          "duration": 0.6,
          "hold": 2.0
+        },
+        {
+         "caption": "Side by side: a dovetail rail on each box's right side, in two 30 mm pieces.",
+         "set": {
+          "rail": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "Another box goes beside it, a box length ahead, the channel on its left side lined up with the rail…",
+         "set": {
+          "box3": {
+           "alpha": 1
+          },
+          "rail": {
+           "hl": 1
+          }
+         },
+         "duration": 1.0,
+         "hold": 1.0
+        },
+        {
+         "caption": "…and slides back along the rail, 0.2 mm clear all round (box shown see-through)…",
+         "set": {
+          "box3": {
+           "alpha": 0,
+           "move": [
+            0,
+            160.53451790063662,
+            0
+           ]
+          },
+          "sleeve3": {
+           "alpha": 0.16
+          },
+          "rail": {
+           "hl": 1
+          },
+          "channel3": {
+           "hl": 1
+          }
+         },
+         "duration": 2.6,
+         "hold": 0.6
+        },
+        {
+         "caption": "…until the channel's closed end stops it with the fronts in line. It can't come away sideways or lift off; it slides off only to the front.",
+         "set": {
+          "box3": {
+           "alpha": 0
+          },
+          "sleeve3": {
+           "alpha": 0.16
+          },
+          "rail": {
+           "hl": 1
+          },
+          "channel3": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Side by side: one box every 83.7 mm. The joint is at the same height on every caliber, so different calibers join too.",
+         "set": {
+          "box3": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.4
         }
        ]
       }
@@ -1302,6 +1468,8 @@
       -136.14,
       0
      ],
+     "row_pitch": 99.04,
+     "row_extra": 2.5,
      "explode": {
       "drawer": [
        0,
@@ -1397,15 +1565,16 @@
      ],
      "specs": {
       "Holds": "50 rounds of .45 ACP, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "95.5 × 179.5 × 41.0 mm with the ribs and the front; boxes stack 40 mm apart",
+      "Box": "101.5 × 179.5 × 41.0 mm with the ribs, the side joint and the front; boxes stack 40 mm apart, or sit side by side 99.04 mm apart",
+      "Side joint": "a dovetail rail on the right side (2.5 mm out, 5 mm at the root, 8 mm at the tip, in two 30 mm pieces) slides from the front into the channel on the next box's left side (0.2 mm all round) until the channel's closed end stops it with the fronts in line; 8.5 mm up on every caliber, so different calibers join too",
       "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 237 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "hexagonal holes 13.19 across flats × 14.58 deep (the cartridge inserts' hole), 10 rows of 5 at 15.59 × 14.812 mm",
-      "Print": "about 24h39, 258.2 g PLA: sleeve 13h14, 133.3 g standing on its closed end; drawer 10h08, 109.9 g flat; sealing front 1h17, 15.0 g face down (slicer estimates); with a 0.6 mm nozzle about 12h18",
+      "Print": "about 25h58, 265.2 g PLA: sleeve 14h33, 140.3 g standing on its closed end; drawer 10h08, 109.9 g flat; sealing front 1h17, 15.0 g face down (slicer estimates); with a 0.6 mm nozzle about 12h53",
       "Use": "Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
-      "Fit test": "print 45-acp_coupon-sleeve.stl (standing, with a brim) and 45-acp_coupon-drawer.stl (a 3 mm brim) first: about 3h24, 34.5 g",
+      "Fit test": "print 45-acp_coupon-sleeve.stl (standing, with a brim) and 45-acp_coupon-drawer.stl (a 3 mm brim) first: about 3h26, 34.5 g",
       "Seal test": "optional: 45-acp_seal-test-cup.stl is the sleeve's mouth closed at the back (1h44, 22.1 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
       "Silica": "optional: a cassette of about 8.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h20, 8.6 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h10, 1.5 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
@@ -1413,11 +1582,11 @@
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "13h14",
-       "g": 133.3,
+       "time": "14h33",
+       "g": 140.3,
        "nozzle_0.6": {
-        "time": "6h33",
-        "g": 132.5
+        "time": "7h08",
+        "g": 139.9
        }
       },
       {
@@ -1465,7 +1634,7 @@
       },
       {
        "name": "Fit test pieces (once)",
-       "time": "3h24",
+       "time": "3h26",
        "g": 34.5,
        "once": true,
        "nozzle_0.6": {
@@ -1488,7 +1657,7 @@
      "stack_extra": 1.0,
      "animations": [
       {
-       "name": "The sealing front, the silica cassette, opening, shutting and stacking",
+       "name": "The sealing front, the silica cassette, opening, shutting, stacking and side by side",
        "items": [
         {
          "id": "sleeve",
@@ -1740,6 +1909,93 @@
          ],
          "group": [
           "box2"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "rail",
+         "file": "models/v5/45-acp/_assembly/45-acp_side-rail.stl",
+         "name": "Side rail",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve3",
+         "file": "models/v5/45-acp/45-acp_sleeve.stl",
+         "name": "Sleeve, box 3",
+         "color": "#7E8A94",
+         "at": [
+          99.04,
+          -211.14,
+          -2.8
+         ],
+         "group": [
+          "box3"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer3",
+         "file": "models/v5/45-acp/45-acp_drawer.stl",
+         "name": "Drawer, box 3",
+         "color": "#C8463D",
+         "at": [
+          99.04,
+          -197.14,
+          0
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "front3",
+         "file": "models/v5/45-acp/_assembly/45-acp_sealing-front.stl",
+         "name": "Sealing front, box 3",
+         "color": "#5E6B75",
+         "at": [
+          99.04,
+          -197.14,
+          -2.8
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds3",
+         "rounds": true,
+         "name": "Rounds, box 3",
+         "at": [
+          99.04,
+          -197.14,
+          0
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "channel3",
+         "file": "models/v5/45-acp/_assembly/45-acp_side-channel.stl",
+         "name": "Side channel",
+         "color": "#7E8A94",
+         "at": [
+          99.04,
+          -197.14,
+          -2.8
+         ],
+         "group": [
+          "box3"
          ],
          "overlay": true
         }
@@ -2054,6 +2310,82 @@
          },
          "duration": 0.6,
          "hold": 2.0
+        },
+        {
+         "caption": "Side by side: a dovetail rail on each box's right side, in two 30 mm pieces.",
+         "set": {
+          "rail": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "Another box goes beside it, a box length ahead, the channel on its left side lined up with the rail…",
+         "set": {
+          "box3": {
+           "alpha": 1
+          },
+          "rail": {
+           "hl": 1
+          }
+         },
+         "duration": 1.0,
+         "hold": 1.0
+        },
+        {
+         "caption": "…and slides back along the rail, 0.2 mm clear all round (box shown see-through)…",
+         "set": {
+          "box3": {
+           "alpha": 0,
+           "move": [
+            0,
+            197.13850010122232,
+            0
+           ]
+          },
+          "sleeve3": {
+           "alpha": 0.16
+          },
+          "rail": {
+           "hl": 1
+          },
+          "channel3": {
+           "hl": 1
+          }
+         },
+         "duration": 2.6,
+         "hold": 0.6
+        },
+        {
+         "caption": "…until the channel's closed end stops it with the fronts in line. It can't come away sideways or lift off; it slides off only to the front.",
+         "set": {
+          "box3": {
+           "alpha": 0
+          },
+          "sleeve3": {
+           "alpha": 0.16
+          },
+          "rail": {
+           "hl": 1
+          },
+          "channel3": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Side by side: one box every 99.0 mm. The joint is at the same height on every caliber, so different calibers join too.",
+         "set": {
+          "box3": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.4
         }
        ]
       }
@@ -2343,6 +2675,8 @@
       -99.53,
       0
      ],
+     "row_pitch": 83.75,
+     "row_extra": 2.5,
      "explode": {
       "drawer": [
        0,
@@ -2438,11 +2772,12 @@
      ],
      "specs": {
       "Holds": "50 rounds of .38 TPC (Taurus), case head down in hexagonal holes (10 rows of 5)",
-      "Box": "80.2 × 142.9 × 38.3 mm with the ribs and the front; boxes stack 37.3 mm apart",
+      "Box": "86.2 × 142.9 × 38.3 mm with the ribs, the side joint and the front; boxes stack 37.3 mm apart, or sit side by side 83.75 mm apart",
+      "Side joint": "a dovetail rail on the right side (2.5 mm out, 5 mm at the root, 8 mm at the tip, in two 30 mm pieces) slides from the front into the channel on the next box's left side (0.2 mm all round) until the channel's closed end stops it with the fronts in line; 8.5 mm up on every caliber, so different calibers join too",
       "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 201 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "hexagonal holes 10.95 across flats × 13.36 deep (the cartridge inserts' hole), 10 rows of 5 at 12.688 × 11.032 mm",
-      "Print": "about 17h02, 169.9 g PLA: sleeve 9h05, 91.4 g standing on its closed end; drawer 6h52, 66.2 g flat; sealing front 1h05, 12.3 g face down (slicer estimates); with a 0.6 mm nozzle about 8h48",
+      "Print": "about 18h12, 175.7 g PLA: sleeve 10h15, 97.2 g standing on its closed end; drawer 6h52, 66.2 g flat; sealing front 1h05, 12.3 g face down (slicer estimates); with a 0.6 mm nozzle about 9h19",
       "Use": "Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
@@ -2454,11 +2789,11 @@
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "9h05",
-       "g": 91.4,
+       "time": "10h15",
+       "g": 97.2,
        "nozzle_0.6": {
-        "time": "4h37",
-        "g": 90.9
+        "time": "5h08",
+        "g": 97.0
        }
       },
       {
@@ -2529,7 +2864,7 @@
      "stack_extra": 1.0,
      "animations": [
       {
-       "name": "The sealing front, the silica cassette, opening, shutting and stacking",
+       "name": "The sealing front, the silica cassette, opening, shutting, stacking and side by side",
        "items": [
         {
          "id": "sleeve",
@@ -2781,6 +3116,93 @@
          ],
          "group": [
           "box2"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "rail",
+         "file": "models/v5/38-tpc/_assembly/38-tpc_side-rail.stl",
+         "name": "Side rail",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve3",
+         "file": "models/v5/38-tpc/38-tpc_sleeve.stl",
+         "name": "Sleeve, box 3",
+         "color": "#7E8A94",
+         "at": [
+          83.75,
+          -174.53,
+          -2.8
+         ],
+         "group": [
+          "box3"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer3",
+         "file": "models/v5/38-tpc/38-tpc_drawer.stl",
+         "name": "Drawer, box 3",
+         "color": "#3F9A5B",
+         "at": [
+          83.75,
+          -160.53,
+          0
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "front3",
+         "file": "models/v5/38-tpc/_assembly/38-tpc_sealing-front.stl",
+         "name": "Sealing front, box 3",
+         "color": "#5E6B75",
+         "at": [
+          83.75,
+          -160.53,
+          -2.8
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds3",
+         "rounds": true,
+         "name": "Rounds, box 3",
+         "at": [
+          83.75,
+          -160.53,
+          0
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "channel3",
+         "file": "models/v5/38-tpc/_assembly/38-tpc_side-channel.stl",
+         "name": "Side channel",
+         "color": "#7E8A94",
+         "at": [
+          83.75,
+          -160.53,
+          -2.8
+         ],
+         "group": [
+          "box3"
          ],
          "overlay": true
         }
@@ -3095,6 +3517,82 @@
          },
          "duration": 0.6,
          "hold": 2.0
+        },
+        {
+         "caption": "Side by side: a dovetail rail on each box's right side, in two 30 mm pieces.",
+         "set": {
+          "rail": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "Another box goes beside it, a box length ahead, the channel on its left side lined up with the rail…",
+         "set": {
+          "box3": {
+           "alpha": 1
+          },
+          "rail": {
+           "hl": 1
+          }
+         },
+         "duration": 1.0,
+         "hold": 1.0
+        },
+        {
+         "caption": "…and slides back along the rail, 0.2 mm clear all round (box shown see-through)…",
+         "set": {
+          "box3": {
+           "alpha": 0,
+           "move": [
+            0,
+            160.5319708952528,
+            0
+           ]
+          },
+          "sleeve3": {
+           "alpha": 0.16
+          },
+          "rail": {
+           "hl": 1
+          },
+          "channel3": {
+           "hl": 1
+          }
+         },
+         "duration": 2.6,
+         "hold": 0.6
+        },
+        {
+         "caption": "…until the channel's closed end stops it with the fronts in line. It can't come away sideways or lift off; it slides off only to the front.",
+         "set": {
+          "box3": {
+           "alpha": 0
+          },
+          "sleeve3": {
+           "alpha": 0.16
+          },
+          "rail": {
+           "hl": 1
+          },
+          "channel3": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Side by side: one box every 83.7 mm. The joint is at the same height on every caliber, so different calibers join too.",
+         "set": {
+          "box3": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.4
         }
        ]
       }
@@ -3384,6 +3882,8 @@
       -112.28,
       0
      ],
+     "row_pitch": 92.68,
+     "row_extra": 2.5,
      "explode": {
       "drawer": [
        0,
@@ -3479,11 +3979,12 @@
      ],
      "specs": {
       "Holds": "50 rounds of .357 Magnum, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "89.2 × 155.7 × 49.0 mm with the ribs and the front; boxes stack 48 mm apart",
+      "Box": "95.2 × 155.7 × 49.0 mm with the ribs, the side joint and the front; boxes stack 48 mm apart, or sit side by side 92.68 mm apart",
+      "Side joint": "a dovetail rail on the right side (2.5 mm out, 5 mm at the root, 8 mm at the tip, in two 30 mm pieces) slides from the front into the channel on the next box's left side (0.2 mm all round) until the channel's closed end stops it with the fronts in line; 8.5 mm up on every caliber, so different calibers join too",
       "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 240 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "hexagonal holes 12.18 across flats × 18.18 deep (the cartridge inserts' hole), 10 rows of 5 at 14.4 × 12.291 mm",
-      "Print": "about 24h10, 236.7 g PLA: sleeve 11h35, 117.3 g standing on its closed end; drawer 11h14, 103.2 g flat; sealing front 1h21, 16.2 g face down (slicer estimates); with a 0.6 mm nozzle about 12h02",
+      "Print": "about 25h28, 242.9 g PLA: sleeve 12h53, 123.5 g standing on its closed end; drawer 11h14, 103.2 g flat; sealing front 1h21, 16.2 g face down (slicer estimates); with a 0.6 mm nozzle about 12h46",
       "Use": "Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
@@ -3495,11 +3996,11 @@
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "11h35",
-       "g": 117.3,
+       "time": "12h53",
+       "g": 123.5,
        "nozzle_0.6": {
-        "time": "5h45",
-        "g": 117.0
+        "time": "6h29",
+        "g": 123.5
        }
       },
       {
@@ -3570,7 +4071,7 @@
      "stack_extra": 1.0,
      "animations": [
       {
-       "name": "The sealing front, the silica cassette, opening, shutting and stacking",
+       "name": "The sealing front, the silica cassette, opening, shutting, stacking and side by side",
        "items": [
         {
          "id": "sleeve",
@@ -3822,6 +4323,93 @@
          ],
          "group": [
           "box2"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "rail",
+         "file": "models/v5/357-mag/_assembly/357-mag_side-rail.stl",
+         "name": "Side rail",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve3",
+         "file": "models/v5/357-mag/357-mag_sleeve.stl",
+         "name": "Sleeve, box 3",
+         "color": "#7E8A94",
+         "at": [
+          92.68,
+          -187.28,
+          -2.8
+         ],
+         "group": [
+          "box3"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer3",
+         "file": "models/v5/357-mag/357-mag_drawer.stl",
+         "name": "Drawer, box 3",
+         "color": "#2B8C93",
+         "at": [
+          92.68,
+          -173.28,
+          0
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "front3",
+         "file": "models/v5/357-mag/_assembly/357-mag_sealing-front.stl",
+         "name": "Sealing front, box 3",
+         "color": "#5E6B75",
+         "at": [
+          92.68,
+          -173.28,
+          -2.8
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds3",
+         "rounds": true,
+         "name": "Rounds, box 3",
+         "at": [
+          92.68,
+          -173.28,
+          0
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "channel3",
+         "file": "models/v5/357-mag/_assembly/357-mag_side-channel.stl",
+         "name": "Side channel",
+         "color": "#7E8A94",
+         "at": [
+          92.68,
+          -173.28,
+          -2.8
+         ],
+         "group": [
+          "box3"
          ],
          "overlay": true
         }
@@ -4136,6 +4724,82 @@
          },
          "duration": 0.6,
          "hold": 2.0
+        },
+        {
+         "caption": "Side by side: a dovetail rail on each box's right side, in two 30 mm pieces.",
+         "set": {
+          "rail": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "Another box goes beside it, a box length ahead, the channel on its left side lined up with the rail…",
+         "set": {
+          "box3": {
+           "alpha": 1
+          },
+          "rail": {
+           "hl": 1
+          }
+         },
+         "duration": 1.0,
+         "hold": 1.0
+        },
+        {
+         "caption": "…and slides back along the rail, 0.2 mm clear all round (box shown see-through)…",
+         "set": {
+          "box3": {
+           "alpha": 0,
+           "move": [
+            0,
+            173.28325255745926,
+            0
+           ]
+          },
+          "sleeve3": {
+           "alpha": 0.16
+          },
+          "rail": {
+           "hl": 1
+          },
+          "channel3": {
+           "hl": 1
+          }
+         },
+         "duration": 2.6,
+         "hold": 0.6
+        },
+        {
+         "caption": "…until the channel's closed end stops it with the fronts in line. It can't come away sideways or lift off; it slides off only to the front.",
+         "set": {
+          "box3": {
+           "alpha": 0
+          },
+          "sleeve3": {
+           "alpha": 0.16
+          },
+          "rail": {
+           "hl": 1
+          },
+          "channel3": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Side by side: one box every 92.7 mm. The joint is at the same height on every caliber, so different calibers join too.",
+         "set": {
+          "box3": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.4
         }
        ]
       }
@@ -4425,6 +5089,8 @@
       -88.1,
       0
      ],
+     "row_pitch": 70.07,
+     "row_extra": 2.5,
      "explode": {
       "drawer": [
        0,
@@ -4520,11 +5186,12 @@
      ],
      "specs": {
       "Holds": "50 rounds of .22 Long Rifle, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "66.6 × 131.5 × 34.0 mm with the ribs and the front; boxes stack 33 mm apart",
+      "Box": "72.6 × 131.5 × 34.0 mm with the ribs, the side joint and the front; boxes stack 33 mm apart, or sit side by side 70.07 mm apart",
+      "Side joint": "a dovetail rail on the right side (2.5 mm out, 5 mm at the root, 8 mm at the tip, in two 30 mm pieces) slides from the front into the channel on the next box's left side (0.2 mm all round) until the channel's closed end stops it with the fronts in line; 8.5 mm up on every caliber, so different calibers join too",
       "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (23.4 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 165 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "hexagonal holes 8.06 across flats × 11.43 deep (the cartridge inserts' hole), 10 rows of 5 at 10.291 × 10.133 mm",
-      "Print": "about 14h09, 135.5 g PLA: sleeve 7h15, 70.0 g standing on its closed end; drawer 6h01, 55.9 g flat; sealing front 0h53, 9.6 g face down (slicer estimates); with a 0.6 mm nozzle about 7h00",
+      "Print": "about 15h07, 140.9 g PLA: sleeve 8h13, 75.4 g standing on its closed end; drawer 6h01, 55.9 g flat; sealing front 0h53, 9.6 g face down (slicer estimates); with a 0.6 mm nozzle about 7h32",
       "Use": "Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.2 mm under the roof",
@@ -4536,11 +5203,11 @@
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "7h15",
-       "g": 70.0,
+       "time": "8h13",
+       "g": 75.4,
        "nozzle_0.6": {
-        "time": "3h35",
-        "g": 69.5
+        "time": "4h07",
+        "g": 75.2
        }
       },
       {
@@ -4611,7 +5278,7 @@
      "stack_extra": 1.0,
      "animations": [
       {
-       "name": "The sealing front, the silica cassette, opening, shutting and stacking",
+       "name": "The sealing front, the silica cassette, opening, shutting, stacking and side by side",
        "items": [
         {
          "id": "sleeve",
@@ -4863,6 +5530,93 @@
          ],
          "group": [
           "box2"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "rail",
+         "file": "models/v5/22-lr/_assembly/22-lr_side-rail.stl",
+         "name": "Side rail",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve3",
+         "file": "models/v5/22-lr/22-lr_sleeve.stl",
+         "name": "Sleeve, box 3",
+         "color": "#7E8A94",
+         "at": [
+          70.07,
+          -163.1,
+          -2.8
+         ],
+         "group": [
+          "box3"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer3",
+         "file": "models/v5/22-lr/22-lr_drawer.stl",
+         "name": "Drawer, box 3",
+         "color": "#8E5BA6",
+         "at": [
+          70.07,
+          -149.1,
+          0
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "front3",
+         "file": "models/v5/22-lr/_assembly/22-lr_sealing-front.stl",
+         "name": "Sealing front, box 3",
+         "color": "#5E6B75",
+         "at": [
+          70.07,
+          -149.1,
+          -2.8
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds3",
+         "rounds": true,
+         "name": "Rounds, box 3",
+         "at": [
+          70.07,
+          -149.1,
+          0
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "channel3",
+         "file": "models/v5/22-lr/_assembly/22-lr_side-channel.stl",
+         "name": "Side channel",
+         "color": "#7E8A94",
+         "at": [
+          70.07,
+          -149.1,
+          -2.8
+         ],
+         "group": [
+          "box3"
          ],
          "overlay": true
         }
@@ -5177,6 +5931,82 @@
          },
          "duration": 0.6,
          "hold": 2.0
+        },
+        {
+         "caption": "Side by side: a dovetail rail on each box's right side, in two 30 mm pieces.",
+         "set": {
+          "rail": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "Another box goes beside it, a box length ahead, the channel on its left side lined up with the rail…",
+         "set": {
+          "box3": {
+           "alpha": 1
+          },
+          "rail": {
+           "hl": 1
+          }
+         },
+         "duration": 1.0,
+         "hold": 1.0
+        },
+        {
+         "caption": "…and slides back along the rail, 0.2 mm clear all round (box shown see-through)…",
+         "set": {
+          "box3": {
+           "alpha": 0,
+           "move": [
+            0,
+            149.10388633933675,
+            0
+           ]
+          },
+          "sleeve3": {
+           "alpha": 0.16
+          },
+          "rail": {
+           "hl": 1
+          },
+          "channel3": {
+           "hl": 1
+          }
+         },
+         "duration": 2.6,
+         "hold": 0.6
+        },
+        {
+         "caption": "…until the channel's closed end stops it with the fronts in line. It can't come away sideways or lift off; it slides off only to the front.",
+         "set": {
+          "box3": {
+           "alpha": 0
+          },
+          "sleeve3": {
+           "alpha": 0.16
+          },
+          "rail": {
+           "hl": 1
+          },
+          "channel3": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Side by side: one box every 70.1 mm. The joint is at the same height on every caliber, so different calibers join too.",
+         "set": {
+          "box3": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.4
         }
        ]
       }
@@ -5466,6 +6296,8 @@
       -130.84,
       0
      ],
+     "row_pitch": 95.35,
+     "row_extra": 2.5,
      "explode": {
       "drawer": [
        0,
@@ -5561,11 +6393,12 @@
      ],
      "specs": {
       "Holds": "50 rounds of .308 Winchester, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "91.9 × 174.2 × 79.7 mm with the ribs and the front; boxes stack 78.7 mm apart",
+      "Box": "97.9 × 174.2 × 79.7 mm with the ribs, the side joint and the front; boxes stack 78.7 mm apart, or sit side by side 95.35 mm apart",
+      "Side joint": "a dovetail rail on the right side (2.5 mm out, 5 mm at the root, 8 mm at the tip, in two 30 mm pieces) slides from the front into the channel on the next box's left side (0.2 mm all round) until the channel's closed end stops it with the fronts in line; 8.5 mm up on every caliber, so different calibers join too",
       "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a finger pull (30 × 11 mm, 3.5 mm lip) under the engraved caliber; a 6 × 3 mm self-adhesive closed-cell foam strip (about 307 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
       "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "hexagonal holes 13.01 across flats × 30.00 deep (the cartridge inserts' hole), 10 rows of 5 at 14.81 × 14.246 mm",
-      "Print": "about 34h58, 376.8 g PLA: sleeve 15h39, 163.4 g standing on its closed end; drawer 17h25, 188.5 g flat; sealing front 1h54, 24.9 g face down (slicer estimates); with a 0.6 mm nozzle about 17h55",
+      "Print": "about 36h23, 383.5 g PLA: sleeve 17h04, 170.1 g standing on its closed end; drawer 17h25, 188.5 g flat; sealing front 1h54, 24.9 g face down (slicer estimates); with a 0.6 mm nozzle about 18h43",
       "Use": "Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.18 mm under the roof",
@@ -5577,11 +6410,11 @@
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "15h39",
-       "g": 163.4,
+       "time": "17h04",
+       "g": 170.1,
        "nozzle_0.6": {
-        "time": "7h51",
-        "g": 163.3
+        "time": "8h39",
+        "g": 170.6
        }
       },
       {
@@ -5652,7 +6485,7 @@
      "stack_extra": 1.0,
      "animations": [
       {
-       "name": "The sealing front, the silica cassette, opening, shutting and stacking",
+       "name": "The sealing front, the silica cassette, opening, shutting, stacking and side by side",
        "items": [
         {
          "id": "sleeve",
@@ -5904,6 +6737,93 @@
          ],
          "group": [
           "box2"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "rail",
+         "file": "models/v5/308-win/_assembly/308-win_side-rail.stl",
+         "name": "Side rail",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve3",
+         "file": "models/v5/308-win/308-win_sleeve.stl",
+         "name": "Sleeve, box 3",
+         "color": "#7E8A94",
+         "at": [
+          95.35,
+          -205.84,
+          -2.8
+         ],
+         "group": [
+          "box3"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer3",
+         "file": "models/v5/308-win/308-win_drawer.stl",
+         "name": "Drawer, box 3",
+         "color": "#D9822B",
+         "at": [
+          95.35,
+          -191.84,
+          0
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "front3",
+         "file": "models/v5/308-win/_assembly/308-win_sealing-front.stl",
+         "name": "Sealing front, box 3",
+         "color": "#5E6B75",
+         "at": [
+          95.35,
+          -191.84,
+          -2.8
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds3",
+         "rounds": true,
+         "name": "Rounds, box 3",
+         "at": [
+          95.35,
+          -191.84,
+          0
+         ],
+         "group": [
+          "box3"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "channel3",
+         "file": "models/v5/308-win/_assembly/308-win_side-channel.stl",
+         "name": "Side channel",
+         "color": "#7E8A94",
+         "at": [
+          95.35,
+          -191.84,
+          -2.8
+         ],
+         "group": [
+          "box3"
          ],
          "overlay": true
         }
@@ -6218,6 +7138,82 @@
          },
          "duration": 0.6,
          "hold": 2.0
+        },
+        {
+         "caption": "Side by side: a dovetail rail on each box's right side, in two 30 mm pieces.",
+         "set": {
+          "rail": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "Another box goes beside it, a box length ahead, the channel on its left side lined up with the rail…",
+         "set": {
+          "box3": {
+           "alpha": 1
+          },
+          "rail": {
+           "hl": 1
+          }
+         },
+         "duration": 1.0,
+         "hold": 1.0
+        },
+        {
+         "caption": "…and slides back along the rail, 0.2 mm clear all round (box shown see-through)…",
+         "set": {
+          "box3": {
+           "alpha": 0,
+           "move": [
+            0,
+            191.83665400431406,
+            0
+           ]
+          },
+          "sleeve3": {
+           "alpha": 0.16
+          },
+          "rail": {
+           "hl": 1
+          },
+          "channel3": {
+           "hl": 1
+          }
+         },
+         "duration": 2.6,
+         "hold": 0.6
+        },
+        {
+         "caption": "…until the channel's closed end stops it with the fronts in line. It can't come away sideways or lift off; it slides off only to the front.",
+         "set": {
+          "box3": {
+           "alpha": 0
+          },
+          "sleeve3": {
+           "alpha": 0.16
+          },
+          "rail": {
+           "hl": 1
+          },
+          "channel3": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Side by side: one box every 95.4 mm. The joint is at the same height on every caliber, so different calibers join too.",
+         "set": {
+          "box3": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.4
         }
        ]
       }

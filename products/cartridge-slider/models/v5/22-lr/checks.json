@@ -3,8 +3,17 @@
  "shut_overlap_mm3": 0.0,
  "rounds_to_roof_mm": 1.2,
  "stacked_overlap_mm3": 0.0,
+ "row_pitch_mm": 70.07,
+ "side_joint_overlap_mm3": 0.0,
+ "side_joint_held_mm3": {
+  "apart": 30.97,
+  "up": 48.31,
+  "down": 48.31,
+  "back": 4.87
+ },
+ "side_joint_clearance_mm": 0.2,
  "sleeve_print_mm": [
-  66.6,
+  72.6,
   34.0,
   129.1
  ],
@@ -14,11 +23,11 @@
   27.9
  ],
  "box_mm": [
-  66.6,
+  72.6,
   131.5,
   34.0
  ],
- "sleeve_g": 70.9,
+ "sleeve_g": 75.9,
  "drawer_g": 68.6,
  "rails_steer_mm3": 0.6,
  "front_sleeve_overlap_mm3": 0.0,
