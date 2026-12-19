@@ -64,5 +64,14 @@
 "models/v4/9mm-luger/_assembly/9mm-luger_grooves.stl": "e574efce7853d24c838651ae899ea4f8e8b2c542",
 "models/v4/9mm-luger/_assembly/9mm-luger_ribs.stl": "69393667694f81a592f00417a76921df545c1861",
 "models/v4/9mm-luger/_assembly/9mm-luger_silica-cassette.stl": "069a0b955170bf837f102bf53caf3b7c9e99cf2a",
-"models/v4/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl": "d68bebd19c61eb375629f4cdd4d6384e5ebfbbc9"
+"models/v4/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl": "d68bebd19c61eb375629f4cdd4d6384e5ebfbbc9",
+"prototype/c2/9mm-luger/a-foam-seal-cap/9mm-luger_c2a_cap.stl": "6be07304d96a8fe6bef6ae95bf934eebca6c9ea6",
+"prototype/c2/9mm-luger/a-foam-seal-cap/_assembly/9mm-luger_c2a_cap.stl": "d21fd0e0afa2a2d0fdbf784d65e68118d4443663",
+"prototype/c2/9mm-luger/a-foam-seal-cap/_assembly/9mm-luger_c2a_foam-strip.stl": "7ccf7e8f3aa5affe2d31c16669cf86aea68bc292",
+"prototype/c2/9mm-luger/b-tpu-wiper-cap/9mm-luger_c2b_cap.stl": "987a58028eed015db20df0cf502f833cf90c4689",
+"prototype/c2/9mm-luger/b-tpu-wiper-cap/_assembly/9mm-luger_c2b_cap.stl": "392ddff6681f0f1076621e71ed8dba651881f12e",
+"prototype/c2/_shared/9mm-luger_c2_drawer.stl": "6cec114322f5be2522c3bfe90263eeb927bd0d4b",
+"prototype/c2/_shared/9mm-luger_c2_seal-test-cup.stl": "eb49e978c6cda1f52cee464366bfa4eb524da5eb",
+"prototype/c2/_shared/9mm-luger_c2_sleeve.stl": "68c8ae16329198adc5b9a8bdd59162659cc7dc78",
+"prototype/c2/_shared/9mm-luger_rounds.stl": "c2619320071b7691c2e83879c276fe59f16b2e7d"
 }

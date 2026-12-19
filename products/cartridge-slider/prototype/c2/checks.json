@@ -1,0 +1,64 @@
+{
+ "slide_flex_mm": 0.3,
+ "shut_overlap_mm3": 0.0,
+ "rounds_to_roof_mm": 1.21,
+ "stacked_overlap_mm3": 0.0,
+ "sleeve_print_mm": [
+  80.2,
+  38.3,
+  140.5
+ ],
+ "drawer_print_mm": [
+  76.8,
+  127.5,
+  32.2
+ ],
+ "box_mm": [
+  88.2,
+  142.9,
+  38.3
+ ],
+ "sleeve_g": 92.3,
+ "drawer_g": 81.8,
+ "cassette_sleeve_overlap_mm3": 0.0,
+ "cassette_drawer_overlap_mm3": 0.0,
+ "cassette_slide_overlap_mm3": 0.0,
+ "cassette_click_mm": 0.3,
+ "cassette_bump_out_of_dimple_mm3": 1.94,
+ "silica_g": 6.6,
+ "cassette_g_petg": [
+  7.1,
+  1.2
+ ],
+ "pocket_mm": 14.0,
+ "cap_a_sleeve_overlap_mm3": 0.0,
+ "cap_a_drawer_overlap_mm3": 0.0,
+ "cap_a_cassette_overlap_mm3": 0.0,
+ "cap_b_sleeve_overlap_mm3": 0.0,
+ "cap_b_drawer_overlap_mm3": 0.0,
+ "cap_b_cassette_overlap_mm3": 0.0,
+ "cap_b_wiper_interference_mm3": 71.3,
+ "foam_strip_compressed_mm3": 1183.5,
+ "foam_strip_cap_overlap_mm3": 0.0,
+ "foam_reach_mm": 0.9,
+ "foam_compression_pct": 30,
+ "foam_seal_gap_mm3": 0.0,
+ "wiper_reach_mm": 0.4,
+ "wiper_seal_gap_mm3": [
+  0.0,
+  0.0
+ ],
+ "drawer_out_overlap_mm3": 0.0,
+ "cassette_out_overlap_mm3": 0.0,
+ "stacked_capped_overlap_mm3": 0.0,
+ "cup_cap_a_overlap_mm3": 0.0,
+ "box_without_ears_mm": [
+  80.2,
+  142.9,
+  38.3
+ ],
+ "cap_a_g": 13.2,
+ "cap_b_g_tpu": 14.0,
+ "cup_g": 32.4,
+ "strip_length_mm": 214.0
+}

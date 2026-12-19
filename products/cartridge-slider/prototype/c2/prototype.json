@@ -1,0 +1,33 @@
+{
+ "id": "C2",
+ "title": "Sealed slider: a cap that closes the box",
+ "status": "in progress",
+ "date": "2026-12-19",
+ "revision": 1,
+ "based_on": "Cartridge slider v4, 9mm Luger (sleeve, click drawer, silica cassette bay)",
+ "objective": "Close the slider so the silica cassette dries the air inside the box instead of the room's. The v4 drawer's front plate only covers the sleeve's open end with clearance round it, and the finger notches are holes through both side walls, so the box breathes freely.",
+ "changes": [
+  "Sleeve: 14 mm longer at the open end (a mouth with a 0.8 mm lead-in) and no finger notches. Ribs, grooves, flutes, roof label, latch dimples and the silica bay as in v4.",
+  "Drawer: the front plate fills the opening (0.3 mm all round) instead of covering the sleeve's end; a 3 mm pull fin in front of it replaces the finger notches. Holes, arms and click bumps as in v4.",
+  "Cap: a face the shape of the sleeve's end, with two grip ears at the sides and 9MM engraved, and a skirt that goes 9.4 mm into the mouth (0.4 mm per side). It prints face down.",
+  "A: a PLA or PETG cap with a 1.7 mm channel round the skirt for a 6 × 3 mm self-adhesive closed-cell foam strip (about 21 cm), 0.9 mm proud of the walls: squeezed 30 % with the cap in.",
+  "B: a TPU 95A cap with two 45° wiper lips round the skirt, 0.4 mm into the walls.",
+  "A seal test cup: the sleeve's mouth on a short closed box, to try a cap's fit and seal before printing a whole box.",
+  "The box is 88.2 × 142.9 × 38.3 mm with the ears and ribs, against 80.2 × 130.5 × 38.3 for v4; it still stacks 37.3 mm apart."
+ ],
+ "calibers": [
+  "9mm-luger"
+ ],
+ "limitations": [
+  "Nothing has been printed. The 0.4 mm skirt clearance, the foam strip size and squeeze, the 0.4 mm wiper interference and how hard the cap is to pull off are assumptions: print the seal test cup and a cap first.",
+  "A seal is only as tight as its weakest path. FDM walls are not fully vapour-tight, more so with few perimeters; print the sleeve with enough perimeters that its 2 mm walls come out solid (about 4 at 0.45 mm lines; check the slicer preview) and prefer PETG. How much moisture still gets in is untested.",
+  "A: the foam strip has to turn four square corners (the opening's corners stay square: the drawer and the silica cassette fill them); a strip can pucker there, and its butted ends are a likely leak.",
+  "B: TPU needs a printer that handles flexible filament (a direct drive extruder, slow speeds); its print time is not estimated.",
+  "The cap holds by the seal's grip only; there is no latch. The cap is a separate part to put down while the drawer is open.",
+  "No finger notches: the drawer comes out by its pull fin.",
+  "Times and grams are PrusaSlicer 2.7.2 estimates (0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA), not timed prints; the TPU grams use an assumed density of 1.21 g/cm³.",
+  "Only 9mm Luger."
+ ],
+ "notes": "Built by generator/build_c2.py; geometry checks in checks.json (caps clear the sleeve, drawer and cassette; the seal fills the whole perimeter; drawer and cassette still come out through the mouth; capped boxes stack). The silica cassette and lid are v4's files. Earlier slider iteration C1 is in the repository's history.",
+ "recommended": "9mm-luger/a-foam-seal-cap"
+}

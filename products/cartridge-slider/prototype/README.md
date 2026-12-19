@@ -1,7 +1,11 @@
 # Prototypes
 
 Design iterations of the cartridge slider. Each iteration gets its own folder (`c2/`, `c3/` …) and shows up in the
-viewer under **Prototypes** by itself. None are in development right now.
+viewer under **Prototypes** by itself.
+
+- **C2: sealed slider** (9mm Luger, in development): the product's box with a cap that seals the open end, so the silica
+  cassette dries a closed box. A: foam seal cap (PLA or PETG with a bought foam strip), B: TPU wiper cap. See
+  [`c2/README.md`](c2/README.md).
 
 - **C1: sleeve and drawer, five ways** (9mm Luger): matchbox, click drawer, stop drawer, locking stack, foam drawer. D
   (locking stack) was chosen and is the product's design; the foam drawer became the foam cartridge slider. C1 is in the

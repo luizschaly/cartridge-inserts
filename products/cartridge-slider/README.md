@@ -94,8 +94,9 @@ generator/build.py          builds v4 for every caliber: models/v4/ and config.j
 generator/slider.py         the geometry (sleeve, drawer, latches, ribs, fit test, foam drawer); set_caliber() sizes it
                             for a caliber (needs manifold3d, trimesh, numpy, matplotlib; reuses the cartridge inserts'
                             generator and the foam inserts' helpers)
+generator/build_c2.py       builds prototype C2 (sealed slider, 9mm Luger): prototype/c2/
 models/v4/<caliber>/        the files above
-prototype/                  design iterations (none right now)
+prototype/                  design iterations: C2, a sealed slider (in development)
 viewer-meshes/              small copies of the STL files for the viewer (tools/viewer_meshes.py)
 ```
 
