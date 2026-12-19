@@ -14,6 +14,25 @@
   "insert": "Foam drawer"
  },
  "unit": "Box",
+ "print": {
+  "profiles": {
+   "0.4": {
+    "nozzle": 0.4,
+    "layer_height": 0.2,
+    "extrusion_width": 0.45,
+    "perimeters": 3,
+    "infill": "15 % gyroid"
+   },
+   "0.6": {
+    "nozzle": 0.6,
+    "layer_height": 0.3,
+    "extrusion_width": 0.65,
+    "perimeters": 2,
+    "infill": "15 % gyroid",
+    "note": "about half the print time; the click bumps and the hex holes are coarser: print the fit test at 0.6 too"
+   }
+  }
+ },
  "versions": {
   "v2": {
    "title": "Light foam drawer with a silica cassette",
@@ -276,7 +295,7 @@
        "with_drawer": true
       },
       {
-       "file": "../cartridge-slider/models/v4/9mm-luger/9mm-luger_silica-cassette.stl",
+       "file": "../cartridge-slider/models/v4/9mm-luger/_assembly/9mm-luger_silica-cassette.stl",
        "name": "Silica cassette",
        "color": "#E3A33B",
        "at": [
@@ -302,36 +321,52 @@
       "Box": "80.2 × 130.5 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø7.96 openings and 10 posts (Ø3.7) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "45.5 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.94 (0.90 × the 9.93 mm case base; fit strip 8.34–9.53); cut sheet 9mm-luger_foam-pad_6.35mm.svg",
-      "Print": "about 11h31, 117.2 g PLA: sleeve 8h01, 81.1 g standing on its closed end; foam drawer 3h30, 36.1 g flat (slicer estimates)",
+      "Print": "about 11h28, 117.3 g PLA: sleeve 7h58, 81.2 g standing on its closed end; foam drawer 3h30, 36.1 g flat (slicer estimates); with a 0.6 mm nozzle about 5h46",
       "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
       "Fit test": "print 9mm-luger_coupon-sleeve.stl (standing, with a brim) and 9mm-luger_coupon-drawer.stl first: about 2h59, 29.5 g",
-      "Silica": "optional: a cassette of about 6.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h02, 6.7 g (standing, with a brim) and lid 0h08, 1.2 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
+      "Silica": "optional: a cassette of about 6.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h02, 6.7 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h08, 1.2 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 6.6,
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "8h01",
-       "g": 81.1
+       "time": "7h58",
+       "g": 81.2,
+       "nozzle_0.6": {
+        "time": "4h00",
+        "g": 80.8
+       }
       },
       {
        "name": "Foam drawer",
        "time": "3h30",
-       "g": 36.1
+       "g": 36.1,
+       "nozzle_0.6": {
+        "time": "1h46",
+        "g": 36.3
+       }
       },
       {
        "name": "Silica cassette",
        "time": "1h02",
        "g": 6.7,
-       "mat": "petg"
+       "mat": "petg",
+       "nozzle_0.6": {
+        "time": "0h36",
+        "g": 6.7
+       }
       },
       {
        "name": "Silica cassette lid",
        "time": "0h08",
        "g": 1.2,
-       "mat": "petg"
+       "mat": "petg",
+       "nozzle_0.6": {
+        "time": "0h05",
+        "g": 1.3
+       }
       },
       {
        "name": "Foam pad (cut, 6.35 mm sheet)",
@@ -343,10 +378,14 @@
        "name": "Fit test pieces (once)",
        "time": "2h59",
        "g": 29.5,
-       "once": true
+       "once": true,
+       "nozzle_0.6": {
+        "time": "1h30",
+        "g": 29.4
+       }
       }
      ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "print_source": "PrusaSlicer 2.7.2 estimates, MK3S-class speeds: 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, or 0.6 mm nozzle, 0.3 mm layers, 2 perimeters; 15 % gyroid; PLA, the silica cassette and lid PETG; not a timed print",
      "stack_extra": 1.0,
      "animations": [
       {
@@ -476,7 +515,7 @@
         },
         {
          "id": "cas",
-         "file": "../cartridge-slider/models/v4/9mm-luger/9mm-luger_silica-cassette.stl",
+         "file": "../cartridge-slider/models/v4/9mm-luger/_assembly/9mm-luger_silica-cassette.stl",
          "name": "Silica cassette",
          "color": "#E3A33B",
          "at": [
@@ -642,7 +681,7 @@
          "hold": 0.4
         },
         {
-         "caption": "…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
+         "caption": "…to the closed end, where a 0.6 mm bump on a tab in each of its ends clicks into a dimple in the sleeve wall: it stays put with the drawer out. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -652,7 +691,7 @@
           }
          },
          "duration": 0.4,
-         "hold": 2.4
+         "hold": 3.0
         },
         {
          "caption": "Put the drawer back in front of it: shut, the drawer stops by its front plate, 0.5 mm clear of the cassette. To recharge the silica, take the drawer out and tip the cassette out.",
@@ -845,7 +884,7 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set."
     },
     {
      "id": "45-acp",
@@ -1102,7 +1141,7 @@
        "with_drawer": true
       },
       {
-       "file": "../cartridge-slider/models/v4/45-acp/45-acp_silica-cassette.stl",
+       "file": "../cartridge-slider/models/v4/45-acp/_assembly/45-acp_silica-cassette.stl",
        "name": "Silica cassette",
        "color": "#E3A33B",
        "at": [
@@ -1128,36 +1167,52 @@
       "Box": "95.5 × 167.1 × 41.0 mm with the ribs; boxes stack 40 mm apart",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø10.19 openings and 15 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "78.2 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø10.88 (0.90 × the 12.09 mm case base; fit strip 10.16–11.61); cut sheet 45-acp_foam-pad_6.35mm.svg",
-      "Print": "about 16h38, 173.2 g PLA: sleeve 11h49, 121.5 g standing on its closed end; foam drawer 4h49, 51.7 g flat (slicer estimates)",
+      "Print": "about 16h38, 173.3 g PLA: sleeve 11h49, 121.6 g standing on its closed end; foam drawer 4h49, 51.7 g flat (slicer estimates); with a 0.6 mm nozzle about 8h21",
       "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
       "Fit test": "print 45-acp_coupon-sleeve.stl (standing, with a brim) and 45-acp_coupon-drawer.stl first: about 3h15, 33.5 g",
-      "Silica": "optional: a cassette of about 8.7 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h17, 8.7 g (standing, with a brim) and lid 0h09, 1.5 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
+      "Silica": "optional: a cassette of about 8.7 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h21, 8.7 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h10, 1.5 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 8.7,
      "print_parts": [
       {
        "name": "Sleeve",
        "time": "11h49",
-       "g": 121.5
+       "g": 121.6,
+       "nozzle_0.6": {
+        "time": "5h55",
+        "g": 120.9
+       }
       },
       {
        "name": "Foam drawer",
        "time": "4h49",
-       "g": 51.7
+       "g": 51.7,
+       "nozzle_0.6": {
+        "time": "2h26",
+        "g": 52.2
+       }
       },
       {
        "name": "Silica cassette",
-       "time": "1h17",
+       "time": "1h21",
        "g": 8.7,
-       "mat": "petg"
+       "mat": "petg",
+       "nozzle_0.6": {
+        "time": "0h45",
+        "g": 8.6
+       }
       },
       {
        "name": "Silica cassette lid",
-       "time": "0h09",
+       "time": "0h10",
        "g": 1.5,
-       "mat": "petg"
+       "mat": "petg",
+       "nozzle_0.6": {
+        "time": "0h06",
+        "g": 1.5
+       }
       },
       {
        "name": "Foam pad (cut, 6.35 mm sheet)",
@@ -1169,10 +1224,14 @@
        "name": "Fit test pieces (once)",
        "time": "3h15",
        "g": 33.5,
-       "once": true
+       "once": true,
+       "nozzle_0.6": {
+        "time": "1h36",
+        "g": 32.4
+       }
       }
      ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "print_source": "PrusaSlicer 2.7.2 estimates, MK3S-class speeds: 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, or 0.6 mm nozzle, 0.3 mm layers, 2 perimeters; 15 % gyroid; PLA, the silica cassette and lid PETG; not a timed print",
      "stack_extra": 1.0,
      "animations": [
       {
@@ -1302,7 +1361,7 @@
         },
         {
          "id": "cas",
-         "file": "../cartridge-slider/models/v4/45-acp/45-acp_silica-cassette.stl",
+         "file": "../cartridge-slider/models/v4/45-acp/_assembly/45-acp_silica-cassette.stl",
          "name": "Silica cassette",
          "color": "#E3A33B",
          "at": [
@@ -1468,7 +1527,7 @@
          "hold": 0.4
         },
         {
-         "caption": "…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
+         "caption": "…to the closed end, where a 0.6 mm bump on a tab in each of its ends clicks into a dimple in the sleeve wall: it stays put with the drawer out. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -1478,7 +1537,7 @@
           }
          },
          "duration": 0.4,
-         "hold": 2.4
+         "hold": 3.0
         },
         {
          "caption": "Put the drawer back in front of it: shut, the drawer stops by its front plate, 0.5 mm clear of the cassette. To recharge the silica, take the drawer out and tip the cassette out.",
@@ -1671,7 +1730,7 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set."
     },
     {
      "id": "38-tpc",
@@ -1928,7 +1987,7 @@
        "with_drawer": true
       },
       {
-       "file": "../cartridge-slider/models/v4/38-tpc/38-tpc_silica-cassette.stl",
+       "file": "../cartridge-slider/models/v4/38-tpc/_assembly/38-tpc_silica-cassette.stl",
        "name": "Silica cassette",
        "color": "#E3A33B",
        "at": [
@@ -1954,36 +2013,52 @@
       "Box": "80.2 × 130.5 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø7.95 openings and 10 posts (Ø3.7) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "45.5 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.94 (0.90 × the 9.93 mm case base; fit strip 8.34–9.53); cut sheet 38-tpc_foam-pad_6.35mm.svg",
-      "Print": "about 11h32, 117.2 g PLA: sleeve 8h01, 81.1 g standing on its closed end; foam drawer 3h31, 36.1 g flat (slicer estimates)",
+      "Print": "about 11h31, 117.3 g PLA: sleeve 8h00, 81.2 g standing on its closed end; foam drawer 3h31, 36.1 g flat (slicer estimates); with a 0.6 mm nozzle about 5h45",
       "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
       "Fit test": "print 38-tpc_coupon-sleeve.stl (standing, with a brim) and 38-tpc_coupon-drawer.stl first: about 2h59, 29.5 g",
-      "Silica": "optional: a cassette of about 6.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h01, 6.7 g (standing, with a brim) and lid 0h08, 1.2 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
+      "Silica": "optional: a cassette of about 6.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h02, 6.7 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h08, 1.2 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 6.6,
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "8h01",
-       "g": 81.1
+       "time": "8h00",
+       "g": 81.2,
+       "nozzle_0.6": {
+        "time": "3h59",
+        "g": 80.8
+       }
       },
       {
        "name": "Foam drawer",
        "time": "3h31",
-       "g": 36.1
+       "g": 36.1,
+       "nozzle_0.6": {
+        "time": "1h46",
+        "g": 36.3
+       }
       },
       {
        "name": "Silica cassette",
-       "time": "1h01",
+       "time": "1h02",
        "g": 6.7,
-       "mat": "petg"
+       "mat": "petg",
+       "nozzle_0.6": {
+        "time": "0h36",
+        "g": 6.7
+       }
       },
       {
        "name": "Silica cassette lid",
        "time": "0h08",
        "g": 1.2,
-       "mat": "petg"
+       "mat": "petg",
+       "nozzle_0.6": {
+        "time": "0h05",
+        "g": 1.3
+       }
       },
       {
        "name": "Foam pad (cut, 6.35 mm sheet)",
@@ -1995,10 +2070,14 @@
        "name": "Fit test pieces (once)",
        "time": "2h59",
        "g": 29.5,
-       "once": true
+       "once": true,
+       "nozzle_0.6": {
+        "time": "1h30",
+        "g": 29.4
+       }
       }
      ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "print_source": "PrusaSlicer 2.7.2 estimates, MK3S-class speeds: 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, or 0.6 mm nozzle, 0.3 mm layers, 2 perimeters; 15 % gyroid; PLA, the silica cassette and lid PETG; not a timed print",
      "stack_extra": 1.0,
      "animations": [
       {
@@ -2128,7 +2207,7 @@
         },
         {
          "id": "cas",
-         "file": "../cartridge-slider/models/v4/38-tpc/38-tpc_silica-cassette.stl",
+         "file": "../cartridge-slider/models/v4/38-tpc/_assembly/38-tpc_silica-cassette.stl",
          "name": "Silica cassette",
          "color": "#E3A33B",
          "at": [
@@ -2294,7 +2373,7 @@
          "hold": 0.4
         },
         {
-         "caption": "…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
+         "caption": "…to the closed end, where a 0.6 mm bump on a tab in each of its ends clicks into a dimple in the sleeve wall: it stays put with the drawer out. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -2304,7 +2383,7 @@
           }
          },
          "duration": 0.4,
-         "hold": 2.4
+         "hold": 3.0
         },
         {
          "caption": "Put the drawer back in front of it: shut, the drawer stops by its front plate, 0.5 mm clear of the cassette. To recharge the silica, take the drawer out and tip the cassette out.",
@@ -2497,7 +2576,7 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set."
     },
     {
      "id": "357-mag",
@@ -2754,7 +2833,7 @@
        "with_drawer": true
       },
       {
-       "file": "../cartridge-slider/models/v4/357-mag/357-mag_silica-cassette.stl",
+       "file": "../cartridge-slider/models/v4/357-mag/_assembly/357-mag_silica-cassette.stl",
        "name": "Silica cassette",
        "color": "#E3A33B",
        "at": [
@@ -2780,36 +2859,52 @@
       "Box": "89.2 × 143.3 × 49.0 mm with the ribs; boxes stack 48 mm apart",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø9.18 openings and 14 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "67.2 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.67 (0.90 × the 9.63 mm case base; fit strip 8.09–9.24); cut sheet 357-mag_foam-pad_6.35mm.svg",
-      "Print": "about 15h19, 156.4 g PLA: sleeve 10h23, 105.4 g standing on its closed end; foam drawer 4h56, 51.0 g flat (slicer estimates)",
+      "Print": "about 15h16, 156.6 g PLA: sleeve 10h20, 105.6 g standing on its closed end; foam drawer 4h56, 51.0 g flat (slicer estimates); with a 0.6 mm nozzle about 7h37",
       "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
       "Fit test": "print 357-mag_coupon-sleeve.stl (standing, with a brim) and 357-mag_coupon-drawer.stl first: about 3h33, 35.9 g",
-      "Silica": "optional: a cassette of about 10.1 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h26, 10.1 g (standing, with a brim) and lid 0h09, 1.4 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
+      "Silica": "optional: a cassette of about 10.1 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h28, 10.2 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h09, 1.4 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 10.1,
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "10h23",
-       "g": 105.4
+       "time": "10h20",
+       "g": 105.6,
+       "nozzle_0.6": {
+        "time": "5h07",
+        "g": 105.2
+       }
       },
       {
        "name": "Foam drawer",
        "time": "4h56",
-       "g": 51.0
+       "g": 51.0,
+       "nozzle_0.6": {
+        "time": "2h30",
+        "g": 51.4
+       }
       },
       {
        "name": "Silica cassette",
-       "time": "1h26",
-       "g": 10.1,
-       "mat": "petg"
+       "time": "1h28",
+       "g": 10.2,
+       "mat": "petg",
+       "nozzle_0.6": {
+        "time": "0h49",
+        "g": 10.1
+       }
       },
       {
        "name": "Silica cassette lid",
        "time": "0h09",
        "g": 1.4,
-       "mat": "petg"
+       "mat": "petg",
+       "nozzle_0.6": {
+        "time": "0h05",
+        "g": 1.4
+       }
       },
       {
        "name": "Foam pad (cut, 6.35 mm sheet)",
@@ -2821,10 +2916,14 @@
        "name": "Fit test pieces (once)",
        "time": "3h33",
        "g": 35.9,
-       "once": true
+       "once": true,
+       "nozzle_0.6": {
+        "time": "1h46",
+        "g": 35.8
+       }
       }
      ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "print_source": "PrusaSlicer 2.7.2 estimates, MK3S-class speeds: 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, or 0.6 mm nozzle, 0.3 mm layers, 2 perimeters; 15 % gyroid; PLA, the silica cassette and lid PETG; not a timed print",
      "stack_extra": 1.0,
      "animations": [
       {
@@ -2954,7 +3053,7 @@
         },
         {
          "id": "cas",
-         "file": "../cartridge-slider/models/v4/357-mag/357-mag_silica-cassette.stl",
+         "file": "../cartridge-slider/models/v4/357-mag/_assembly/357-mag_silica-cassette.stl",
          "name": "Silica cassette",
          "color": "#E3A33B",
          "at": [
@@ -3120,7 +3219,7 @@
          "hold": 0.4
         },
         {
-         "caption": "…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
+         "caption": "…to the closed end, where a 0.6 mm bump on a tab in each of its ends clicks into a dimple in the sleeve wall: it stays put with the drawer out. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -3130,7 +3229,7 @@
           }
          },
          "duration": 0.4,
-         "hold": 2.4
+         "hold": 3.0
         },
         {
          "caption": "Put the drawer back in front of it: shut, the drawer stops by its front plate, 0.5 mm clear of the cassette. To recharge the silica, take the drawer out and tip the cassette out.",
@@ -3323,7 +3422,7 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set."
     },
     {
      "id": "22-lr",
@@ -3580,7 +3679,7 @@
        "with_drawer": true
       },
       {
-       "file": "../cartridge-slider/models/v4/22-lr/22-lr_silica-cassette.stl",
+       "file": "../cartridge-slider/models/v4/22-lr/_assembly/22-lr_silica-cassette.stl",
        "name": "Silica cassette",
        "color": "#E3A33B",
        "at": [
@@ -3606,36 +3705,52 @@
       "Box": "66.6 × 119.1 × 34.0 mm with the ribs; boxes stack 33 mm apart",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø5.06 openings and 9 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "44.7 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø5.17 (0.90 × the 5.74 mm case base; fit strip 4.82–5.51); cut sheet 22-lr_foam-pad_6.35mm.svg",
-      "Print": "about 8h57, 89.7 g PLA: sleeve 6h14, 61.3 g standing on its closed end; foam drawer 2h43, 28.4 g flat (slicer estimates)",
+      "Print": "about 9h06, 89.7 g PLA: sleeve 6h23, 61.3 g standing on its closed end; foam drawer 2h43, 28.4 g flat (slicer estimates); with a 0.6 mm nozzle about 4h28",
       "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.2 mm under the roof",
       "Fit test": "print 22-lr_coupon-sleeve.stl (standing, with a brim) and 22-lr_coupon-drawer.stl first: about 2h39, 26.3 g",
-      "Silica": "optional: a cassette of about 4.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 0h46, 4.7 g (standing, with a brim) and lid 0h06, 1.0 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
+      "Silica": "optional: a cassette of about 4.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 0h47, 4.8 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h07, 1.0 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 4.6,
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "6h14",
-       "g": 61.3
+       "time": "6h23",
+       "g": 61.3,
+       "nozzle_0.6": {
+        "time": "3h06",
+        "g": 60.9
+       }
       },
       {
        "name": "Foam drawer",
        "time": "2h43",
-       "g": 28.4
+       "g": 28.4,
+       "nozzle_0.6": {
+        "time": "1h22",
+        "g": 28.5
+       }
       },
       {
        "name": "Silica cassette",
-       "time": "0h46",
-       "g": 4.7,
-       "mat": "petg"
+       "time": "0h47",
+       "g": 4.8,
+       "mat": "petg",
+       "nozzle_0.6": {
+        "time": "0h27",
+        "g": 4.7
+       }
       },
       {
        "name": "Silica cassette lid",
-       "time": "0h06",
+       "time": "0h07",
        "g": 1.0,
-       "mat": "petg"
+       "mat": "petg",
+       "nozzle_0.6": {
+        "time": "0h04",
+        "g": 1.1
+       }
       },
       {
        "name": "Foam pad (cut, 6.35 mm sheet)",
@@ -3647,10 +3762,14 @@
        "name": "Fit test pieces (once)",
        "time": "2h39",
        "g": 26.3,
-       "once": true
+       "once": true,
+       "nozzle_0.6": {
+        "time": "1h17",
+        "g": 25.5
+       }
       }
      ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "print_source": "PrusaSlicer 2.7.2 estimates, MK3S-class speeds: 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, or 0.6 mm nozzle, 0.3 mm layers, 2 perimeters; 15 % gyroid; PLA, the silica cassette and lid PETG; not a timed print",
      "stack_extra": 1.0,
      "animations": [
       {
@@ -3780,7 +3899,7 @@
         },
         {
          "id": "cas",
-         "file": "../cartridge-slider/models/v4/22-lr/22-lr_silica-cassette.stl",
+         "file": "../cartridge-slider/models/v4/22-lr/_assembly/22-lr_silica-cassette.stl",
          "name": "Silica cassette",
          "color": "#E3A33B",
          "at": [
@@ -3946,7 +4065,7 @@
          "hold": 0.4
         },
         {
-         "caption": "…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
+         "caption": "…to the closed end, where a 0.6 mm bump on a tab in each of its ends clicks into a dimple in the sleeve wall: it stays put with the drawer out. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -3956,7 +4075,7 @@
           }
          },
          "duration": 0.4,
-         "hold": 2.4
+         "hold": 3.0
         },
         {
          "caption": "Put the drawer back in front of it: shut, the drawer stops by its front plate, 0.5 mm clear of the cassette. To recharge the silica, take the drawer out and tip the cassette out.",
@@ -4149,7 +4268,7 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set."
     },
     {
      "id": "308-win",
@@ -4406,7 +4525,7 @@
        "with_drawer": true
       },
       {
-       "file": "../cartridge-slider/models/v4/308-win/308-win_silica-cassette.stl",
+       "file": "../cartridge-slider/models/v4/308-win/_assembly/308-win_silica-cassette.stl",
        "name": "Silica cassette",
        "color": "#E3A33B",
        "at": [
@@ -4432,36 +4551,52 @@
       "Box": "91.9 × 161.8 × 79.7 mm with the ribs; boxes stack 78.7 mm apart",
       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø10.01 openings and 15 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
       "Foam pad": "69.4 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø10.76 (0.90 × the 11.96 mm case base; fit strip 10.05–11.48); cut sheet 308-win_foam-pad_6.35mm.svg",
-      "Print": "about 22h13, 232.8 g PLA: sleeve 14h09, 149.0 g standing on its closed end; foam drawer 8h04, 83.8 g flat (slicer estimates)",
+      "Print": "about 22h18, 233.1 g PLA: sleeve 14h14, 149.3 g standing on its closed end; foam drawer 8h04, 83.8 g flat (slicer estimates); with a 0.6 mm nozzle about 11h06",
       "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.18 mm under the roof",
       "Fit test": "print 308-win_coupon-sleeve.stl (standing, with a brim) and 308-win_coupon-drawer.stl first: about 4h35, 46.3 g",
-      "Silica": "optional: a cassette of about 18.5 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 2h18, 18.7 g (standing, with a brim) and lid 0h09, 1.4 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
+      "Silica": "optional: a cassette of about 18.5 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 2h23, 18.8 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h09, 1.4 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 18.5,
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "14h09",
-       "g": 149.0
+       "time": "14h14",
+       "g": 149.3,
+       "nozzle_0.6": {
+        "time": "7h03",
+        "g": 149.3
+       }
       },
       {
        "name": "Foam drawer",
        "time": "8h04",
-       "g": 83.8
+       "g": 83.8,
+       "nozzle_0.6": {
+        "time": "4h03",
+        "g": 84.6
+       }
       },
       {
        "name": "Silica cassette",
-       "time": "2h18",
-       "g": 18.7,
-       "mat": "petg"
+       "time": "2h23",
+       "g": 18.8,
+       "mat": "petg",
+       "nozzle_0.6": {
+        "time": "1h19",
+        "g": 18.5
+       }
       },
       {
        "name": "Silica cassette lid",
        "time": "0h09",
        "g": 1.4,
-       "mat": "petg"
+       "mat": "petg",
+       "nozzle_0.6": {
+        "time": "0h05",
+        "g": 1.5
+       }
       },
       {
        "name": "Foam pad (cut, 6.35 mm sheet)",
@@ -4473,10 +4608,14 @@
        "name": "Fit test pieces (once)",
        "time": "4h35",
        "g": 46.3,
-       "once": true
+       "once": true,
+       "nozzle_0.6": {
+        "time": "2h15",
+        "g": 46.5
+       }
       }
      ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "print_source": "PrusaSlicer 2.7.2 estimates, MK3S-class speeds: 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, or 0.6 mm nozzle, 0.3 mm layers, 2 perimeters; 15 % gyroid; PLA, the silica cassette and lid PETG; not a timed print",
      "stack_extra": 1.0,
      "animations": [
       {
@@ -4606,7 +4745,7 @@
         },
         {
          "id": "cas",
-         "file": "../cartridge-slider/models/v4/308-win/308-win_silica-cassette.stl",
+         "file": "../cartridge-slider/models/v4/308-win/_assembly/308-win_silica-cassette.stl",
          "name": "Silica cassette",
          "color": "#E3A33B",
          "at": [
@@ -4772,7 +4911,7 @@
          "hold": 0.4
         },
         {
-         "caption": "…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
+         "caption": "…to the closed end, where a 0.6 mm bump on a tab in each of its ends clicks into a dimple in the sleeve wall: it stays put with the drawer out. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -4782,7 +4921,7 @@
           }
          },
          "duration": 0.4,
-         "hold": 2.4
+         "hold": 3.0
         },
         {
          "caption": "Put the drawer back in front of it: shut, the drawer stops by its front plate, 0.5 mm clear of the cassette. To recharge the silica, take the drawer out and tip the cassette out.",
@@ -4975,7 +5114,7 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand 71.12 mm high. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand 71.12 mm high. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set."
     }
    ]
   }

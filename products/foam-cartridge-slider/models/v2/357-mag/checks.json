@@ -18,11 +18,13 @@
   143.3,
   49.0
  ],
- "sleeve_g": 107.3,
+ "sleeve_g": 107.4,
  "drawer_g": 131.9,
  "cassette_sleeve_overlap_mm3": 0.0,
  "cassette_drawer_overlap_mm3": 0.0,
  "cassette_slide_overlap_mm3": 0.0,
+ "cassette_click_mm": 0.3,
+ "cassette_bump_out_of_dimple_mm3": 1.94,
  "silica_g": 10.1,
  "cassette_g_petg": [
   10.7,
@@ -102,7 +104,7 @@
   ]
  ],
  "rounds_overlap_mm3": 0.0,
- "foam_shut_overlap_mm3": 0.0,
+ "foam_shut_overlap_mm3": -0.0,
  "pad_overlap_mm3": 0.0,
  "pad_hole": 8.67,
  "thinnest_foam_mm": 2.0,

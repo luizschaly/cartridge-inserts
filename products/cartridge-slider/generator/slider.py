@@ -150,9 +150,10 @@ class Box:
         return [cut]
 
     def flutes(self):
-        """0.8 mm flutes on both sides, upper half only (the latches live in the lower half)."""
+        """0.8 mm flutes on both sides, upper half only (the latches live in the lower half); none along the silica bay,
+        where the cassette's dimples are."""
         z0, z1 = self.hs / 2 + 0.5, self.hs - 4.5
-        out, y, y_end = [], 14.0, self.ls - 4.0
+        out, y, y_end = [], 14.0, self.ls - 4.0 - self.bay
         while y + 1.6 <= y_end:
             f = ext(rect(-1, y, 0.8, y + 1.6), z0, z1)
             out += [f, mirror_box(f, WS / 2)]

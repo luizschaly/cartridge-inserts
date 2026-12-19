@@ -1171,8 +1171,9 @@ async function assemblyAnim() {
 }
 
 // ------------------------------------------------------------------ print planner
-// How many trays and cassette parts a number of rounds needs, and what printing them takes. Times and filament are the
-// slicer estimates in config.json (print_estimate, from v8); older versions show CAD masses only. Prices stay in this browser.
+// How many trays and cassette parts a number of rounds needs, and what printing them takes, for the nozzle chosen. Times and
+// filament are the slicer estimates in config.json: print_estimate (trays) or print_parts (boxes), each with a 0.4 mm and a
+// 0.6 mm figure ("nozzle_0.6" beside a part's 0.4 mm time and grams); the nozzles are cfg.print.profiles. Prices stay in this browser.
 const plan = { open: false, rounds: {}, nozzle: "0.4" };
 const stored = k => { try { return localStorage.getItem(k) || ""; } catch { return ""; } };
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
@@ -1183,7 +1184,8 @@ function planParts(c, trays, nozzle, split = false) {
   if (c.print_parts) {                                // another product: its parts per box, for the chosen variant ("once": not per box)
     const v = $("variant").value;
     return c.print_parts.filter(r => !r.variants || r.variants.includes(v))
-      .map(r => ({ name: r.name, mat: r.mat || "tray", qty: r.once ? 1 : trays, g: r.mat === "foam" ? null : r.g, t: minutes(r.time), area: r.area_cm2, thickness: r.thickness }));
+      .map(r => ({ e: r["nozzle_" + nozzle] || r, r })).map(({ e, r }) => ({ name: r.name, mat: r.mat || "tray", qty: r.once ? 1 : trays,
+        g: r.mat === "foam" ? null : e.g, t: minutes(e.time), area: r.area_cm2, thickness: r.thickness }));
   }
   const pe = c.print_estimate && c.print_estimate["nozzle_" + nozzle], rows = [];
   if (split) {                                       // split trays: halves instead of whole trays
@@ -1210,7 +1212,7 @@ function planParts(c, trays, nozzle, split = false) {
 function planner() {
   const c = cal, el = $("planner"), cap = c.capacity, est = !!c.print_estimate, unit = cfg.unit || "Tray", units = unit.toLowerCase() + (unit === "Box" ? "es" : "s");
   const R = Math.max(1, Math.round(plan.rounds[c.id] || cap)), trays = Math.ceil(R / cap), last = R - (trays - 1) * cap;
-  const nozzle = est ? plan.nozzle : null, split = splitOn(c), rows = planParts(c, trays, nozzle, split);
+  const nozzles = (est || c.print_parts) && cfg.print && cfg.print.profiles, nozzle = nozzles ? plan.nozzle : null, split = splitOn(c), rows = planParts(c, trays, nozzle, split);
   const price = { tray: parseFloat(stored("planner.price.tray")), petg: parseFloat(stored("planner.price.petg")) };
   const sum = mat => rows.filter(r => !mat || r.mat === mat).reduce((a, r) => a + r.qty * (r.g || 0), 0);
   const printed = rows.filter(r => r.mat !== "foam"), time = printed.reduce((a, r) => a + r.qty * r.t, 0), cost = m => price[m] > 0 ? ` (cost ${(sum(m) / 1000 * price[m]).toFixed(2)})` : "";
@@ -1219,7 +1221,7 @@ function planner() {
   const num = (id, label, v, extra = "") => `<label for="${id}">${label}</label><input type="number" id="${id}" value="${esc(v)}" ${extra}>`;
   el.innerHTML = `<h2><span style="color:${c.color}">Print planner · ${esc(c.name)} <small style="color:#5b636d;font-weight:400">v${esc(set.version)}</small></span><button id="planx" aria-label="Close the planner">✕</button></h2>
     <div class="in">${num("p-rounds", "Rounds to store", R, 'min="1" step="1" inputmode="numeric"')}
-      ${est ? `<label for="p-noz">Nozzle</label><select id="p-noz">${Object.keys(cfg.print.profiles).map(k => `<option value="${k}"${k === nozzle ? " selected" : ""}>${k} mm, ${cfg.print.profiles[k].layer_height} mm layers</option>`).join("")}</select>` : ""}
+      ${nozzles ? `<label for="p-noz">Nozzle</label><select id="p-noz">${Object.keys(cfg.print.profiles).map(k => `<option value="${k}"${k === nozzle ? " selected" : ""}>${k} mm, ${cfg.print.profiles[k].layer_height} mm layers</option>`).join("")}</select>` : ""}
       ${num("p-ptray", `${c.print_parts ? "PLA" : "Tray filament"}, price / kg`, stored("planner.price.tray"), 'min="0" step="any" inputmode="decimal" placeholder="optional"')}
       ${petg ? num("p-ppetg", "PETG, price / kg", stored("planner.price.petg"), 'min="0" step="any" inputmode="decimal" placeholder="optional"') : ""}</div>
     <table><tr><th>Part</th><th>Qty</th><th>g each</th><th>g total</th><th>Time</th></tr>
@@ -1242,7 +1244,7 @@ function planner() {
   $("planbtn").setAttribute("aria-pressed", "true"); $("planbtn").setAttribute("aria-expanded", "true"); $("hint").hidden = !el.hidden;
   $("planx").onclick = () => togglePlanner(false);
   $("p-rounds").onchange = e => { plan.rounds[c.id] = Math.max(1, Math.round(+e.target.value) || cap); planner(); };
-  if (est) $("p-noz").onchange = e => { plan.nozzle = e.target.value; planner(); };
+  if (nozzles) $("p-noz").onchange = e => { plan.nozzle = e.target.value; planner(); };
   for (const [id, k] of [["p-ptray", "tray"], ["p-ppetg", "petg"]]) if ($(id)) $(id).onchange = e => { store("planner.price." + k, e.target.value); planner(); };
 }
 function togglePlanner(open = !plan.open) {
