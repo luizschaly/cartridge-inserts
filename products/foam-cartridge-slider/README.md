@@ -81,7 +81,7 @@ caliber its own size) in [`74f3072`](https://github.com/luizschaly/gun-3d-access
 
 In the viewer: the caliber buttons pick the caliber, **1 box / Stack of 2 / 3** stacks them (**Side by side** puts them in a row instead), **Drawer open** pulls the
 top drawer out, **Exploded** takes the top box apart, **Rounds** fills it, **Print planner** counts boxes, time, PLA, PETG, foam and silica for a number of
-rounds, and **▶ Animate** shows the silica cassette and the pad going in, the drawer shutting, the seal, the boxes
+rounds, **Playground** builds with the boxes (mixed calibers, stacked, side by side, back to back), and **▶ Animate** shows the silica cassette and the pad going in, the drawer shutting, the seal, the boxes
 stacking and a box joining side by side.
 
 Scope: storage and presentation only. The drawer holds rounds standing in a foam pad; nothing here feeds, loads or

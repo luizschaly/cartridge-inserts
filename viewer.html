@@ -111,8 +111,13 @@
     header { padding: 6px max(8px, env(safe-area-inset-right)) 6px max(8px, env(safe-area-inset-left)); gap: 6px; }
     .mob { display: inline-block; }
     #hint { display: none; }
-    header > h1, header:not(.open) > :not(.mob):not(#g-current):not(#animbtn), header:not(.open) #version, header:not(.open) #g-current > .group:not(#cals) { display: none; }
-    #g-current:not([hidden]) { display: contents; }
+    header > h1, header:not(.open) > :not(.mob):not(#g-current):not(#g-play):not(#animbtn), header:not(.open) #version, header:not(.open) #g-current > .group:not(#cals) { display: none; }
+    #g-current:not([hidden]), #g-play:not([hidden]) { display: contents; }
+    header:not(.open) #g-play > :not(#pcals):not(#ptools):not(#pundo) { display: none; }
+    #pcals { order: 0; flex: 1 1 100%; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    #pcals::-webkit-scrollbar { display: none; } #pcals button { flex: none; }
+    #ptools { order: 1; } #pundo { order: 1; }
+    #ptools button { padding: 5px 8px; }
     #cals { order: 0; flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     #cals::-webkit-scrollbar { display: none; }
     #cals button { white-space: nowrap; flex: none; }
@@ -170,6 +175,25 @@
   #animcap { margin: 6px 0 0; font-size: 14px; min-height: 2.8em; }
   body.animating #hint, body.animating #info { display: none; }
   #animbtn { font-weight: 600; }
+  /* playground */
+  #play { left: 12px; top: 12px; width: min(330px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; font-size: 13px; }
+  #play h2 { font-size: 15px; margin: 0 0 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  #play h2 .more { display: none; }
+  #play p { margin: 4px 0 8px; color: #5b636d; }
+  #play table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  #play th, #play td { padding: 2px 6px 2px 0; text-align: right; } #play th:first-child, #play td:first-child { text-align: left; }
+  #play th { font-weight: 600; color: #5b636d; font-size: 12px; border-bottom: 1px solid #dde0e4; }
+  #play tr.tot td { border-top: 1px solid #dde0e4; font-weight: 600; }
+  #play dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; } #play dt { color: #5b636d; } #play dd { margin: 0; }
+  #play .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  #play select { padding: 1px 4px; }
+  #pcals button { white-space: nowrap; }
+  @media (max-width: 820px), (max-height: 500px) {
+    #play { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); top: auto; bottom: max(8px, env(safe-area-inset-bottom)); width: auto; max-height: 50%; padding: 8px 12px; }
+    #play h2 { cursor: pointer; margin: 0; } #play h2 .more { display: inline; font-size: 12px; font-weight: 400; color: #3E6FB0; white-space: nowrap; }
+    #play h2 .more::after { content: "Hide ▾"; } #play.shut h2 .more::after { content: "Details ▴"; }
+    #play.shut > :not(h2) { display: none; }
+  }
   #divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #c9ced4; pointer-events: none; }
 </style>
 </head>
@@ -181,6 +205,7 @@
   <div class="seg" role="group" aria-label="Category">
     <button id="m-current" aria-pressed="true">Current models</button>
     <button id="m-proto" aria-pressed="false">Prototypes</button>
+    <button id="m-play" aria-pressed="false" hidden title="Build with the boxes: stack them, join them side by side, mix calibers">Playground</button>
   </div>
   <div class="group" id="g-current">
     <select id="version" aria-label="Model version"></select>
@@ -210,6 +235,18 @@
     <select id="pview" aria-label="View"></select>
     <select id="pcmp" aria-label="Compare with"></select>
   </div>
+  <div class="group" id="g-play" hidden>
+    <div class="group" id="pcals" aria-label="Caliber to place"></div>
+    <div class="seg" id="ptools" role="group" aria-label="Tool">
+      <button data-tool="add" aria-pressed="true" title="Click the grid or a box: the new box goes on top of that column, beside the box (its side) or behind it (its back)">＋ Add</button>
+      <button data-tool="remove" aria-pressed="false" title="Click a box to take it away: the boxes above it come down">− Remove</button>
+      <button data-tool="drawer" aria-pressed="false" title="Click a box to open or shut its drawer">⇆ Drawer</button>
+    </div>
+    <label title="Fill every drawer with rounds"><input type="checkbox" id="prounds"> Rounds</label>
+    <button id="pundo" title="Undo (Ctrl+Z)">Undo</button>
+    <button id="pclear" title="Take every box away">Clear</button>
+    <button id="pfit" title="Fit the view to the build">Fit view</button>
+  </div>
   <div class="group" id="g-tools">
     <select id="sec" aria-label="Section">
       <option value="">No section</option>
@@ -234,6 +271,7 @@
   <div class="panel" id="info" hidden></div>
   <div class="panel" id="browser" hidden></div>
   <div class="panel" id="planner" hidden></div>
+  <div class="panel" id="play" hidden></div>
   <button class="panel" id="showpanel" hidden>☰ Prototypes</button>
   <div class="panel" id="hint">Drag: rotate · Right-drag or Shift-drag: pan · Wheel or pinch: zoom · Double-click: reset view</div>
   <div class="panel" id="status"></div>
@@ -586,7 +624,13 @@ canvas.addEventListener("pointerdown", e => {
   tap = ptrs.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null;
 });
 canvas.addEventListener("pointerup", e => {
+  const single = ptrs.size === 1;
   ptrs.delete(e.pointerId); pinch = 0; mid = null;
+  // the playground: a click (or tap) that didn't move places, removes or opens a box
+  if (mode === "playground") {
+    if (single && tap && e.button === 0 && performance.now() - tap.t < 700 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 6) playClick(e);
+    tap = null; return;
+  }
   // double-tap resets the view (touch screens don't send dblclick reliably)
   if (e.pointerType !== "mouse" && tap && performance.now() - tap.t < 300 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 12) {
     if (performance.now() - lastTap < 350) { frameAll(false); lastTap = 0; } else lastTap = performance.now();
@@ -618,7 +662,9 @@ canvas.addEventListener("pointermove", e => {
 });
 function zoom(f) { cam.dist = Math.max(cam.fit * 0.05, Math.min(cam.fit * 5, cam.dist * f)); redraw(); }
 canvas.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
-canvas.addEventListener("dblclick", () => frameAll(false));
+canvas.addEventListener("dblclick", () => { if (mode !== "playground") frameAll(false); });
+canvas.addEventListener("pointermove", e => { if (mode === "playground" && !ptrs.size && e.pointerType === "mouse") playHover(e); });
+canvas.addEventListener("pointerleave", () => { if (mode === "playground") playHover(null); });
 
 // ------------------------------------------------------------------ shared UI
 let cfg, set, cal;                                  // set: the chosen version's {version, stacking, calibers}
@@ -634,20 +680,23 @@ function labels(a, b) {                              // captions over the two ha
 
 // Two categories with their own scene, camera and address; switching keeps both.
 let mode = "current";
-const saved = { current: null, prototype: null };
+const saved = { current: null, prototype: null, playground: null };
+const HINT = $("hint").textContent;
 function setMode(m, hash) {
   if (m === mode && !hash) return;
   if (A.spec) { stopAnim(false); items = []; }          // an animation isn't kept: coming back shows the view again
+  if (mode === "playground" && m !== mode) { PL.ghost = []; PL.hover = null; items = PL.items.concat(PL.tileItems); }
   if (m !== mode) saved[mode] = !items.length ? null : { items, cmpItems, cam: JSON.parse(JSON.stringify(cam)), hash: location.hash, lblA: $("lblA").innerHTML, lblB: $("lblB").innerHTML };
   const mode0 = mode;
   mode = m;
-  $("m-current").setAttribute("aria-pressed", m === "current"); $("m-proto").setAttribute("aria-pressed", m === "prototype");
+  $("m-current").setAttribute("aria-pressed", m === "current"); $("m-proto").setAttribute("aria-pressed", m === "prototype"); $("m-play").setAttribute("aria-pressed", m === "playground");
   document.querySelector("header").dataset.mode = m;
-  $("g-current").hidden = m !== "current"; $("g-proto").hidden = m !== "prototype";
+  $("g-current").hidden = m !== "current"; $("g-proto").hidden = m !== "prototype"; $("g-play").hidden = $("play").hidden = m !== "playground";
+  $("hint").textContent = m === "playground" ? PLAY_HINT() : HINT;
   $("info").hidden = m !== "current" || !cal;
   $("planner").hidden = m !== "current" || !plan.open; $("hint").hidden = !$("planner").hidden;
   $("browser").hidden = m !== "prototype" || P.panelHidden; $("showpanel").hidden = m !== "prototype" || !P.panelHidden;
-  $("animbtn").hidden = m === "current" ? !cal : !(P.model && P.model.views && P.model.views.some(v => v.anim));
+  $("animbtn").hidden = m === "current" ? !cal : m === "playground" || !(P.model && P.model.views && P.model.views.some(v => v.anim));
   const s = m !== mode0 ? saved[m] : null;
   if (m !== mode0) {
     items = s ? s.items : []; cmpItems = s ? s.cmpItems : null;
@@ -658,7 +707,8 @@ function setMode(m, hash) {
     if (hash) applyCurrentHash(hash);
     else if (s) history.replaceState(null, "", s.hash);
     else if (cal) show(false);
-  } else if (hash) protoEnter(hash);
+  } else if (m === "playground") playEnter(hash, !!s);
+  else if (hash) protoEnter(hash);
   else if (P.catalog) { renderBrowser(); saveHash(); if (!s && P.model) showProto(false); }
   else protoEnter("#prototype");
 }
@@ -679,6 +729,7 @@ $("info").classList.toggle("shut", phone());
 $("info").addEventListener("click", e => { if (phone() && e.target.closest("h2")) $("info").classList.toggle("shut"); });
 if (matchMedia("(pointer: coarse)").matches) $("hint").textContent = "One finger: rotate · Two fingers: zoom and pan · Double-tap: reset view";
 $("m-proto").onclick = () => setMode("prototype");
+$("m-play").onclick = () => setMode("playground");
 
 // ------------------------------------------------------------------ current products
 // Hash: #<version>/<caliber>/<variant>/<layers>/<flags>[/<compare version>]. flags: "posts" and/or "nocas" (cassettes or fins hidden), comma separated.
@@ -697,15 +748,17 @@ function splitHash(h) {
   return { prod: legacy || (INDEX && INDEX.products[0]), rest: "#" + raw };
 }
 const isProtoHash = h => /^#?prototype(\/|\?|$)/.test(splitHash(h).rest);
+const isPlayHash = h => /^#?playground(\/|$)/.test(splitHash(h).rest);
 const withProduct = rest => "#" + PRODUCT.id + (rest.replace(/^#/, "") ? "/" + rest.replace(/^#/, "") : "");
 addEventListener("hashchange", () => {                // a link or the address bar changed the view (replaceState doesn't fire this)
   if (!cfg) return;
   const { prod, rest } = splitHash(location.hash);
   if (prod !== PRODUCT) { useProduct(prod, rest); return; }
   if (isProtoHash(rest)) setMode("prototype", rest);
+  else if (isPlayHash(rest) && playOK()) setMode("playground", rest);
   else setMode("current", rest || "#");
 });
-$("product").onchange = () => useProduct(INDEX.products.find(p => p.id === $("product").value), "#");
+$("product").onchange = () => useProduct(INDEX.products.find(p => p.id === $("product").value), mode === "playground" ? "#playground" : "#");
 
 // Switch to a product: forget the other product's scene and prototype list, read its config.json and show it.
 let productToken = 0;
@@ -714,7 +767,7 @@ async function useProduct(prod, rest) {
   stopAnim(false);
   PRODUCT = prod; BASE = prod.path; $("product").value = prod.id;
   document.title = `${prod.name}: viewer`;
-  items = []; cmpItems = null; shown = { a: null, b: null }; saved.current = saved.prototype = null; cal = null; cfg = null;
+  items = []; cmpItems = null; shown = { a: null, b: null }; saved.current = saved.prototype = saved.playground = null; cal = null; cfg = null;
   Object.assign(P, { catalog: null, source: "", error: "", it: null, model: null, view: "", cmp: "", level: "list", scroll: {} });
   labels(); $("info").hidden = $("planner").hidden = $("browser").hidden = true; redraw();
   let config;
@@ -745,7 +798,8 @@ function start(config, hash = "#") {
   if (isProtoHash(hash)) {
     applyCurrentHash("", true);
     setMode("prototype", hash);
-  } else applyCurrentHash(hash);
+  } else if (isPlayHash(hash) && (applyCurrentHash("", true), playOK())) setMode("playground", hash);
+  else applyCurrentHash(isPlayHash(hash) ? "#" : hash);
 }
 
 function applyCurrentHash(hash, quiet) {
@@ -794,6 +848,7 @@ function useVersion(version, id, variant, quiet) {
   $("explodel").hidden = !set.calibers.some(c => c.explode);           // parts that can be pulled apart
   $("rowl").hidden = !set.calibers.some(c => c.row_pitch);             // boxes that join side by side
   $("planbtn").hidden = !set.calibers.some(c => c.capacity && (c.mass_g || c.print_parts));
+  $("m-play").hidden = !playOK();
   select(set.calibers.some(c => c.id === id) ? id : set.calibers[0].id, quiet);
 }
 $("version").onchange = () => { pendingCmp = $("ccmp").value === $("version").value ? "" : $("ccmp").value; useVersion($("version").value, cal && cal.id, $("variant").value); };
@@ -964,12 +1019,14 @@ function roundMeshes(c, n) {
   const key = BASE + c.files.insert, old = roundCache.get(key);
   if (old && old.n === n) return old.m;
   if (old) for (const m of old.m) { gl.deleteBuffer(m.pos); gl.deleteBuffer(m.nrm); }
-  const R = c.cartridge.rim_diameter / 2, L = c.cartridge.overall_length, cl = 0.64 * L, rc = 0.97 * R, rb = 0.9 * R, z = c.height - c.hole_depth;
-  const places = c.holes.slice(0, n).map(([x, y]) => [x, y, z]);
-  const nose = [0, 0.2, 0.4, 0.6, 0.75, 0.88, 1].map(t => [rb * Math.sqrt(1 - 0.9 * t * t), cl + (L - cl) * (0.3 + 0.7 * t)]);
-  const m = [lathe([[R, 0], [R, 0.04 * L], [rc, 0.06 * L], [rc, cl], [rb, cl]], places), lathe([[rb, cl], ...nose, [0, L]], places)];
+  const z = c.height - c.hole_depth, m = roundPair(c, c.holes.slice(0, n).map(([x, y]) => [x, y, z]));
   roundCache.set(key, { n, m });
   return m;
+}
+function roundPair(c, places) {                        // [cases, bullets] at these places (rim down)
+  const R = c.cartridge.rim_diameter / 2, L = c.cartridge.overall_length, cl = 0.64 * L, rc = 0.97 * R, rb = 0.9 * R;
+  const nose = [0, 0.2, 0.4, 0.6, 0.75, 0.88, 1].map(t => [rb * Math.sqrt(1 - 0.9 * t * t), cl + (L - cl) * (0.3 + 0.7 * t)]);
+  return [lathe([[R, 0], [R, 0.04 * L], [rc, 0.06 * L], [rc, cl], [rb, cl]], places), lathe([[rb, cl], ...nose, [0, L]], places)];
 }
 function roundItems(c, layers, want = roundsWanted()) {
   const n = Math.min(want, c && c.holes ? c.holes.length : 0);
@@ -1272,6 +1329,261 @@ function togglePlanner(open = !plan.open) {
   if (items.length) frameAll(true);
 }
 $("planbtn").onclick = () => togglePlanner();
+
+// ------------------------------------------------------------------ playground
+// Build with the boxes of a modular product (every caliber's c.module: the same width and depth, a full or half height):
+// columns on a grid, one box on top of the other. Row 0 faces the front (-y); row 1 stands behind it turned round, back to
+// back. A column is a list of boxes from the bottom up: taking one away brings the ones above it down.
+// Address: #<product>/playground/<i>,<j>=<caliber>+<caliber>*;.../<flags>: "*" an open drawer; flags: "r" rounds, "c:<caliber>".
+const PL = { cols: new Map(), tool: "add", cal: null, rounds: false, undo: [], items: [], tileItems: [], ghost: [], hover: null, boxes: [], token: 0, dims: null, tiles: null, last: null, framed: false };
+const PLAY_MAX_H = 4;                                  // full module heights in one column
+const PLAY_DEFAULT = "0,0=308-win;1,0=9mm-luger+22-lr;2,0=357-mag;3,0=45-acp+38-tpc";
+const playOK = () => !!(set && set.calibers.length && set.calibers.every(c => c.module && c.row_pitch && c.layer_pitch && c.open));
+const playCal = id => set.calibers.find(c => c.id === id);
+const playRoom = (key, c) => playColHeight(key) + c.layer_pitch <= PLAY_MAX_H * Math.max(...set.calibers.map(x => x.layer_pitch)) + 0.01;
+const PLAY_HINT = () => matchMedia("(pointer: coarse)").matches ? "Tap: place · One finger: rotate · Two fingers: zoom and pan"
+  : "Click: place · Drag: rotate · Right-drag or Shift-drag: pan · Wheel: zoom · Ctrl+Z: undo";
+function playSerial() {
+  return [...PL.cols].filter(([, st]) => st.length).map(([k, st]) => k + "=" + st.map(b => b.id + (b.open ? "*" : "")).join("+")).join(";");
+}
+function playParse(str) {
+  const cols = new Map();
+  for (const part of (str || "").split(";")) {
+    const m = /^(-?\d+),([01])=(.+)$/.exec(part.trim()); if (!m) continue;
+    const st = m[3].split("+").map(t => ({ id: t.replace(/\*$/, ""), open: t.endsWith("*") })).filter(b => playCal(b.id));
+    if (st.length) cols.set(`${+m[1]},${m[2]}`, st);
+  }
+  return cols;
+}
+function playHash() {
+  const fl = [PL.rounds && "r", PL.cal && "c:" + PL.cal].filter(Boolean).join(",");
+  history.replaceState(null, "", withProduct(["playground", playSerial() || "-"].concat(fl ? [fl] : []).join("/")));
+}
+// The box's size from its sleeve and front (drawer shut), in the drawer's frame: the module's left side x0 (the channel
+// block's face), front y0, back y1, the sleeve's floor below the drawer (fl). Row 1 turns round about (x0 + P/2, y1).
+async function playDims() {
+  const c = set.calibers[0], P = c.row_pitch;
+  const sl = c.parts.find(p => p.stand), fr = c.parts.find(p => /front/i.test(p.name) && p.with_drawer);
+  const [ms, mf] = await Promise.all([mesh(sl.file, false, null, true), fr ? mesh(fr.file, !!fr.flip) : null]);
+  const y0 = Math.min(ms.min[1] + sl.at[1], mf ? mf.min[1] + fr.at[1] : Infinity), y1 = ms.max[1] + sl.at[1], x0 = ms.min[0] + sl.at[0];
+  return { P, x0, y0, y1, fl: -sl.at[2], wx: x0 + P / 2, wy: y1, rail: Math.max(0, ms.max[0] + sl.at[0] - (x0 + P)), rib: c.stack_extra || 0 };
+}
+function playRounds(c, turned) {                       // the rounds of one drawer, turned round for row 1
+  const key = BASE + c.id + (turned ? "#t" : ""), D = PL.dims;
+  if (roundCache.has(key)) return roundCache.get(key).m;
+  const z = c.height - c.hole_depth, places = c.holes.map(([x, y]) => turned ? [2 * D.wx - x, 2 * D.wy - y, z] : [x, y, z]);
+  const m = roundPair(c, places); roundCache.set(key, { n: -1, m }); return m;
+}
+// The items of one box at column i, row j, its drawer's z; ghost: the sleeve and front only, see-through.
+async function playBoxItems(c, i, j, z, open, ghost) {
+  const D = PL.dims, X = i * D.P, turned = j === 1;
+  const parts = [{ file: c.files.insert, at: [0, 0, 0], color: c.color, with_drawer: true, name: "Drawer" }].concat(c.parts)
+    .filter(p => !ghost || p.stand || /front/i.test(p.name));
+  const ms = await Promise.all(parts.map(p => { const a = p.at || [0, 0, 0]; return mesh(p.file, !!p.flip, turned ? [D.wx - a[0], D.wy - a[1]] : null, !!p.stand); }));
+  const out = parts.map((p, n) => {
+    const a = p.at || [0, 0, 0], dm = open && p.with_drawer ? c.open : [0, 0, 0], sg = turned ? -1 : 1;
+    const o = { m: ms[n], off: [X + a[0] + sg * dm[0], a[1] + sg * dm[1], z + a[2] + dm[2]], col: ghost && p.stand ? hex(c.color) : hex(p.color || c.color),
+      name: `${p.name}, ${c.name}`, alpha: ghost ? 0.38 : 1 };
+    if (p.stand && !ghost) { const g = hex(p.color || c.color), k = hex(c.color); o.col = g.map((v, a) => v * 0.45 + k[a] * 0.55); }
+    return o;
+  });
+  if (PL.rounds && !ghost && c.holes && c.cartridge) {
+    const dm = open ? c.open : [0, 0, 0], sg = turned ? -1 : 1, off = [X + sg * dm[0], sg * dm[1], z + dm[2]], [cases, bullets] = playRounds(c, turned);
+    out.push({ m: cases, off, col: BRASS, name: "Rounds" }, { m: bullets, off: off.slice(), col: COPPER, name: "Rounds" });
+  }
+  return out;
+}
+const playCol = key => PL.cols.get(key) || [];
+const playColHeight = key => playCol(key).reduce((a, b) => a + playCal(b.id).layer_pitch, 0);
+// A box's module (drawer shut), world coordinates: [lo, hi]
+function playAABB(i, j, z, c) {
+  const D = PL.dims, x = i * D.P + D.x0, zb = z - D.fl, depth = D.y1 - D.y0;
+  return [[x, j ? D.y1 : D.y0, zb], [x + D.P, j ? D.y1 + depth : D.y1, zb + c.layer_pitch]];
+}
+// The grid tiles: under every column and one further out on each side, both rows.
+function playTiles() {
+  const D = PL.dims, keys = [...PL.cols.keys()].filter(k => playCol(k).length).map(k => k.split(",").map(Number));
+  const is = keys.map(k => k[0]), lo = is.length ? Math.min(...is) - 1 : -1, hi = is.length ? Math.max(...is) + 1 : 2;
+  const cells = [], v = [];
+  for (let i = lo; i <= hi; i++) for (const j of [0, 1]) {
+    const [a, b] = playAABB(i, j, D.fl, set.calibers[0]), e = 4, z = -D.fl - 0.8;
+    cells.push({ i, j, lo: a, hi: b });
+    const x0 = a[0] + e, x1 = b[0] - e, y0 = a[1] + e, y1 = b[1] - e;
+    v.push(x0, y0, z, x1, y0, z, x1, y1, z, x0, y0, z, x1, y1, z, x0, y1, z);
+  }
+  if (PL.tiles) { gl.deleteBuffer(PL.tiles.pos); gl.deleteBuffer(PL.tiles.nrm); }
+  const m = finish(new Float32Array(v)), up = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
+  PL.tiles = { pos: up(m.v), nrm: up(m.nrm), count: m.v.length / 3, min: m.min, max: m.max };
+  PL.cells = cells;
+  PL.tileItems = [{ m: PL.tiles, off: [0, 0, 0], col: [0.8, 0.83, 0.87], name: "Grid", tile: true }];
+}
+async function playBuild(reframe) {
+  const t = ++PL.token;
+  if (!PL.dims) PL.dims = await playDims();
+  const jobs = [], boxes = [];
+  for (const [key, st] of PL.cols) {
+    const [i, j] = key.split(",").map(Number); let z = 0;
+    st.forEach((b, k) => { const c = playCal(b.id), box = { b, c, i, j, k, key, z, aabb: playAABB(i, j, z, c) }; boxes.push(box);
+      jobs.push(playBoxItems(c, i, j, z, b.open, false).then(list => { list.forEach(it => it.box = box); return list; })); z += c.layer_pitch; });
+  }
+  const slow = setTimeout(() => t === PL.token && status("Loading the boxes…"), 250);
+  let lists;
+  try { lists = await Promise.all(jobs); } catch (err) { clearTimeout(slow); if (t === PL.token) status("Could not load the models: " + err.message, 6000); return; }
+  clearTimeout(slow);
+  if (t !== PL.token || mode !== "playground") return;
+  status("");
+  PL.boxes = boxes; PL.items = lists.flat(); playTiles();
+  PL.hover = null; PL.ghost = [];
+  items = PL.items.concat(PL.tileItems); cmpItems = null;
+  playPanel(); playHash();
+  if (reframe) frameAll(false); else redraw();
+  if (PL.last) playHover(PL.last);
+}
+// A ray through a point of the canvas, in world coordinates.
+function playRay(e) {
+  const r0 = canvas.getBoundingClientRect(), a = r0.width / r0.height, t = Math.tan(0.3);
+  const x = (e.clientX - r0.left) / r0.width * 2 - 1, y = 1 - (e.clientY - r0.top) / r0.height * 2;
+  const { eye, r, u } = matrices(a), f = norm(sub(cam.target, eye));
+  return { o: eye, d: norm([0, 1, 2].map(k => f[k] + x * a * t * r[k] + y * t * u[k])) };
+}
+function hitAABB(ray, lo, hi) {                        // slab test: the entry distance and the face's normal
+  let tn = -Infinity, tf = Infinity, n = null;
+  for (let a = 0; a < 3; a++) {
+    const d = ray.d[a], o = ray.o[a];
+    if (Math.abs(d) < 1e-9) { if (o < lo[a] || o > hi[a]) return null; continue; }
+    let t1 = (lo[a] - o) / d, t2 = (hi[a] - o) / d, s = -1;
+    if (t1 > t2) { [t1, t2] = [t2, t1]; s = 1; }
+    if (t1 > tn) { tn = t1; n = [0, 0, 0]; n[a] = s; }
+    tf = Math.min(tf, t2);
+  }
+  return tn <= tf && tf > 0 && n ? { t: tn, n } : null;
+}
+// What a click there would do: {box} (the box under the pointer) and, for the add tool, {key, z} (where the new box goes).
+function playTarget(e) {
+  const ray = playRay(e); let best = null;
+  for (const box of PL.boxes) { const h = hitAABB(ray, ...box.aabb); if (h && (!best || h.t < best.t)) best = { ...h, box }; }
+  if (!best && ray.d[2] < -1e-6) {                     // the grid
+    const z = -PL.dims.fl - 0.8, t = (z - ray.o[2]) / ray.d[2], p = ray.o.map((o, a) => o + t * ray.d[a]);
+    const cell = PL.cells.find(c => p[0] >= c.lo[0] && p[0] <= c.hi[0] && p[1] >= c.lo[1] && p[1] <= c.hi[1]);
+    if (cell) return { key: `${cell.i},${cell.j}` };
+  }
+  if (!best) return null;
+  const { box, n } = best;
+  if (PL.tool !== "add") return { box };
+  let key = null;
+  if (n[2] > 0.5) key = box.key;                                     // its top: on top of its column
+  else if (Math.abs(n[0]) > 0.5) key = `${box.i + n[0]},${box.j}`;   // its side: the next column
+  else if (box.j === 0 ? n[1] > 0.5 : n[1] < -0.5) key = `${box.i},${1 - box.j}`;   // its back: the other row
+  return key ? { key, box } : { box };
+}
+async function playHover(e) {
+  PL.last = e;
+  if (!e || !PL.dims || mode !== "playground") { if (PL.ghost.length || PL.hover) { PL.ghost = []; PL.hover = null; playScene(); } return; }
+  const tg = playTarget(e), c = playCal(PL.cal);
+  let ghost = [], hover = null;
+  if (PL.tool === "add" && tg && tg.key && c && playRoom(tg.key, c)) {
+    const [i, j] = tg.key.split(",").map(Number), sig = `${tg.key}|${c.id}|${playColHeight(tg.key)}`;
+    if (PL.ghostSig === sig) return;
+    PL.ghostSig = sig;
+    ghost = await playBoxItems(c, i, j, playColHeight(tg.key), false, true);
+    if (PL.ghostSig !== sig || mode !== "playground") return;
+  } else if (PL.tool !== "add" && tg && tg.box) hover = tg.box;
+  if (!ghost.length) PL.ghostSig = null;
+  if (hover === PL.hover && !ghost.length && !PL.ghost.length) return;
+  PL.ghost = ghost; PL.hover = hover; playScene();
+  canvas.style.cursor = ghost.length || hover ? "pointer" : "";
+}
+function playScene() {
+  for (const it of PL.items) it.glow = PL.hover && it.box === PL.hover ? (PL.tool === "remove" ? 0.6 : 0.4) : 0;
+  items = PL.items.concat(PL.tileItems, PL.ghost);
+  redraw();
+}
+function playDo(f) {                                   // a change, undoable
+  PL.undo.push(playSerial()); if (PL.undo.length > 100) PL.undo.shift();
+  f(); PL.ghostSig = null; playBuild(false);
+}
+function playClick(e) {
+  if (!PL.dims) return;
+  const tg = playTarget(e); if (!tg) return;
+  const c = playCal(PL.cal);
+  if (PL.tool === "add" && tg.key && c) {
+    if (!playRoom(tg.key, c)) { status(`A column is at most ${PLAY_MAX_H} full boxes tall here`, 2500); return; }
+    playDo(() => { const st = playCol(tg.key).slice(); st.push({ id: c.id, open: false }); PL.cols.set(tg.key, st); });
+  } else if (PL.tool === "remove" && tg.box) {
+    playDo(() => { const st = playCol(tg.box.key).slice(); st.splice(tg.box.k, 1); if (st.length) PL.cols.set(tg.box.key, st); else PL.cols.delete(tg.box.key); });
+  } else if (PL.tool === "drawer" && tg.box) {
+    playDo(() => { const st = playCol(tg.box.key).map(b => ({ ...b })); st[tg.box.k].open = !st[tg.box.k].open; PL.cols.set(tg.box.key, st); });
+  }
+}
+function playPanel() {
+  const per = new Map(), nozzle = plan.nozzle, D = PL.dims;
+  let t = 0, pla = 0, petg = 0, strip = 0, pad = 0, silica = 0, lo = null, hi = null;
+  for (const { c, aabb, j } of PL.boxes) {
+    const p = per.get(c.id) || { c, n: 0 }; p.n++; per.set(c.id, p);
+    for (const r of c.print_parts || []) {
+      if (r.once) continue;
+      const e = r["nozzle_" + nozzle] || r;
+      if (r.mat === "foam") { strip += r.length_mm || 0; pad += r.area_cm2 || 0; continue; }
+      t += minutes(e.time) || 0; if (r.mat === "petg") petg += e.g || 0; else pla += e.g || 0;
+    }
+    silica += c.silica_g || 0;
+    const [a, b] = aabb, a2 = a.slice(), b2 = b.slice();                // the outline: the rail on one side, the ribs on top
+    if (j) a2[0] -= D.rail; else b2[0] += D.rail; b2[2] += D.rib;
+    lo = lo ? lo.map((v, k) => Math.min(v, a2[k])) : a2; hi = hi ? hi.map((v, k) => Math.max(v, b2[k])) : b2;
+  }
+  const rounds = [...per.values()].reduce((a, p) => a + p.n * p.c.capacity, 0), n = PL.boxes.length;
+  const noz = cfg.print && cfg.print.profiles ? `<select id="pl-noz" aria-label="Nozzle">${Object.keys(cfg.print.profiles).map(k => `<option value="${k}"${k === nozzle ? " selected" : ""}>${k} mm nozzle</option>`).join("")}</select>` : "";
+  $("play").innerHTML = `<h2><span>Playground · ${esc(PRODUCT.name)} <small style="color:#5b636d;font-weight:400">v${esc(set.version)}</small></span><span class="more"></span></h2>
+    <p>Pick a caliber, then click the grid or a box: the new box goes on top of that column, in the next column (a box's side) or behind it, back to back (a box's back). Every box is the .308 box's width and depth; half-height boxes stack two to one full height. The sleeves are tinted by caliber here, to tell them apart.</p>
+    ${n ? `<table><tr><th>Caliber</th><th>Boxes</th><th>Rounds</th></tr>
+    ${[...per.values()].map(p => `<tr><td><span class="swatch" style="background:${p.c.color}"></span>${esc(p.c.name)} <small style="color:#5b636d">${p.c.module.height === "1" ? "full" : "half"}</small></td><td>${p.n}</td><td>${p.n * p.c.capacity}</td></tr>`).join("")}
+    <tr class="tot"><td>Total</td><td>${n}</td><td>${rounds}</td></tr></table>
+    <dl><dt>Size</dt><dd>${hi.map((v, k) => (v - lo[k]).toFixed(1)).join(" × ")} mm (W × D × H)</dd>
+      <dt>Print</dt><dd>${hm(t)}, ${g1(pla)} g PLA, ${g1(petg)} g PETG ${noz}</dd>
+      ${strip ? `<dt>Foam strip</dt><dd>${(strip / 1000).toFixed(2)} m</dd>` : ""}${pad ? `<dt>Foam pads</dt><dd>${pad.toFixed(0)} cm² of 6.35 mm sheet</dd>` : ""}
+      ${silica ? `<dt>Silica gel</dt><dd>${g1(silica)} g, one cassette per box</dd>` : ""}</dl>
+    <p style="font-size:12px;margin-top:8px">Slicer estimates per box (sleeve, drawer, front, cassette and lid), one after another; the fit test and seal cup not included. Boxes join side by side by the dovetail at their foot.</p>`
+    : `<p><b>No boxes yet.</b> Click a grey tile.</p>`}`;
+  if ($("pl-noz")) $("pl-noz").onchange = ev => { plan.nozzle = ev.target.value; playPanel(); };
+}
+$("play").addEventListener("click", e => { if (phone() && e.target.closest("h2")) $("play").classList.toggle("shut"); });
+function playCals() {
+  $("pcals").replaceChildren(...set.calibers.map(c => {
+    const b = document.createElement("button"); b.className = "cal"; b.style.setProperty("--c", c.color); b.dataset.id = c.id;
+    b.textContent = c.label || c.name; b.title = `${c.name}: ${c.capacity} rounds, ${c.module.height === "1" ? "full" : "half"} height`;
+    b.setAttribute("aria-pressed", c.id === PL.cal);
+    b.onclick = () => { PL.cal = c.id; playTool("add"); playCals(); playHash(); };
+    return b;
+  }));
+}
+function playTool(t) {
+  PL.tool = t; PL.ghostSig = null;
+  for (const b of $("ptools").children) b.setAttribute("aria-pressed", b.dataset.tool === t);
+  playHover(PL.last);
+}
+for (const b of $("ptools").children) b.onclick = () => playTool(b.dataset.tool);
+$("prounds").onchange = () => { PL.rounds = $("prounds").checked; playBuild(false); };
+$("pundo").onclick = () => { if (!PL.undo.length) return; PL.cols = playParse(PL.undo.pop()); PL.ghostSig = null; playBuild(false); };
+$("pclear").onclick = () => { if (PL.cols.size) playDo(() => PL.cols.clear()); };
+$("pfit").onclick = () => frameAll(false);
+addEventListener("keydown", e => {
+  if (mode === "playground" && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); $("pundo").click(); }
+});
+function playEnter(hash, restored) {
+  const parts = (hash ? splitHash(hash).rest : "").replace(/^#/, "").split("/");
+  if (parts[0] === "playground" || !restored) {
+    if (PL.product !== PRODUCT.id) { PL.dims = null; PL.undo = []; PL.product = PRODUCT.id; }
+    const layout = parts[0] === "playground" ? parts[1] : undefined, fl = (parts[2] || "").split(",");
+    PL.cols = playParse(layout === undefined || layout === "" ? PLAY_DEFAULT : layout === "-" ? "" : layout);
+    PL.rounds = fl.includes("r");
+    const cf = fl.find(f => f.startsWith("c:")), want = cf && cf.slice(2);
+    PL.cal = playCal(want) ? want : PL.cal && playCal(PL.cal) ? PL.cal : set.calibers[0].id;
+  }
+  $("prounds").checked = PL.rounds;
+  playCals(); playTool(PL.tool);
+  $("play").classList.toggle("shut", phone());
+  playBuild(!restored);
+}
 
 // ------------------------------------------------------------------ prototypes: finding them
 // Every folder under prototype/ is an iteration (h1, h2, ...). Inside it, a folder with a model.json, or with STL files, is a model;

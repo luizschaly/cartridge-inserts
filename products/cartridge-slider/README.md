@@ -214,9 +214,13 @@ In the viewer: the caliber buttons pick the caliber, **1 box / Stack of 2 / 3** 
 top drawer out, **Exploded** takes the top box apart (drawer, front, foam strip, cassette and lid pulled away from the
 sleeve), **Rounds** fills it, **Print planner** counts boxes, time, PLA, the cassettes' PETG and silica for a
 number of rounds (with the foam strip), and **▶ Animate** shows the silica cassette going in, the seal, opening,
-shutting, stacking and a box sliding on beside another along the side joint.
+shutting, stacking and a box sliding on beside another along the side joint. **Playground** builds with the boxes:
+mix calibers, stack them, line them up side by side or back to back, open drawers, and see the totals for the build.
 
 Scope: storage and presentation only. The drawer holds rounds standing in their holes; nothing here feeds, loads or
 retains ammunition for use.
 
 Viewer addresses: `#cartridge-slider/v6/<caliber>/insert/<boxes>/<flags>` (flags: `shut`, `exploded`, `row`, `r<rounds>`, `plan`).
+The playground: `#cartridge-slider/playground/<columns>/<flags>`. A column is `<i>,<row>=<caliber>+<caliber>…`, from the
+bottom up, separated by `;`, where `<i>` is its place along the row and row 1 is behind, turned round. `*` after a
+caliber means its drawer is open. Flags: `r` (rounds) and `c:<caliber>` (the one being placed).
