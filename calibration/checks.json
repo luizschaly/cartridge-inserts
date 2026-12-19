@@ -47,16 +47,16 @@
     45.5,
     13.0
    ],
-   "mass_g": 9.6,
+   "mass_g": 8.6,
    "material": "PLA"
   },
   "slide sleeve": {
    "size_mm": [
     23.6,
-    16.5,
+    19.7,
     51.0
    ],
-   "mass_g": 7.5,
+   "mass_g": 8.3,
    "material": "PLA"
   },
   "joint rail": {

@@ -4,11 +4,12 @@ caliber, with a bay at the sleeve's closed end for an optional silica cassette.
     cd products/cartridge-slider
     python3 generator/build.py
 
-Writes models/v5/<caliber>/ and config.json, then refreshes the viewer's small copies. The geometry is in
+Writes models/v6/<caliber>/ and config.json, then refreshes the viewer's small copies. The geometry is in
 generator/slider.py (prototype C1's concept D, locking stack, with prototype C2-A's sealing front): the sleeve
 (mouth, closed end, dimples, roof ribs, floor grooves, floor rails), the drawer (two arms with click bumps, grooves for
-the rails) and the sealing front (two hooks, a foam strip round its skirt), sized for each caliber from the cartridge inserts' hole, pitch and
-block height: 50 rounds, 10 staggered rows of 5. The sleeve is SILICA_T + SILICA_CLR longer at its closed end than the
+the rails) and the sealing front (two hooks, a foam strip round its skirt), sized for each caliber from the cartridge inserts' hole and
+block height in one modular size: the .308 Win box (50 rounds, 10 staggered rows of 5) is the module; every caliber's box
+has its width and depth and its height or half of it (slider.py: REF_CID, LAYOUTS), and holds 50 rounds (the .22 LR 100). The sleeve is SILICA_T + SILICA_CLR longer at its closed end than the
 drawer needs: the bay for the silica cassette.
 
 The foam cartridge slider (products/foam-cartridge-slider) calls write_config() below with its light foam drawer: under
@@ -30,9 +31,10 @@ from slider import F, PLA, ext, grams                               # noqa: E402
 PROD, ROOT = C.PROD, C.ROOT
 C_PAD = F.C_FOAM
 ALL = [c["id"] for c in C.CI_CALS]                                   # 9mm, .45, .38 TPC, .357, .22 LR, .308
-VERSION = dict(key="v5", drawer="std", title="Sealed locking stack with a silica cassette", version="5.0",
-               description="A sleeve and a click drawer for 50 rounds (10 rows of 5) in every caliber, stackable rib into "
-                           "groove, sized from the cartridge inserts' holes, pitch and height. A sealing front clicks onto the "
+VERSION = dict(key="v6", drawer="std", title="Modular sealed stack with a silica cassette", version="6.0",
+               description="A sleeve and a click drawer in one modular size: every caliber's box has the .308 box's width and "
+                           "depth and its height or half of it, so any boxes stack and join side by side; 50 rounds (the .22 LR "
+                           "100) in staggered rows of hexagonal holes, stackable rib into groove. A sealing front clicks onto the "
                            "drawer and closes the sleeve's mouth with a foam strip; the drawer runs on two rails along the "
                            "sleeve floor. The sleeve's closed end has a bay for an optional silica cassette (the cartridge "
                            "inserts' cassette design, PETG, vented walls and lid).")
@@ -56,29 +58,29 @@ POST_SPACING = 22.0                                    # light drawer: posts at 
 # estimates. Refreshed by hand after a change (see the README;
 # tools/estimates.py tells which).
 SLICED = {"0.4": {
-    "9mm-luger": {"sleeve": ("10h14", 97.2), "drawer": ("6h55", 66.0), "drawer-light": ("3h26", 35.2), "front": ("1h04", 12.2), "seal-cup": ("1h27", 18.2),
-               "coupon-sleeve": ("1h42", 17.2), "coupon-drawer": ("1h28", 13.2), "cassette": ("1h01", 6.6), "cassette-lid": ("0h08", 1.2)},
-    "45-acp": {"sleeve": ("14h33", 140.3), "drawer": ("10h08", 109.9), "drawer-light": ("4h42", 50.6), "front": ("1h17", 15.0), "seal-cup": ("1h44", 22.1),
-            "coupon-sleeve": ("1h57", 20.2), "coupon-drawer": ("1h29", 14.3), "cassette": ("1h20", 8.6), "cassette-lid": ("0h10", 1.5)},
-    "38-tpc": {"sleeve": ("10h15", 97.2), "drawer": ("6h52", 66.2), "drawer-light": ("3h26", 35.2), "front": ("1h05", 12.3), "seal-cup": ("1h28", 18.2),
-            "coupon-sleeve": ("1h42", 17.2), "coupon-drawer": ("1h28", 13.2), "cassette": ("1h02", 6.6), "cassette-lid": ("0h08", 1.2)},
-    "357-mag": {"sleeve": ("12h53", 123.5), "drawer": ("11h14", 103.2), "drawer-light": ("4h50", 49.9), "front": ("1h21", 16.2), "seal-cup": ("1h48", 23.2),
-             "coupon-sleeve": ("1h56", 20.1), "coupon-drawer": ("1h48", 16.9), "cassette": ("1h26", 10.1), "cassette-lid": ("0h09", 1.4)},
-    "22-lr": {"sleeve": ("8h13", 75.4), "drawer": ("6h01", 55.9), "drawer-light": ("2h39", 27.5), "front": ("0h53", 9.6), "seal-cup": ("1h12", 14.5),
-           "coupon-sleeve": ("1h27", 14.3), "coupon-drawer": ("1h21", 12.9), "cassette": ("0h46", 4.6), "cassette-lid": ("0h07", 1.0)},
+    "9mm-luger": {"sleeve": ("13h43", 131.7), "drawer": ("9h17", 100.7), "drawer-light": ("4h24", 49.4), "front": ("1h12", 14.3), "seal-cup": ("1h40", 21.1),
+                "coupon-sleeve": ("1h53", 19.5), "coupon-drawer": ("1h20", 13.5), "cassette": ("1h15", 8.0), "cassette-lid": ("0h09", 1.4)},
+    "45-acp": {"sleeve": ("13h56", 131.7), "drawer": ("10h39", 101.8), "drawer-light": ("4h33", 48.0), "front": ("1h14", 14.3), "seal-cup": ("1h40", 21.1),
+             "coupon-sleeve": ("1h53", 19.5), "coupon-drawer": ("1h38", 15.1), "cassette": ("1h14", 8.0), "cassette-lid": ("0h09", 1.4)},
+    "38-tpc": {"sleeve": ("13h43", 131.7), "drawer": ("9h17", 100.7), "drawer-light": ("4h25", 49.4), "front": ("1h14", 14.3), "seal-cup": ("1h40", 21.1),
+             "coupon-sleeve": ("1h53", 19.5), "coupon-drawer": ("1h21", 13.5), "cassette": ("1h15", 8.0), "cassette-lid": ("0h09", 1.4)},
+    "357-mag": {"sleeve": ("17h04", 170.2), "drawer": ("12h34", 138.7), "drawer-light": ("6h07", 67.0), "front": ("1h54", 24.9), "seal-cup": ("2h28", 33.1),
+              "coupon-sleeve": ("2h18", 24.3), "coupon-drawer": ("1h42", 16.7), "cassette": ("2h24", 18.6), "cassette-lid": ("0h09", 1.4)},
+    "22-lr": {"sleeve": ("13h56", 131.7), "drawer": ("15h02", 121.2), "drawer-light": ("4h24", 47.1), "front": ("1h13", 14.3), "seal-cup": ("1h40", 21.1),
+            "coupon-sleeve": ("1h53", 19.5), "coupon-drawer": ("1h34", 14.0), "cassette": ("1h15", 8.0), "cassette-lid": ("0h09", 1.4)},
     "308-win": {"sleeve": ("17h04", 170.1), "drawer": ("17h25", 188.5), "drawer-light": ("7h54", 82.5), "front": ("1h54", 24.9), "seal-cup": ("2h28", 33.1),
              "coupon-sleeve": ("2h18", 24.3), "coupon-drawer": ("2h28", 23.2), "cassette": ("2h22", 18.6), "cassette-lid": ("0h09", 1.4)},
 }, "0.6": {
-    "9mm-luger": {"sleeve": ("5h08", 97.0), "drawer": ("3h37", 68.2), "drawer-light": ("1h43", 35.2), "front": ("0h33", 13.2), "seal-cup": ("0h44", 18.7),
-               "coupon-sleeve": ("0h52", 17.1), "coupon-drawer": ("0h42", 13.2), "cassette": ("0h35", 6.5), "cassette-lid": ("0h05", 1.3)},
-    "45-acp": {"sleeve": ("7h08", 139.9), "drawer": ("5h06", 113.6), "drawer-light": ("2h21", 50.6), "front": ("0h39", 16.4), "seal-cup": ("0h51", 22.7),
-            "coupon-sleeve": ("0h59", 20.1), "coupon-drawer": ("0h41", 13.4), "cassette": ("0h45", 8.5), "cassette-lid": ("0h06", 1.5)},
-    "38-tpc": {"sleeve": ("5h08", 97.0), "drawer": ("3h38", 68.6), "drawer-light": ("1h43", 35.2), "front": ("0h33", 13.3), "seal-cup": ("0h44", 18.7),
-            "coupon-sleeve": ("0h52", 17.1), "coupon-drawer": ("0h43", 13.3), "cassette": ("0h35", 6.5), "cassette-lid": ("0h05", 1.3)},
-    "357-mag": {"sleeve": ("6h29", 123.5), "drawer": ("5h35", 105.0), "drawer-light": ("2h26", 50.3), "front": ("0h42", 17.9), "seal-cup": ("0h54", 23.9),
-             "coupon-sleeve": ("0h59", 20.0), "coupon-drawer": ("0h53", 16.9), "cassette": ("0h49", 9.9), "cassette-lid": ("0h05", 1.4)},
-    "22-lr": {"sleeve": ("4h07", 75.2), "drawer": ("2h58", 57.6), "drawer-light": ("1h21", 27.5), "front": ("0h27", 10.2), "seal-cup": ("0h36", 14.9),
-           "coupon-sleeve": ("0h45", 14.2), "coupon-drawer": ("0h38", 12.2), "cassette": ("0h26", 4.6), "cassette-lid": ("0h04", 1.1)},
+    "9mm-luger": {"sleeve": ("7h00", 131.5), "drawer": ("4h46", 106.2), "drawer-light": ("2h12", 48.5), "front": ("0h37", 15.6), "seal-cup": ("0h50", 21.7),
+                "coupon-sleeve": ("0h58", 19.4), "coupon-drawer": ("0h40", 13.7), "cassette": ("0h42", 7.9), "cassette-lid": ("0h05", 1.5)},
+    "45-acp": {"sleeve": ("6h52", 131.5), "drawer": ("5h30", 104.1), "drawer-light": ("2h14", 47.3), "front": ("0h37", 15.6), "seal-cup": ("0h50", 21.7),
+             "coupon-sleeve": ("0h58", 19.4), "coupon-drawer": ("0h49", 15.0), "cassette": ("0h42", 7.9), "cassette-lid": ("0h05", 1.5)},
+    "38-tpc": {"sleeve": ("7h00", 131.5), "drawer": ("4h46", 106.2), "drawer-light": ("2h12", 48.5), "front": ("0h37", 15.6), "seal-cup": ("0h50", 21.7),
+             "coupon-sleeve": ("0h58", 19.4), "coupon-drawer": ("0h40", 13.7), "cassette": ("0h42", 7.9), "cassette-lid": ("0h05", 1.5)},
+    "357-mag": {"sleeve": ("8h33", 170.6), "drawer": ("6h19", 142.6), "drawer-light": ("3h03", 66.8), "front": ("0h59", 28.1), "seal-cup": ("1h14", 34.5),
+              "coupon-sleeve": ("1h10", 24.2), "coupon-drawer": ("0h48", 15.8), "cassette": ("1h18", 18.3), "cassette-lid": ("0h05", 1.5)},
+    "22-lr": {"sleeve": ("6h53", 131.5), "drawer": ("7h28", 124.7), "drawer-light": ("2h13", 46.1), "front": ("0h37", 15.6), "seal-cup": ("0h50", 21.7),
+            "coupon-sleeve": ("0h58", 19.4), "coupon-drawer": ("0h45", 13.7), "cassette": ("0h42", 7.9), "cassette-lid": ("0h05", 1.5)},
     "308-win": {"sleeve": ("8h39", 170.6), "drawer": ("9h05", 188.5), "drawer-light": ("3h55", 82.1), "front": ("0h59", 28.1), "seal-cup": ("1h14", 34.5),
              "coupon-sleeve": ("1h10", 24.1), "coupon-drawer": ("1h12", 23.4), "cassette": ("1h18", 18.3), "cassette-lid": ("0h05", 1.5)},
 }}
@@ -294,7 +296,7 @@ def std_animation(box, ov, rel, silica):
         S_(f"The bumps rub lightly on the sleeve walls until they leave the sleeve, {yb + C.POCKET:.0f} mm out; then the drawer slides freely "
            "on the two floor rails.",
            {**GHOST, "drawer": {"move": [0, oy + 4, 0]}, "pull": {}, **HL_D}, 2.4, 0.8),
-        S_(f"Open: {C.rows_out(oy)} of the {C.ROWS} rows are out of the sleeve. The drawer comes out completely if you keep pulling.", SOLID, 0.8, 2.2),
+        S_(f"Open: {C.rows_out(oy)} of the {C.NROWS} rows are out of the sleeve. The drawer comes out completely if you keep pulling.", SOLID, 0.8, 2.2),
         S_("Push it back by the front…", {**GHOST, "drawer": {"move": [0, -oy - 4, 0]}, "push": {}, **HL_D}, 2.4, 0.3),
         S_("…until the bumps click into the dimples: they hold it shut.", {**GHOST, "drawer": {"move": [0, 4, 0]}, "push": {}, **HL_ALL}, 0.8, 2.0),
         SHUT] + ssteps + rsteps}
@@ -347,7 +349,8 @@ def build_caliber(prod, ver, spec, cid):
     if foam:
         Df, pads = C.foam_pad(box, D)
         cav = C.rect(C.X0 + C.PAD_INSET, 0.8, C.X0 + C.WD - C.PAD_INSET, C.LD - 1.2)     # the recess, all the way down
-        light, posts = F.lighten(Df, cav, C.holes(), CAL["rim"], CAL["opening"], fl, fl + CAL["floor"], fl + C.HD - F.RECESS, POST_SPACING)
+        light, posts = F.lighten(Df, cav, C.holes(), CAL["rim"], CAL["opening"], fl, fl + CAL["floor"], fl + C.HD - F.RECESS, POST_SPACING,
+                                   near_f=1.6 if C.NROWS > C.ROWS else 1.25)   # the .22 LR's 20 close rows: wider triangles
         rep["light_saves_g"] = round(grams(Df, PLA) - grams(light, PLA), 1)
         rep["posts"] = [[round(x, 2), round(y, 2), round(r, 2)] for x, y, r in posts]
         rounds = F.stand_in_rounds(CAL, C.holes(), fl + CAL["floor"])
@@ -393,7 +396,7 @@ def build_caliber(prod, ver, spec, cid):
     if foam:
         files.update(foam_pad=rel + f"{st}_foam-pad.stl", cut_sheet=rel + f"{st}_foam-pad_6.35mm.svg")
     files.update(silica_cassette=rel + f"{st}_silica-cassette.stl", silica_cassette_lid=rel + f"{st}_silica-cassette-lid.stl")
-    rows, n = f"{C.ROWS} rows of {C.COLS}", len(C.holes())
+    rows, n = C.layout_text(), len(C.holes())
     area = round(pads["cs"].area() / 100, 1) if pads else None
     use = ("Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the "
            "drawer by the finger pull in the front (a fingertip hooks behind its lip); push it in until it clicks. Stack the boxes "
@@ -404,6 +407,10 @@ def build_caliber(prod, ver, spec, cid):
                   f"{n} rounds of {INS['name']}, case head down in hexagonal holes ({rows})"),
         "Box": (f"{rep['box_mm'][0]} × {rep['box_mm'][1]} × {rep['box_mm'][2]} mm with the ribs, the side joint and the front; boxes stack "
                 f"{pitch:g} mm apart, or sit side by side {rep['row_pitch_mm']:g} mm apart"),
+        "Module": (f"width {rep['module']['width_factor']} × depth 1 × height {rep['module']['height_factor']} of the .308 box: "
+                   f"{rep['module']['width_mm']:.2f} × {rep['module']['depth_mm']:.2f} × {rep['module']['height_mm']:.2f} mm, without the "
+                   "side rail and the ribs, which nest into the next box. Any boxes stack (two half-height boxes are one full-height "
+                   "box) and join side by side"),
         "Side joint": (f"a dovetail rail on the right side ({C.DOVE[0]:g} mm out, {C.DOVE[1]:g} mm at the root, {C.DOVE[2]:g} mm at the tip, in two "
                        f"{C.DOVE_SEG:g} mm pieces) slides from the front into the channel on the next box's left side ({C.DOVE_CLR:g} mm "
                        f"all round) until the channel's closed end stops it with the fronts in line; {C.DOVE_Z:g} mm up on every caliber, "
@@ -422,7 +429,7 @@ def build_caliber(prod, ver, spec, cid):
                              f"{C.case_base()} mm case base; fit strip {dias[0]}–{dias[-1]}); cut sheet {st}_foam-pad_6.35mm.svg")
     else:
         specs["Drawer"] = (f"hexagonal holes {CAL['d']:.2f} across flats × {CAL['depth']:.2f} deep (the cartridge inserts' hole), "
-                           f"{rows} at {C.PX} × {C.PY} mm")
+                           f"{rows} at {C.PX:.2f} × {C.PY:.2f} mm (walls {rep['layout']['thinnest_wall_mm']} mm and up)")
     specs.update({
         "Print": (f"about {tsum(T['sleeve'][0], T['drawer'][0], T['front'][0])}, {round(T['sleeve'][1] + T['drawer'][1] + T['front'][1], 1)} g "
                   f"PLA: sleeve {T['sleeve'][0]}, {T['sleeve'][1]} g standing on its closed end; {'foam drawer' if foam else 'drawer'} "
@@ -467,7 +474,14 @@ def build_caliber(prod, ver, spec, cid):
     note = ("From prototypes C1 (concept D, locking stack) and C2 (A, the foam strip sealing front), prototyped in 9mm Luger" +
             (". " if cid == "9mm-luger" else ": this caliber is the same box sized from the cartridge inserts' hole, pitch and height. "))
     if cid == "308-win":
-        note += f"Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand {CAL['oal']} mm high. "
+        note += (f"The .308 box is the module: every caliber's box has its width and depth, and its height or half of it. Like the other "
+                 f"calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand {CAL['oal']} mm high. ")
+    elif box.module_h == 0:
+        note += (f"A full-height module: the rounds ({CAL['oal']} mm) don't fit half of it, so there are {box.head:.1f} mm over them "
+                 f"and the roof doesn't keep them in their {CAL['depth']:.1f} mm holes if the box is turned over. ")
+    if box.head < C.HEAD:
+        note += (f"Half-height module: {box.head:.2f} mm over a round at its maximum length ({CAL['oal']} mm), less than the "
+                 f"{C.HEAD:g} mm of the full-height boxes. ")
     note += ("Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, "
              "so print the fit test first. The seal's foam squeeze and the hooks' barbs are assumptions too: print the seal test cup "
              "and one front before a set.")
@@ -481,6 +495,8 @@ def build_caliber(prod, ver, spec, cid):
         "height": round(C.HD, 2), "hole_depth": round(CAL["depth"], 2),
         "holes": [[round(x, 2), round(y, 2)] for x, y in C.holes()],
         "layer_pitch": pitch,
+        "module": {"width": rep["module"]["width_factor"], "height": rep["module"]["height_factor"], "depth": "1",
+                   "mm": [rep["module"]["width_mm"], rep["module"]["depth_mm"], rep["module"]["height_mm"]]},
         "open": [0, oy, 0],
         "row_pitch": round(C.WS + C.DOVE_Q, 2), "row_extra": C.DOVE[0],
         "explode": {"drawer": [0, round(-(C.LD + C.POCKET + EXPLODE), 2), 0]},
@@ -496,11 +512,33 @@ def build_caliber(prod, ver, spec, cid):
     return cal
 
 
+def module_validation(prod, ver, cals):
+    """Every box against the .308's, from each caliber's checks.json (the boxes as built): the same width and depth, a
+    power-of-two share of its height, rounds in fifties. Written to models/<ver>/module.json."""
+    chk = {c["id"]: json.loads((prod / c["files"]["insert"]).parent.joinpath("checks.json").read_text()) for c in cals}
+    ref = chk[C.REF_CID]["module"]
+    rows = []
+    for c in cals:
+        m, lay = chk[c["id"]]["module"], chk[c["id"]]["layout"]
+        k = round(__import__("math").log2(ref["height_mm"] / m["height_mm"]), 9)
+        row = dict(id=c["id"], name=c["name"], width_mm=m["width_mm"], height_mm=m["height_mm"], depth_mm=m["depth_mm"],
+                   outline_mm=m["outline_mm"], width_factor=m["width_mm"] / ref["width_mm"], height_factor=m["height_mm"] / ref["height_mm"],
+                   rounds=lay["rounds"], layout=lay)
+        row["checks"] = dict(width=abs(row["width_factor"] - 1) < 1e-6, depth=abs(m["depth_mm"] - ref["depth_mm"]) < 1e-6,
+                             height_power_of_two=abs(k - round(k)) < 1e-6 and 0 <= round(k) <= 4, rounds_fifties=lay["rounds"] % 50 == 0,
+                             walls=lay["thinnest_wall_mm"] >= C.WALL_MIN - 0.005, head=lay["head_mm"] >= C.HEAD_MIN - 0.005)
+        assert all(row["checks"].values()), row
+        rows.append(row)
+    out = dict(reference=C.REF_CID, module_mm=dict(width=ref["width_mm"], depth=ref["depth_mm"], height=ref["height_mm"]), boxes=rows)
+    (prod / "models" / ver / "module.json").write_text(json.dumps(out, indent=1) + "\n")
+
+
 def write_config(prod, spec, top):
     """Build version spec["key"] for every caliber and write config.json; `top` holds the product's own fields (title,
     description, variants, unit)."""
     ver = spec["key"]
     cals = [build_caliber(prod, ver, spec, cid) for cid in ALL]
+    module_validation(prod, ver, cals)
     C.set_caliber(ALL[0])
     C.BAY = 0.0
     cfg = {"title": top["title"], "description": top["description"], "status": ver, "calibers": {c["id"]: c["name"] for c in cals},

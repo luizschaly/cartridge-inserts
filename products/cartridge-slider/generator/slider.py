@@ -37,23 +37,51 @@ from geometry import PLA, grams                                      # noqa: E40
 # ---------------------------------------------------------------- sizes
 CI_CFG = json.loads((ROOT / "products" / "cartridge-inserts" / "config.json").read_text())
 CI_CALS = next(iter(CI_CFG["versions"].values()))["calibers"]   # the current version
-COLS, ROWS = 5, 10                                     # 50 rounds: 10 rows of 5, every other row offset half a pitch
+# ---------------------------------------------------------------- the module
+# Every box is one module: the .308 Win box, which sets it (its 50 rounds in 10 staggered rows of 5 at the cartridge
+# inserts' .308 pitch), is the full module. Every caliber's box has the module's width and depth exactly, and its
+# height or half of it (the power-of-two steps: 1, 1/2, 1/4 ...; the smallest that holds the round), so any mix of
+# boxes stacks and joins side by side: two half-height boxes are one full-height box. Widths: no caliber fits 50 rounds
+# in half the width (the hole walls at least WALL_MIN), so every box is full width.
+REF_CID = "308-win"
+COLS, ROWS = 5, 10                                     # the .308's: 10 rows of 5, every other row offset half a pitch
+# per caliber: rows, holes per row, and whether the offset rows have one hole fewer. The default is the .308's
+# arrangement; the holes spread evenly over the module's drawer.
+LAYOUTS = {"22-lr": (20, 5, False),                    # 100 rounds: the same rows of 5, twice as many rows
+           "45-acp": (11, 5, True)}                    # 50 rounds: rows of 5 don't fit the width with walls >= WALL_MIN
+WALL_MIN = 1.72                                        # thinnest wall between holes: the 9mm's in the cartridge inserts
+HEAD_MIN = 0.5                                         # least room over the round's maximum overall length (assumption)
+
+
+def hex_wall(px, py, af):
+    """The thinnest wall between hexagonal holes (flats facing x) at this pitch: neighbours in a row, in the next row
+    (offset half a pitch) and two rows on. Separating-axis gap over the three flat normals."""
+    normals = [(1.0, 0.0), (0.5, 3 ** 0.5 / 2), (-0.5, 3 ** 0.5 / 2)]
+    return min(max(abs(dx * nx + dy * ny) for nx, ny in normals) - af for dx, dy in ((px, 0), (px / 2, py), (0, 2 * py)))
 
 
 def set_caliber(cid):
-    """Size everything below for one caliber of the cartridge inserts: its hole, pitch and block height."""
-    global CID, INS, CAL, PX, PY, AF, AC, BLOCK_W, BLOCK_L, WD, LD, HD, WS, C_DRAWER
+    """Size everything below for one caliber of the cartridge inserts: its hole and block height, in the module."""
+    global CID, INS, CAL, PX, PY, AF, AC, BLOCK_W, BLOCK_L, WD, LD, HD, WS, C_DRAWER, NROWS, NCOLS, ALT
+    ref = next(c for c in CI_CALS if c["id"] == REF_CID)
+    rcal = G.caliber(ref)
+    rpx, rpy = ref["layout"]["pitch_x_y"]
+    BLOCK_W = (COLS - 0.5) * rpx + rcal["d"]            # the module's hole block across (79.65) ...
+    BLOCK_L = (ROWS - 1) * rpy + rcal["d"] * 2 / 3 ** 0.5   # ... and along (143.24)
+    WD = BLOCK_W + 2 * SIDE                            # drawer width
+    LD = FRONT_GAP + BLOCK_L + REAR                    # drawer body length (inside the sleeve)
+    WS = WD + 2 * (CLR + WALL)                         # sleeve outside width
     CID = cid
     INS = next(c for c in CI_CALS if c["id"] == cid)
     CAL = G.caliber(INS)                                # 9mm: d 10.96, depth 13.36, H 14.96, oal 29.69, floor 1.6
-    PX, PY = INS["layout"]["pitch_x_y"]                 # 9mm: 12.685 x 11.031 (walls 1.72 between holes)
     AF, AC = CAL["d"], CAL["d"] * 2 / 3 ** 0.5         # hex across flats (x), across corners (y)
-    BLOCK_W = (COLS - 0.5) * PX + AF                   # hole block across (9mm: 68.04)
-    BLOCK_L = (ROWS - 1) * PY + AC                     # hole block along (9mm: 111.94)
-    WD = BLOCK_W + 2 * SIDE                            # drawer width
-    LD = FRONT_GAP + BLOCK_L + REAR                    # drawer body length (inside the sleeve)
+    NROWS, NCOLS, ALT = LAYOUTS.get(cid, (ROWS, COLS, False))
+    PX = (BLOCK_W - AF) / (NCOLS - 1 if ALT else NCOLS - 0.5)   # spread over the block (the .308: its own pitch)
+    PY = (BLOCK_L - AC) / (NROWS - 1)
+    if cid == REF_CID:
+        PX, PY = rpx, rpy                              # the module's own: exactly, not to the last digit of the spread
+    assert hex_wall(PX, PY, AF) >= WALL_MIN - 1e-9, (cid, PX, PY, hex_wall(PX, PY, AF))
     HD = CAL["H"]                                      # drawer height = the inserts' hole block height (9mm: 14.96)
-    WS = WD + 2 * (CLR + WALL)                         # sleeve outside width
     C_DRAWER = INS["color"]
 
 
@@ -65,7 +93,7 @@ REAR = 2.0          # drawer: last hole to the rear face
 PLATE = 4.0         # drawer front plate thickness
 REAR_CLR = 0.5      # drawer rear face to the sleeve's closed end
 BAY = 0.0           # silica bay: the sleeve this much longer behind the drawer (set by the builder)
-HEAD = 1.2          # room between the rounds' tips and the roof (assumption)
+HEAD = 1.2          # room between the rounds' tips and the roof: the .308's, which sets the module height (assumption)
 CH = 2.0            # sleeve outer edge chamfer (along y)
 
 X0 = WALL + CLR                                        # drawer's left face
@@ -109,6 +137,7 @@ DOVE_LIP = 2.0          # the channel's lips over the rail's tip
 DOVE_BACK = 0.8         # the channel block behind the rail's tip
 DOVE_SEG = 30.0         # the rail in two pieces this long, at the front and the back (less to slide)
 DOVE_Q = DOVE[0] + DOVE_CLR + DOVE_BACK                # the channel block stands out this far: boxes this far apart
+REF_CAL = G.caliber(next(c for c in CI_CALS if c["id"] == REF_CID))
 set_caliber("9mm-luger")
 
 C_SLEEVE, C_ROUND = "#7E8A94", "#C9A54C"
@@ -146,11 +175,16 @@ def mirror_box(m, xc):
 def holes():
     """Hole centres, front row first, in drawer coordinates (= assembled, drawer shut)."""
     pts = []
-    for r in range(ROWS):
+    for r in range(NROWS):
         y = FRONT_GAP + AC / 2 + r * PY
         x0 = X0 + SIDE + AF / 2 + (PX / 2 if r % 2 else 0.0)
-        pts += [(x0 + i * PX, y) for i in range(COLS)]
+        pts += [(x0 + i * PX, y) for i in range(NCOLS - (1 if ALT and r % 2 else 0))]
     return pts
+
+
+def layout_text():
+    """The arrangement in words: "10 staggered rows of 5", "11 staggered rows of 5 and 4"."""
+    return f"{NROWS} staggered rows of {NCOLS}" + (f" and {NCOLS - 1}" if ALT else "")
 
 
 def hole_cutters(pts, z0):
@@ -163,8 +197,12 @@ def hole_cutters(pts, z0):
 class Box:
     def __init__(self):
         self.floor = FLOOR_D
-        self.hin = round(CAL["floor"] + CAL["oal"] + HEAD - 0.01, 1)   # inside height over the floor: rounds + HEAD
-        self.hs = self.floor + self.hin + WALL
+        hs_ref = self.floor + round(REF_CAL["floor"] + REF_CAL["oal"] + HEAD - 0.01, 1) + WALL   # the module: 78.7
+        need = self.floor + CAL["floor"] + CAL["oal"] + HEAD_MIN + WALL
+        self.module_h = max(k for k in range(5) if hs_ref / 2 ** k >= need)   # height 1 / 2^k of the module
+        self.hs = hs_ref / 2 ** self.module_h
+        self.hin = self.hs - self.floor - WALL              # inside height over the floor
+        self.head = self.hin - CAL["floor"] - CAL["oal"]    # room over the round's maximum length
         self.bay = BAY
         self.ls = LD + REAR_CLR + self.bay + WALL
 
@@ -470,7 +508,7 @@ def build():
     assert rep["shut_overlap_mm3"] < 0.01, rep
     rz = box.rounds_z()
     rep["rounds_to_roof_mm"] = round(box.floor + box.hin - (rz + CAL["oal"]), 2)
-    assert rep["rounds_to_roof_mm"] >= 1.0, rep
+    assert rep["rounds_to_roof_mm"] >= HEAD_MIN, rep
     rep["stacked_overlap_mm3"] = round((S ^ S.translate((0, 0, box.hs))).volume(), 3)
     assert rep["stacked_overlap_mm3"] < 0.01, rep
     side_checks(box, S, rep)
@@ -481,12 +519,29 @@ def build():
     rep["drawer_print_mm"] = [round(bd[3] - bd[0], 1), round(bd[4] - bd[1], 1), round(bd[5] - bd[2], 1)]
     assert max(rep["sleeve_print_mm"][:2] + rep["drawer_print_mm"][:2]) <= 180 and rep["sleeve_print_mm"][2] <= 180, rep
     rep["box_mm"] = [round(WS + DOVE[0] + DOVE_Q, 1), round(box.ls + POCKET + FACE_T, 1), round(box.hs + RIB[2], 1)]
+    rep["layout"] = dict(rows=NROWS, per_row=NCOLS, alternate=ALT, pitch_mm=[round(PX, 3), round(PY, 3)],
+                         thinnest_wall_mm=round(hex_wall(PX, PY, AF), 2), rounds=len(holes()), head_mm=round(box.head, 2))
+    assert box.head >= HEAD_MIN - 1e-9, rep["layout"]
     rep["sleeve_g"], rep["drawer_g"] = grams(S, PLA), grams(D, PLA)
     rails = box.rails()                                # the rails steer: the drawer moved sideways less than CLR hits them
     rep["rails_steer_mm3"] = round((rails ^ D.translate((RAIL_CLR + 0.05, 0, 0))).volume(), 2)
     assert rep["rails_steer_mm3"] > 0.5 and (rails ^ D).volume() < 0.01, rep
     box.front, box.strip = seal_checks(box, S, D, D - bump, rep)
+    rep["module"] = module_check(box, S, box.front)
     return box, S, D, rep
+
+
+def module_check(box, S, front):
+    """The box as built, measured: its whole outline (sleeve, ribs, side joint, front) less the parts that nest into the
+    next box (the side rail into the neighbour's gap, the ribs into the grooves of the box above): the module it fills.
+    The width and depth are the module's; the height is the module's over a power of two."""
+    b = (S + front).bounding_box()
+    out = dict(width_mm=round(b[3] - b[0] - DOVE[0], 3), depth_mm=round(b[4] - b[1], 3), height_mm=round(b[5] - b[2] - RIB[2], 3),
+               outline_mm=[round(b[3] - b[0], 3), round(b[4] - b[1], 3), round(b[5] - b[2], 3)],
+               width_factor="1", height_factor="1" if box.module_h == 0 else f"1/{2 ** box.module_h}")
+    out["width_mm_expected"] = round(WS + DOVE_Q, 3)
+    assert abs(out["width_mm"] - out["width_mm_expected"]) < 1e-3 and abs(out["height_mm"] - box.hs) < 1e-3, out
+    return out
 
 
 def side_checks(box, S, rep):
@@ -631,7 +686,7 @@ def S_(caption, set_=None, duration=1.2, hold=1.2):
 
 def rows_out(dy):
     """Rows of rounds out of the sleeve (in front of its mouth) with the drawer pulled dy along y."""
-    return sum(1 for r in range(ROWS) if FRONT_GAP + AC / 2 + r * PY < -dy - POCKET)
+    return sum(1 for r in range(NROWS) if FRONT_GAP + AC / 2 + r * PY < -dy - POCKET)
 
 
 def open_y():

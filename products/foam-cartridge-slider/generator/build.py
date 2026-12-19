@@ -11,7 +11,7 @@ foam cartridge inserts' pad, holes 0.90 x the case base). Under the pad only the
 few posts that carry the pad are left: the rounds stand on the floor and the foam holds them upright. 50 rounds, 10
 staggered rows of 5, sized from the cartridge inserts' hole, pitch and height.
 
-Writes models/v3/<caliber>/ and config.json, then refreshes the viewer's small copies.
+Writes models/v4/<caliber>/ and config.json, then refreshes the viewer's small copies.
 """
 import sys
 from pathlib import Path
@@ -20,8 +20,10 @@ PROD = Path(__file__).resolve().parent.parent                       # products/f
 sys.path.insert(0, str(PROD.parent / "cartridge-slider" / "generator"))
 import build as S                                                    # noqa: E402  (the cartridge slider's builder)
 
-VERSION = dict(key="v3", drawer="light", title="Sealed light foam drawer with a silica cassette", version="3.0",
-               description="The cartridge slider's sleeve with a light foam drawer for all six calibers, 50 rounds each: a "
+VERSION = dict(key="v4", drawer="light", title="Modular sealed light foam drawer with a silica cassette", version="4.0",
+               description="The cartridge slider's sleeve with a light foam drawer for all six calibers in the cartridge "
+                           "slider's modular size (the .308 box's width and depth, its height or half of it), 50 rounds each "
+                           "(the .22 LR 100): a "
                            "6.35 mm closed-cell foam pad over the floor and a few posts that carry it. The sleeve's closed end "
                            "has a bay for an optional silica cassette (PETG, vented walls and lid). A sealing front clicks onto the "
                            "drawer and closes the sleeve's mouth with a foam strip; the drawer runs on two floor rails.")

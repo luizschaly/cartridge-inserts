@@ -14,7 +14,7 @@ The pieces take their geometry from the generators, so they follow any change th
                         holes under the support pins are Ø3.7, between the last two.
   3, 4 Split joint (PLA) the split trays' slide-lock hooks (S1-D) cut from a short block instead of a whole tray: the
                         same hooks, bump and 0.15 mm clearance.
-  5, 6 Drawer slide (PLA) the cartridge slider's fit test pieces (.22 LR, the lowest drawer), with the middle taken out so
+  5, 6 Drawer slide (PLA) the cartridge slider's fit test pieces (.22 LR, a half-module drawer), with the middle taken out so
                         they are 23.6 mm wide: the same 0.3 mm clearance per side, arms, 0.6 mm bumps and dimples. The
                         sleeve piece prints standing, as the sleeve does.
   7, 8 Side joint (PLA)  the slider's side dovetail: a piece of sleeve wall with a 20 mm rail, and a channel block with

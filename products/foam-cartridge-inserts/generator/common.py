@@ -211,13 +211,14 @@ POST_CLR = 0.5           # a post's side to the nearest round's rim (assumption)
 POST_R = (1.2, 2.0)      # post radius: at least, at most
 
 
-def pad_posts(cav, holes, rim, spacing):
+def pad_posts(cav, holes, rim, spacing, near_f=1.25):
     """Where the posts that carry the pad go: centres of triangles of three neighbouring holes (the widest gaps between
-    rounds), at least `spacing` apart, the outermost first so the pad's edges are carried. Returns [(x, y, r)]."""
+    rounds; neighbours: up to near_f x the closest pair apart), at least `spacing` apart, the outermost first so the
+    pad's edges are carried. Returns [(x, y, r)]."""
     P = np.array(holes, float)
     D = np.hypot(*(P[:, None, :] - P[None, :, :]).transpose(2, 0, 1))
     dmin = D[D > 0].min()
-    near = D <= dmin * 1.25
+    near = D <= dmin * near_f
     cand = {}
     n = len(P)
     for i in range(n):
@@ -241,12 +242,12 @@ def pad_posts(cav, holes, rim, spacing):
     return out
 
 
-def lighten(part, cav, holes, rim, opening, z0, floor_z, zpad, spacing, solid=None):
+def lighten(part, cav, holes, rim, opening, z0, floor_z, zpad, spacing, solid=None, near_f=1.25):
     """Take away everything under the foam pad (region cav, from the bottom z0 to the pad's underside zpad) and put back
     only the floor (z0 to floor_z) with its round openings under the rounds, and a few posts that carry the pad.
     The rounds stand on the floor; the foam alone holds them upright. solid: a region made solid from z0 to zpad (the
     band round cav where hollow cores would otherwise be left roofed over nothing). Returns the part and the posts."""
-    posts = pad_posts(cav, holes, rim, spacing)
+    posts = pad_posts(cav, holes, rim, spacing, near_f)
     out = part - ext(cav, z0 - 1, zpad)
     floor = ext(cav - circles(holes, opening), z0, floor_z)
     cols = [Manifold.cylinder(zpad - floor_z + 0.01, r, r, 32).translate((x, y, floor_z - 0.01)) for x, y, r in posts]
