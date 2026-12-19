@@ -861,7 +861,49 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
+     "print_files": [
+      {
+       "name": "Box: sleeve and drawer",
+       "file": "models/v4/9mm-luger/9mm-luger_print-box.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "the sleeve standing on its closed end, the drawer flat"
+      },
+      {
+       "name": "Silica cassette",
+       "file": "models/v4/9mm-luger/9mm-luger_print-cassette.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "standing on its four print pads: snip them off"
+      },
+      {
+       "name": "Silica cassette lid, two colours",
+       "file": "models/v4/9mm-luger/9mm-luger_print-lid.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "plate down; filament change at Z 0.6 mm: the caliber shows in the second colour"
+      },
+      {
+       "name": "Fit test",
+       "file": "models/v4/9mm-luger/9mm-luger_print-fit-test.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "print it first; the sleeve piece standing, with a 5 mm brim"
+      }
+     ]
     },
     {
      "id": "45-acp",
@@ -1684,7 +1726,49 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
+     "print_files": [
+      {
+       "name": "Box: sleeve and drawer",
+       "file": "models/v4/45-acp/45-acp_print-box.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        250,
+        210
+       ],
+       "note": "the sleeve standing on its closed end, the drawer flat"
+      },
+      {
+       "name": "Silica cassette",
+       "file": "models/v4/45-acp/45-acp_print-cassette.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "standing on its four print pads: snip them off"
+      },
+      {
+       "name": "Silica cassette lid, two colours",
+       "file": "models/v4/45-acp/45-acp_print-lid.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "plate down; filament change at Z 0.6 mm: the caliber shows in the second colour"
+      },
+      {
+       "name": "Fit test",
+       "file": "models/v4/45-acp/45-acp_print-fit-test.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "print it first; the sleeve piece standing, with a 5 mm brim"
+      }
+     ]
     },
     {
      "id": "38-tpc",
@@ -2507,7 +2591,49 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
+     "print_files": [
+      {
+       "name": "Box: sleeve and drawer",
+       "file": "models/v4/38-tpc/38-tpc_print-box.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "the sleeve standing on its closed end, the drawer flat"
+      },
+      {
+       "name": "Silica cassette",
+       "file": "models/v4/38-tpc/38-tpc_print-cassette.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "standing on its four print pads: snip them off"
+      },
+      {
+       "name": "Silica cassette lid, two colours",
+       "file": "models/v4/38-tpc/38-tpc_print-lid.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "plate down; filament change at Z 0.6 mm: the caliber shows in the second colour"
+      },
+      {
+       "name": "Fit test",
+       "file": "models/v4/38-tpc/38-tpc_print-fit-test.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "print it first; the sleeve piece standing, with a 5 mm brim"
+      }
+     ]
     },
     {
      "id": "357-mag",
@@ -3330,7 +3456,49 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
+     "print_files": [
+      {
+       "name": "Box: sleeve and drawer",
+       "file": "models/v4/357-mag/357-mag_print-box.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        250,
+        210
+       ],
+       "note": "the sleeve standing on its closed end, the drawer flat"
+      },
+      {
+       "name": "Silica cassette",
+       "file": "models/v4/357-mag/357-mag_print-cassette.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "standing on its four print pads: snip them off"
+      },
+      {
+       "name": "Silica cassette lid, two colours",
+       "file": "models/v4/357-mag/357-mag_print-lid.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "plate down; filament change at Z 0.6 mm: the caliber shows in the second colour"
+      },
+      {
+       "name": "Fit test",
+       "file": "models/v4/357-mag/357-mag_print-fit-test.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "print it first; the sleeve piece standing, with a 5 mm brim"
+      }
+     ]
     },
     {
      "id": "22-lr",
@@ -4153,7 +4321,49 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
+     "print_files": [
+      {
+       "name": "Box: sleeve and drawer",
+       "file": "models/v4/22-lr/22-lr_print-box.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "the sleeve standing on its closed end, the drawer flat"
+      },
+      {
+       "name": "Silica cassette",
+       "file": "models/v4/22-lr/22-lr_print-cassette.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "standing on its four print pads: snip them off"
+      },
+      {
+       "name": "Silica cassette lid, two colours",
+       "file": "models/v4/22-lr/22-lr_print-lid.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "plate down; filament change at Z 0.6 mm: the caliber shows in the second colour"
+      },
+      {
+       "name": "Fit test",
+       "file": "models/v4/22-lr/22-lr_print-fit-test.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "print it first; the sleeve piece standing, with a 5 mm brim"
+      }
+     ]
     },
     {
      "id": "308-win",
@@ -4976,7 +5186,49 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand 71.12 mm high. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand 71.12 mm high. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
+     "print_files": [
+      {
+       "name": "Box: sleeve and drawer",
+       "file": "models/v4/308-win/308-win_print-box.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        250,
+        210
+       ],
+       "note": "the sleeve standing on its closed end, the drawer flat"
+      },
+      {
+       "name": "Silica cassette",
+       "file": "models/v4/308-win/308-win_print-cassette.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "standing on its four print pads: snip them off"
+      },
+      {
+       "name": "Silica cassette lid, two colours",
+       "file": "models/v4/308-win/308-win_print-lid.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "plate down; filament change at Z 0.6 mm: the caliber shows in the second colour"
+      },
+      {
+       "name": "Fit test",
+       "file": "models/v4/308-win/308-win_print-fit-test.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "print it first; the sleeve piece standing, with a 5 mm brim"
+      }
+     ]
     }
    ]
   }

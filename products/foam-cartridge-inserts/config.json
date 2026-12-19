@@ -732,7 +732,49 @@
         }
        }
       }
-     }
+     },
+     "print_files": [
+      {
+       "name": "Tray",
+       "file": "models/v4/9mm-luger/9mm-luger_print-tray.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        250,
+        210
+       ],
+       "note": "along the bed's 250 mm side, with no skirt and no brim; in PETG turn it 45 degrees on a 235 mm bed, 5 mm brim"
+      },
+      {
+       "name": "Tray halves, for a 180 mm bed",
+       "file": "models/v4/9mm-luger/9mm-luger_print-tray-halves.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "both halves of one tray; the second copy turns round to join"
+      },
+      {
+       "name": "Supports for one layer",
+       "file": "../cartridge-inserts/models/v10/9mm-luger/9mm-luger_print-supports.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "the centre cassette and the rail columns for both ends; brims on the rail columns"
+      },
+      {
+       "name": "Centre cassette lid, two colours",
+       "file": "../cartridge-inserts/models/v10/9mm-luger/9mm-luger_print-lid.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "plate down; filament change at Z 0.6 mm: the caliber shows in the second colour"
+      }
+     ]
     },
     {
      "id": "45-acp",
@@ -1263,7 +1305,49 @@
         }
        }
       }
-     }
+     },
+     "print_files": [
+      {
+       "name": "Tray",
+       "file": "models/v4/45-acp/45-acp_print-tray.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        250,
+        210
+       ],
+       "note": "along the bed's 250 mm side, with no skirt and no brim; in PETG turn it 45 degrees on a 235 mm bed, 5 mm brim"
+      },
+      {
+       "name": "Tray halves, for a 180 mm bed",
+       "file": "models/v4/45-acp/45-acp_print-tray-halves.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "both halves of one tray; the second copy turns round to join"
+      },
+      {
+       "name": "Supports for one layer",
+       "file": "../cartridge-inserts/models/v10/45-acp/45-acp_print-supports.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "the centre cassette and the rail columns for both ends; brims on the rail columns"
+      },
+      {
+       "name": "Centre cassette lid, two colours",
+       "file": "../cartridge-inserts/models/v10/45-acp/45-acp_print-lid.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "plate down; filament change at Z 0.6 mm: the caliber shows in the second colour"
+      }
+     ]
     },
     {
      "id": "38-tpc",
@@ -1981,7 +2065,49 @@
         }
        }
       }
-     }
+     },
+     "print_files": [
+      {
+       "name": "Tray",
+       "file": "models/v4/38-tpc/38-tpc_print-tray.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        250,
+        210
+       ],
+       "note": "along the bed's 250 mm side, with no skirt and no brim; in PETG turn it 45 degrees on a 235 mm bed, 5 mm brim"
+      },
+      {
+       "name": "Tray halves, for a 180 mm bed",
+       "file": "models/v4/38-tpc/38-tpc_print-tray-halves.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "both halves of one tray; the second copy turns round to join"
+      },
+      {
+       "name": "Supports for one layer",
+       "file": "../cartridge-inserts/models/v10/38-tpc/38-tpc_print-supports.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "the centre cassette and the rail columns for both ends; brims on the rail columns"
+      },
+      {
+       "name": "Centre cassette lid, two colours",
+       "file": "../cartridge-inserts/models/v10/38-tpc/38-tpc_print-lid.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "plate down; filament change at Z 0.6 mm: the caliber shows in the second colour"
+      }
+     ]
     },
     {
      "id": "357-mag",
@@ -2615,7 +2741,49 @@
         }
        }
       }
-     }
+     },
+     "print_files": [
+      {
+       "name": "Tray",
+       "file": "models/v4/357-mag/357-mag_print-tray.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        250,
+        210
+       ],
+       "note": "along the bed's 250 mm side, with no skirt and no brim; in PETG turn it 45 degrees on a 235 mm bed, 5 mm brim"
+      },
+      {
+       "name": "Tray halves, for a 180 mm bed",
+       "file": "models/v4/357-mag/357-mag_print-tray-halves.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "both halves of one tray"
+      },
+      {
+       "name": "Supports for one layer",
+       "file": "../cartridge-inserts/models/v10/357-mag/357-mag_print-supports.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "the centre cassette and the rail columns for both ends; brims on the rail columns"
+      },
+      {
+       "name": "Centre cassette lid, two colours",
+       "file": "../cartridge-inserts/models/v10/357-mag/357-mag_print-lid.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "plate down; filament change at Z 0.6 mm: the caliber shows in the second colour"
+      }
+     ]
     },
     {
      "id": "22-lr",
@@ -3535,7 +3703,49 @@
         }
        }
       }
-     }
+     },
+     "print_files": [
+      {
+       "name": "Tray",
+       "file": "models/v4/22-lr/22-lr_print-tray.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        250,
+        210
+       ],
+       "note": "along the bed's 250 mm side, with no skirt and no brim; in PETG turn it 45 degrees on a 235 mm bed, 5 mm brim"
+      },
+      {
+       "name": "Tray halves, for a 180 mm bed",
+       "file": "models/v4/22-lr/22-lr_print-tray-halves.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "both halves of one tray; the second copy turns round to join"
+      },
+      {
+       "name": "Supports for one layer",
+       "file": "../cartridge-inserts/models/v10/22-lr/22-lr_print-supports.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "the centre cassette and the rail columns for both ends; brims on the rail columns"
+      },
+      {
+       "name": "Centre cassette lid, two colours",
+       "file": "../cartridge-inserts/models/v10/22-lr/22-lr_print-lid.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "plate down; filament change at Z 0.6 mm: the caliber shows in the second colour"
+      }
+     ]
     },
     {
      "id": "308-win",
@@ -4076,7 +4286,49 @@
         }
        }
       }
-     }
+     },
+     "print_files": [
+      {
+       "name": "Tray",
+       "file": "models/v4/308-win/308-win_print-tray.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        250,
+        210
+       ],
+       "note": "along the bed's 250 mm side, with no skirt and no brim; in PETG turn it 45 degrees on a 235 mm bed, 5 mm brim"
+      },
+      {
+       "name": "Tray halves, for a 180 mm bed",
+       "file": "models/v4/308-win/308-win_print-tray-halves.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "both halves of one tray"
+      },
+      {
+       "name": "Supports for one layer",
+       "file": "../cartridge-inserts/models/v10/308-win/308-win_print-supports.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "the centre cassette and the rail columns for both ends; brims on the rail columns and the cassette"
+      },
+      {
+       "name": "Centre cassette lid, two colours",
+       "file": "../cartridge-inserts/models/v10/308-win/308-win_print-lid.3mf",
+       "material": "PETG",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "plate down; filament change at Z 0.6 mm: the caliber shows in the second colour"
+      }
+     ]
     }
    ]
   }

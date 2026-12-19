@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PRODUCTS = ["cartridge-inserts", "cartridge-slider", "foam-cartridge-inserts", "foam-cartridge-slider"]
-EXT = (".stl", ".svg")
+EXT = (".stl", ".svg", ".3mf")
 MAP = ROOT / "tools" / "dedupe-map.json"     # every merged path and the copy that replaced it
 
 

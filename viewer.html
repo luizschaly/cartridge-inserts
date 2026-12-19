@@ -873,11 +873,13 @@ async function show(keepAngle) {
 
 function info(c, variant) {
   const row = (k, v) => `<tr><td>${k}</td><td>${v}</td></tr>`;
+  const prints = c.print_files ? row("Print files", c.print_files.map(f => `<a href="${assetURL(f.file)}" download title="${esc(f.note)}">${esc(f.name)}</a> <small>${esc(f.material)}</small>`).join("<br>") +
+    `<br><small>3MF projects for PrusaSlicer: parts laid out, brims, the lid's colour change; your own printer and filament profiles</small>`) : "";
   if (c.hole_diameter === undefined) {               // another product: its "specs" (and "variant_specs" over them), mass and note
     const specs = { ...c.specs, ...((c.variant_specs || {})[variant] || {}) };
     $("info").innerHTML = `<h2 style="color:${c.color || "inherit"}"><span>${esc(c.name)} <small style="color:#5b636d;font-weight:400">v${esc(set.version || $("version").value)}</small></span><span class="more"></span></h2><table>` +
       Object.entries(specs).map(([k, v]) => row(esc(k), esc(v))).join("") +
-      (c.mass_g && c.mass_g[variant] !== undefined ? row("Mass", `${c.mass_g[variant]} g`) : "") + `</table>` + (c.note ? `<div class="note">${esc(c.note)}</div>` : "");
+      (c.mass_g && c.mass_g[variant] !== undefined ? row("Mass", `${c.mass_g[variant]} g`) : "") + prints + `</table>` + (c.note ? `<div class="note">${esc(c.note)}</div>` : "");
     $("info").hidden = mode !== "current";
     return;
   }
@@ -902,7 +904,7 @@ function info(c, variant) {
     (c.supports ? row(c.supports.label || "Supports", `${c.supports.per_layer}; ${c.supports.silica_g_per_layer ? c.supports.silica_g_per_layer + " g silica gel and " : ""}${c.mass_g.supports_per_layer} g PETG per layer${c.supports.silica_g_per_layer ? "" : ", no silica gel"}; ${c.supports.height} mm tall, in the bands between the rounds. The cassettes of the version before fit the same pins.`) : "") +
     (c.cassettes ? row("Silica cassettes", `${c.cassettes.per_layer}; ${c.cassettes.silica_g_per_layer} g silica gel and ${c.mass_g.cassettes_per_layer} g PETG per layer; ${c.cassettes.height} mm tall, in the bands between the rounds`) : "") +
     (c.stacks ? row("Rounds by stacking", Object.entries(c.stacks).map(([r, s]) => `${r}: ${s.trays.length > 1 ? s.trays.join(" + ") + " stacked" : "one " + s.trays[0] + "-round tray"}, box ${s.box_inner_height} mm inside`).join("<br>")) : "") +
-    row("Box", `${cfg.box.outer[0]} × ${cfg.box.outer[1]} outer`) +
+    row("Box", `${cfg.box.outer[0]} × ${cfg.box.outer[1]} outer`) + prints +
     `</table>` + (c.note ? `<div class="note">${c.note}</div>` : "");
   $("info").hidden = mode !== "current";
 }

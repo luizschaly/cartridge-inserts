@@ -7,6 +7,7 @@ cartridge inserts use their cassettes and rail columns and reuse their geometry;
 cartridge slider, whose generator the foam cartridge slider calls; last the calibration plate, cut from all of them. After
 the generators:
 
+    tools/print_3mf.py     the print-ready 3MF files, one per print, from the STL files
     tools/dedupe.py        the generators write every file again: store each identical file once
     tools/viewer_meshes.py the viewer's small copies (the generators skip it while this runs)
     tools/estimates.py     warn about slicer estimates whose file changed
@@ -32,6 +33,7 @@ GENERATORS = [
     ("calibration/build.py", []),
 ]
 AFTER = [
+    ("tools/print_3mf.py", []),
     ("tools/dedupe.py", []),
     ("tools/viewer_meshes.py", ["--now"]),
     ("tools/estimates.py", []),

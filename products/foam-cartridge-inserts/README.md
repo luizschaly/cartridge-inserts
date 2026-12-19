@@ -124,7 +124,9 @@ config.json        v4 for every caliber: sizes, pads, files, slicer estimates (d
 models/v4/<cal>/   <cal>_insert.stl (tray), <cal>_insert-half.stl (split tray: print twice; .357 and .308 have
                    -half-front and -half-back), <cal>_foam-pad-front/back.stl, <cal>_foam-pads_6.35mm.svg (cut sheet),
                    <cal>_fit-strip.stl; the centre cassette, lid and rail columns are the cartridge inserts' files
-                   (../cartridge-inserts/models/v10/; config.json gives every path)
+                   (../cartridge-inserts/models/v10/; config.json gives every path); <cal>_print-tray.3mf and
+                   _print-tray-halves.3mf, PrusaSlicer projects ready to print (PLA), with the cartridge inserts'
+                   _print-supports.3mf and _print-lid.3mf (PETG; see that README's "Printing")
 prototype/         design iterations (none right now; the earlier ones are in the repository's history)
 generator/         build.py and common.py, built on the cartridge inserts' generator
 viewer-meshes/     small copies of the STL files for the viewer (tools/viewer_meshes.py)

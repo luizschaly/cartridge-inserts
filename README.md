@@ -15,6 +15,11 @@ old viewer address (`luizschaly.github.io/cartridge-inserts/…`): use the one a
 | **Cartridge slider** (v4) | A stackable 50-round box for the same six calibers: a drawer with our hexagonal holes clicks shut in a sleeve; ribs and grooves line up a stack; an optional silica cassette fits behind the drawer | [`products/cartridge-slider/`](products/cartridge-slider/) |
 | **Foam cartridge slider** (v2) | The cartridge slider with a light foam drawer, six calibers: a drop-in closed-cell foam pad over the drawer floor holds the 50 rounds upright; an optional silica cassette fits behind the drawer | [`products/foam-cartridge-slider/`](products/foam-cartridge-slider/) |
 
+**Printing.** Start with the [calibration plate](calibration/): one print that checks every fit at three clearances.
+Then each caliber has print-ready 3MF projects for PrusaSlicer next to its STL files (`<caliber>_print-*.3mf`): one per
+print, the parts laid out in their print pose with their brims and, for the lids, the colour change; the viewer links
+them under **Print files**. They use your own printer and filament profiles.
+
 ## What's here
 
 ```
@@ -26,6 +31,7 @@ tools/viewer_meshes.py            makes the small copies of the models the viewe
 tools/dedupe.py                   stores each identical file once (see below); --check lists missing files
 tools/build_all.py                rebuilds every product from its generators in order, then the steps below
 tools/estimates.py                warns when a slicer estimate's file changed (fingerprints in tools/estimates.json)
+tools/print_3mf.py                writes the print-ready 3MF projects (one per print) from the STL files
 assets/                           link preview image and icons
 _config.yml                       link preview for the GitHub Pages front page
 ```
@@ -43,9 +49,9 @@ files in its config.json, or download them from the viewer. `python3 tools/dedup
 write every file again).
 
 **Rebuilding.** `python3 tools/build_all.py` runs every generator in the order they depend on each other (cartridge
-inserts and their split halves; foam inserts; cartridge slider; foam slider; the calibration plate), then `tools/dedupe.py`,
-`tools/viewer_meshes.py`, `tools/estimates.py` and `tools/dedupe.py --check`. With nothing changed it leaves
-`git status` clean (1.5 min here). The generators need manifold3d, trimesh, numpy and matplotlib.
+inserts and their split halves; foam inserts; cartridge slider; foam slider; the calibration plate), then
+`tools/print_3mf.py`, `tools/dedupe.py`, `tools/viewer_meshes.py`, `tools/estimates.py` and `tools/dedupe.py --check`.
+With nothing changed it leaves `git status` clean (2.5 min here). The generators need manifold3d, trimesh, numpy and matplotlib.
 
 **Slicer estimates.** Each print time and filament mass in a config.json was read off PrusaSlicer for one file.
 `tools/estimates.json` keeps a fingerprint of that file per estimate; `python3 tools/estimates.py` lists the estimates

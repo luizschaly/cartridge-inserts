@@ -97,6 +97,14 @@ rail columns standing (pins up).
 | Infill | 15 % gyroid (infill is under 1.5 % of the filament; density and pattern barely matter) | 15 % gyroid |
 | Use for | best detail on the knurled deck and the lettering | about half the time; print one tray first and check the knurl texture and the lettering |
 
+**Print files (3MF).** Next to the STL files, one PrusaSlicer project per print, laid out with the parts in their
+print pose: `<caliber>_print-tray.3mf` (PLA, along the 250 mm side of the bed), `_print-tray-halves.3mf` (PLA, both
+halves of one tray on a 180 × 180 mm bed), `_print-supports.3mf` (PETG: the centre cassette and the two rail column
+parts of one layer, with brims on the rail columns, and on the .308 cassette) and `_print-lid.3mf` (PETG, 3 mm brim,
+with the filament change for the two-colour label: the bottom 0.6 mm in the first colour). They carry the brims and the
+15 % gyroid infill as per-object settings, and no printer or filament profile: PrusaSlicer uses yours, so pick PLA or
+PETG before slicing. Made by `tools/print_3mf.py`; the viewer links them under **Print files**.
+
 Tray print time and filament (PrusaSlicer 2.7.2 estimates at MK3S-class speeds, PLA, not timed prints):
 
 | Caliber | 0.4 mm nozzle | 0.6 mm nozzle |
@@ -152,6 +160,7 @@ models/v10/<caliber>/<caliber>_insert-half.stl         the tray split in two: pr
                                                        (.357, .308: _insert-half-front.stl and _insert-half-back.stl)
 models/v10/<caliber>/<caliber>_centre-cassette.stl     centre cassette, 1 per layer (+ _centre-cassette-lid)
 models/v10/<caliber>/<caliber>_rail-columns.stl        rail columns, 2 per layer
+models/v10/<caliber>/<caliber>_print-*.3mf             print-ready projects: tray, tray halves, supports, lid
 prototype/                                             design iterations (empty for now)
 generator/                                             the code that builds them (see generator/README.md)
 config.json                                            every dimension, capacity, mass and file path

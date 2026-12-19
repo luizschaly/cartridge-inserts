@@ -1,0 +1,235 @@
+"""Write print-ready 3MF project files for every caliber of every product, and list them in its config.json.
+
+    python3 tools/print_3mf.py          (tools/build_all.py runs it after the generators)
+
+One 3MF per print: the parts of one material laid out on the bed in their print pose, with per-object settings that
+PrusaSlicer keeps (the brims, 15 % gyroid infill) and, for the lids, the filament change for the two-colour label at
+Z = 0.6 mm. The files hold no printer, filament or print profile: PrusaSlicer uses the ones selected when the project is
+opened (pick PETG for the PETG files). Each is laid out for a 180 x 180 mm bed when it fits (config.json "bed_mm"),
+else for a 250 x 210 mm bed (MK3S / MK4 class), centred on the 250 x 210 bed either way. On another bed, press A
+(arrange) after opening. Other slicers import the parts and the layout.
+
+Plates per caliber:
+  trays            tray (PLA);  tray halves (PLA);  supports: centre cassette and two rail column parts (PETG);
+                   centre cassette lid (PETG, two colours)
+  sliders          box: sleeve and drawer (PLA);  silica cassette (PETG);  its lid (PETG, two colours);
+                   fit test (PLA)
+
+Written next to the caliber's STL files as <caliber>_print-<plate>.3mf, byte for byte the same on every run (fixed zip
+dates), so tools/dedupe.py stores the plates two products share once. config.json gets "print_files": [{name, file,
+material, note}], which the viewer links to.
+"""
+import json
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+import trimesh
+
+ROOT = Path(__file__).resolve().parent.parent
+BED = (250.0, 210.0)                    # MK3S / MK4 class
+SMALL = (180.0, 180.0)                  # the split trays' bed
+GAP = 8.0
+COLOUR_Z = 0.6                          # lid labels: the letters are the bottom 0.6 mm (plate down) ...
+CHANGE_AT = 0.7                         # ... so the filament changes before the first layer above 0.7 mm: before 0.8 mm
+                                        # at 0.2 mm layers, before 0.9 mm at 0.3 mm (checked in PrusaSlicer 2.7.2's G-code)
+INFILL = {"fill_density": "15%", "fill_pattern": "gyroid"}   # the products' profiles (both nozzles)
+DATE = (2026, 1, 1, 0, 0, 0)
+
+
+# ---------------------------------------------------------------- plates
+def plates(c):
+    """[(key, name, material, [(file, name, brim mm)], colour change, note)] for one caliber entry."""
+    f, cid = c["files"], c["id"]
+    if c.get("print_parts"):                                         # a slider
+        drawer = "Foam drawer" if "foam" in f["insert"] else "Drawer"
+        return [
+            ("box", "Box: sleeve and " + drawer.lower(), "PLA", [(f["sleeve"], "Sleeve", 0), (f["insert"], drawer, 0)], False,
+             "the sleeve standing on its closed end, the drawer flat"),
+            ("cassette", "Silica cassette", "PETG", [(f["silica_cassette"], "Silica cassette", 0)], False,
+             "standing on its four print pads: snip them off"),
+            ("lid", "Silica cassette lid, two colours", "PETG", [(f["silica_cassette_lid"], "Silica cassette lid", 3)], True,
+             f"plate down; filament change at Z {COLOUR_Z} mm: the caliber shows in the second colour"),
+            ("fit-test", "Fit test", "PLA", [(f["coupon_sleeve"], "Fit test, sleeve piece", 5), (f["coupon_drawer"], "Fit test, drawer piece", 0)],
+             False, "print it first; the sleeve piece standing, with a 5 mm brim"),
+        ]
+    sp = c["split"]
+    halves = [(sp["files"]["half"], "Tray half", 0)] * 2 if sp.get("same_half") else \
+             [(sp["files"]["front"], "Tray front half", 0), (sp["files"]["back"], "Tray back half", 0)]
+    cas_brim = 5 if cid == "308-win" else 0
+    return [
+        ("tray", "Tray", "PLA", [(f["insert"], "Tray", 0)], False,
+         "along the bed's 250 mm side, with no skirt and no brim; in PETG turn it 45 degrees on a 235 mm bed, 5 mm brim"),
+        ("tray-halves", "Tray halves, for a 180 mm bed", "PLA", halves, False,
+         "both halves of one tray" + ("; the second copy turns round to join" if sp.get("same_half") else "")),
+        ("supports", "Supports for one layer", "PETG", [(f["centre_cassette"], "Centre cassette", cas_brim),
+                                                        (f["rail_columns"], "Rail columns", 3), (f["rail_columns"], "Rail columns", 3)],
+         False, "the centre cassette and the rail columns for both ends; brims on the rail columns"
+         + (" and the cassette" if cas_brim else "")),
+        ("lid", "Centre cassette lid, two colours", "PETG", [(f["centre_cassette_lid"], "Centre cassette lid", 3)], True,
+         f"plate down; filament change at Z {COLOUR_Z} mm: the caliber shows in the second colour"),
+    ]
+
+
+# ---------------------------------------------------------------- layout
+def footprint(m, brim):
+    e = m.extents
+    return e[0] + 2 * brim, e[1] + 2 * brim
+
+
+def layout(sizes, bed):
+    """Rows, left to right, centred on the bed; a part turns 90 degrees when that fits better. Returns
+    [(x, y, turned)] (centres) or None when they don't fit."""
+    w, h = bed
+    placed, rows, x, y, row_h, row = [], [], 0.0, 0.0, 0.0, []
+    for sx, sy in sizes:
+        turn = (sx > w or sy > h) and sy <= w and sx <= h             # turned 90 degrees only when it doesn't fit as it is
+        if turn:
+            sx, sy = sy, sx
+        if row and x + sx > w:
+            rows.append((row, row_h))
+            y += row_h + GAP
+            x, row_h, row = 0.0, 0.0, []
+        row.append((x, sx, sy, turn))
+        x += sx + GAP
+        row_h = max(row_h, sy)
+    rows.append((row, row_h))
+    total_h = y + row_h
+    if total_h > h:
+        return None
+    oy = (bed[1] - total_h) / 2 + (BED[1] - bed[1]) / 2
+    y = 0.0
+    for row, rh in rows:
+        row_w = row[-1][0] + row[-1][1]
+        ox = (bed[0] - row_w) / 2 + (BED[0] - bed[0]) / 2
+        for x0, sx, sy, turn in row:
+            placed.append((ox + x0 + sx / 2, oy + y + rh / 2, turn))
+        y += rh + GAP
+    return placed
+
+
+def arrange(meshes, brims):
+    sizes = [footprint(m, b) for m, b in zip(meshes, brims)]
+    for b in (SMALL, BED):                                           # a 180 mm bed if they fit, else the big one
+        p = layout(sizes, b)
+        if p is not None:
+            return p, b
+    raise ValueError(f"parts don't fit a {BED} bed: {sizes}")
+
+
+# ---------------------------------------------------------------- 3MF
+def mesh_xml(m):
+    v = "".join(f'<vertex x="{a:.4f}" y="{b:.4f}" z="{c:.4f}"/>' for a, b, c in m.vertices)
+    t = "".join(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in m.faces)
+    return f"<mesh><vertices>{v}</vertices><triangles>{t}</triangles></mesh>"
+
+
+def esc(s):
+    return s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def write_3mf(path, title, objects, colour):
+    """objects: [(mesh centred on x, y with z from 0, name, (x, y, turned), {setting: value})]."""
+    res, build, cfg = [], [], []
+    for i, (m, name, (x, y, turned), settings) in enumerate(objects, 1):
+        res.append(f'<object id="{i}" type="model">{mesh_xml(m)}</object>')
+        r = "0 1 0 -1 0 0" if turned else "1 0 0 0 1 0"
+        build.append(f'<item objectid="{i}" transform="{r} 0 0 1 {x:.4f} {y:.4f} 0" printable="1"/>')
+        meta = "".join(f'<metadata type="object" key="{k}" value="{esc(str(v))}"/>' for k, v in [("name", name), *settings.items()])
+        cfg.append(f' <object id="{i}" instances_count="1">{meta}<volume firstid="0" lastid="{len(m.faces) - 1}">'
+                   f'<metadata type="volume" key="name" value="{esc(name)}"/><metadata type="volume" key="volume_type" value="ModelPart"/>'
+                   f'<metadata type="volume" key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/></volume></object>')
+    model = ('<?xml version="1.0" encoding="UTF-8"?>\n<model unit="millimeter" xml:lang="en-US" '
+             'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" xmlns:slic3rpe="http://schemas.slic3r.org/3mf/2017/06">\n'
+             f'<metadata name="slic3rpe:Version3mf">1</metadata>\n<metadata name="Title">{esc(title)}</metadata>\n'
+             f'<metadata name="Application">gun-3d-accessories tools/print_3mf.py</metadata>\n'
+             f'<resources>\n{chr(10).join(res)}\n</resources>\n<build>\n{chr(10).join(build)}\n</build>\n</model>\n')
+    files = {
+        "[Content_Types].xml": '<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">\n'
+                               ' <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>\n'
+                               ' <Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>\n</Types>\n',
+        "_rels/.rels": '<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">\n'
+                       ' <Relationship Target="/3D/3dmodel.model" Id="rel-1" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>\n'
+                       '</Relationships>\n',
+        "3D/3dmodel.model": model,
+        "Metadata/Slic3r_PE_model.config": '<?xml version="1.0" encoding="UTF-8"?>\n<config>\n' + "\n".join(cfg) + "\n</config>\n",
+    }
+    if colour:
+        files["Metadata/Prusa_Slicer_custom_gcode_per_print_z.xml"] = (
+            '<?xml version="1.0" encoding="utf-8"?>\n<custom_gcodes_per_print_z>\n'
+            f'<code print_z="{CHANGE_AT}" type="0" extruder="1" color="#FFFFFF" extra="" gcode="M600"/>\n'
+            '<mode value="SingleExtruder"/>\n</custom_gcodes_per_print_z>\n')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(path, "w") as z:
+        for name, text in files.items():
+            info = zipfile.ZipInfo(name, DATE)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, text, compresslevel=9)
+
+
+def load(path):
+    m = trimesh.load(path, force="mesh")
+    b = m.bounds
+    m.apply_translation([-(b[0][0] + b[1][0]) / 2, -(b[0][1] + b[1][1]) / 2, -b[0][2]])
+    return m
+
+
+def build_caliber(prod, c, cache):
+    out, entries = None, []
+    for key, name, mat, parts, colour, note in plates(c):
+        meshes = []
+        for file, _, _ in parts:
+            p = (prod / file).resolve()
+            if p not in cache:
+                cache[p] = load(p)
+            meshes.append(cache[p])
+            out = out or p.parent
+        where, used = arrange(meshes, [b for _, _, b in parts])
+        objs = []
+        for (file, pname, brim), m, at in zip(parts, meshes, where):
+            settings = dict(INFILL)
+            if brim:
+                settings["brim_width"] = brim
+            objs.append((m, pname, at, settings))
+        folder = (prod / c["files"]["insert"]).parent                 # the caliber's own folder in this product
+        path = folder / f"{c['id']}_print-{key}.3mf"
+        write_3mf(path, f"{c['name']}: {name} ({mat})", objs, colour)
+        entries.append({"name": name, "file": path.relative_to(prod).as_posix(), "material": mat,
+                        "bed_mm": [int(used[0]), int(used[1])], "note": note})
+    return entries
+
+
+def dump(cfg, old):
+    """The config in the file's own style: one-space indent, or (the cartridge inserts) two spaces with short number
+    lists on one line, as their generator writes it."""
+    s = json.dumps(cfg, indent=1, ensure_ascii=False) + "\n"
+    if old.startswith('{\n "'):
+        return s
+    s = json.dumps(cfg, indent=2, ensure_ascii=False)
+    item = r"(?:\[[^\[\]\n]*\]|[^\[\]{}\n,]+)"
+    pat = re.compile(r"\[\s*\n\s*(" + item + r"(?:,\s*\n\s*" + item + r")*)\s*\n\s*\]")
+    for _ in range(2):
+        s = pat.sub(lambda m: "[" + re.sub(r",\s*\n\s*", ", ", m.group(1)) + "]", s)
+    return s + "\n"
+
+
+def main(args):
+    for cfg_path in sorted(ROOT.glob("products/*/config.json")):
+        prod = cfg_path.parent
+        old = cfg_path.read_text()
+        cfg = json.loads(old)
+        cache, n = {}, 0
+        for ver in cfg["versions"].values():
+            for c in ver["calibers"]:
+                if not c.get("print_parts") and not c.get("split"):
+                    continue
+                c["print_files"] = build_caliber(prod, c, cache)
+                n += len(c["print_files"])
+        cfg_path.write_text(dump(cfg, old))
+        print(f"{prod.name}: {n} 3MF files")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

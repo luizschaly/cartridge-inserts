@@ -37,6 +37,13 @@ planner has a nozzle choice). Sleeve, drawer and fit test in PLA, the cassette a
 cassette settings; not timed prints. Every part fits a 180 mm
 bed (the tallest, the .45 sleeve standing, is 163.1 mm).
 
+**Print files (3MF).** One PrusaSlicer project per print, the parts laid out in their print pose:
+`<caliber>_print-box.3mf` (PLA: the sleeve standing and the drawer flat), `_print-cassette.3mf` (PETG, on its pads),
+`_print-lid.3mf` (PETG, 3 mm brim, with the filament change for the two-colour label: the bottom 0.6 mm in the first
+colour) and `_print-fit-test.3mf` (PLA, a 5 mm brim on the standing piece). Brims and 15 % gyroid infill are
+per-object settings; there is no printer or filament profile in them, so PrusaSlicer uses yours. Made by
+`tools/print_3mf.py`; the viewer links them under **Print files**.
+
 ## Silica cassette
 
 The sleeve is 8.5 mm longer at its closed end than the drawer needs; behind the shut drawer that leaves a bay for a
@@ -68,9 +75,10 @@ In `models/v4/<caliber>/`:
 |---|---|
 | `<caliber>_sleeve.stl` | sleeve, stored standing on its closed end, as it prints |
 | `<caliber>_drawer.stl` | drawer, flat |
-| `<caliber>_silica-cassette.stl`, `<caliber>_silica-cassette-lid.stl` | the silica cassette (standing, as it prints, with its four print pads) and its lid (plate down, label up) |
+| `<caliber>_silica-cassette.stl`, `<caliber>_silica-cassette-lid.stl` | the silica cassette (standing, as it prints, with its four print pads) and its lid (plate down: the label is in its bed face) |
 | `<caliber>_coupon-sleeve.stl`, `<caliber>_coupon-drawer.stl` | fit test: a short sleeve piece (standing, use a brim) and the drawer's latch end. Print these first |
 | `_assembly/` | copies of the latches, ribs and grooves, and the cassette without its pads, for the viewer |
+| `<caliber>_print-box.3mf`, `_print-cassette.3mf`, `_print-lid.3mf`, `_print-fit-test.3mf` | print-ready PrusaSlicer projects (above) |
 | `checks.json` | the build's checks: no overlap shut or stacked, rounds to roof, cassette clearances, print sizes |
 
 **Not printed yet.** The 0.3 mm clearance per side, the 0.6 mm bumps and the 1.6 mm arms are assumptions for a 0.4 mm

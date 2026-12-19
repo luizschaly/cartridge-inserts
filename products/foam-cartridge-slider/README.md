@@ -48,9 +48,10 @@ Files (in `models/v2/<caliber>/` or, when shared, in the cartridge slider's fold
 | `<caliber>_sleeve.stl` | sleeve, stored standing on its closed end, as it prints |
 | `<caliber>_drawer-foam.stl` | light foam drawer, flat |
 | `<caliber>_foam-pad_6.35mm.svg` | foam pad and fit strip, 1:1 cut sheet (`<caliber>_foam-pad.stl` is the pad, for viewing) |
-| `<caliber>_silica-cassette.stl`, `<caliber>_silica-cassette-lid.stl` | the silica cassette (standing, on four print pads to snip off) and its lid (plate down, label up) |
+| `<caliber>_silica-cassette.stl`, `<caliber>_silica-cassette-lid.stl` | the silica cassette (standing, on four print pads to snip off) and its lid (plate down: the label is in its bed face) |
 | `<caliber>_coupon-sleeve.stl`, `<caliber>_coupon-drawer.stl` | fit test: a short sleeve piece (standing, use a brim) and the drawer's latch end. Print these first |
 | `_assembly/` | copies of the latches, ribs and grooves, and the cassette without its pads, for the viewer |
+| `<caliber>_print-box.3mf` (sleeve and foam drawer, PLA), `_print-cassette.3mf`, `_print-lid.3mf`, `_print-fit-test.3mf` | print-ready PrusaSlicer projects, as the [cartridge slider's](../cartridge-slider/README.md); the last three are its files |
 | `checks.json` | the build's checks: no overlap shut or stacked, pad, rounds and cassette clear, the posts' positions |
 
 ## What's here
