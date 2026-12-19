@@ -67,12 +67,16 @@ whose file has changed since. Slice those again, update the estimate, then `pyth
   `viewer.html` and use **Open folder…** to pick this folder (nothing is uploaded).
 - The top-left menu picks the **product**. **Current models** shows its current version, **Prototypes** its design
   iterations when there are any. **Compare with …** (when a product has more than one version, or between prototypes)
-  shows two side by side with one camera; **Section** cuts the models. On the sliders, **Drawer open** pulls the top
+  shows two side by side with one camera; **Section** cuts the models. **⟷ Measure**: click two points on the models
+  for the distance between them and its x, y and z parts (a point near a corner snaps to it; Esc clears).
+  **Two-colour labels** shows the engraved labels in a second colour, as printed with a filament change. On the sliders, **Drawer open** pulls the top
   drawer out, **Exploded** takes the top box apart and **Side by side** joins the boxes in a row.
 - **Playground** (the sliders): build with the boxes. Pick a caliber and click a grey tile or a box. The new box goes
   on top of that column (a box's top), in the next column (its side) or behind it, turned back to back (its back).
   **Remove** takes a box away and the ones above it come down; **Drawer** opens or shuts one. Any calibers mix, since every box is
   the same module. The panel counts the boxes, rounds, overall size, print time, filament, foam strip and silica.
+  **Bases & covers** adds the stack bases and row end covers. **Shelf** (width × depth × height inside, mm) says
+  whether the layout fits, makes the boxes past it glow, and counts how many boxes of the picked caliber a shelf takes.
   **Undo** (Ctrl+Z), **Clear** and **Rounds** (fill every drawer). The build is kept in the address, so a link shares it:
   [`#cartridge-slider/playground/0,0=308-win;1,0=9mm-luger+22-lr`](https://luizschaly.github.io/gun-3d-accessories/viewer.html#cartridge-slider/playground/0,0=308-win;1,0=9mm-luger+22-lr).
 - The view is kept in the address, starting with the product:

@@ -73,6 +73,9 @@
 "cartridge-slider v6 9mm-luger Silica cassette": "0f3c3297769b9065",
 "cartridge-slider v6 9mm-luger Silica cassette lid": "3fe65364a47caea9",
 "cartridge-slider v6 9mm-luger Sleeve": "2f4ae31f1f7ebf71",
+"cartridge-slider v6 accessories channel-cover": "82886b4bad36b738",
+"cartridge-slider v6 accessories rail-cover": "4278806593cc9dc9",
+"cartridge-slider v6 accessories stack-base": "24d0d6a7168527f8",
 "foam-cartridge-inserts v4 22-lr centre-cassette": "533abc28c396e835",
 "foam-cartridge-inserts v4 22-lr centre-cassette-lid": "0538648d4ff94d7c",
 "foam-cartridge-inserts v4 22-lr rail-columns": "d40e528c0a1ba7ea",
@@ -146,5 +149,8 @@
 "foam-cartridge-slider v4 9mm-luger Sealing front": "5f133bcf61abaee2",
 "foam-cartridge-slider v4 9mm-luger Silica cassette": "0f3c3297769b9065",
 "foam-cartridge-slider v4 9mm-luger Silica cassette lid": "3fe65364a47caea9",
-"foam-cartridge-slider v4 9mm-luger Sleeve": "2f4ae31f1f7ebf71"
+"foam-cartridge-slider v4 9mm-luger Sleeve": "2f4ae31f1f7ebf71",
+"foam-cartridge-slider v4 accessories channel-cover": "82886b4bad36b738",
+"foam-cartridge-slider v4 accessories rail-cover": "4278806593cc9dc9",
+"foam-cartridge-slider v4 accessories stack-base": "24d0d6a7168527f8"
 }

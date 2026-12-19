@@ -340,5 +340,11 @@
  "products/foam-cartridge-slider/models/v4/9mm-luger/_assembly/9mm-luger_side-channel.stl": "products/cartridge-slider/models/v6/9mm-luger/_assembly/9mm-luger_side-channel.stl",
  "products/foam-cartridge-slider/models/v4/9mm-luger/_assembly/9mm-luger_side-rail.stl": "products/cartridge-slider/models/v6/9mm-luger/_assembly/9mm-luger_side-rail.stl",
  "products/foam-cartridge-slider/models/v4/9mm-luger/_assembly/9mm-luger_silica-cassette.stl": "products/cartridge-slider/models/v6/9mm-luger/_assembly/9mm-luger_silica-cassette.stl",
- "products/foam-cartridge-slider/models/v4/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl": "products/cartridge-slider/models/v6/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl"
+ "products/foam-cartridge-slider/models/v4/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl": "products/cartridge-slider/models/v6/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
+ "products/foam-cartridge-slider/models/v4/accessories/_assembly/channel-cover.stl": "products/cartridge-slider/models/v6/accessories/_assembly/channel-cover.stl",
+ "products/foam-cartridge-slider/models/v4/accessories/_assembly/rail-cover.stl": "products/cartridge-slider/models/v6/accessories/_assembly/rail-cover.stl",
+ "products/foam-cartridge-slider/models/v4/accessories/channel-cover.stl": "products/cartridge-slider/models/v6/accessories/channel-cover.stl",
+ "products/foam-cartridge-slider/models/v4/accessories/print-accessories.3mf": "products/cartridge-slider/models/v6/accessories/print-accessories.3mf",
+ "products/foam-cartridge-slider/models/v4/accessories/rail-cover.stl": "products/cartridge-slider/models/v6/accessories/rail-cover.stl",
+ "products/foam-cartridge-slider/models/v4/accessories/stack-base.stl": "products/cartridge-slider/models/v6/accessories/stack-base.stl"
 }

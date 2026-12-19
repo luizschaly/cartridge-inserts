@@ -64,6 +64,8 @@ def estimates():
                     files = slider_files(c, part)
                     if files:
                         yield f"{key} {part['name']}", [rel(p) for p in files]
+            for it in (v.get("accessories") or {}).get("items", []):
+                yield f"{prod.name} {ver} accessories {it['id']}", [rel(it["file"])]
 
 
 def fingerprint(files):

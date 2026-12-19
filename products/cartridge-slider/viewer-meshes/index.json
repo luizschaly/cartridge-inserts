@@ -100,5 +100,10 @@
 "models/v6/9mm-luger/_assembly/9mm-luger_side-channel.stl": "f2aded62e4ee4a4604131df45e4c192f87ef6e54",
 "models/v6/9mm-luger/_assembly/9mm-luger_side-rail.stl": "67c3258fa9a25d53490f93e7b1076381ae2bd6b9",
 "models/v6/9mm-luger/_assembly/9mm-luger_silica-cassette.stl": "0a2ca8799b697949d37444cf96a82687fda7158b",
-"models/v6/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl": "b5d78229dd1e0ad28cb9cb1d23b8786ad6e2bf24"
+"models/v6/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl": "b5d78229dd1e0ad28cb9cb1d23b8786ad6e2bf24",
+"models/v6/accessories/_assembly/channel-cover.stl": "868dee16ee510cd9b5ba803ae61372f4f3155799",
+"models/v6/accessories/_assembly/rail-cover.stl": "a4107d336c5521827dddc23a8ff981164c2255d0",
+"models/v6/accessories/channel-cover.stl": "5212bfc12d18b60d2fb0e2ec3853f87227245c44",
+"models/v6/accessories/rail-cover.stl": "1ff3b546dcb13a35fea7e92b9a06d93d2f8c252d",
+"models/v6/accessories/stack-base.stl": "ac88205eeda4d68f24061819dfea13f366216a5a"
 }

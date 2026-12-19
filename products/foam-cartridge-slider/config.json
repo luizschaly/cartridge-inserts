@@ -7728,7 +7728,96 @@
       }
      ]
     }
-   ]
+   ],
+   "accessories": {
+    "items": [
+     {
+      "id": "stack-base",
+      "name": "Stack base",
+      "file": "../cartridge-slider/models/v6/accessories/stack-base.stl",
+      "view": "../cartridge-slider/models/v6/accessories/stack-base.stl",
+      "at": [
+       0,
+       0,
+       -5.2
+      ],
+      "color": "#7E8A94",
+      "size_mm": [
+       91.9,
+       174.2,
+       3.4
+      ],
+      "time": "2h29",
+      "g": 40.4,
+      "nozzle_0.6": {
+       "time": "1h20",
+       "g": 48.6
+      },
+      "note": "under the bottom box of a stack: a 2.4 mm plate with the roof's two ribs, which the box's grooves sit over; prints flat, ribs up"
+     },
+     {
+      "id": "rail-cover",
+      "name": "Rail cover",
+      "file": "../cartridge-slider/models/v6/accessories/rail-cover.stl",
+      "view": "../cartridge-slider/models/v6/accessories/_assembly/rail-cover.stl",
+      "at": [
+       0,
+       0,
+       -2.8
+      ],
+      "color": "#7E8A94",
+      "size_mm": [
+       12.4,
+       171.8,
+       3.5
+      ],
+      "time": "0h25",
+      "g": 5.2,
+      "nozzle_0.6": {
+       "time": "0h14",
+       "g": 5.6
+      },
+      "note": "slides onto the side rail of the last box in a row, from the front, until the fronts are in line; prints lying on its outer face"
+     },
+     {
+      "id": "channel-cover",
+      "name": "Channel cover",
+      "file": "../cartridge-slider/models/v6/accessories/channel-cover.stl",
+      "view": "../cartridge-slider/models/v6/accessories/_assembly/channel-cover.stl",
+      "at": [
+       0,
+       0,
+       -2.8
+      ],
+      "color": "#7E8A94",
+      "size_mm": [
+       12.4,
+       171.8,
+       4.5
+      ],
+      "time": "0h27",
+      "g": 5.8,
+      "nozzle_0.6": {
+       "time": "0h14",
+       "g": 6.4
+      },
+      "note": "slides into the side channel of the first box in a row from the back (the channel is open there) until the channel's front end stops it; prints lying on its plate"
+     }
+    ],
+    "base_t": 2.4,
+    "cover_t": 2.0,
+    "note": "PLA, one stack base under each stack and a cover on each open side of a row's boxes (a side with no box standing beside the box's foot). The same parts for every caliber. Assumptions, not printed yet: the base's 2.4 mm plate and the covers' fit, the side joint's 0.2 mm clearance.",
+    "print_file": {
+     "name": "Stack base and row end covers",
+     "file": "../cartridge-slider/models/v6/accessories/print-accessories.3mf",
+     "material": "PLA",
+     "bed_mm": [
+      180,
+      180
+     ],
+     "note": "a set: the base flat, the covers lying on their outer faces"
+    }
+   }
   }
  }
 }

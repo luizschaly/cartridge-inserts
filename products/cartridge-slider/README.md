@@ -122,7 +122,7 @@ degree roof, so the drawer still prints flat without bridges. The silica cassett
 
 A sliding dovetail joins boxes in a row. On the sleeve's right side a rail stands out 2.5 mm, 5.0 mm wide at the wall
 and 8.0 mm at its tip, in two 30 mm pieces (one at the front, one at the back: less to slide), their ends at 45
-degrees. On the left side a block stands out 3.3 mm along the whole sleeve, with the matching channel in it, 0.2 mm
+degrees. On the left side a block stands out 3.5 mm along the whole sleeve, with the matching channel in it, 0.2 mm
 clear of the rail all round, open at the back and closed at the front.
 
 - **Joining:** put the new box beside the row, its front a box length ahead, line its channel up with the rail on the
@@ -142,6 +142,29 @@ clear of the rail all round, open at the back and closed at the front.
 - **Assumption:** the 0.2 mm clearance is not printed yet. The [calibration plate](../../calibration/) has a rail
   piece and channels at 0.1, 0.2 and 0.3 mm: print it first and set `DOVE_CLR` in `generator/slider.py` to the one
   that slides by hand without play. If it is loose, the boxes still can't come apart sideways, only rattle.
+
+## Stack base and end covers
+
+Optional PLA parts, the same for every caliber (`models/v6/accessories/`, all three in `print-accessories.3mf`):
+
+- **Stack base**, 91.9 × 174.2 × 3.4 mm: a 2.4 mm plate under a stack's bottom box with the roof's two ribs on it, so
+  that box sits over them by its grooves, as on another box: the stack can't slide on the shelf, and the shelf doesn't
+  rub the bottom box. Prints flat, ribs up.
+- **Rail cover**, 12.4 × 171.8 × 3.5 mm (printed lying down): a strip with the side channel in it, the next box's
+  channel block cut off at the sleeve's side. It slides onto the rail of the last box in a row from the front until it
+  is in line with the front, and covers the rail.
+- **Channel cover**, 12.4 × 171.8 × 4.5 mm: a rail piece on a 2 mm plate. It slides into the channel of the first box
+  in a row from the back (the channel is open there) until the channel's closed front stops it; the plate closes the
+  channel.
+- A box needs a cover on a side where no box stands beside its foot. Beside a taller box (a half-height box on top of
+  another, next to a full-height one) the neighbour's wall closes the channel and the rail stands in the 3.5 mm gap
+  between the walls, so no cover goes there (and there is no room for the channel cover's plate).
+- The build checks that each part touches neither the sleeve nor the front, that moved 0.5 mm the way it is held it
+  hits the sleeve, and that the covers slide on along the whole length touching nothing (`accessories/checks.json`).
+- Slicer estimates, PLA: base 2 h 29 min, 40.4 g at 0.4 mm (1 h 20 min, 48.6 g at 0.6 mm); rail cover 25 min, 5.2 g
+  (14 min, 5.6 g); channel cover 27 min, 5.8 g (14 min, 6.4 g).
+- **Assumptions:** the 2.4 mm plate and the 2 mm channel cover plate; the covers use the side joint's 0.2 mm clearance,
+  so they fit as the boxes do. Not printed yet.
 
 ## Silica cassette
 
@@ -180,6 +203,7 @@ In `models/v6/<caliber>/`:
 | `<caliber>_coupon-sleeve.stl`, `<caliber>_coupon-drawer.stl` | fit test: a short sleeve piece (standing, use a brim) and the drawer's latch end (3 mm brim), with a stretch of the rails. Print these first |
 | `_assembly/` | copies of the latches, ribs and grooves, the side rail and channel, the front and its foam strip as assembled, and the cassette without its pads, for the viewer |
 | `<caliber>_print-box.3mf`, `_print-front.3mf`, `_print-cassette.3mf`, `_print-lid.3mf`, `_print-fit-test.3mf`, `_print-seal-test.3mf` | print-ready PrusaSlicer projects (above) |
+| `../accessories/stack-base.stl`, `rail-cover.stl`, `channel-cover.stl` | the [stack base and end covers](#stack-base-and-end-covers), as they print (`_assembly/` has the covers as fitted, `print-accessories.3mf` all three, `checks.json` their checks) |
 | `checks.json` | the build's checks: the module (outline, width and height factors), the hole layout, no overlap shut, stacked or side by side, rounds to roof, the seal closing all round, hooks catching and passing their slots, rails steering, cassette clearances, print sizes |
 
 **Not printed yet.** The 0.3 mm clearance per side, the 0.6 mm bumps and the 1.6 mm arms, the rails' 0.15 mm, and the
@@ -213,9 +237,15 @@ v5 (each caliber its own size) in [`74f3072`](https://github.com/luizschaly/gun-
 In the viewer: the caliber buttons pick the caliber, **1 box / Stack of 2 / 3** stacks them (**Side by side** puts them in a row instead), **Drawer open** pulls the
 top drawer out, **Exploded** takes the top box apart (drawer, front, foam strip, cassette and lid pulled away from the
 sleeve), **Rounds** fills it, **Print planner** counts boxes, time, PLA, the cassettes' PETG and silica for a
-number of rounds (with the foam strip), and **▶ Animate** shows the silica cassette going in, the seal, opening,
+number of rounds (with the foam strip), **⟷ Measure** gives the distance between two points you click on the models,
+**Two-colour labels** shows the engraved caliber and count on the fronts and cassette lids in a second colour, as they
+print with the filament change, and **▶ Animate** shows the silica cassette going in, the seal, opening,
 shutting, stacking and a box sliding on beside another along the side joint. **Playground** builds with the boxes:
 mix calibers, stack them, line them up side by side or back to back, open drawers, and see the totals for the build.
+**Bases & covers** adds a stack base under every column and covers on the open sides, and counts them. **Shelf** takes
+a shelf's inside width, depth and height: the layout fits or not (by how much, the boxes past it glow), and how many
+boxes of the caliber being placed fit (side by side, stacked, and two back to back when the shelf is deep enough and
+open at the back).
 
 Scope: storage and presentation only. The drawer holds rounds standing in their holes; nothing here feeds, loads or
 retains ammunition for use.
@@ -223,4 +253,5 @@ retains ammunition for use.
 Viewer addresses: `#cartridge-slider/v6/<caliber>/insert/<boxes>/<flags>` (flags: `shut`, `exploded`, `row`, `r<rounds>`, `plan`).
 The playground: `#cartridge-slider/playground/<columns>/<flags>`. A column is `<i>,<row>=<caliber>+<caliber>…`, from the
 bottom up, separated by `;`, where `<i>` is its place along the row and row 1 is behind, turned round. `*` after a
-caliber means its drawer is open. Flags: `r` (rounds) and `c:<caliber>` (the one being placed).
+caliber means its drawer is open. Flags: `r` (rounds), `a` (bases and covers), `s:<W>x<D>x<H>` (a shelf, mm) and
+`c:<caliber>` (the one being placed).

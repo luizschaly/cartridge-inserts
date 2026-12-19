@@ -59,6 +59,7 @@ Files (in `models/v4/<caliber>/` or, when shared, in the cartridge slider's fold
 | `<caliber>_coupon-sleeve.stl`, `<caliber>_coupon-drawer.stl` | fit test: a short sleeve piece (standing, use a brim) and the drawer's latch end. Print these first |
 | `_assembly/` | copies of the latches, ribs and grooves, the front and its foam strip as assembled, and the cassette without its pads, for the viewer |
 | `<caliber>_print-box.3mf` (sleeve and foam drawer, PLA), `_print-front.3mf`, `_print-cassette.3mf`, `_print-lid.3mf`, `_print-fit-test.3mf`, `_print-seal-test.3mf` | print-ready PrusaSlicer projects, as the [cartridge slider's](../cartridge-slider/README.md); the last five are its files |
+| `accessories/` | the stack base and end covers, the [cartridge slider's](../cartridge-slider/README.md#stack-base-and-end-covers) files |
 | `checks.json` | the build's checks: the module, no overlap shut or stacked, the seal, hooks and rails, pad, rounds and cassette clear, the posts' positions |
 
 ## What's here
@@ -81,7 +82,8 @@ caliber its own size) in [`74f3072`](https://github.com/luizschaly/gun-3d-access
 
 In the viewer: the caliber buttons pick the caliber, **1 box / Stack of 2 / 3** stacks them (**Side by side** puts them in a row instead), **Drawer open** pulls the
 top drawer out, **Exploded** takes the top box apart, **Rounds** fills it, **Print planner** counts boxes, time, PLA, PETG, foam and silica for a number of
-rounds, **Playground** builds with the boxes (mixed calibers, stacked, side by side, back to back), and **▶ Animate** shows the silica cassette and the pad going in, the drawer shutting, the seal, the boxes
+rounds, **Playground** builds with the boxes (mixed calibers, stacked, side by side, back to back, with bases and covers, in a
+shelf), **⟷ Measure** and **Two-colour labels** as on the cartridge slider, and **▶ Animate** shows the silica cassette and the pad going in, the drawer shutting, the seal, the boxes
 stacking and a box joining side by side.
 
 Scope: storage and presentation only. The drawer holds rounds standing in a foam pad; nothing here feeds, loads or

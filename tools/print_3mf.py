@@ -239,6 +239,23 @@ def build_caliber(prod, c, cache):
     return entries
 
 
+def build_accessories(prod, acc, cache):
+    """One plate with a set of the product's accessories (a stack base and both row end covers), PLA."""
+    parts = [(it["file"], it["name"], 0) for it in acc["items"]]
+    meshes = []
+    for file, _, _ in parts:
+        p = (prod / file).resolve()
+        if p not in cache:
+            cache[p] = load(p)
+        meshes.append(cache[p])
+    where, used = arrange(meshes, [0] * len(meshes))
+    objs = [(m, name, at, dict(INFILL)) for (_, name, _), m, at in zip(parts, meshes, where)]
+    path = (prod / acc["items"][0]["file"]).parent / "print-accessories.3mf"
+    write_3mf(path, "Stack base and row end covers (PLA)", objs, False)
+    return {"name": "Stack base and row end covers", "file": path.relative_to(prod).as_posix(), "material": "PLA",
+            "bed_mm": [int(used[0]), int(used[1])], "note": "a set: the base flat, the covers lying on their outer faces"}
+
+
 def main(args):
     for cfg_path in sorted(ROOT.glob("products/*/config.json")):
         prod = cfg_path.parent
@@ -250,6 +267,9 @@ def main(args):
                     continue
                 c["print_files"] = build_caliber(prod, c, cache)
                 n += len(c["print_files"])
+            if ver.get("accessories"):
+                ver["accessories"]["print_file"] = build_accessories(prod, ver["accessories"], cache)
+                n += 1
         cfg_path.write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n")
         print(f"{prod.name}: {n} 3MF files")
     return 0

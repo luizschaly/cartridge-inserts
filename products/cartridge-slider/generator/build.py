@@ -85,6 +85,8 @@ SLICED = {"0.4": {
     "308-win": {"sleeve": ("8h39", 170.6), "drawer": ("9h05", 188.5), "drawer-light": ("3h55", 82.1), "front": ("0h59", 28.1), "seal-cup": ("1h14", 34.5),
              "coupon-sleeve": ("1h10", 24.1), "coupon-drawer": ("1h12", 23.4), "cassette": ("1h18", 18.3), "cassette-lid": ("0h05", 1.5)},
 }}
+SLICED["0.4"]["accessories"] = {"stack-base": ("2h29", 40.4), "rail-cover": ("0h25", 5.2), "channel-cover": ("0h27", 5.8)}
+SLICED["0.6"]["accessories"] = {"stack-base": ("1h20", 48.6), "rail-cover": ("0h14", 5.6), "channel-cover": ("0h14", 6.4)}
 # The nozzle profiles above, for the viewer's planner (the cartridge inserts' print profiles, PLA).
 PROFILES = {"0.4": {"nozzle": 0.4, "layer_height": 0.2, "extrusion_width": 0.45, "perimeters": 3, "infill": "15 % gyroid"},
             "0.6": {"nozzle": 0.6, "layer_height": 0.3, "extrusion_width": 0.65, "perimeters": 2, "infill": "15 % gyroid",
@@ -531,18 +533,55 @@ def module_validation(prod, ver, cals):
     (prod / "models" / ver / "module.json").write_text(json.dumps(out, indent=1) + "\n")
 
 
+def build_accessories(prod, ver):
+    """The stack base and the row end covers (slider.accessories), the same for every caliber: writes
+    <prod>/models/<ver>/accessories/ and returns the version's "accessories" entry. Positions are in a box's drawer
+    frame, as its parts'."""
+    C.set_caliber(C.REF_CID)
+    C.BAY = SILICA_T + SILICA_CLR
+    box, S, _, _ = C.build()
+    parts, rep = C.accessories(box, S, box.front)
+    out, rel, fl = prod / "models" / ver / "accessories", f"models/{ver}/accessories/", box.floor
+    names = {"stack-base": "Stack base", "rail-cover": "Rail cover", "channel-cover": "Channel cover"}
+    notes = {"stack-base": f"under the bottom box of a stack: a {C.BASE_T:g} mm plate with the roof's two ribs, which the box's "
+                           "grooves sit over; prints flat, ribs up",
+             "rail-cover": "slides onto the side rail of the last box in a row, from the front, until the fronts are in line; "
+                           "prints lying on its outer face",
+             "channel-cover": "slides into the side channel of the first box in a row from the back (the channel is open there) "
+                              "until the channel's front end stops it; prints lying on its plate"}
+    items = []
+    for k, (asm, pp) in parts.items():
+        save(pp, out / f"{k}.stl")
+        if k == "stack-base":
+            view, at = rel + f"{k}.stl", [0, 0, round(-fl - C.BASE_T, 2)]       # flat: the print pose, lowered
+        else:
+            save(asm, out / "_assembly" / f"{k}.stl", rest=False)
+            view, at = rel + f"_assembly/{k}.stl", [0, 0, round(-fl, 2)]
+        T = {nz: sliced("accessories", k, nz) for nz in SLICED}
+        items.append({"id": k, "name": names[k], "file": rel + f"{k}.stl", "view": view, "at": at, "color": C.C_SLEEVE,
+                      "size_mm": rep[f"{k}_print_mm"], "time": T["0.4"][0], "g": T["0.4"][1],
+                      "nozzle_0.6": {"time": T["0.6"][0], "g": T["0.6"][1]}, "note": notes[k]})
+    (out / "checks.json").write_text(json.dumps(rep, indent=1) + "\n")
+    print(ver, "accessories", json.dumps(rep), flush=True)
+    return {"items": items, "base_t": C.BASE_T, "cover_t": C.COVER_T,
+            "note": "PLA, one stack base under each stack and a cover on each open side of a row's boxes (a side with no box "
+                    "standing beside the box's foot). The same parts for every caliber. Assumptions, not printed yet: the base's "
+                    f"{C.BASE_T:g} mm plate and the covers' fit, the side joint's {C.DOVE_CLR:g} mm clearance."}
+
+
 def write_config(prod, spec, top):
     """Build version spec["key"] for every caliber and write config.json; `top` holds the product's own fields (title,
     description, variants, unit)."""
     ver = spec["key"]
     cals = [build_caliber(prod, ver, spec, cid) for cid in ALL]
     module_validation(prod, ver, cals)
+    acc = build_accessories(prod, ver)
     C.set_caliber(ALL[0])
     C.BAY = 0.0
     cfg = {"title": top["title"], "description": top["description"], "status": ver, "calibers": {c["id"]: c["name"] for c in cals},
            "variants": top["variants"], "unit": top["unit"], "print": {"profiles": PROFILES},
            "versions": {ver: {"title": spec["title"], "version": spec["version"], "design": "C1-D + C2-A",
-                              "description": spec["description"], "calibers": cals}}}
+                              "description": spec["description"], "calibers": cals, "accessories": acc}}}
     (prod / "config.json").write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n")
     refresh_viewer()
 

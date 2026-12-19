@@ -137,6 +137,10 @@ DOVE_LIP = 2.0          # the channel's lips over the rail's tip
 DOVE_BACK = 0.8         # the channel block behind the rail's tip
 DOVE_SEG = 30.0         # the rail in two pieces this long, at the front and the back (less to slide)
 DOVE_Q = DOVE[0] + DOVE_CLR + DOVE_BACK                # the channel block stands out this far: boxes this far apart
+# accessories, the same for every caliber (the module's footprint, the joint at one height): a stack base and the covers
+# for a row's two open ends (assumptions)
+BASE_T = 2.4            # stack base plate thickness; the roof's ribs stand on it
+COVER_T = WALL          # channel cover: the plate over the channel's mouth
 REF_CAL = G.caliber(next(c for c in CI_CALS if c["id"] == REF_CID))
 set_caliber("9mm-luger")
 
@@ -599,6 +603,49 @@ def seal_checks(box, S, D, plain, rep):
     rep["strip_length_mm"] = round(2 * sum(box.bore().offset(-GAP - CHAN_D, JoinType.Miter).bounds()[2:]) -
                                    2 * sum(box.bore().offset(-GAP - CHAN_D, JoinType.Miter).bounds()[:2]))
     return front, strip
+
+
+def accessories(box, S, front):
+    """The stack base and the row end covers, assembled to box (sleeve coordinates), with their checks.
+
+    base:          a plate under the box's footprint (front included) with the roof's two ribs on it: the bottom box of a
+                   stack sits on it with its grooves over the ribs, as on another box.
+    rail cover:    a strip with the side channel (the channel block of the next box, cut off at the sleeve's side): slides
+                   onto the rail of the last box in a row from the front, and stops with the fronts in line.
+    channel cover: the side rail on a COVER_T plate that closes the channel's mouth: slides into the channel of the first
+                   box in a row from the back (the channel is open there) until the channel's closed front end stops it.
+    Returns {name: (part assembled, part in its print pose)} and the checks."""
+    rib, _ = ribs(box)
+    y0 = -POCKET - FACE_T
+    plate = G.prism(G.rrect(WS, box.ls - y0, 2.0, 0, y0), -BASE_T, 0.0, top=("chamfer", 0.6), bottom=("chamfer", 0.6))
+    base = plate + rib.translate((0, 0, -box.hs))
+    rail, block, chan = box.dovetail()
+    pitch = WS + DOVE_Q
+    rail_cover = ((block - chan) ^ ext(rect(-50, -100, 0, 400), -10, 200)).translate((pitch, 0, 0))
+    h0, bh = DOVE_Z - DOVE[2] / 2 - DOVE_CLR - DOVE_LIP, DOVE[2] + 2 * DOVE_CLR + 2 * DOVE_LIP
+    back = along_y(G.chamfer_rect(COVER_T, bh, 0.6, -DOVE_Q - COVER_T, h0), -POCKET, box.ls)
+    chan_cover = rail.translate((-pitch, 0, 0)) + back
+    rep = {}
+    for nm, m in (("base", base), ("rail_cover", rail_cover), ("channel_cover", chan_cover)):
+        assert components(m) == 1, nm
+        rep[f"{nm}_overlap_mm3"] = round((m ^ (S + front)).volume(), 3)
+        assert rep[f"{nm}_overlap_mm3"] < 0.01, (nm, rep)
+    held = lambda m, moves: {k: round((S ^ m.translate(v)).volume(), 2) for k, v in moves}
+    rep["base_held_mm3"] = held(base, (("left", (-0.5, 0, 0)), ("right", (0.5, 0, 0)), ("forward", (0, -0.5, 0)), ("back", (0, 0.5, 0))))
+    rep["rail_cover_held_mm3"] = held(rail_cover, (("apart", (0.5, 0, 0)), ("up", (0, 0, 0.5)), ("down", (0, 0, -0.5)), ("back", (0, 0.5, 0))))
+    rep["channel_cover_held_mm3"] = held(chan_cover, (("apart", (-0.5, 0, 0)), ("up", (0, 0, 0.5)), ("down", (0, 0, -0.5)), ("forward", (0, -0.5, 0))))
+    for k in ("base_held_mm3", "rail_cover_held_mm3", "channel_cover_held_mm3"):
+        assert min(rep[k].values()) > 0.5, (k, rep[k])
+    for nm, m, sg in (("rail_cover", rail_cover, -1), ("channel_cover", chan_cover, 1)):   # slide on touching nothing
+        rep[f"{nm}_slide_overlap_mm3"] = max(round((S ^ m.translate((0, sg * dy, 0))).volume(), 3) for dy in range(0, int(box.ls + POCKET) + 6, 5))
+        assert rep[f"{nm}_slide_overlap_mm3"] < 0.01, (nm, rep)
+    parts = {"stack-base": (base, base), "rail-cover": (rail_cover, rail_cover.rotate((0, 90, 0))),   # covers lie on their outer face
+             "channel-cover": (chan_cover, chan_cover.rotate((0, -90, 0)))}
+    for nm, (_, pp) in parts.items():
+        b = pp.bounding_box()
+        rep[f"{nm}_print_mm"] = [round(b[3] - b[0], 1), round(b[4] - b[1], 1), round(b[5] - b[2], 1)]
+        rep[f"{nm}_g"] = grams(pp, PLA)
+    return parts, rep
 
 
 def front_print(front):

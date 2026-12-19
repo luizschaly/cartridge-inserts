@@ -184,6 +184,11 @@
   #play th, #play td { padding: 2px 6px 2px 0; text-align: right; } #play th:first-child, #play td:first-child { text-align: left; }
   #play th { font-weight: 600; color: #5b636d; font-size: 12px; border-bottom: 1px solid #dde0e4; }
   #play tr.tot td { border-top: 1px solid #dde0e4; font-weight: 600; }
+  #msvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  #msvg text { font: 600 13px system-ui, sans-serif; fill: #14181c; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+  #msvg .sub { font-weight: 400; font-size: 11.5px; }
+  #play .shelf input { width: 4.6em; padding: 2px 4px; font: inherit; }
+  #play .shelf { margin-top: 10px; }
   #play dl { margin: 10px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; } #play dt { color: #5b636d; } #play dd { margin: 0; }
   #play .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
   #play select { padding: 1px 4px; }
@@ -243,6 +248,7 @@
       <button data-tool="drawer" aria-pressed="false" title="Click a box to open or shut its drawer">⇆ Drawer</button>
     </div>
     <label title="Fill every drawer with rounds"><input type="checkbox" id="prounds"> Rounds</label>
+    <label id="paccl" title="A stack base under every column, and covers on the open ends of each row"><input type="checkbox" id="pacc"> Bases &amp; covers</label>
     <button id="pundo" title="Undo (Ctrl+Z)">Undo</button>
     <button id="pclear" title="Take every box away">Clear</button>
     <button id="pfit" title="Fit the view to the build">Fit view</button>
@@ -256,6 +262,8 @@
     </select>
     <input type="range" id="secpos" min="0" max="1000" value="500" aria-label="Section position" hidden>
     <label id="secflipl" hidden><input type="checkbox" id="secflip"> Flip</label>
+    <button id="measure" aria-pressed="false" title="Click two points on the models to measure between them; a point snaps to a corner nearby. Esc clears.">⟷ Measure</button>
+    <label id="tonel" title="Show the engraved labels (sealing fronts, cassette lids) in a second colour, as printed with the filament change at 0.6 mm"><input type="checkbox" id="tone" checked> Two-colour labels</label>
     <button id="pick">Open folder…</button>
     <input type="file" id="folder" webkitdirectory multiple hidden>
   </div>
@@ -275,6 +283,7 @@
   <button class="panel" id="showpanel" hidden>☰ Prototypes</button>
   <div class="panel" id="hint">Drag: rotate · Right-drag or Shift-drag: pan · Wheel or pinch: zoom · Double-click: reset view</div>
   <div class="panel" id="status"></div>
+  <svg id="msvg" aria-hidden="true"></svg>
   <div class="panel" id="anim" hidden>
     <div class="row"><b id="animname"></b><span id="animstep"></span><span id="animdots"></span>
       <span class="ctl"><button id="animrestart" title="From the start" aria-label="From the start">⏮</button><button id="animplay" aria-label="Play or pause">⏸</button><button id="animspeed" title="Speed">1×</button><button id="animclose" title="Close the animation (Esc)" aria-label="Close the animation">✕</button></span></div>
@@ -418,7 +427,7 @@ const VS = `attribute vec3 p; attribute vec3 n; uniform mat4 vp; uniform vec3 of
   void main() { vw = p + off; vn = n; gl_Position = vp * vec4(vw, 1.0); }`;
 // clip: section plane (points with dot(p, clip.xyz) > clip.w are cut away); sec = 1 paints the inside faces as the cut colour.
 const FS = `precision highp float; varying vec3 vn; varying vec3 vw; uniform vec3 col; uniform vec3 eye; uniform vec4 clip; uniform float sec;
-  uniform float alpha; uniform float glow;
+  uniform float alpha; uniform float glow; uniform vec4 tt; uniform float ton; uniform vec3 col2;
   void main() {
     if (dot(vw, clip.xyz) > clip.w) discard;
     if (sec > 0.5 && !gl_FrontFacing) { gl_FragColor = vec4(mix(col, vec3(0.78, 0.16, 0.14), 0.55) * 0.8, 1.0); return; }
@@ -426,7 +435,9 @@ const FS = `precision highp float; varying vec3 vn; varying vec3 vw; uniform vec
     vec3 L1 = normalize(vec3(0.45, -0.55, 0.75)), L2 = normalize(vec3(-0.4, 0.5, -0.5));
     float d = 0.72 * max(dot(N, L1), 0.0) + 0.22 * max(dot(N, L2), 0.0);
     float s = 0.18 * pow(max(dot(N, normalize(L1 + V)), 0.0), 48.0);
-    vec3 c = mix(col, vec3(1.0, 0.42, 0.17), glow);          // glow: an animation's highlight
+    // two-colour labels: past the first 0.6 mm behind the labelled face (tt: its plane) the print is in the second colour
+    vec3 base = ton > 0.5 && tt.w - dot(vw, tt.xyz) > 0.55 ? col2 : col;
+    vec3 c = mix(base, vec3(1.0, 0.42, 0.17), glow);         // glow: an animation's highlight
     gl_FragColor = vec4(c * (0.32 + 0.22 * (0.5 + 0.5 * N.z) + d) + s, alpha);
   }`;
 function shader(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
@@ -436,9 +447,10 @@ if (gl) {
   gl.attachShader(prog, shader(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
   gl.useProgram(prog);
   at = { p: gl.getAttribLocation(prog, "p"), n: gl.getAttribLocation(prog, "n") };
-  un = Object.fromEntries(["vp", "off", "col", "eye", "clip", "sec", "alpha", "glow"].map(k => [k, gl.getUniformLocation(prog, k)]));
+  un = Object.fromEntries(["vp", "off", "col", "eye", "clip", "sec", "alpha", "glow", "tt", "ton", "col2"].map(k => [k, gl.getUniformLocation(prog, k)]));
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.uniform3fv(un.col2, [0.93, 0.905, 0.855]);                      // the labels' second colour: a light ivory
 }
 
 const up = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };   // a GPU buffer
@@ -485,7 +497,7 @@ function mesh(path, flip = false, turn = null, stand = false) {
         const lo = m.min, hi = m.max;
         m.min = [tx - hi[0], ty - hi[1], lo[2]]; m.max = [tx - lo[0], ty - lo[1], hi[2]];
       }
-      return { pos: up(m.v), nrm: up(m.nrm), count: m.v.length / 3, min: m.min, max: m.max, tris: m.tris };
+      return { pos: up(m.v), nrm: up(m.nrm), count: m.v.length / 3, min: m.min, max: m.max, tris: m.tris, v: m.v, tone: labelFace(path, flip, turn) };
     });
     p.catch(() => meshes.delete(key));              // a failed load may be retried later
     meshes.set(key, p);
@@ -493,6 +505,14 @@ function mesh(path, flip = false, turn = null, stand = false) {
   return meshes.get(key);
 }
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+// The face a part's two-colour label is engraved in, as [axis, sign] in the mesh as shown (after flip / turn): the
+// sliders' sealing fronts (assembled: the face towards -y; as printed: face down) and the cassette lids (plate down in
+// the file, up when flipped). The generators engrave these 0.6 mm deep and the 3MF files change filament at 0.6 mm.
+function labelFace(path, flip, turn) {
+  const f = /_assembly\/[^/]*sealing-front\.stl$/i.test(path) ? [1, -1] : /sealing-front\.stl$/i.test(path) ? [2, -1]
+    : /cassette-lid\.stl$/i.test(path) ? [2, flip ? 1 : -1] : null;
+  return f && turn && f[0] < 2 ? [f[0], -f[1]] : f;
+}
 
 // ------------------------------------------------------------------ camera (Z up, orbit around a target)
 const cam = { theta: -1.05, phi: 0.6, dist: 400, target: [0, 0, 0], fit: 400 };
@@ -554,12 +574,16 @@ function draw() {
     pass(it => !it.overlay && a(it) > 0.01 && a(it) <= 0.985);
     gl.depthMask(true); gl.disable(gl.BLEND);
   }
+  measureDraw();
 }
 function drawItem(it) {
   gl.bindBuffer(gl.ARRAY_BUFFER, it.m.pos); gl.enableVertexAttribArray(at.p); gl.vertexAttribPointer(at.p, 3, gl.FLOAT, false, 0, 0);
   gl.bindBuffer(gl.ARRAY_BUFFER, it.m.nrm); gl.enableVertexAttribArray(at.n); gl.vertexAttribPointer(at.n, 3, gl.FLOAT, false, 0, 0);
   gl.uniform3fv(un.off, it.off); gl.uniform3fv(un.col, it.col);
   gl.uniform1f(un.alpha, it.overlay ? 1 : it.alpha ?? 1); gl.uniform1f(un.glow, it.overlay ? Math.max(0.55, it.glow || 0) : it.glow || 0);
+  const f = $("tone").checked && it.m.tone;
+  gl.uniform1f(un.ton, f ? 1 : 0);
+  if (f) { const [a, sg] = f, n = [0, 0, 0]; n[a] = sg; gl.uniform4fv(un.tt, [...n, sg * ((sg > 0 ? it.m.max[a] : it.m.min[a]) + it.off[a])]); }
   gl.drawArrays(gl.TRIANGLES, 0, it.m.count);
 }
 const redraw = () => { if (gl && !frame) frame = requestAnimationFrame(draw); };
@@ -626,9 +650,11 @@ canvas.addEventListener("pointerdown", e => {
 canvas.addEventListener("pointerup", e => {
   const single = ptrs.size === 1;
   ptrs.delete(e.pointerId); pinch = 0; mid = null;
+  const click = single && tap && e.button === 0 && performance.now() - tap.t < 700 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 6;
+  if (MS.on) { if (click) measureClick(e); tap = null; return; }
   // the playground: a click (or tap) that didn't move places, removes or opens a box
   if (mode === "playground") {
-    if (single && tap && e.button === 0 && performance.now() - tap.t < 700 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 6) playClick(e);
+    if (click) playClick(e);
     tap = null; return;
   }
   // double-tap resets the view (touch screens don't send dblclick reliably)
@@ -662,8 +688,96 @@ canvas.addEventListener("pointermove", e => {
 });
 function zoom(f) { cam.dist = Math.max(cam.fit * 0.05, Math.min(cam.fit * 5, cam.dist * f)); redraw(); }
 canvas.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(e.deltaY * 0.0012)); }, { passive: false });
-canvas.addEventListener("dblclick", () => { if (mode !== "playground") frameAll(false); });
-canvas.addEventListener("pointermove", e => { if (mode === "playground" && !ptrs.size && e.pointerType === "mouse") playHover(e); });
+canvas.addEventListener("dblclick", () => { if (mode !== "playground" && !MS.on) frameAll(false); });
+
+// ------------------------------------------------------------------ measuring
+// Two points picked on the models (a ray against every visible triangle; a point within 8 px of a triangle's corner
+// snaps to it), the distance between them and its x, y, z parts, drawn over the view.
+const MS = { on: false, pts: [] };
+function paneCss() {                                   // the main view's pane, CSS pixels
+  const r = canvas.getBoundingClientRect(), x0 = panelInset();
+  return { r, x0, w: Math.max(1, r.width - x0 - rightInset()), h: Math.max(1, r.height) };
+}
+function rayAt(e) {                                    // a ray through a point of the canvas, world coordinates
+  const { r, x0, w, h } = paneCss(), a = w / h, t = Math.tan(0.3);
+  const x = (e.clientX - r.left - x0) / w * 2 - 1, y = 1 - (e.clientY - r.top) / h * 2;
+  const { eye, r: rv, u } = matrices(a), f = norm(sub(cam.target, eye));
+  return { o: eye, d: norm([0, 1, 2].map(k => f[k] + x * a * t * rv[k] + y * t * u[k])) };
+}
+function toScreen(p) {                                 // a world point -> [x, y] in the canvas, CSS pixels (null: behind)
+  const { x0, w, h } = paneCss(), { vp } = matrices(w / h);
+  const c = [0, 1, 2, 3].map(i => vp[i] * p[0] + vp[4 + i] * p[1] + vp[8 + i] * p[2] + vp[12 + i]);
+  return c[3] > 1e-6 ? [x0 + (c[0] / c[3] + 1) / 2 * w, (1 - c[1] / c[3]) / 2 * h] : null;
+}
+function pickPoint(e) {
+  const ray = rayAt(e), d = ray.d, clip = clipPlane();
+  let best = null;
+  for (const it of items) {
+    if (!visible(it) || it.overlay || it.tile || (it.alpha ?? 1) < 0.3 || !it.m.v) continue;
+    const lo = it.m.min.map((v, a) => v + it.off[a]), hi = it.m.max.map((v, a) => v + it.off[a]), hb = hitAABB(ray, lo, hi);
+    if (!hb || (best && hb.t > best.t)) continue;
+    const v = it.m.v, o = ray.o.map((x, a) => x - it.off[a]);
+    for (let i = 0; i < v.length; i += 9) {          // Möller–Trumbore
+      const e1x = v[i+3] - v[i], e1y = v[i+4] - v[i+1], e1z = v[i+5] - v[i+2], e2x = v[i+6] - v[i], e2y = v[i+7] - v[i+1], e2z = v[i+8] - v[i+2];
+      const px = d[1] * e2z - d[2] * e2y, py = d[2] * e2x - d[0] * e2z, pz = d[0] * e2y - d[1] * e2x, det = e1x * px + e1y * py + e1z * pz;
+      if (Math.abs(det) < 1e-12) continue;
+      const inv = 1 / det, tx = o[0] - v[i], ty = o[1] - v[i+1], tz = o[2] - v[i+2], u = (tx * px + ty * py + tz * pz) * inv;
+      if (u < 0 || u > 1) continue;
+      const qx = ty * e1z - tz * e1y, qy = tz * e1x - tx * e1z, qz = tx * e1y - ty * e1x, w = (d[0] * qx + d[1] * qy + d[2] * qz) * inv;
+      if (w < 0 || u + w > 1) continue;
+      const t = (e2x * qx + e2y * qy + e2z * qz) * inv;
+      if (t <= 0 || (best && t >= best.t)) continue;
+      const p = [0, 1, 2].map(a => ray.o[a] + t * d[a]);
+      if (p[0] * clip[0] + p[1] * clip[1] + p[2] * clip[2] > clip[3]) continue;   // cut away by the section
+      best = { t, p, it, i };
+    }
+  }
+  if (!best) return null;
+  const { r } = paneCss(), at = [e.clientX - r.left, e.clientY - r.top];
+  let snap = null, dmin = 8;
+  for (let k = 0; k < 3; k++) {
+    const q = [0, 1, 2].map(a => best.it.m.v[best.i + 3 * k + a] + best.it.off[a]), s = toScreen(q);
+    if (s && Math.hypot(s[0] - at[0], s[1] - at[1]) < dmin) { dmin = Math.hypot(s[0] - at[0], s[1] - at[1]); snap = q; }
+  }
+  return { p: snap || best.p, snap: !!snap, name: best.it.name || "" };
+}
+function measureClick(e) {
+  if (cmpItems) { status("Measuring works on one model at a time: close the comparison", 2500); return; }
+  const hit = pickPoint(e);
+  if (!hit) { status("Nothing there: click on a model", 1500); return; }
+  if (MS.pts.length >= 2) MS.pts = [];
+  MS.pts.push(hit); status(""); redraw();
+}
+const f2 = v => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2);
+function measureDraw() {
+  const svg = $("msvg");
+  if (!MS.on || !MS.pts.length) { if (svg.childElementCount) svg.replaceChildren(); return; }
+  const sp = MS.pts.map(q => toScreen(q.p));
+  let h = "";
+  if (sp.length === 2 && sp[0] && sp[1]) {
+    const [a, b] = MS.pts.map(q => q.p), dv = sub(b, a), dist = Math.hypot(...dv), m = [(sp[0][0] + sp[1][0]) / 2, (sp[0][1] + sp[1][1]) / 2];
+    h += `<line x1="${sp[0][0]}" y1="${sp[0][1]}" x2="${sp[1][0]}" y2="${sp[1][1]}" stroke="#fff" stroke-width="4"/>`
+       + `<line x1="${sp[0][0]}" y1="${sp[0][1]}" x2="${sp[1][0]}" y2="${sp[1][1]}" stroke="#d8432a" stroke-width="2"/>`
+       + `<text x="${m[0] + 10}" y="${m[1] - 8}">${f2(dist)} mm</text>`
+       + `<text class="sub" x="${m[0] + 10}" y="${m[1] + 8}">Δx ${f2(dv[0])} · Δy ${f2(dv[1])} · Δz ${f2(dv[2])}</text>`;
+  }
+  MS.pts.forEach((q, k) => { const s = sp[k]; if (!s) return;
+    h += q.snap ? `<rect x="${s[0] - 4.5}" y="${s[1] - 4.5}" width="9" height="9" fill="#d8432a" stroke="#fff" stroke-width="2"/>`
+                : `<circle cx="${s[0]}" cy="${s[1]}" r="4.5" fill="#d8432a" stroke="#fff" stroke-width="2"/>`; });
+  svg.innerHTML = h;
+}
+function measureMode(on) {
+  MS.on = on; MS.pts = [];
+  $("measure").setAttribute("aria-pressed", on);
+  canvas.style.cursor = on ? "crosshair" : "";
+  if (on) { status("Measure: click a point on a model, then another", 2500); if (mode === "playground") playHover(null); }
+  redraw();
+}
+$("measure").onclick = () => measureMode(!MS.on);
+addEventListener("keydown", e => { if (e.key === "Escape" && MS.on && MS.pts.length) { MS.pts = []; redraw(); } });
+$("tone").checked = (() => { try { return localStorage.getItem("tone") !== "0"; } catch { return true; } })();
+$("tone").onchange = () => { try { localStorage.setItem("tone", $("tone").checked ? "1" : "0"); } catch {} redraw(); };
+canvas.addEventListener("pointermove", e => { if (mode === "playground" && !MS.on && !ptrs.size && e.pointerType === "mouse") playHover(e); });
 canvas.addEventListener("pointerleave", () => { if (mode === "playground") playHover(null); });
 
 // ------------------------------------------------------------------ shared UI
@@ -684,8 +798,9 @@ const saved = { current: null, prototype: null, playground: null };
 const HINT = $("hint").textContent;
 function setMode(m, hash) {
   if (m === mode && !hash) return;
+  MS.pts = [];
   if (A.spec) { stopAnim(false); items = []; }          // an animation isn't kept: coming back shows the view again
-  if (mode === "playground" && m !== mode) { PL.ghost = []; PL.hover = null; items = PL.items.concat(PL.tileItems); }
+  if (mode === "playground" && m !== mode) { PL.ghost = []; PL.hover = null; items = PL.items.concat(PL.tileItems, PL.shelfItems); }
   if (m !== mode) saved[mode] = !items.length ? null : { items, cmpItems, cam: JSON.parse(JSON.stringify(cam)), hash: location.hash, lblA: $("lblA").innerHTML, lblB: $("lblB").innerHTML };
   const mode0 = mode;
   mode = m;
@@ -1333,8 +1448,9 @@ $("planbtn").onclick = () => togglePlanner();
 // Build with the boxes of a modular product (every caliber's c.module: the same width and depth, a full or half height):
 // columns on a grid, one box on top of the other. Row 0 faces the front (-y); row 1 stands behind it turned round, back to
 // back. A column is a list of boxes from the bottom up: taking one away brings the ones above it down.
-// Address: #<product>/playground/<i>,<j>=<caliber>+<caliber>*;.../<flags>: "*" an open drawer; flags: "r" rounds, "c:<caliber>".
-const PL = { cols: new Map(), tool: "add", cal: null, rounds: false, undo: [], items: [], tileItems: [], ghost: [], hover: null, boxes: [], token: 0, dims: null, tiles: null, last: null, framed: false };
+// Address: #<product>/playground/<i>,<j>=<caliber>+<caliber>*;.../<flags>: "*" an open drawer; flags: "r" rounds, "c:<caliber>",
+// "a" bases and covers, "s:<W>x<D>x<H>" a shelf (mm).
+const PL = { cols: new Map(), tool: "add", cal: null, rounds: false, acc: false, shelf: null, over: new Set(), shelfItems: [], undo: [], items: [], tileItems: [], ghost: [], hover: null, boxes: [], token: 0, dims: null, tiles: null, last: null, framed: false };
 const PLAY_MAX_H = 4;                                  // full module heights in one column
 const PLAY_DEFAULT = "0,0=308-win;1,0=9mm-luger+22-lr;2,0=357-mag;3,0=45-acp+38-tpc";
 const playOK = () => !!(set && set.calibers.length && set.calibers.every(c => c.module && c.row_pitch && c.layer_pitch && c.open));
@@ -1355,7 +1471,7 @@ function playParse(str) {
   return cols;
 }
 function playHash() {
-  const fl = [PL.rounds && "r", PL.cal && "c:" + PL.cal].filter(Boolean).join(",");
+  const fl = [PL.rounds && "r", PL.acc && "a", PL.shelf && "s:" + PL.shelf.join("x"), PL.cal && "c:" + PL.cal].filter(Boolean).join(",");
   history.replaceState(null, "", withProduct(["playground", playSerial() || "-"].concat(fl ? [fl] : []).join("/")));
 }
 // The box's size from its sleeve and front (drawer shut), in the drawer's frame: the module's left side x0 (the channel
@@ -1393,6 +1509,23 @@ async function playBoxItems(c, i, j, z, open, ghost) {
   return out;
 }
 const playCol = key => PL.cols.get(key) || [];
+const playAcc = () => PL.acc && set.accessories ? set.accessories : null;
+const playFloor = () => -PL.dims.fl - (playAcc() ? playAcc().base_t : 0) - 0.8;      // the grid, under the stack bases
+// The bases and covers of a box: a stack base under a column's bottom box; a cover on each side where no box stands
+// beside its foot. (A box beside it at the same height takes the dovetail; a taller one's wall closes the channel, which
+// leaves no room for a cover, and the rail stands in the gap between the two walls.) Row 0 has its channel on the left
+// (-x), row 1, turned round, on the right.
+function playAccFor(box, boxes) {
+  const A = playAcc(); if (!A) return [];
+  const beside = di => boxes.some(o => o.i === box.i + di && o.j === box.j && o.z <= box.z + 0.01 && o.z + o.c.layer_pitch > box.z + 0.01), ch = box.j ? 1 : -1;
+  const ids = [box.k === 0 && "stack-base", !beside(ch) && "channel-cover", !beside(-ch) && "rail-cover"];
+  return A.items.filter(a => ids.includes(a.id));
+}
+async function playAccItems(box, list) {
+  const D = PL.dims, X = box.i * D.P, turned = box.j === 1;
+  const ms = await Promise.all(list.map(a => mesh(a.view, false, turned ? [D.wx - a.at[0], D.wy - a.at[1]] : null)));
+  return list.map((a, n) => ({ m: ms[n], off: [X + a.at[0], a.at[1], box.z + a.at[2]], col: hex(a.color), name: a.name, box, acc: a }));
+}
 const playColHeight = key => playCol(key).reduce((a, b) => a + playCal(b.id).layer_pitch, 0);
 // A box's module (drawer shut), world coordinates: [lo, hi]
 function playAABB(i, j, z, c) {
@@ -1405,7 +1538,7 @@ function playTiles() {
   const is = keys.map(k => k[0]), lo = is.length ? Math.min(...is) - 1 : -1, hi = is.length ? Math.max(...is) + 1 : 2;
   const cells = [], v = [];
   for (let i = lo; i <= hi; i++) for (const j of [0, 1]) {
-    const [a, b] = playAABB(i, j, D.fl, set.calibers[0]), e = 4, z = -D.fl - 0.8;
+    const [a, b] = playAABB(i, j, D.fl, set.calibers[0]), e = 4, z = playFloor();
     cells.push({ i, j, lo: a, hi: b });
     const x0 = a[0] + e, x1 = b[0] - e, y0 = a[1] + e, y1 = b[1] - e;
     v.push(x0, y0, z, x1, y0, z, x1, y1, z, x0, y0, z, x1, y1, z, x0, y1, z);
@@ -1425,26 +1558,22 @@ async function playBuild(reframe) {
     st.forEach((b, k) => { const c = playCal(b.id), box = { b, c, i, j, k, key, z, aabb: playAABB(i, j, z, c) }; boxes.push(box);
       jobs.push(playBoxItems(c, i, j, z, b.open, false).then(list => { list.forEach(it => it.box = box); return list; })); z += c.layer_pitch; });
   }
+  for (const box of boxes) { const acc = playAccFor(box, boxes); if (acc.length) jobs.push(playAccItems(box, acc)); }
   const slow = setTimeout(() => t === PL.token && status("Loading the boxes…"), 250);
   let lists;
   try { lists = await Promise.all(jobs); } catch (err) { clearTimeout(slow); if (t === PL.token) status("Could not load the models: " + err.message, 6000); return; }
   clearTimeout(slow);
   if (t !== PL.token || mode !== "playground") return;
   status("");
-  PL.boxes = boxes; PL.items = lists.flat(); playTiles();
+  PL.boxes = boxes; PL.items = lists.flat(); playTiles(); playShelf();
   PL.hover = null; PL.ghost = [];
-  items = PL.items.concat(PL.tileItems); cmpItems = null;
+  items = PL.items.concat(PL.tileItems, PL.shelfItems); cmpItems = null;
+  for (const it of PL.items) it.glow = PL.over.has(it.box) ? 0.5 : 0;
   playPanel(); playHash();
   if (reframe) frameAll(false); else redraw();
   if (PL.last) playHover(PL.last);
 }
 // A ray through a point of the canvas, in world coordinates.
-function playRay(e) {
-  const r0 = canvas.getBoundingClientRect(), a = r0.width / r0.height, t = Math.tan(0.3);
-  const x = (e.clientX - r0.left) / r0.width * 2 - 1, y = 1 - (e.clientY - r0.top) / r0.height * 2;
-  const { eye, r, u } = matrices(a), f = norm(sub(cam.target, eye));
-  return { o: eye, d: norm([0, 1, 2].map(k => f[k] + x * a * t * r[k] + y * t * u[k])) };
-}
 function hitAABB(ray, lo, hi) {                        // slab test: the entry distance and the face's normal
   let tn = -Infinity, tf = Infinity, n = null;
   for (let a = 0; a < 3; a++) {
@@ -1459,10 +1588,10 @@ function hitAABB(ray, lo, hi) {                        // slab test: the entry d
 }
 // What a click there would do: {box} (the box under the pointer) and, for the add tool, {key, z} (where the new box goes).
 function playTarget(e) {
-  const ray = playRay(e); let best = null;
+  const ray = rayAt(e); let best = null;
   for (const box of PL.boxes) { const h = hitAABB(ray, ...box.aabb); if (h && (!best || h.t < best.t)) best = { ...h, box }; }
   if (!best && ray.d[2] < -1e-6) {                     // the grid
-    const z = -PL.dims.fl - 0.8, t = (z - ray.o[2]) / ray.d[2], p = ray.o.map((o, a) => o + t * ray.d[a]);
+    const z = playFloor(), t = (z - ray.o[2]) / ray.d[2], p = ray.o.map((o, a) => o + t * ray.d[a]);
     const cell = PL.cells.find(c => p[0] >= c.lo[0] && p[0] <= c.hi[0] && p[1] >= c.lo[1] && p[1] <= c.hi[1]);
     if (cell) return { key: `${cell.i},${cell.j}` };
   }
@@ -1493,8 +1622,8 @@ async function playHover(e) {
   canvas.style.cursor = ghost.length || hover ? "pointer" : "";
 }
 function playScene() {
-  for (const it of PL.items) it.glow = PL.hover && it.box === PL.hover ? (PL.tool === "remove" ? 0.6 : 0.4) : 0;
-  items = PL.items.concat(PL.tileItems, PL.ghost);
+  for (const it of PL.items) it.glow = PL.hover && it.box === PL.hover ? (PL.tool === "remove" ? 0.6 : 0.4) : PL.over.has(it.box) ? 0.5 : 0;
+  items = PL.items.concat(PL.tileItems, PL.shelfItems, PL.ghost);
   redraw();
 }
 function playDo(f) {                                   // a change, undoable
@@ -1514,10 +1643,62 @@ function playClick(e) {
     playDo(() => { const st = playCol(tg.box.key).map(b => ({ ...b })); st[tg.box.k].open = !st[tg.box.k].open; PL.cols.set(tg.box.key, st); });
   }
 }
+// A box's outline, drawers shut: its module, the rail out of one side and the ribs on top.
+function playBoxOutline({ aabb: [a, b], j }) {
+  const D = PL.dims, lo = a.slice(), hi = b.slice();
+  if (j) lo[0] -= D.rail; else hi[0] += D.rail; hi[2] += D.rib;
+  return [lo, hi];
+}
+// The whole layout's outline, bases and covers included: [lo, hi] or null.
+function playOutline() {
+  let lo = null, hi = null;
+  const grow = (a, b) => { lo = lo ? lo.map((v, k) => Math.min(v, a[k])) : a.slice(); hi = hi ? hi.map((v, k) => Math.max(v, b[k])) : b.slice(); };
+  for (const box of PL.boxes) grow(...playBoxOutline(box));
+  for (const it of PL.items) if (it.acc) grow(it.m.min.map((v, k) => v + it.off[k]), it.m.max.map((v, k) => v + it.off[k]));
+  return lo && [lo, hi];
+}
+// The shelf (W × D × H, mm): a wire frame from the layout's left, front, bottom corner; boxes past it glow.
+function playShelf() {
+  const o = playOutline(), S = PL.shelf;
+  PL.over = new Set(); PL.shelfItems = [];
+  if (PL.shelfMesh) { gl.deleteBuffer(PL.shelfMesh.pos); gl.deleteBuffer(PL.shelfMesh.nrm); PL.shelfMesh = null; }
+  if (!S) return;
+  const lo = o ? o[0] : [PL.dims.x0, PL.dims.y0, playFloor() + 0.8], hi = lo.map((v, k) => v + S[k]), e = 0.01;
+  for (const box of PL.boxes) { const [a, b] = playBoxOutline(box); if (a.some((v, k) => v < lo[k] - e) || b.some((v, k) => v > hi[k] + e)) PL.over.add(box); }
+  const v = [], w = 1.5, quad = (p, q, r, s) => v.push(...p, ...q, ...r, ...p, ...r, ...s);
+  const beam = (a, b) => {                             // a cuboid from a to b
+    const c = (x, y, z) => [x ? b[0] : a[0], y ? b[1] : a[1], z ? b[2] : a[2]];
+    quad(c(0,0,0), c(1,0,0), c(1,1,0), c(0,1,0)); quad(c(0,0,1), c(1,0,1), c(1,1,1), c(0,1,1));
+    quad(c(0,0,0), c(1,0,0), c(1,0,1), c(0,0,1)); quad(c(0,1,0), c(1,1,0), c(1,1,1), c(0,1,1));
+    quad(c(0,0,0), c(0,1,0), c(0,1,1), c(0,0,1)); quad(c(1,0,0), c(1,1,0), c(1,1,1), c(1,0,1));
+  };
+  for (let a = 0; a < 3; a++) for (const s of [0, 1]) for (const t of [0, 1]) {   // the 12 edges, outside the shelf's inner space
+    const [b, c] = [0, 1, 2].filter(k => k !== a), p = lo.slice(), q = hi.slice();
+    p[a] = lo[a] - w; q[a] = hi[a] + w;
+    for (const [k, u] of [[b, s], [c, t]]) { p[k] = u ? hi[k] : lo[k] - w; q[k] = u ? hi[k] + w : lo[k]; }
+    beam(p, q);
+  }
+  const m = finish(new Float32Array(v));
+  PL.shelfMesh = { pos: up(m.v), nrm: up(m.nrm), count: m.v.length / 3, min: m.min, max: m.max };
+  PL.shelfItems = [{ m: PL.shelfMesh, off: [0, 0, 0], col: PL.over.size ? [0.85, 0.3, 0.2] : [0.25, 0.55, 0.35], name: "Shelf", tile: true }];
+}
+// How many boxes of one caliber a shelf takes: columns side by side, levels one on another, one row (two back to back
+// in a shelf open at the back: the back row's drawers open to the back).
+function playShelfFit(S, c) {
+  const D = PL.dims, A = playAcc(), depth = D.y1 - D.y0;
+  const cols = Math.max(0, Math.floor((S[0] - (A ? A.cover_t - D.x0 : D.rail)) / D.P + 1e-9));
+  const levels = Math.max(0, Math.floor((S[2] - D.rib - (A ? A.base_t : 0)) / c.layer_pitch + 1e-9));
+  const rows = S[1] + 1e-9 >= 2 * depth ? 2 : S[1] + 1e-9 >= depth ? 1 : 0;
+  return { cols, levels, rows, n: cols * levels * rows, depth };
+}
 function playPanel() {
-  const per = new Map(), nozzle = plan.nozzle, D = PL.dims;
-  let t = 0, pla = 0, petg = 0, strip = 0, pad = 0, silica = 0, lo = null, hi = null;
-  for (const { c, aabb, j } of PL.boxes) {
+  const per = new Map(), nozzle = plan.nozzle, D = PL.dims, accN = new Map();
+  let t = 0, pla = 0, petg = 0, strip = 0, pad = 0, silica = 0;
+  for (const it of PL.items) if (it.acc) {
+    const a = it.acc, e = a["nozzle_" + nozzle] || a, q = accN.get(a.id) || { a, n: 0 }; q.n++; accN.set(a.id, q);
+    t += minutes(e.time) || 0; pla += e.g || 0;
+  }
+  for (const { c } of PL.boxes) {
     const p = per.get(c.id) || { c, n: 0 }; p.n++; per.set(c.id, p);
     for (const r of c.print_parts || []) {
       if (r.once) continue;
@@ -1526,10 +1707,9 @@ function playPanel() {
       t += minutes(e.time) || 0; if (r.mat === "petg") petg += e.g || 0; else pla += e.g || 0;
     }
     silica += c.silica_g || 0;
-    const [a, b] = aabb, a2 = a.slice(), b2 = b.slice();                // the outline: the rail on one side, the ribs on top
-    if (j) a2[0] -= D.rail; else b2[0] += D.rail; b2[2] += D.rib;
-    lo = lo ? lo.map((v, k) => Math.min(v, a2[k])) : a2; hi = hi ? hi.map((v, k) => Math.max(v, b2[k])) : b2;
   }
+  const [lo, hi] = playOutline() || [[0, 0, 0], [0, 0, 0]], size = hi.map((v, k) => v - lo[k]), S = PL.shelf, cal = playCal(PL.cal);
+  const fit = S && cal && playShelfFit(S, cal), over = S && size.map((v, k) => v - S[k]);
   const rounds = [...per.values()].reduce((a, p) => a + p.n * p.c.capacity, 0), n = PL.boxes.length;
   const noz = cfg.print && cfg.print.profiles ? `<select id="pl-noz" aria-label="Nozzle">${Object.keys(cfg.print.profiles).map(k => `<option value="${k}"${k === nozzle ? " selected" : ""}>${k} mm nozzle</option>`).join("")}</select>` : "";
   $("play").innerHTML = `<h2><span>Playground · ${esc(PRODUCT.name)} <small style="color:#5b636d;font-weight:400">v${esc(set.version)}</small></span><span class="more"></span></h2>
@@ -1537,13 +1717,30 @@ function playPanel() {
     ${n ? `<table><tr><th>Caliber</th><th>Boxes</th><th>Rounds</th></tr>
     ${[...per.values()].map(p => `<tr><td><span class="swatch" style="background:${p.c.color}"></span>${esc(p.c.name)} <small style="color:#5b636d">${p.c.module.height === "1" ? "full" : "half"}</small></td><td>${p.n}</td><td>${p.n * p.c.capacity}</td></tr>`).join("")}
     <tr class="tot"><td>Total</td><td>${n}</td><td>${rounds}</td></tr></table>
-    <dl><dt>Size</dt><dd>${hi.map((v, k) => (v - lo[k]).toFixed(1)).join(" × ")} mm (W × D × H)</dd>
+    ${accN.size ? `<table style="margin-top:8px"><tr><th>Bases &amp; covers</th><th>Parts</th></tr>${[...accN.values()].map(q => `<tr><td>${esc(q.a.name)}</td><td>${q.n}</td></tr>`).join("")}</table>` : ""}
+    <dl><dt>Size</dt><dd>${size.map(v => v.toFixed(1)).join(" × ")} mm (W × D × H)</dd>
       <dt>Print</dt><dd>${hm(t)}, ${g1(pla)} g PLA, ${g1(petg)} g PETG ${noz}</dd>
       ${strip ? `<dt>Foam strip</dt><dd>${(strip / 1000).toFixed(2)} m</dd>` : ""}${pad ? `<dt>Foam pads</dt><dd>${pad.toFixed(0)} cm² of 6.35 mm sheet</dd>` : ""}
       ${silica ? `<dt>Silica gel</dt><dd>${g1(silica)} g, one cassette per box</dd>` : ""}</dl>
-    <p style="font-size:12px;margin-top:8px">Slicer estimates per box (sleeve, drawer, front, cassette and lid), one after another; the fit test and seal cup not included. Boxes join side by side by the dovetail at their foot.</p>`
-    : `<p><b>No boxes yet.</b> Click a grey tile.</p>`}`;
+    <p style="font-size:12px;margin-top:8px">Slicer estimates per box (sleeve, drawer, front, cassette and lid)${accN.size ? " and per base and cover" : ""}, one after another; the fit test and seal cup not included. Boxes join side by side by the dovetail at their foot.</p>`
+    : `<p><b>No boxes yet.</b> Click a grey tile.</p>`}
+    <div class="shelf"><b>Shelf</b> <small style="color:#5b636d">inside, mm</small><br>
+      ${["W", "D", "H"].map((k, i) => `<input type="number" min="0" step="1" id="pl-s${i}" aria-label="Shelf ${["width", "depth", "height"][i]}, mm" placeholder="${k}" value="${S ? S[i] : ""}">`).join(" × ")}
+      ${S ? `<button id="pl-snone" title="No shelf">✕</button>` : ""}
+      ${S && n ? `<p style="margin:6px 0 0">${over.every(v => v <= 0.005) ? `<b style="color:#2d7a47">The layout fits</b>: ${size.map((v, k) => (S[k] - v).toFixed(1)).join(" / ")} mm to spare (W / D / H)`
+        : `<b style="color:#b8402a">Too big</b> by ${over.map((v, k) => v > 0.005 ? `${v.toFixed(1)} mm in ${["width", "depth", "height"][k]}` : "").filter(Boolean).join(", ")}; ${PL.over.size} box${PL.over.size === 1 ? "" : "es"} past it glow`}.
+        Leave room in front to pull the drawers out.</p>` : ""}
+      ${fit ? `<p style="margin:6px 0 0">${esc(cal.name)} only: ${fit.cols} across × ${fit.levels} high${fit.rows === 2 ? " × 2 back to back" : ""} = <b>${fit.n} boxes</b>, ${fit.n * cal.capacity} rounds${fit.rows === 2 ? " (the back row opens to the back: a shelf open at the back)" : fit.rows ? "" : ` (a box needs ${fit.depth.toFixed(1)} mm of depth)`}${playAcc() ? ", with bases and covers" : ""}.</p>` : ""}
+    </div>`;
   if ($("pl-noz")) $("pl-noz").onchange = ev => { plan.nozzle = ev.target.value; playPanel(); };
+  const shelfIn = () => {
+    const v = [0, 1, 2].map(i => parseFloat($("pl-s" + i).value));
+    PL.shelf = v.every(x => x > 0) ? v.map(x => Math.round(x * 10) / 10) : null;
+    if (!PL.shelf && v.some(x => x > 0)) return;      // half typed in
+    playShelf(); playScene(); playPanel(); playHash();
+  };
+  for (const i of [0, 1, 2]) $("pl-s" + i).onchange = shelfIn;
+  if ($("pl-snone")) $("pl-snone").onclick = () => { PL.shelf = null; playShelf(); playScene(); playPanel(); playHash(); };
 }
 $("play").addEventListener("click", e => { if (phone() && e.target.closest("h2")) $("play").classList.toggle("shut"); });
 function playCals() {
@@ -1562,6 +1759,7 @@ function playTool(t) {
 }
 for (const b of $("ptools").children) b.onclick = () => playTool(b.dataset.tool);
 $("prounds").onchange = () => { PL.rounds = $("prounds").checked; playBuild(false); };
+$("pacc").onchange = () => { PL.acc = $("pacc").checked; playBuild(false); };
 $("pundo").onclick = () => { if (!PL.undo.length) return; PL.cols = playParse(PL.undo.pop()); PL.ghostSig = null; playBuild(false); };
 $("pclear").onclick = () => { if (PL.cols.size) playDo(() => PL.cols.clear()); };
 $("pfit").onclick = () => frameAll(false);
@@ -1574,11 +1772,13 @@ function playEnter(hash, restored) {
     if (PL.product !== PRODUCT.id) { PL.dims = null; PL.undo = []; PL.product = PRODUCT.id; }
     const layout = parts[0] === "playground" ? parts[1] : undefined, fl = (parts[2] || "").split(",");
     PL.cols = playParse(layout === undefined || layout === "" ? PLAY_DEFAULT : layout === "-" ? "" : layout);
-    PL.rounds = fl.includes("r");
+    PL.rounds = fl.includes("r"); PL.acc = fl.includes("a");
+    const sf = fl.find(f => f.startsWith("s:")), sv = sf && sf.slice(2).split("x").map(Number);
+    PL.shelf = sv && sv.length === 3 && sv.every(x => x > 0) ? sv : null;
     const cf = fl.find(f => f.startsWith("c:")), want = cf && cf.slice(2);
     PL.cal = playCal(want) ? want : PL.cal && playCal(PL.cal) ? PL.cal : set.calibers[0].id;
   }
-  $("prounds").checked = PL.rounds;
+  $("prounds").checked = PL.rounds; $("pacc").checked = PL.acc; $("paccl").hidden = !set.accessories;
   playCals(); playTool(PL.tool);
   $("play").classList.toggle("shut", phone());
   playBuild(!restored);
