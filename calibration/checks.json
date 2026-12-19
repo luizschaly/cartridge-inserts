@@ -58,6 +58,24 @@
    ],
    "mass_g": 7.5,
    "material": "PLA"
+  },
+  "joint rail": {
+   "size_mm": [
+    6.5,
+    16.0,
+    20.0
+   ],
+   "mass_g": 1.9,
+   "material": "PLA"
+  },
+  "joint channels": {
+   "size_mm": [
+    6.5,
+    37.2,
+    26.0
+   ],
+   "mass_g": 6.1,
+   "material": "PLA"
   }
  },
  "pin_and_pocket": {
@@ -99,5 +117,47 @@
   "arm_flex_mm": 0.3,
   "shut_overlap_mm3": 0.0,
   "bumps_riding_mm3": 8.9
+ },
+ "side_joint": {
+  "clearances_mm": [
+   0.1,
+   0.2,
+   0.3
+  ],
+  "rail_mm": [
+   2.5,
+   5.0,
+   8.0
+  ],
+  "rail_length_mm": 20.0,
+  "checks": {
+   "0.1": {
+    "slide_overlap_mm3": 0.0,
+    "held_mm3": {
+     "apart": 14.51,
+     "up": 18.06,
+     "down": 18.06,
+     "further": 4.88
+    }
+   },
+   "0.2": {
+    "slide_overlap_mm3": 0.0,
+    "held_mm3": {
+     "apart": 9.34,
+     "up": 14.8,
+     "down": 14.8,
+     "further": 4.87
+    }
+   },
+   "0.3": {
+    "slide_overlap_mm3": 0.0,
+    "held_mm3": {
+     "apart": 4.16,
+     "up": 11.54,
+     "down": 11.54,
+     "further": 4.87
+    }
+   }
+  }
  }
 }

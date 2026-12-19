@@ -104,8 +104,9 @@ clear of the rail all round, open at the back and closed at the front.
   pieces' 45 degree ends and the channel's 45 degree closed end see to that). It adds about 6 g and 1 h 10 min to
   a 9mm sleeve at 0.4 mm.
 - Rows and stacks mix: the ribs on the roof and the joint on the sides don't meet.
-- **Assumption:** the 0.2 mm clearance is not printed yet. If it is tight, sand the rail's flanks; if it is loose, the
-  boxes still can't come apart sideways, only rattle. `DOVE_CLR` in `generator/slider.py` changes it.
+- **Assumption:** the 0.2 mm clearance is not printed yet. The [calibration plate](../../calibration/) has a rail
+  piece and channels at 0.1, 0.2 and 0.3 mm: print it first and set `DOVE_CLR` in `generator/slider.py` to the one
+  that slides by hand without play. If it is loose, the boxes still can't come apart sideways, only rattle.
 
 ## Silica cassette
 

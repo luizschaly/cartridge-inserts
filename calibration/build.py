@@ -17,6 +17,9 @@ The pieces take their geometry from the generators, so they follow any change th
   5, 6 Drawer slide (PLA) the cartridge slider's fit test pieces (.22 LR, the lowest drawer), with the middle taken out so
                         they are 23.6 mm wide: the same 0.3 mm clearance per side, arms, 0.6 mm bumps and dimples. The
                         sleeve piece prints standing, as the sleeve does.
+  7, 8 Side joint (PLA)  the slider's side dovetail: a piece of sleeve wall with a 20 mm rail, and a channel block with
+                        three channels, 0.1, 0.2 (the products' value) and 0.3 mm clearance, the value engraved on its
+                        back. Both print standing, as the sleeve does: the channels open at the bed, closed at the top.
 
 The foam hole strip is not here: it is foam, cut from each foam product's cut sheet.
 """
@@ -43,6 +46,8 @@ PLUG = (30.0, 12.0, 2.0)                      # plug footprint: length, width, c
 PLATE_T = B.POCKET_D + 1.6                    # tray plate: pocket depth over a 1.6 mm floor
 TEXT_D, TEXT_H = 0.4, 3.2                     # engraving depth, cap height
 SLIDE_CAL, SLIDE_KEEP = "22-lr", 11.8         # drawer slide: caliber, and how much of each side is kept (x)
+DOVE_CLRS = (0.1, C.DOVE_CLR, 0.3)            # side joint: channel clearance all round
+DOVE_RAIL, DOVE_CHAN = 20.0, 26.0             # side joint: rail length, channel piece length
 
 
 def add(ms):
@@ -144,18 +149,60 @@ def drawer_slide():
     return dn, C.stand_pose(sn, sy1), facts
 
 
+# ---------------------------------------------------------------- 7 and 8: side joint
+def side_joint():
+    """The slider's side dovetail from the generator (the joint is the same on every caliber): the rail on a piece of
+    sleeve wall, and one channel block with a channel per clearance, stacked along z."""
+    C.set_caliber(SLIDE_CAL)
+    bx, (P, n, t) = C.Box(), C.DOVE
+    q, zc, lip, y0 = C.DOVE_Q, C.DOVE_Z, C.DOVE_LIP, -C.POCKET
+    pz = t + 2 * C.DOVE_CLR + 2 * lip                              # the products' block height: one channel each
+    h0 = zc - pz / 2
+    bx.ls = y0 + DOVE_CHAN                                         # the channel piece: open at the back, here
+    chans = []
+    for c in DOVE_CLRS:
+        with SP.patched((C, "DOVE_CLR", c)):
+            chans.append(bx.dovetail()[2])
+    y_r = y0 + 1.0 + C.DOVE_CLR                                    # the rail's front, as on the sleeve
+    bx.ls = y_r + DOVE_RAIL + 1.0                                  # one rail piece, DOVE_RAIL long, its ends at 45 degrees
+    rail = bx.dovetail()[0]
+    wall = box(C.WS - 4.0, y_r, C.WS, y_r + DOVE_RAIL, zc - 8.0, zc + 8.0)
+    rail_piece = wall + rail
+    back = 3.0
+    block = box(-q, y0, back, y0 + DOVE_CHAN, h0, h0 + len(DOVE_CLRS) * pz)
+    cuts = [ch.translate((0, 0, k * pz)) for k, ch in enumerate(chans)]
+    marks = [C.along_x(G.text2d(f"{c:g}", TEXT_H).translate((y0 + DOVE_CHAN / 2, zc + k * pz)), back - TEXT_D, back + 1)
+             for k, c in enumerate(DOVE_CLRS)]
+    chan_piece = block - add(cuts) - add(marks)
+    for nm, m in (("rail", rail_piece), ("channels", chan_piece)):
+        assert len(m.decompose()) == 1, nm
+    # the rail in each channel: slides on from the open end touching nothing, and once on can't move apart, up, down or
+    # further in
+    pitch, res = C.WS + q, {}
+    for k, c in enumerate(DOVE_CLRS):
+        ch = chan_piece.translate((pitch, 0, -k * pz))
+        slide = max(round((rail_piece ^ ch.translate((0, -dy, 0))).volume(), 3) for dy in range(0, int(DOVE_CHAN) + 2, 2))
+        held = {d: round((rail_piece ^ ch.translate(v)).volume(), 2) for d, v in
+                (("apart", (0.5, 0, 0)), ("up", (0, 0, 0.5)), ("down", (0, 0, -0.5)), ("further", (0, 0.5, 0)))}
+        assert slide < 0.01 and min(held.values()) > 0.05, (c, slide, held)
+        res[f"{c:g}"] = dict(slide_overlap_mm3=slide, held_mm3=held)
+    facts = dict(clearances_mm=list(DOVE_CLRS), rail_mm=[P, n, t], rail_length_mm=DOVE_RAIL, checks=res)
+    return C.stand_pose(rail_piece, y_r + DOVE_RAIL), C.stand_pose(chan_piece, y0 + DOVE_CHAN), facts
+
+
 # ---------------------------------------------------------------- the plate
 def main():
     plate_t, f1 = tray_plate()
     plug, f2 = support_plug()
     jf, jb, f3 = split_joint()
     dn, sn, f5 = drawer_slide()
+    dr, dc, f7 = side_joint()
     pieces = [("tray plate", plate_t, PLA), ("support plug", plug, PETG), ("joint front", jf, PLA), ("joint back", jb, PLA),
-              ("slide drawer", dn, PLA), ("slide sleeve", sn, PLA)]
+              ("slide drawer", dn, PLA), ("slide sleeve", sn, PLA), ("joint rail", dr, PLA), ("joint channels", dc, PLA)]
     pieces = [(nm, on_bed(m), mat) for nm, m, mat in pieces]
     size = {nm: [round(v, 1) for v in (lambda b: (b[3] - b[0], b[4] - b[1], b[5] - b[2]))(m.bounding_box())] for nm, m, _ in pieces}
     # rows: the long tray plate; the two joint halves; the slide pieces and the plug
-    rows = [["tray plate"], ["joint front", "joint back"], ["slide drawer", "slide sleeve", "support plug"]]
+    rows = [["tray plate"], ["joint front", "joint back"], ["slide drawer", "slide sleeve", "support plug", "joint rail", "joint channels"]]
     by = {nm: m for nm, m, _ in pieces}
     placed, y = [], 0.0
     for row in rows:
@@ -173,7 +220,7 @@ def main():
     mesh.export(HERE / "calibration-plate.stl")
     checks = {"plate_mm": bed, "pieces": {nm: {"size_mm": size[nm], "mass_g": grams(m, mat), "material": "PETG" if mat == PETG else "PLA"}
                                          for nm, m, mat in pieces},
-              "pin_and_pocket": f1, "sockets": f2, "split_joint": f3, "drawer_slide": f5}
+              "pin_and_pocket": f1, "sockets": f2, "split_joint": f3, "drawer_slide": f5, "side_joint": f7}
     (HERE / "checks.json").write_text(json.dumps(checks, indent=1) + "\n")
     print(json.dumps(checks, indent=1))
 

@@ -25,7 +25,7 @@ them under **Print files**. They use your own printer and filament profiles.
 ```
 products.json                     the list of products: id, name, folder (the viewer's product menu)
 products/<product>/               one folder per product: README.md, config.json, models/, prototype/, its own code
-calibration/                      one print that checks every fit (pins, pocket, split joint, drawer) before a set
+calibration/                      one print that checks every fit (pins, pocket, split joint, drawer, side joint) before a set
 viewer.html                       3D viewer for every product
 tools/viewer_meshes.py            makes the small copies of the models the viewer downloads
 tools/dedupe.py                   stores each identical file once (see below); --check lists missing files
