@@ -1187,7 +1187,7 @@ function planParts(c, trays, nozzle, split = false) {
     const v = $("variant").value;
     return c.print_parts.filter(r => !r.variants || r.variants.includes(v))
       .map(r => ({ e: r["nozzle_" + nozzle] || r, r })).map(({ e, r }) => ({ name: r.name, mat: r.mat || "tray", qty: r.once ? 1 : trays,
-        g: r.mat === "foam" ? null : e.g, t: minutes(e.time), area: r.area_cm2, thickness: r.thickness }));
+        g: r.mat === "foam" ? null : e.g, t: minutes(e.time), area: r.area_cm2, thickness: r.thickness, length: r.length_mm }));
   }
   const pe = c.print_estimate && c.print_estimate["nozzle_" + nozzle], rows = [];
   if (split) {                                       // split trays: halves instead of whole trays
@@ -1219,7 +1219,7 @@ function planner() {
   const sum = mat => rows.filter(r => !mat || r.mat === mat).reduce((a, r) => a + r.qty * (r.g || 0), 0);
   const printed = rows.filter(r => r.mat !== "foam"), time = printed.reduce((a, r) => a + r.qty * r.t, 0), cost = m => price[m] > 0 ? ` (cost ${(sum(m) / 1000 * price[m]).toFixed(2)})` : "";
   const petg = !!sup(c) || rows.some(r => r.mat === "petg");                 // slider: a silica cassette in PETG
-  const pin = sup(c) ? sup(c).pin_height || 0 : 0, stack = trays * c.layer_pitch + pin, foam = rows.find(r => r.mat === "foam" && r.area);
+  const pin = sup(c) ? sup(c).pin_height || 0 : 0, stack = trays * c.layer_pitch + pin, foam = rows.find(r => r.mat === "foam" && r.area), strip = rows.find(r => r.length);
   const num = (id, label, v, extra = "") => `<label for="${id}">${label}</label><input type="number" id="${id}" value="${esc(v)}" ${extra}>`;
   el.innerHTML = `<h2><span style="color:${c.color}">Print planner · ${esc(c.name)} <small style="color:#5b636d;font-weight:400">v${esc(set.version)}</small></span><button id="planx" aria-label="Close the planner">✕</button></h2>
     <div class="in">${num("p-rounds", "Rounds to store", R, 'min="1" step="1" inputmode="numeric"')}
@@ -1231,6 +1231,7 @@ function planner() {
     <tr class="tot"><td>Total printed</td><td>${printed.reduce((a, r) => a + r.qty, 0)}</td><td></td><td>${g1(sum())}</td><td>${isNaN(time) ? "–" : hm(time)}</td></tr></table>
     <dl class="sum">
       <dt>${unit === "Tray" ? "Trays" : unit + (trays > 1 ? (unit === "Box" ? "es" : "s") : "")}</dt><dd>${trays} × ${cap} rounds${last < cap ? `; the last one holds ${last}` : ""}${split ? `; each in two halves for a 180 mm bed` : ""}</dd>
+      ${strip ? `<dt>Foam strip</dt><dd>${strip.qty} × ${strip.length} mm (${(strip.qty * strip.length / 1000).toFixed(2)} m) of self-adhesive closed-cell foam strip, plus waste</dd>` : ""}
       ${foam ? `<dt>Foam</dt><dd>${foam.qty} pad${foam.qty > 1 ? "s" : ""}, ${(foam.area * foam.qty).toFixed(0)} cm² of ${foam.thickness} mm closed-cell foam sheet, plus waste</dd>` : ""}
       ${c.print_parts && c.layer_pitch ? `<dt>Stack height</dt><dd>${(trays * c.layer_pitch + (c.stack_extra || 0)).toFixed(1)} mm${trays > 1 ? ` for ${trays} ${units} stacked` : ", one " + unit.toLowerCase()}</dd>` : ""}
       ${c.pad && !c.print_parts ? `<dt>Foam</dt><dd>${c.pad.count * trays} pads, ${(c.pad.area_cm2 * trays).toFixed(0)} cm² of ${c.pad.thickness} mm closed-cell foam sheet, plus waste</dd>` : ""}

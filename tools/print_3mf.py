@@ -12,13 +12,14 @@ else for a 250 x 210 mm bed (MK3S / MK4 class), centred on the 250 x 210 bed eit
 Plates per caliber:
   trays            tray (PLA);  tray halves (PLA);  supports: centre cassette and two rail column parts (PETG);
                    centre cassette lid (PETG, two colours)
-  sliders          box: sleeve and drawer (PLA);  silica cassette (PETG);  its lid (PETG, two colours);
-                   fit test (PLA)
+  sliders          box: sleeve, drawer and sealing front (PLA);  silica cassette (PETG);  its lid (PETG, two colours);
+                   fit test (PLA);  seal test cup (PLA)
 
 Written next to the caliber's STL files as <caliber>_print-<plate>.3mf, byte for byte the same on every run (fixed zip
 dates), so tools/dedupe.py stores the plates two products share once. config.json gets "print_files": [{name, file,
 material, note}], which the viewer links to.
 """
+import itertools
 import json
 import re
 import sys
@@ -45,14 +46,18 @@ def plates(c):
     if c.get("print_parts"):                                         # a slider
         drawer = "Foam drawer" if "foam" in f["insert"] else "Drawer"
         return [
-            ("box", "Box: sleeve and " + drawer.lower(), "PLA", [(f["sleeve"], "Sleeve", 0), (f["insert"], drawer, 0)], False,
-             "the sleeve standing on its closed end, the drawer flat"),
+            ("box", "Box: sleeve, " + drawer.lower() + " and sealing front", "PLA",
+             [(f["sleeve"], "Sleeve", 0), (f["insert"], drawer, 3), (f["front"], "Sealing front", 0)], False,
+             "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take "
+             "some of its bed contact), the front face down"),
             ("cassette", "Silica cassette", "PETG", [(f["silica_cassette"], "Silica cassette", 0)], False,
              "standing on its four print pads: snip them off"),
             ("lid", "Silica cassette lid, two colours", "PETG", [(f["silica_cassette_lid"], "Silica cassette lid", 3)], True,
              f"plate down; filament change at Z {COLOUR_Z} mm: the caliber shows in the second colour"),
-            ("fit-test", "Fit test", "PLA", [(f["coupon_sleeve"], "Fit test, sleeve piece", 5), (f["coupon_drawer"], "Fit test, drawer piece", 0)],
-             False, "print it first; the sleeve piece standing, with a 5 mm brim"),
+            ("fit-test", "Fit test", "PLA", [(f["coupon_sleeve"], "Fit test, sleeve piece", 5), (f["coupon_drawer"], "Fit test, drawer piece", 3)],
+             False, "print it first; the sleeve piece standing, with a 5 mm brim; a 3 mm brim on the drawer piece"),
+            ("seal-test", "Seal test cup", "PLA", [(f["seal_test"], "Seal test cup", 0)], False,
+             "optional, once: standing on its back; push a sealing front with its foam strip in to feel the seal"),
         ]
     sp = c["split"]
     halves = [(sp["files"]["half"], "Tray half", 0)] * 2 if sp.get("same_half") else \
@@ -109,12 +114,45 @@ def layout(sizes, bed):
     return placed
 
 
+def columns(sizes, bed):
+    """Columns, bottom to top, left to right, centred on the bed (parts not turned). Returns [(x, y, False)] or None."""
+    w, h = bed
+    cols, col = [], []
+    for sx, sy in sizes:
+        if col and sum(c[1] for c in col) + GAP * len(col) + sy > h:
+            cols.append(col)
+            col = []
+        if sx > w or sy > h:
+            return None
+        col.append((sx, sy))
+    cols.append(col)
+    widths = [max(c[0] for c in col) for col in cols]
+    total_w = sum(widths) + GAP * (len(cols) - 1)
+    if total_w > w:
+        return None
+    placed, x = [], (bed[0] - total_w) / 2 + (BED[0] - bed[0]) / 2
+    for col, cw in zip(cols, widths):
+        col_h = sum(c[1] for c in col) + GAP * (len(col) - 1)
+        y = (bed[1] - col_h) / 2 + (BED[1] - bed[1]) / 2
+        for sx, sy in col:
+            placed.append((x + cw / 2, y + sy / 2, False))
+            y += sy + GAP
+        x += cw + GAP
+    return placed
+
+
 def arrange(meshes, brims):
     sizes = [footprint(m, b) for m, b in zip(meshes, brims)]
     for b in (SMALL, BED):                                           # a 180 mm bed if they fit, else the big one
         p = layout(sizes, b)
         if p is not None:
             return p, b
+    for b in (SMALL, BED):                                           # else rows or columns in another order
+        for order in itertools.permutations(range(len(sizes))):
+            for fn in (layout, columns):
+                p = fn([sizes[i] for i in order], b)
+                if p is not None:
+                    return [p[order.index(i)] for i in range(len(sizes))], b
     raise ValueError(f"parts don't fit a {BED} bed: {sizes}")
 
 

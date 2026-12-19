@@ -1,7 +1,7 @@
 {
  "title": "Cartridge slider",
- "description": "A stackable box for 50 rounds in six calibers: a sleeve and a click drawer with our hexagonal holes (prototype C1's concept D), with a bay at the closed end for an optional silica cassette. The foam drawer is its own product, the foam cartridge slider.",
- "status": "v4",
+ "description": "A stackable, sealed box for 50 rounds in six calibers: a sleeve and a click drawer with our hexagonal holes (prototype C1's concept D), a sealing front with a foam strip (prototype C2-A), rails along the floor and a bay at the closed end for an optional silica cassette. The foam drawer is its own product, the foam cartridge slider.",
+ "status": "v5",
  "calibers": {
   "9mm-luger": "9mm Luger",
   "45-acp": ".45 ACP",
@@ -34,11 +34,11 @@
   }
  },
  "versions": {
-  "v4": {
-   "title": "Locking stack with a silica cassette",
-   "version": "4.0",
-   "design": "C1-D",
-   "description": "A sleeve and a click drawer for 50 rounds (10 rows of 5) in every caliber, stackable rib into groove, sized from the cartridge inserts' holes, pitch and height. The sleeve's closed end has a bay for an optional silica cassette (the cartridge inserts' cassette design, PETG, vented walls and lid).",
+  "v5": {
+   "title": "Sealed locking stack with a silica cassette",
+   "version": "5.0",
+   "design": "C1-D + C2-A",
+   "description": "A sleeve and a click drawer for 50 rounds (10 rows of 5) in every caliber, stackable rib into groove, sized from the cartridge inserts' holes, pitch and height. A sealing front clicks onto the drawer and closes the sleeve's mouth with a foam strip; the drawer runs on two rails along the sleeve floor. The sleeve's closed end has a bay for an optional silica cassette (the cartridge inserts' cassette design, PETG, vented walls and lid).",
    "calibers": [
     {
      "id": "9mm-luger",
@@ -258,41 +258,65 @@
      "layer_pitch": 37.3,
      "open": [
       0,
-      -85.53,
+      -99.53,
       0
      ],
      "files": {
-      "insert": "models/v4/9mm-luger/9mm-luger_drawer.stl",
-      "sleeve": "models/v4/9mm-luger/9mm-luger_sleeve.stl",
-      "coupon_sleeve": "models/v4/9mm-luger/9mm-luger_coupon-sleeve.stl",
-      "coupon_drawer": "models/v4/9mm-luger/9mm-luger_coupon-drawer.stl",
-      "silica_cassette": "models/v4/9mm-luger/9mm-luger_silica-cassette.stl",
-      "silica_cassette_lid": "models/v4/9mm-luger/9mm-luger_silica-cassette-lid.stl"
+      "insert": "models/v5/9mm-luger/9mm-luger_drawer.stl",
+      "sleeve": "models/v5/9mm-luger/9mm-luger_sleeve.stl",
+      "front": "models/v5/9mm-luger/9mm-luger_sealing-front.stl",
+      "seal_test": "models/v5/9mm-luger/9mm-luger_seal-test-cup.stl",
+      "coupon_sleeve": "models/v5/9mm-luger/9mm-luger_coupon-sleeve.stl",
+      "coupon_drawer": "models/v5/9mm-luger/9mm-luger_coupon-drawer.stl",
+      "silica_cassette": "models/v5/9mm-luger/9mm-luger_silica-cassette.stl",
+      "silica_cassette_lid": "models/v5/9mm-luger/9mm-luger_silica-cassette-lid.stl"
      },
      "parts": [
       {
-       "file": "models/v4/9mm-luger/9mm-luger_sleeve.stl",
+       "file": "models/v5/9mm-luger/9mm-luger_sleeve.stl",
        "name": "Sleeve",
        "color": "#7E8A94",
        "at": [
         0,
-        0,
+        -14.0,
         -2.8
        ],
        "stand": true
       },
       {
-       "file": "models/v4/9mm-luger/_assembly/9mm-luger_silica-cassette.stl",
+       "file": "models/v5/9mm-luger/_assembly/9mm-luger_sealing-front.stl",
+       "name": "Sealing front",
+       "color": "#5E6B75",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "models/v5/9mm-luger/_assembly/9mm-luger_foam-strip.stl",
+       "name": "Foam strip",
+       "color": "#1E2328",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "models/v5/9mm-luger/_assembly/9mm-luger_silica-cassette.stl",
        "name": "Silica cassette",
        "color": "#E3A33B",
        "at": [
         0,
         0,
-        0.0
+        0.6
        ]
       },
       {
-       "file": "models/v4/9mm-luger/9mm-luger_silica-cassette-lid.stl",
+       "file": "models/v5/9mm-luger/9mm-luger_silica-cassette-lid.stl",
        "name": "Silica cassette lid",
        "color": "#C98A2A",
        "at": [
@@ -305,43 +329,55 @@
      ],
      "specs": {
       "Holds": "50 rounds of 9mm Luger, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "80.2 × 130.5 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
+      "Box": "88.2 × 142.9 × 38.3 mm with the ribs, the front and its ears; boxes stack 37.3 mm apart",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a 6 × 3 mm self-adhesive closed-cell foam strip (about 201 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "hexagonal holes 10.96 across flats × 13.36 deep (the cartridge inserts' hole), 10 rows of 5 at 12.685 × 11.031 mm",
-      "Print": "about 14h55, 148.0 g PLA: sleeve 7h58, 81.2 g standing on its closed end; drawer 6h57, 66.8 g flat (slicer estimates); with a 0.6 mm nozzle about 7h40",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Print": "about 16h58, 169.6 g PLA: sleeve 9h03, 91.4 g standing on its closed end; drawer 6h55, 66.0 g flat; sealing front 1h00, 12.2 g face down (slicer estimates); with a 0.6 mm nozzle about 8h40",
+      "Use": "Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the front by its grip ears; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
-      "Fit test": "print 9mm-luger_coupon-sleeve.stl (standing, with a brim) and 9mm-luger_coupon-drawer.stl first: about 2h59, 29.5 g",
-      "Silica": "optional: a cassette of about 6.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h02, 6.7 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h08, 1.2 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
+      "Fit test": "print 9mm-luger_coupon-sleeve.stl (standing, with a brim) and 9mm-luger_coupon-drawer.stl (a 3 mm brim) first: about 3h10, 30.4 g",
+      "Seal test": "optional: 9mm-luger_seal-test-cup.stl is the sleeve's mouth closed at the back (2h41, 31.8 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
+      "Silica": "optional: a cassette of about 6.5 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h01, 6.6 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h08, 1.2 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
-     "silica_g": 6.6,
+     "silica_g": 6.5,
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "7h58",
-       "g": 81.2,
+       "time": "9h03",
+       "g": 91.4,
        "nozzle_0.6": {
-        "time": "4h00",
-        "g": 80.8
+        "time": "4h33",
+        "g": 90.9
        }
       },
       {
        "name": "Drawer",
-       "time": "6h57",
-       "g": 66.8,
+       "time": "6h55",
+       "g": 66.0,
        "nozzle_0.6": {
-        "time": "3h40",
-        "g": 68.9
+        "time": "3h37",
+        "g": 68.2
+       }
+      },
+      {
+       "name": "Sealing front",
+       "time": "1h00",
+       "g": 12.2,
+       "nozzle_0.6": {
+        "time": "0h30",
+        "g": 13.4
        }
       },
       {
        "name": "Silica cassette",
-       "time": "1h02",
-       "g": 6.7,
+       "time": "1h01",
+       "g": 6.6,
        "mat": "petg",
        "nozzle_0.6": {
-        "time": "0h36",
-        "g": 6.7
+        "time": "0h35",
+        "g": 6.5
        }
       },
       {
@@ -355,13 +391,28 @@
        }
       },
       {
+       "name": "Foam strip (6 × 3 mm, self-adhesive)",
+       "mat": "foam",
+       "length_mm": 201
+      },
+      {
        "name": "Fit test pieces (once)",
-       "time": "2h59",
-       "g": 29.5,
+       "time": "3h10",
+       "g": 30.4,
        "once": true,
        "nozzle_0.6": {
-        "time": "1h30",
-        "g": 29.4
+        "time": "1h34",
+        "g": 30.3
+       }
+      },
+      {
+       "name": "Seal test cup (once, optional)",
+       "time": "2h41",
+       "g": 31.8,
+       "once": true,
+       "nozzle_0.6": {
+        "time": "1h18",
+        "g": 32.1
        }
       }
      ],
@@ -369,23 +420,23 @@
      "stack_extra": 1.0,
      "animations": [
       {
-       "name": "The silica cassette, opening, shutting and stacking",
+       "name": "The sealing front, the silica cassette, opening, shutting and stacking",
        "items": [
         {
          "id": "sleeve",
-         "file": "models/v4/9mm-luger/9mm-luger_sleeve.stl",
+         "file": "models/v5/9mm-luger/9mm-luger_sleeve.stl",
          "name": "Sleeve",
          "color": "#7E8A94",
          "at": [
           0,
-          0,
+          -14.0,
           -2.8
          ],
          "stand": true
         },
         {
          "id": "drawer",
-         "file": "models/v4/9mm-luger/9mm-luger_drawer.stl",
+         "file": "models/v5/9mm-luger/9mm-luger_drawer.stl",
          "name": "Drawer",
          "color": "#3E6FB0",
          "at": [
@@ -411,8 +462,38 @@
          ]
         },
         {
+         "id": "front",
+         "file": "models/v5/9mm-luger/_assembly/9mm-luger_sealing-front.stl",
+         "name": "Sealing front",
+         "color": "#5E6B75",
+         "at": [
+          0,
+          -195.53,
+          -2.8
+         ],
+         "group": [
+          "drawer",
+          "sealfront"
+         ]
+        },
+        {
+         "id": "strip",
+         "file": "models/v5/9mm-luger/_assembly/9mm-luger_foam-strip.stl",
+         "name": "Foam strip",
+         "color": "#1E2328",
+         "at": [
+          0,
+          -195.53,
+          -2.8
+         ],
+         "group": [
+          "drawer",
+          "sealfront"
+         ]
+        },
+        {
          "id": "drawer-latch",
-         "file": "models/v4/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
+         "file": "models/v5/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#3E6FB0",
          "at": [
@@ -428,7 +509,7 @@
         },
         {
          "id": "sleeve-latch",
-         "file": "models/v4/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
+         "file": "models/v5/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
          "name": "Sleeve latch",
          "color": "#7E8A94",
          "at": [
@@ -450,7 +531,7 @@
          ],
          "at": [
           40.12,
-          -172.53,
+          -184.93,
           17.25
          ],
          "name": "Arrow",
@@ -468,7 +549,7 @@
          ],
          "at": [
           40.12,
-          -204.53,
+          -216.93,
           17.25
          ],
          "name": "Arrow",
@@ -479,7 +560,7 @@
         },
         {
          "id": "cas",
-         "file": "models/v4/9mm-luger/_assembly/9mm-luger_silica-cassette.stl",
+         "file": "models/v5/9mm-luger/_assembly/9mm-luger_silica-cassette.stl",
          "name": "Silica cassette",
          "color": "#E3A33B",
          "at": [
@@ -493,7 +574,7 @@
         },
         {
          "id": "caslid",
-         "file": "models/v4/9mm-luger/9mm-luger_silica-cassette-lid.stl",
+         "file": "models/v5/9mm-luger/9mm-luger_silica-cassette-lid.stl",
          "name": "Silica cassette lid",
          "color": "#C98A2A",
          "at": [
@@ -509,7 +590,7 @@
         },
         {
          "id": "ribs",
-         "file": "models/v4/9mm-luger/_assembly/9mm-luger_ribs.stl",
+         "file": "models/v5/9mm-luger/_assembly/9mm-luger_ribs.stl",
          "name": "Ribs",
          "color": "#7E8A94",
          "at": [
@@ -521,12 +602,12 @@
         },
         {
          "id": "sleeve2",
-         "file": "models/v4/9mm-luger/9mm-luger_sleeve.stl",
+         "file": "models/v5/9mm-luger/9mm-luger_sleeve.stl",
          "name": "Sleeve, box 2",
          "color": "#7E8A94",
          "at": [
           0,
-          0,
+          -14.0,
           79.5
          ],
          "group": [
@@ -537,13 +618,28 @@
         },
         {
          "id": "drawer2",
-         "file": "models/v4/9mm-luger/9mm-luger_drawer.stl",
+         "file": "models/v5/9mm-luger/9mm-luger_drawer.stl",
          "name": "Drawer, box 2",
          "color": "#3E6FB0",
          "at": [
           0,
           0,
           82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "front2",
+         "file": "models/v5/9mm-luger/_assembly/9mm-luger_sealing-front.stl",
+         "name": "Sealing front, box 2",
+         "color": "#5E6B75",
+         "at": [
+          0,
+          0,
+          79.5
          ],
          "group": [
           "box2"
@@ -566,7 +662,7 @@
         },
         {
          "id": "grooves",
-         "file": "models/v4/9mm-luger/_assembly/9mm-luger_grooves.stl",
+         "file": "models/v5/9mm-luger/_assembly/9mm-luger_grooves.stl",
          "name": "Grooves",
          "color": "#7E8A94",
          "at": [
@@ -582,6 +678,23 @@
        ],
        "steps": [
         {
+         "caption": "First, once: push the sealing front onto the drawer. Its two hooks go through the slots in the drawer's plate, flex 0.8 mm and their barbs catch behind it; the foam strip goes in the channel round its skirt.",
+         "set": {
+          "sealfront": {
+           "move": [
+            0,
+            30.0,
+            0
+           ]
+          },
+          "front": {
+           "hl": 1
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.4
+        },
+        {
          "caption": "Optional: a silica cassette. The sleeve is 8.5 mm longer at its closed end to make room for it behind the drawer (sleeve shown see-through).",
          "set": {
           "sleeve": {
@@ -595,7 +708,7 @@
          "hold": 2.4
         },
         {
-         "caption": "Fill the cassette with about 6.6 g of silica gel beads and press the lid on: its lip locates inside the walls.",
+         "caption": "Fill the cassette with about 6.5 g of silica gel beads and press the lid on: its lip locates inside the walls.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -643,7 +756,7 @@
          "hold": 3.0
         },
         {
-         "caption": "Push the drawer in: it stops by its front plate, 0.5 mm clear of the cassette, which stays at the back. To recharge the silica, take the drawer out and tip the cassette out.",
+         "caption": "Push the drawer in: its front stops it 0.5 mm clear of the cassette, which stays at the back. To recharge the silica, take the drawer out and tip the cassette out.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -661,6 +774,19 @@
          "hold": 1.6
         },
         {
+         "caption": "Shut and sealed: the sealing front fills the sleeve's mouth, and a 6 × 3 mm closed-cell foam strip round its skirt presses on the mouth's walls all the way round, so the silica cassette dries a closed box.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          },
+          "strip": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.6
+        },
+        {
          "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
          "set": {
           "sleeve": {
@@ -674,7 +800,7 @@
          "hold": 2.6
         },
         {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
+         "caption": "Pull the front by its two grip ears: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -695,7 +821,7 @@
          "hold": 1.4
         },
         {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
+         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 51 mm out; then the drawer slides freely on the two floor rails.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -703,7 +829,7 @@
           "drawer": {
            "move": [
             0,
-            -81.5345179006366,
+            -95.5345179006366,
             0
            ]
           },
@@ -726,7 +852,7 @@
          "hold": 2.2
         },
         {
-         "caption": "Push it back by the front plate…",
+         "caption": "Push it back by the front…",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -734,7 +860,7 @@
           "drawer": {
            "move": [
             0,
-            81.5345179006366,
+            95.5345179006366,
             0
            ]
           },
@@ -768,14 +894,17 @@
          "hold": 2.0
         },
         {
-         "caption": "Shut.",
+         "caption": "Shut and sealed.",
          "set": {
           "sleeve": {
            "alpha": 1
+          },
+          "strip": {
+           "hl": 1
           }
          },
          "duration": 0.6,
-         "hold": 1.2
+         "hold": 1.4
         },
         {
          "caption": "Stacking: two 1 mm ribs run along the roof.",
@@ -861,21 +990,21 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
+     "note": "From prototypes C1 (concept D, locking stack) and C2 (A, the foam strip sealing front), prototyped in 9mm Luger. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. The seal's foam squeeze and the hooks' barbs are assumptions too: print the seal test cup and one front before a set. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
      "print_files": [
       {
-       "name": "Box: sleeve and drawer",
-       "file": "models/v4/9mm-luger/9mm-luger_print-box.3mf",
+       "name": "Box: sleeve, drawer and sealing front",
+       "file": "models/v5/9mm-luger/9mm-luger_print-box.3mf",
        "material": "PLA",
        "bed_mm": [
         180,
         180
        ],
-       "note": "the sleeve standing on its closed end, the drawer flat"
+       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact), the front face down"
       },
       {
        "name": "Silica cassette",
-       "file": "models/v4/9mm-luger/9mm-luger_print-cassette.3mf",
+       "file": "models/v5/9mm-luger/9mm-luger_print-cassette.3mf",
        "material": "PETG",
        "bed_mm": [
         180,
@@ -885,7 +1014,7 @@
       },
       {
        "name": "Silica cassette lid, two colours",
-       "file": "models/v4/9mm-luger/9mm-luger_print-lid.3mf",
+       "file": "models/v5/9mm-luger/9mm-luger_print-lid.3mf",
        "material": "PETG",
        "bed_mm": [
         180,
@@ -895,13 +1024,23 @@
       },
       {
        "name": "Fit test",
-       "file": "models/v4/9mm-luger/9mm-luger_print-fit-test.3mf",
+       "file": "models/v5/9mm-luger/9mm-luger_print-fit-test.3mf",
        "material": "PLA",
        "bed_mm": [
         180,
         180
        ],
-       "note": "print it first; the sleeve piece standing, with a 5 mm brim"
+       "note": "print it first; the sleeve piece standing, with a 5 mm brim; a 3 mm brim on the drawer piece"
+      },
+      {
+       "name": "Seal test cup",
+       "file": "models/v5/9mm-luger/9mm-luger_print-seal-test.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "optional, once: standing on its back; push a sealing front with its foam strip in to feel the seal"
       }
      ]
     },
@@ -1123,41 +1262,65 @@
      "layer_pitch": 40.0,
      "open": [
       0,
-      -122.14,
+      -136.14,
       0
      ],
      "files": {
-      "insert": "models/v4/45-acp/45-acp_drawer.stl",
-      "sleeve": "models/v4/45-acp/45-acp_sleeve.stl",
-      "coupon_sleeve": "models/v4/45-acp/45-acp_coupon-sleeve.stl",
-      "coupon_drawer": "models/v4/45-acp/45-acp_coupon-drawer.stl",
-      "silica_cassette": "models/v4/45-acp/45-acp_silica-cassette.stl",
-      "silica_cassette_lid": "models/v4/45-acp/45-acp_silica-cassette-lid.stl"
+      "insert": "models/v5/45-acp/45-acp_drawer.stl",
+      "sleeve": "models/v5/45-acp/45-acp_sleeve.stl",
+      "front": "models/v5/45-acp/45-acp_sealing-front.stl",
+      "seal_test": "models/v5/45-acp/45-acp_seal-test-cup.stl",
+      "coupon_sleeve": "models/v5/45-acp/45-acp_coupon-sleeve.stl",
+      "coupon_drawer": "models/v5/45-acp/45-acp_coupon-drawer.stl",
+      "silica_cassette": "models/v5/45-acp/45-acp_silica-cassette.stl",
+      "silica_cassette_lid": "models/v5/45-acp/45-acp_silica-cassette-lid.stl"
      },
      "parts": [
       {
-       "file": "models/v4/45-acp/45-acp_sleeve.stl",
+       "file": "models/v5/45-acp/45-acp_sleeve.stl",
        "name": "Sleeve",
        "color": "#7E8A94",
        "at": [
         0,
-        0,
+        -14.0,
         -2.8
        ],
        "stand": true
       },
       {
-       "file": "models/v4/45-acp/_assembly/45-acp_silica-cassette.stl",
+       "file": "models/v5/45-acp/_assembly/45-acp_sealing-front.stl",
+       "name": "Sealing front",
+       "color": "#5E6B75",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "models/v5/45-acp/_assembly/45-acp_foam-strip.stl",
+       "name": "Foam strip",
+       "color": "#1E2328",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "models/v5/45-acp/_assembly/45-acp_silica-cassette.stl",
        "name": "Silica cassette",
        "color": "#E3A33B",
        "at": [
         0,
         0,
-        0.0
+        0.6
        ]
       },
       {
-       "file": "models/v4/45-acp/45-acp_silica-cassette-lid.stl",
+       "file": "models/v5/45-acp/45-acp_silica-cassette-lid.stl",
        "name": "Silica cassette lid",
        "color": "#C98A2A",
        "at": [
@@ -1170,43 +1333,55 @@
      ],
      "specs": {
       "Holds": "50 rounds of .45 ACP, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "95.5 × 167.1 × 41.0 mm with the ribs; boxes stack 40 mm apart",
+      "Box": "103.5 × 179.5 × 41.0 mm with the ribs, the front and its ears; boxes stack 40 mm apart",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a 6 × 3 mm self-adhesive closed-cell foam strip (about 237 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "hexagonal holes 13.19 across flats × 14.58 deep (the cartridge inserts' hole), 10 rows of 5 at 15.59 × 14.812 mm",
-      "Print": "about 22h03, 232.2 g PLA: sleeve 11h49, 121.6 g standing on its closed end; drawer 10h14, 110.6 g flat (slicer estimates); with a 0.6 mm nozzle about 11h03",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Print": "about 24h33, 258.1 g PLA: sleeve 13h14, 133.3 g standing on its closed end; drawer 10h08, 109.9 g flat; sealing front 1h11, 14.9 g face down (slicer estimates); with a 0.6 mm nozzle about 12h15",
+      "Use": "Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the front by its grip ears; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
-      "Fit test": "print 45-acp_coupon-sleeve.stl (standing, with a brim) and 45-acp_coupon-drawer.stl first: about 3h15, 33.5 g",
-      "Silica": "optional: a cassette of about 8.7 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h21, 8.7 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h10, 1.5 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
+      "Fit test": "print 45-acp_coupon-sleeve.stl (standing, with a brim) and 45-acp_coupon-drawer.stl (a 3 mm brim) first: about 3h24, 34.5 g",
+      "Seal test": "optional: 45-acp_seal-test-cup.stl is the sleeve's mouth closed at the back (3h08, 37.9 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
+      "Silica": "optional: a cassette of about 8.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h20, 8.6 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h10, 1.5 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
-     "silica_g": 8.7,
+     "silica_g": 8.6,
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "11h49",
-       "g": 121.6,
+       "time": "13h14",
+       "g": 133.3,
        "nozzle_0.6": {
-        "time": "5h55",
-        "g": 120.9
+        "time": "6h33",
+        "g": 132.5
        }
       },
       {
        "name": "Drawer",
-       "time": "10h14",
-       "g": 110.6,
+       "time": "10h08",
+       "g": 109.9,
        "nozzle_0.6": {
-        "time": "5h08",
-        "g": 115.0
+        "time": "5h06",
+        "g": 113.6
+       }
+      },
+      {
+       "name": "Sealing front",
+       "time": "1h11",
+       "g": 14.9,
+       "nozzle_0.6": {
+        "time": "0h36",
+        "g": 16.6
        }
       },
       {
        "name": "Silica cassette",
-       "time": "1h21",
-       "g": 8.7,
+       "time": "1h20",
+       "g": 8.6,
        "mat": "petg",
        "nozzle_0.6": {
         "time": "0h45",
-        "g": 8.6
+        "g": 8.5
        }
       },
       {
@@ -1220,13 +1395,28 @@
        }
       },
       {
+       "name": "Foam strip (6 × 3 mm, self-adhesive)",
+       "mat": "foam",
+       "length_mm": 237
+      },
+      {
        "name": "Fit test pieces (once)",
-       "time": "3h15",
-       "g": 33.5,
+       "time": "3h24",
+       "g": 34.5,
        "once": true,
        "nozzle_0.6": {
-        "time": "1h36",
-        "g": 32.4
+        "time": "1h40",
+        "g": 33.5
+       }
+      },
+      {
+       "name": "Seal test cup (once, optional)",
+       "time": "3h08",
+       "g": 37.9,
+       "once": true,
+       "nozzle_0.6": {
+        "time": "1h33",
+        "g": 38.4
        }
       }
      ],
@@ -1234,23 +1424,23 @@
      "stack_extra": 1.0,
      "animations": [
       {
-       "name": "The silica cassette, opening, shutting and stacking",
+       "name": "The sealing front, the silica cassette, opening, shutting and stacking",
        "items": [
         {
          "id": "sleeve",
-         "file": "models/v4/45-acp/45-acp_sleeve.stl",
+         "file": "models/v5/45-acp/45-acp_sleeve.stl",
          "name": "Sleeve",
          "color": "#7E8A94",
          "at": [
           0,
-          0,
+          -14.0,
           -2.8
          ],
          "stand": true
         },
         {
          "id": "drawer",
-         "file": "models/v4/45-acp/45-acp_drawer.stl",
+         "file": "models/v5/45-acp/45-acp_drawer.stl",
          "name": "Drawer",
          "color": "#C8463D",
          "at": [
@@ -1276,8 +1466,38 @@
          ]
         },
         {
+         "id": "front",
+         "file": "models/v5/45-acp/_assembly/45-acp_sealing-front.stl",
+         "name": "Sealing front",
+         "color": "#5E6B75",
+         "at": [
+          0,
+          -232.14,
+          -2.8
+         ],
+         "group": [
+          "drawer",
+          "sealfront"
+         ]
+        },
+        {
+         "id": "strip",
+         "file": "models/v5/45-acp/_assembly/45-acp_foam-strip.stl",
+         "name": "Foam strip",
+         "color": "#1E2328",
+         "at": [
+          0,
+          -232.14,
+          -2.8
+         ],
+         "group": [
+          "drawer",
+          "sealfront"
+         ]
+        },
+        {
          "id": "drawer-latch",
-         "file": "models/v4/45-acp/_assembly/45-acp_drawer-latch.stl",
+         "file": "models/v5/45-acp/_assembly/45-acp_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#C8463D",
          "at": [
@@ -1293,7 +1513,7 @@
         },
         {
          "id": "sleeve-latch",
-         "file": "models/v4/45-acp/_assembly/45-acp_sleeve-latch.stl",
+         "file": "models/v5/45-acp/_assembly/45-acp_sleeve-latch.stl",
          "name": "Sleeve latch",
          "color": "#7E8A94",
          "at": [
@@ -1315,7 +1535,7 @@
          ],
          "at": [
           47.77,
-          -209.14,
+          -221.54,
           18.6
          ],
          "name": "Arrow",
@@ -1333,7 +1553,7 @@
          ],
          "at": [
           47.77,
-          -241.14,
+          -253.54,
           18.6
          ],
          "name": "Arrow",
@@ -1344,7 +1564,7 @@
         },
         {
          "id": "cas",
-         "file": "models/v4/45-acp/_assembly/45-acp_silica-cassette.stl",
+         "file": "models/v5/45-acp/_assembly/45-acp_silica-cassette.stl",
          "name": "Silica cassette",
          "color": "#E3A33B",
          "at": [
@@ -1358,7 +1578,7 @@
         },
         {
          "id": "caslid",
-         "file": "models/v4/45-acp/45-acp_silica-cassette-lid.stl",
+         "file": "models/v5/45-acp/45-acp_silica-cassette-lid.stl",
          "name": "Silica cassette lid",
          "color": "#C98A2A",
          "at": [
@@ -1374,7 +1594,7 @@
         },
         {
          "id": "ribs",
-         "file": "models/v4/45-acp/_assembly/45-acp_ribs.stl",
+         "file": "models/v5/45-acp/_assembly/45-acp_ribs.stl",
          "name": "Ribs",
          "color": "#7E8A94",
          "at": [
@@ -1386,12 +1606,12 @@
         },
         {
          "id": "sleeve2",
-         "file": "models/v4/45-acp/45-acp_sleeve.stl",
+         "file": "models/v5/45-acp/45-acp_sleeve.stl",
          "name": "Sleeve, box 2",
          "color": "#7E8A94",
          "at": [
           0,
-          0,
+          -14.0,
           82.2
          ],
          "group": [
@@ -1402,13 +1622,28 @@
         },
         {
          "id": "drawer2",
-         "file": "models/v4/45-acp/45-acp_drawer.stl",
+         "file": "models/v5/45-acp/45-acp_drawer.stl",
          "name": "Drawer, box 2",
          "color": "#C8463D",
          "at": [
           0,
           0,
           85.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "front2",
+         "file": "models/v5/45-acp/_assembly/45-acp_sealing-front.stl",
+         "name": "Sealing front, box 2",
+         "color": "#5E6B75",
+         "at": [
+          0,
+          0,
+          82.2
          ],
          "group": [
           "box2"
@@ -1431,7 +1666,7 @@
         },
         {
          "id": "grooves",
-         "file": "models/v4/45-acp/_assembly/45-acp_grooves.stl",
+         "file": "models/v5/45-acp/_assembly/45-acp_grooves.stl",
          "name": "Grooves",
          "color": "#7E8A94",
          "at": [
@@ -1447,6 +1682,23 @@
        ],
        "steps": [
         {
+         "caption": "First, once: push the sealing front onto the drawer. Its two hooks go through the slots in the drawer's plate, flex 0.8 mm and their barbs catch behind it; the foam strip goes in the channel round its skirt.",
+         "set": {
+          "sealfront": {
+           "move": [
+            0,
+            30.0,
+            0
+           ]
+          },
+          "front": {
+           "hl": 1
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.4
+        },
+        {
          "caption": "Optional: a silica cassette. The sleeve is 8.5 mm longer at its closed end to make room for it behind the drawer (sleeve shown see-through).",
          "set": {
           "sleeve": {
@@ -1460,7 +1712,7 @@
          "hold": 2.4
         },
         {
-         "caption": "Fill the cassette with about 8.7 g of silica gel beads and press the lid on: its lip locates inside the walls.",
+         "caption": "Fill the cassette with about 8.6 g of silica gel beads and press the lid on: its lip locates inside the walls.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -1508,7 +1760,7 @@
          "hold": 3.0
         },
         {
-         "caption": "Push the drawer in: it stops by its front plate, 0.5 mm clear of the cassette, which stays at the back. To recharge the silica, take the drawer out and tip the cassette out.",
+         "caption": "Push the drawer in: its front stops it 0.5 mm clear of the cassette, which stays at the back. To recharge the silica, take the drawer out and tip the cassette out.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -1526,6 +1778,19 @@
          "hold": 1.6
         },
         {
+         "caption": "Shut and sealed: the sealing front fills the sleeve's mouth, and a 6 × 3 mm closed-cell foam strip round its skirt presses on the mouth's walls all the way round, so the silica cassette dries a closed box.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          },
+          "strip": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.6
+        },
+        {
          "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
          "set": {
           "sleeve": {
@@ -1539,7 +1804,7 @@
          "hold": 2.6
         },
         {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
+         "caption": "Pull the front by its two grip ears: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -1560,7 +1825,7 @@
          "hold": 1.4
         },
         {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
+         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 51 mm out; then the drawer slides freely on the two floor rails.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -1568,7 +1833,7 @@
           "drawer": {
            "move": [
             0,
-            -118.13850010122232,
+            -132.13850010122232,
             0
            ]
           },
@@ -1591,7 +1856,7 @@
          "hold": 2.2
         },
         {
-         "caption": "Push it back by the front plate…",
+         "caption": "Push it back by the front…",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -1599,7 +1864,7 @@
           "drawer": {
            "move": [
             0,
-            118.13850010122232,
+            132.13850010122232,
             0
            ]
           },
@@ -1633,14 +1898,17 @@
          "hold": 2.0
         },
         {
-         "caption": "Shut.",
+         "caption": "Shut and sealed.",
          "set": {
           "sleeve": {
            "alpha": 1
+          },
+          "strip": {
+           "hl": 1
           }
          },
          "duration": 0.6,
-         "hold": 1.2
+         "hold": 1.4
         },
         {
          "caption": "Stacking: two 1 mm ribs run along the roof.",
@@ -1726,21 +1994,21 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
+     "note": "From prototypes C1 (concept D, locking stack) and C2 (A, the foam strip sealing front), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. The seal's foam squeeze and the hooks' barbs are assumptions too: print the seal test cup and one front before a set. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
      "print_files": [
       {
-       "name": "Box: sleeve and drawer",
-       "file": "models/v4/45-acp/45-acp_print-box.3mf",
+       "name": "Box: sleeve, drawer and sealing front",
+       "file": "models/v5/45-acp/45-acp_print-box.3mf",
        "material": "PLA",
        "bed_mm": [
         250,
         210
        ],
-       "note": "the sleeve standing on its closed end, the drawer flat"
+       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact), the front face down"
       },
       {
        "name": "Silica cassette",
-       "file": "models/v4/45-acp/45-acp_print-cassette.3mf",
+       "file": "models/v5/45-acp/45-acp_print-cassette.3mf",
        "material": "PETG",
        "bed_mm": [
         180,
@@ -1750,7 +2018,7 @@
       },
       {
        "name": "Silica cassette lid, two colours",
-       "file": "models/v4/45-acp/45-acp_print-lid.3mf",
+       "file": "models/v5/45-acp/45-acp_print-lid.3mf",
        "material": "PETG",
        "bed_mm": [
         180,
@@ -1760,13 +2028,23 @@
       },
       {
        "name": "Fit test",
-       "file": "models/v4/45-acp/45-acp_print-fit-test.3mf",
+       "file": "models/v5/45-acp/45-acp_print-fit-test.3mf",
        "material": "PLA",
        "bed_mm": [
         180,
         180
        ],
-       "note": "print it first; the sleeve piece standing, with a 5 mm brim"
+       "note": "print it first; the sleeve piece standing, with a 5 mm brim; a 3 mm brim on the drawer piece"
+      },
+      {
+       "name": "Seal test cup",
+       "file": "models/v5/45-acp/45-acp_print-seal-test.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "optional, once: standing on its back; push a sealing front with its foam strip in to feel the seal"
       }
      ]
     },
@@ -1988,41 +2266,65 @@
      "layer_pitch": 37.3,
      "open": [
       0,
-      -85.53,
+      -99.53,
       0
      ],
      "files": {
-      "insert": "models/v4/38-tpc/38-tpc_drawer.stl",
-      "sleeve": "models/v4/38-tpc/38-tpc_sleeve.stl",
-      "coupon_sleeve": "models/v4/38-tpc/38-tpc_coupon-sleeve.stl",
-      "coupon_drawer": "models/v4/38-tpc/38-tpc_coupon-drawer.stl",
-      "silica_cassette": "models/v4/38-tpc/38-tpc_silica-cassette.stl",
-      "silica_cassette_lid": "models/v4/38-tpc/38-tpc_silica-cassette-lid.stl"
+      "insert": "models/v5/38-tpc/38-tpc_drawer.stl",
+      "sleeve": "models/v5/38-tpc/38-tpc_sleeve.stl",
+      "front": "models/v5/38-tpc/38-tpc_sealing-front.stl",
+      "seal_test": "models/v5/38-tpc/38-tpc_seal-test-cup.stl",
+      "coupon_sleeve": "models/v5/38-tpc/38-tpc_coupon-sleeve.stl",
+      "coupon_drawer": "models/v5/38-tpc/38-tpc_coupon-drawer.stl",
+      "silica_cassette": "models/v5/38-tpc/38-tpc_silica-cassette.stl",
+      "silica_cassette_lid": "models/v5/38-tpc/38-tpc_silica-cassette-lid.stl"
      },
      "parts": [
       {
-       "file": "models/v4/38-tpc/38-tpc_sleeve.stl",
+       "file": "models/v5/38-tpc/38-tpc_sleeve.stl",
        "name": "Sleeve",
        "color": "#7E8A94",
        "at": [
         0,
-        0,
+        -14.0,
         -2.8
        ],
        "stand": true
       },
       {
-       "file": "models/v4/38-tpc/_assembly/38-tpc_silica-cassette.stl",
+       "file": "models/v5/38-tpc/_assembly/38-tpc_sealing-front.stl",
+       "name": "Sealing front",
+       "color": "#5E6B75",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "models/v5/38-tpc/_assembly/38-tpc_foam-strip.stl",
+       "name": "Foam strip",
+       "color": "#1E2328",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "models/v5/38-tpc/_assembly/38-tpc_silica-cassette.stl",
        "name": "Silica cassette",
        "color": "#E3A33B",
        "at": [
         0,
         0,
-        0.0
+        0.6
        ]
       },
       {
-       "file": "models/v4/38-tpc/38-tpc_silica-cassette-lid.stl",
+       "file": "models/v5/38-tpc/38-tpc_silica-cassette-lid.stl",
        "name": "Silica cassette lid",
        "color": "#C98A2A",
        "at": [
@@ -2035,43 +2337,55 @@
      ],
      "specs": {
       "Holds": "50 rounds of .38 TPC (Taurus), case head down in hexagonal holes (10 rows of 5)",
-      "Box": "80.2 × 130.5 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
+      "Box": "88.2 × 142.9 × 38.3 mm with the ribs, the front and its ears; boxes stack 37.3 mm apart",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a 6 × 3 mm self-adhesive closed-cell foam strip (about 201 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "hexagonal holes 10.95 across flats × 13.36 deep (the cartridge inserts' hole), 10 rows of 5 at 12.688 × 11.032 mm",
-      "Print": "about 14h58, 148.1 g PLA: sleeve 8h00, 81.2 g standing on its closed end; drawer 6h58, 66.9 g flat (slicer estimates); with a 0.6 mm nozzle about 7h39",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Print": "about 16h57, 169.8 g PLA: sleeve 9h05, 91.4 g standing on its closed end; drawer 6h52, 66.2 g flat; sealing front 1h00, 12.2 g face down (slicer estimates); with a 0.6 mm nozzle about 8h45",
+      "Use": "Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the front by its grip ears; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
-      "Fit test": "print 38-tpc_coupon-sleeve.stl (standing, with a brim) and 38-tpc_coupon-drawer.stl first: about 2h59, 29.5 g",
-      "Silica": "optional: a cassette of about 6.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h02, 6.7 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h08, 1.2 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
+      "Fit test": "print 38-tpc_coupon-sleeve.stl (standing, with a brim) and 38-tpc_coupon-drawer.stl (a 3 mm brim) first: about 3h10, 30.4 g",
+      "Seal test": "optional: 38-tpc_seal-test-cup.stl is the sleeve's mouth closed at the back (2h40, 31.8 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
+      "Silica": "optional: a cassette of about 6.5 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h02, 6.6 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h08, 1.2 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
-     "silica_g": 6.6,
+     "silica_g": 6.5,
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "8h00",
-       "g": 81.2,
+       "time": "9h05",
+       "g": 91.4,
        "nozzle_0.6": {
-        "time": "3h59",
-        "g": 80.8
+        "time": "4h37",
+        "g": 90.9
        }
       },
       {
        "name": "Drawer",
-       "time": "6h58",
-       "g": 66.9,
+       "time": "6h52",
+       "g": 66.2,
        "nozzle_0.6": {
-        "time": "3h40",
-        "g": 69.4
+        "time": "3h38",
+        "g": 68.6
+       }
+      },
+      {
+       "name": "Sealing front",
+       "time": "1h00",
+       "g": 12.2,
+       "nozzle_0.6": {
+        "time": "0h30",
+        "g": 13.5
        }
       },
       {
        "name": "Silica cassette",
        "time": "1h02",
-       "g": 6.7,
+       "g": 6.6,
        "mat": "petg",
        "nozzle_0.6": {
-        "time": "0h36",
-        "g": 6.7
+        "time": "0h35",
+        "g": 6.5
        }
       },
       {
@@ -2085,13 +2399,28 @@
        }
       },
       {
+       "name": "Foam strip (6 × 3 mm, self-adhesive)",
+       "mat": "foam",
+       "length_mm": 201
+      },
+      {
        "name": "Fit test pieces (once)",
-       "time": "2h59",
-       "g": 29.5,
+       "time": "3h10",
+       "g": 30.4,
        "once": true,
        "nozzle_0.6": {
-        "time": "1h30",
-        "g": 29.4
+        "time": "1h35",
+        "g": 30.4
+       }
+      },
+      {
+       "name": "Seal test cup (once, optional)",
+       "time": "2h40",
+       "g": 31.8,
+       "once": true,
+       "nozzle_0.6": {
+        "time": "1h18",
+        "g": 32.1
        }
       }
      ],
@@ -2099,23 +2428,23 @@
      "stack_extra": 1.0,
      "animations": [
       {
-       "name": "The silica cassette, opening, shutting and stacking",
+       "name": "The sealing front, the silica cassette, opening, shutting and stacking",
        "items": [
         {
          "id": "sleeve",
-         "file": "models/v4/38-tpc/38-tpc_sleeve.stl",
+         "file": "models/v5/38-tpc/38-tpc_sleeve.stl",
          "name": "Sleeve",
          "color": "#7E8A94",
          "at": [
           0,
-          0,
+          -14.0,
           -2.8
          ],
          "stand": true
         },
         {
          "id": "drawer",
-         "file": "models/v4/38-tpc/38-tpc_drawer.stl",
+         "file": "models/v5/38-tpc/38-tpc_drawer.stl",
          "name": "Drawer",
          "color": "#3F9A5B",
          "at": [
@@ -2141,8 +2470,38 @@
          ]
         },
         {
+         "id": "front",
+         "file": "models/v5/38-tpc/_assembly/38-tpc_sealing-front.stl",
+         "name": "Sealing front",
+         "color": "#5E6B75",
+         "at": [
+          0,
+          -195.53,
+          -2.8
+         ],
+         "group": [
+          "drawer",
+          "sealfront"
+         ]
+        },
+        {
+         "id": "strip",
+         "file": "models/v5/38-tpc/_assembly/38-tpc_foam-strip.stl",
+         "name": "Foam strip",
+         "color": "#1E2328",
+         "at": [
+          0,
+          -195.53,
+          -2.8
+         ],
+         "group": [
+          "drawer",
+          "sealfront"
+         ]
+        },
+        {
          "id": "drawer-latch",
-         "file": "models/v4/38-tpc/_assembly/38-tpc_drawer-latch.stl",
+         "file": "models/v5/38-tpc/_assembly/38-tpc_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#3F9A5B",
          "at": [
@@ -2158,7 +2517,7 @@
         },
         {
          "id": "sleeve-latch",
-         "file": "models/v4/38-tpc/_assembly/38-tpc_sleeve-latch.stl",
+         "file": "models/v5/38-tpc/_assembly/38-tpc_sleeve-latch.stl",
          "name": "Sleeve latch",
          "color": "#7E8A94",
          "at": [
@@ -2180,7 +2539,7 @@
          ],
          "at": [
           40.12,
-          -172.53,
+          -184.93,
           17.25
          ],
          "name": "Arrow",
@@ -2198,7 +2557,7 @@
          ],
          "at": [
           40.12,
-          -204.53,
+          -216.93,
           17.25
          ],
          "name": "Arrow",
@@ -2209,7 +2568,7 @@
         },
         {
          "id": "cas",
-         "file": "models/v4/38-tpc/_assembly/38-tpc_silica-cassette.stl",
+         "file": "models/v5/38-tpc/_assembly/38-tpc_silica-cassette.stl",
          "name": "Silica cassette",
          "color": "#E3A33B",
          "at": [
@@ -2223,7 +2582,7 @@
         },
         {
          "id": "caslid",
-         "file": "models/v4/38-tpc/38-tpc_silica-cassette-lid.stl",
+         "file": "models/v5/38-tpc/38-tpc_silica-cassette-lid.stl",
          "name": "Silica cassette lid",
          "color": "#C98A2A",
          "at": [
@@ -2239,7 +2598,7 @@
         },
         {
          "id": "ribs",
-         "file": "models/v4/38-tpc/_assembly/38-tpc_ribs.stl",
+         "file": "models/v5/38-tpc/_assembly/38-tpc_ribs.stl",
          "name": "Ribs",
          "color": "#7E8A94",
          "at": [
@@ -2251,12 +2610,12 @@
         },
         {
          "id": "sleeve2",
-         "file": "models/v4/38-tpc/38-tpc_sleeve.stl",
+         "file": "models/v5/38-tpc/38-tpc_sleeve.stl",
          "name": "Sleeve, box 2",
          "color": "#7E8A94",
          "at": [
           0,
-          0,
+          -14.0,
           79.5
          ],
          "group": [
@@ -2267,13 +2626,28 @@
         },
         {
          "id": "drawer2",
-         "file": "models/v4/38-tpc/38-tpc_drawer.stl",
+         "file": "models/v5/38-tpc/38-tpc_drawer.stl",
          "name": "Drawer, box 2",
          "color": "#3F9A5B",
          "at": [
           0,
           0,
           82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "front2",
+         "file": "models/v5/38-tpc/_assembly/38-tpc_sealing-front.stl",
+         "name": "Sealing front, box 2",
+         "color": "#5E6B75",
+         "at": [
+          0,
+          0,
+          79.5
          ],
          "group": [
           "box2"
@@ -2296,7 +2670,7 @@
         },
         {
          "id": "grooves",
-         "file": "models/v4/38-tpc/_assembly/38-tpc_grooves.stl",
+         "file": "models/v5/38-tpc/_assembly/38-tpc_grooves.stl",
          "name": "Grooves",
          "color": "#7E8A94",
          "at": [
@@ -2312,6 +2686,23 @@
        ],
        "steps": [
         {
+         "caption": "First, once: push the sealing front onto the drawer. Its two hooks go through the slots in the drawer's plate, flex 0.8 mm and their barbs catch behind it; the foam strip goes in the channel round its skirt.",
+         "set": {
+          "sealfront": {
+           "move": [
+            0,
+            30.0,
+            0
+           ]
+          },
+          "front": {
+           "hl": 1
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.4
+        },
+        {
          "caption": "Optional: a silica cassette. The sleeve is 8.5 mm longer at its closed end to make room for it behind the drawer (sleeve shown see-through).",
          "set": {
           "sleeve": {
@@ -2325,7 +2716,7 @@
          "hold": 2.4
         },
         {
-         "caption": "Fill the cassette with about 6.6 g of silica gel beads and press the lid on: its lip locates inside the walls.",
+         "caption": "Fill the cassette with about 6.5 g of silica gel beads and press the lid on: its lip locates inside the walls.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -2373,7 +2764,7 @@
          "hold": 3.0
         },
         {
-         "caption": "Push the drawer in: it stops by its front plate, 0.5 mm clear of the cassette, which stays at the back. To recharge the silica, take the drawer out and tip the cassette out.",
+         "caption": "Push the drawer in: its front stops it 0.5 mm clear of the cassette, which stays at the back. To recharge the silica, take the drawer out and tip the cassette out.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -2391,6 +2782,19 @@
          "hold": 1.6
         },
         {
+         "caption": "Shut and sealed: the sealing front fills the sleeve's mouth, and a 6 × 3 mm closed-cell foam strip round its skirt presses on the mouth's walls all the way round, so the silica cassette dries a closed box.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          },
+          "strip": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.6
+        },
+        {
          "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
          "set": {
           "sleeve": {
@@ -2404,7 +2808,7 @@
          "hold": 2.6
         },
         {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
+         "caption": "Pull the front by its two grip ears: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -2425,7 +2829,7 @@
          "hold": 1.4
         },
         {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
+         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 51 mm out; then the drawer slides freely on the two floor rails.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -2433,7 +2837,7 @@
           "drawer": {
            "move": [
             0,
-            -81.5319708952528,
+            -95.5319708952528,
             0
            ]
           },
@@ -2456,7 +2860,7 @@
          "hold": 2.2
         },
         {
-         "caption": "Push it back by the front plate…",
+         "caption": "Push it back by the front…",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -2464,7 +2868,7 @@
           "drawer": {
            "move": [
             0,
-            81.5319708952528,
+            95.5319708952528,
             0
            ]
           },
@@ -2498,14 +2902,17 @@
          "hold": 2.0
         },
         {
-         "caption": "Shut.",
+         "caption": "Shut and sealed.",
          "set": {
           "sleeve": {
            "alpha": 1
+          },
+          "strip": {
+           "hl": 1
           }
          },
          "duration": 0.6,
-         "hold": 1.2
+         "hold": 1.4
         },
         {
          "caption": "Stacking: two 1 mm ribs run along the roof.",
@@ -2591,21 +2998,21 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
+     "note": "From prototypes C1 (concept D, locking stack) and C2 (A, the foam strip sealing front), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. The seal's foam squeeze and the hooks' barbs are assumptions too: print the seal test cup and one front before a set. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
      "print_files": [
       {
-       "name": "Box: sleeve and drawer",
-       "file": "models/v4/38-tpc/38-tpc_print-box.3mf",
+       "name": "Box: sleeve, drawer and sealing front",
+       "file": "models/v5/38-tpc/38-tpc_print-box.3mf",
        "material": "PLA",
        "bed_mm": [
         180,
         180
        ],
-       "note": "the sleeve standing on its closed end, the drawer flat"
+       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact), the front face down"
       },
       {
        "name": "Silica cassette",
-       "file": "models/v4/38-tpc/38-tpc_print-cassette.3mf",
+       "file": "models/v5/38-tpc/38-tpc_print-cassette.3mf",
        "material": "PETG",
        "bed_mm": [
         180,
@@ -2615,7 +3022,7 @@
       },
       {
        "name": "Silica cassette lid, two colours",
-       "file": "models/v4/38-tpc/38-tpc_print-lid.3mf",
+       "file": "models/v5/38-tpc/38-tpc_print-lid.3mf",
        "material": "PETG",
        "bed_mm": [
         180,
@@ -2625,13 +3032,23 @@
       },
       {
        "name": "Fit test",
-       "file": "models/v4/38-tpc/38-tpc_print-fit-test.3mf",
+       "file": "models/v5/38-tpc/38-tpc_print-fit-test.3mf",
        "material": "PLA",
        "bed_mm": [
         180,
         180
        ],
-       "note": "print it first; the sleeve piece standing, with a 5 mm brim"
+       "note": "print it first; the sleeve piece standing, with a 5 mm brim; a 3 mm brim on the drawer piece"
+      },
+      {
+       "name": "Seal test cup",
+       "file": "models/v5/38-tpc/38-tpc_print-seal-test.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "optional, once: standing on its back; push a sealing front with its foam strip in to feel the seal"
       }
      ]
     },
@@ -2853,41 +3270,65 @@
      "layer_pitch": 48.0,
      "open": [
       0,
-      -98.28,
+      -112.28,
       0
      ],
      "files": {
-      "insert": "models/v4/357-mag/357-mag_drawer.stl",
-      "sleeve": "models/v4/357-mag/357-mag_sleeve.stl",
-      "coupon_sleeve": "models/v4/357-mag/357-mag_coupon-sleeve.stl",
-      "coupon_drawer": "models/v4/357-mag/357-mag_coupon-drawer.stl",
-      "silica_cassette": "models/v4/357-mag/357-mag_silica-cassette.stl",
-      "silica_cassette_lid": "models/v4/357-mag/357-mag_silica-cassette-lid.stl"
+      "insert": "models/v5/357-mag/357-mag_drawer.stl",
+      "sleeve": "models/v5/357-mag/357-mag_sleeve.stl",
+      "front": "models/v5/357-mag/357-mag_sealing-front.stl",
+      "seal_test": "models/v5/357-mag/357-mag_seal-test-cup.stl",
+      "coupon_sleeve": "models/v5/357-mag/357-mag_coupon-sleeve.stl",
+      "coupon_drawer": "models/v5/357-mag/357-mag_coupon-drawer.stl",
+      "silica_cassette": "models/v5/357-mag/357-mag_silica-cassette.stl",
+      "silica_cassette_lid": "models/v5/357-mag/357-mag_silica-cassette-lid.stl"
      },
      "parts": [
       {
-       "file": "models/v4/357-mag/357-mag_sleeve.stl",
+       "file": "models/v5/357-mag/357-mag_sleeve.stl",
        "name": "Sleeve",
        "color": "#7E8A94",
        "at": [
         0,
-        0,
+        -14.0,
         -2.8
        ],
        "stand": true
       },
       {
-       "file": "models/v4/357-mag/_assembly/357-mag_silica-cassette.stl",
+       "file": "models/v5/357-mag/_assembly/357-mag_sealing-front.stl",
+       "name": "Sealing front",
+       "color": "#5E6B75",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "models/v5/357-mag/_assembly/357-mag_foam-strip.stl",
+       "name": "Foam strip",
+       "color": "#1E2328",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "models/v5/357-mag/_assembly/357-mag_silica-cassette.stl",
        "name": "Silica cassette",
        "color": "#E3A33B",
        "at": [
         0,
         0,
-        0.0
+        0.6
        ]
       },
       {
-       "file": "models/v4/357-mag/357-mag_silica-cassette-lid.stl",
+       "file": "models/v5/357-mag/357-mag_silica-cassette-lid.stl",
        "name": "Silica cassette lid",
        "color": "#C98A2A",
        "at": [
@@ -2900,43 +3341,55 @@
      ],
      "specs": {
       "Holds": "50 rounds of .357 Magnum, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "89.2 × 143.3 × 49.0 mm with the ribs; boxes stack 48 mm apart",
+      "Box": "97.2 × 155.7 × 49.0 mm with the ribs, the front and its ears; boxes stack 48 mm apart",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a 6 × 3 mm self-adhesive closed-cell foam strip (about 240 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "hexagonal holes 12.18 across flats × 18.18 deep (the cartridge inserts' hole), 10 rows of 5 at 14.4 × 12.291 mm",
-      "Print": "about 21h41, 209.7 g PLA: sleeve 10h20, 105.6 g standing on its closed end; drawer 11h21, 104.1 g flat (slicer estimates); with a 0.6 mm nozzle about 10h46",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Print": "about 24h05, 236.6 g PLA: sleeve 11h35, 117.3 g standing on its closed end; drawer 11h14, 103.2 g flat; sealing front 1h16, 16.1 g face down (slicer estimates); with a 0.6 mm nozzle about 11h59",
+      "Use": "Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the front by its grip ears; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
-      "Fit test": "print 357-mag_coupon-sleeve.stl (standing, with a brim) and 357-mag_coupon-drawer.stl first: about 3h33, 35.9 g",
-      "Silica": "optional: a cassette of about 10.1 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h28, 10.2 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h09, 1.4 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
+      "Fit test": "print 357-mag_coupon-sleeve.stl (standing, with a brim) and 357-mag_coupon-drawer.stl (a 3 mm brim) first: about 3h44, 37.0 g",
+      "Seal test": "optional: 357-mag_seal-test-cup.stl is the sleeve's mouth closed at the back (3h10, 39.0 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
+      "Silica": "optional: a cassette of about 10 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 1h26, 10.1 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h09, 1.4 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
-     "silica_g": 10.1,
+     "silica_g": 10.0,
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "10h20",
-       "g": 105.6,
+       "time": "11h35",
+       "g": 117.3,
        "nozzle_0.6": {
-        "time": "5h07",
-        "g": 105.2
+        "time": "5h45",
+        "g": 117.0
        }
       },
       {
        "name": "Drawer",
-       "time": "11h21",
-       "g": 104.1,
+       "time": "11h14",
+       "g": 103.2,
        "nozzle_0.6": {
-        "time": "5h39",
-        "g": 105.9
+        "time": "5h35",
+        "g": 105.0
+       }
+      },
+      {
+       "name": "Sealing front",
+       "time": "1h16",
+       "g": 16.1,
+       "nozzle_0.6": {
+        "time": "0h39",
+        "g": 18.1
        }
       },
       {
        "name": "Silica cassette",
-       "time": "1h28",
-       "g": 10.2,
+       "time": "1h26",
+       "g": 10.1,
        "mat": "petg",
        "nozzle_0.6": {
         "time": "0h49",
-        "g": 10.1
+        "g": 9.9
        }
       },
       {
@@ -2950,13 +3403,28 @@
        }
       },
       {
+       "name": "Foam strip (6 × 3 mm, self-adhesive)",
+       "mat": "foam",
+       "length_mm": 240
+      },
+      {
        "name": "Fit test pieces (once)",
-       "time": "3h33",
-       "g": 35.9,
+       "time": "3h44",
+       "g": 37.0,
        "once": true,
        "nozzle_0.6": {
-        "time": "1h46",
-        "g": 35.8
+        "time": "1h52",
+        "g": 36.9
+       }
+      },
+      {
+       "name": "Seal test cup (once, optional)",
+       "time": "3h10",
+       "g": 39.0,
+       "once": true,
+       "nozzle_0.6": {
+        "time": "1h34",
+        "g": 39.6
        }
       }
      ],
@@ -2964,23 +3432,23 @@
      "stack_extra": 1.0,
      "animations": [
       {
-       "name": "The silica cassette, opening, shutting and stacking",
+       "name": "The sealing front, the silica cassette, opening, shutting and stacking",
        "items": [
         {
          "id": "sleeve",
-         "file": "models/v4/357-mag/357-mag_sleeve.stl",
+         "file": "models/v5/357-mag/357-mag_sleeve.stl",
          "name": "Sleeve",
          "color": "#7E8A94",
          "at": [
           0,
-          0,
+          -14.0,
           -2.8
          ],
          "stand": true
         },
         {
          "id": "drawer",
-         "file": "models/v4/357-mag/357-mag_drawer.stl",
+         "file": "models/v5/357-mag/357-mag_drawer.stl",
          "name": "Drawer",
          "color": "#2B8C93",
          "at": [
@@ -3006,8 +3474,38 @@
          ]
         },
         {
+         "id": "front",
+         "file": "models/v5/357-mag/_assembly/357-mag_sealing-front.stl",
+         "name": "Sealing front",
+         "color": "#5E6B75",
+         "at": [
+          0,
+          -208.28,
+          -2.8
+         ],
+         "group": [
+          "drawer",
+          "sealfront"
+         ]
+        },
+        {
+         "id": "strip",
+         "file": "models/v5/357-mag/_assembly/357-mag_foam-strip.stl",
+         "name": "Foam strip",
+         "color": "#1E2328",
+         "at": [
+          0,
+          -208.28,
+          -2.8
+         ],
+         "group": [
+          "drawer",
+          "sealfront"
+         ]
+        },
+        {
          "id": "drawer-latch",
-         "file": "models/v4/357-mag/_assembly/357-mag_drawer-latch.stl",
+         "file": "models/v5/357-mag/_assembly/357-mag_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#2B8C93",
          "at": [
@@ -3023,7 +3521,7 @@
         },
         {
          "id": "sleeve-latch",
-         "file": "models/v4/357-mag/_assembly/357-mag_sleeve-latch.stl",
+         "file": "models/v5/357-mag/_assembly/357-mag_sleeve-latch.stl",
          "name": "Sleeve latch",
          "color": "#7E8A94",
          "at": [
@@ -3045,7 +3543,7 @@
          ],
          "at": [
           44.59,
-          -185.28,
+          -197.68,
           22.6
          ],
          "name": "Arrow",
@@ -3063,7 +3561,7 @@
          ],
          "at": [
           44.59,
-          -217.28,
+          -229.68,
           22.6
          ],
          "name": "Arrow",
@@ -3074,7 +3572,7 @@
         },
         {
          "id": "cas",
-         "file": "models/v4/357-mag/_assembly/357-mag_silica-cassette.stl",
+         "file": "models/v5/357-mag/_assembly/357-mag_silica-cassette.stl",
          "name": "Silica cassette",
          "color": "#E3A33B",
          "at": [
@@ -3088,7 +3586,7 @@
         },
         {
          "id": "caslid",
-         "file": "models/v4/357-mag/357-mag_silica-cassette-lid.stl",
+         "file": "models/v5/357-mag/357-mag_silica-cassette-lid.stl",
          "name": "Silica cassette lid",
          "color": "#C98A2A",
          "at": [
@@ -3104,7 +3602,7 @@
         },
         {
          "id": "ribs",
-         "file": "models/v4/357-mag/_assembly/357-mag_ribs.stl",
+         "file": "models/v5/357-mag/_assembly/357-mag_ribs.stl",
          "name": "Ribs",
          "color": "#7E8A94",
          "at": [
@@ -3116,12 +3614,12 @@
         },
         {
          "id": "sleeve2",
-         "file": "models/v4/357-mag/357-mag_sleeve.stl",
+         "file": "models/v5/357-mag/357-mag_sleeve.stl",
          "name": "Sleeve, box 2",
          "color": "#7E8A94",
          "at": [
           0,
-          0,
+          -14.0,
           90.2
          ],
          "group": [
@@ -3132,13 +3630,28 @@
         },
         {
          "id": "drawer2",
-         "file": "models/v4/357-mag/357-mag_drawer.stl",
+         "file": "models/v5/357-mag/357-mag_drawer.stl",
          "name": "Drawer, box 2",
          "color": "#2B8C93",
          "at": [
           0,
           0,
           93.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "front2",
+         "file": "models/v5/357-mag/_assembly/357-mag_sealing-front.stl",
+         "name": "Sealing front, box 2",
+         "color": "#5E6B75",
+         "at": [
+          0,
+          0,
+          90.2
          ],
          "group": [
           "box2"
@@ -3161,7 +3674,7 @@
         },
         {
          "id": "grooves",
-         "file": "models/v4/357-mag/_assembly/357-mag_grooves.stl",
+         "file": "models/v5/357-mag/_assembly/357-mag_grooves.stl",
          "name": "Grooves",
          "color": "#7E8A94",
          "at": [
@@ -3177,6 +3690,23 @@
        ],
        "steps": [
         {
+         "caption": "First, once: push the sealing front onto the drawer. Its two hooks go through the slots in the drawer's plate, flex 0.8 mm and their barbs catch behind it; the foam strip goes in the channel round its skirt.",
+         "set": {
+          "sealfront": {
+           "move": [
+            0,
+            30.0,
+            0
+           ]
+          },
+          "front": {
+           "hl": 1
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.4
+        },
+        {
          "caption": "Optional: a silica cassette. The sleeve is 8.5 mm longer at its closed end to make room for it behind the drawer (sleeve shown see-through).",
          "set": {
           "sleeve": {
@@ -3190,7 +3720,7 @@
          "hold": 2.4
         },
         {
-         "caption": "Fill the cassette with about 10.1 g of silica gel beads and press the lid on: its lip locates inside the walls.",
+         "caption": "Fill the cassette with about 10 g of silica gel beads and press the lid on: its lip locates inside the walls.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -3238,7 +3768,7 @@
          "hold": 3.0
         },
         {
-         "caption": "Push the drawer in: it stops by its front plate, 0.5 mm clear of the cassette, which stays at the back. To recharge the silica, take the drawer out and tip the cassette out.",
+         "caption": "Push the drawer in: its front stops it 0.5 mm clear of the cassette, which stays at the back. To recharge the silica, take the drawer out and tip the cassette out.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -3256,6 +3786,19 @@
          "hold": 1.6
         },
         {
+         "caption": "Shut and sealed: the sealing front fills the sleeve's mouth, and a 6 × 3 mm closed-cell foam strip round its skirt presses on the mouth's walls all the way round, so the silica cassette dries a closed box.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          },
+          "strip": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.6
+        },
+        {
          "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
          "set": {
           "sleeve": {
@@ -3269,7 +3812,7 @@
          "hold": 2.6
         },
         {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
+         "caption": "Pull the front by its two grip ears: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -3290,7 +3833,7 @@
          "hold": 1.4
         },
         {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
+         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 51 mm out; then the drawer slides freely on the two floor rails.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -3298,7 +3841,7 @@
           "drawer": {
            "move": [
             0,
-            -94.28325255745926,
+            -108.28325255745926,
             0
            ]
           },
@@ -3321,7 +3864,7 @@
          "hold": 2.2
         },
         {
-         "caption": "Push it back by the front plate…",
+         "caption": "Push it back by the front…",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -3329,7 +3872,7 @@
           "drawer": {
            "move": [
             0,
-            94.28325255745926,
+            108.28325255745926,
             0
            ]
           },
@@ -3363,14 +3906,17 @@
          "hold": 2.0
         },
         {
-         "caption": "Shut.",
+         "caption": "Shut and sealed.",
          "set": {
           "sleeve": {
            "alpha": 1
+          },
+          "strip": {
+           "hl": 1
           }
          },
          "duration": 0.6,
-         "hold": 1.2
+         "hold": 1.4
         },
         {
          "caption": "Stacking: two 1 mm ribs run along the roof.",
@@ -3456,21 +4002,21 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
+     "note": "From prototypes C1 (concept D, locking stack) and C2 (A, the foam strip sealing front), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. The seal's foam squeeze and the hooks' barbs are assumptions too: print the seal test cup and one front before a set. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
      "print_files": [
       {
-       "name": "Box: sleeve and drawer",
-       "file": "models/v4/357-mag/357-mag_print-box.3mf",
+       "name": "Box: sleeve, drawer and sealing front",
+       "file": "models/v5/357-mag/357-mag_print-box.3mf",
        "material": "PLA",
        "bed_mm": [
         250,
         210
        ],
-       "note": "the sleeve standing on its closed end, the drawer flat"
+       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact), the front face down"
       },
       {
        "name": "Silica cassette",
-       "file": "models/v4/357-mag/357-mag_print-cassette.3mf",
+       "file": "models/v5/357-mag/357-mag_print-cassette.3mf",
        "material": "PETG",
        "bed_mm": [
         180,
@@ -3480,7 +4026,7 @@
       },
       {
        "name": "Silica cassette lid, two colours",
-       "file": "models/v4/357-mag/357-mag_print-lid.3mf",
+       "file": "models/v5/357-mag/357-mag_print-lid.3mf",
        "material": "PETG",
        "bed_mm": [
         180,
@@ -3490,13 +4036,23 @@
       },
       {
        "name": "Fit test",
-       "file": "models/v4/357-mag/357-mag_print-fit-test.3mf",
+       "file": "models/v5/357-mag/357-mag_print-fit-test.3mf",
        "material": "PLA",
        "bed_mm": [
         180,
         180
        ],
-       "note": "print it first; the sleeve piece standing, with a 5 mm brim"
+       "note": "print it first; the sleeve piece standing, with a 5 mm brim; a 3 mm brim on the drawer piece"
+      },
+      {
+       "name": "Seal test cup",
+       "file": "models/v5/357-mag/357-mag_print-seal-test.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "optional, once: standing on its back; push a sealing front with its foam strip in to feel the seal"
       }
      ]
     },
@@ -3718,41 +4274,65 @@
      "layer_pitch": 33.0,
      "open": [
       0,
-      -74.1,
+      -88.1,
       0
      ],
      "files": {
-      "insert": "models/v4/22-lr/22-lr_drawer.stl",
-      "sleeve": "models/v4/22-lr/22-lr_sleeve.stl",
-      "coupon_sleeve": "models/v4/22-lr/22-lr_coupon-sleeve.stl",
-      "coupon_drawer": "models/v4/22-lr/22-lr_coupon-drawer.stl",
-      "silica_cassette": "models/v4/22-lr/22-lr_silica-cassette.stl",
-      "silica_cassette_lid": "models/v4/22-lr/22-lr_silica-cassette-lid.stl"
+      "insert": "models/v5/22-lr/22-lr_drawer.stl",
+      "sleeve": "models/v5/22-lr/22-lr_sleeve.stl",
+      "front": "models/v5/22-lr/22-lr_sealing-front.stl",
+      "seal_test": "models/v5/22-lr/22-lr_seal-test-cup.stl",
+      "coupon_sleeve": "models/v5/22-lr/22-lr_coupon-sleeve.stl",
+      "coupon_drawer": "models/v5/22-lr/22-lr_coupon-drawer.stl",
+      "silica_cassette": "models/v5/22-lr/22-lr_silica-cassette.stl",
+      "silica_cassette_lid": "models/v5/22-lr/22-lr_silica-cassette-lid.stl"
      },
      "parts": [
       {
-       "file": "models/v4/22-lr/22-lr_sleeve.stl",
+       "file": "models/v5/22-lr/22-lr_sleeve.stl",
        "name": "Sleeve",
        "color": "#7E8A94",
        "at": [
         0,
-        0,
+        -14.0,
         -2.8
        ],
        "stand": true
       },
       {
-       "file": "models/v4/22-lr/_assembly/22-lr_silica-cassette.stl",
+       "file": "models/v5/22-lr/_assembly/22-lr_sealing-front.stl",
+       "name": "Sealing front",
+       "color": "#5E6B75",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "models/v5/22-lr/_assembly/22-lr_foam-strip.stl",
+       "name": "Foam strip",
+       "color": "#1E2328",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "models/v5/22-lr/_assembly/22-lr_silica-cassette.stl",
        "name": "Silica cassette",
        "color": "#E3A33B",
        "at": [
         0,
         0,
-        0.0
+        0.6
        ]
       },
       {
-       "file": "models/v4/22-lr/22-lr_silica-cassette-lid.stl",
+       "file": "models/v5/22-lr/22-lr_silica-cassette-lid.stl",
        "name": "Silica cassette lid",
        "color": "#C98A2A",
        "at": [
@@ -3765,43 +4345,55 @@
      ],
      "specs": {
       "Holds": "50 rounds of .22 Long Rifle, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "66.6 × 119.1 × 34.0 mm with the ribs; boxes stack 33 mm apart",
+      "Box": "74.6 × 131.5 × 34.0 mm with the ribs, the front and its ears; boxes stack 33 mm apart",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a 6 × 3 mm self-adhesive closed-cell foam strip (about 165 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "hexagonal holes 8.06 across flats × 11.43 deep (the cartridge inserts' hole), 10 rows of 5 at 10.291 × 10.133 mm",
-      "Print": "about 12h26, 117.9 g PLA: sleeve 6h23, 61.3 g standing on its closed end; drawer 6h03, 56.6 g flat (slicer estimates); with a 0.6 mm nozzle about 6h06",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Print": "about 14h05, 135.4 g PLA: sleeve 7h15, 70.0 g standing on its closed end; drawer 6h01, 55.9 g flat; sealing front 0h49, 9.5 g face down (slicer estimates); with a 0.6 mm nozzle about 6h58",
+      "Use": "Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the front by its grip ears; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.2 mm under the roof",
-      "Fit test": "print 22-lr_coupon-sleeve.stl (standing, with a brim) and 22-lr_coupon-drawer.stl first: about 2h39, 26.3 g",
-      "Silica": "optional: a cassette of about 4.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 0h47, 4.8 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h07, 1.0 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
+      "Fit test": "print 22-lr_coupon-sleeve.stl (standing, with a brim) and 22-lr_coupon-drawer.stl (a 3 mm brim) first: about 2h48, 27.2 g",
+      "Seal test": "optional: 22-lr_seal-test-cup.stl is the sleeve's mouth closed at the back (2h13, 25.9 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
+      "Silica": "optional: a cassette of about 4.5 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 0h46, 4.6 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h07, 1.0 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
-     "silica_g": 4.6,
+     "silica_g": 4.5,
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "6h23",
-       "g": 61.3,
+       "time": "7h15",
+       "g": 70.0,
        "nozzle_0.6": {
-        "time": "3h06",
-        "g": 60.9
+        "time": "3h35",
+        "g": 69.5
        }
       },
       {
        "name": "Drawer",
-       "time": "6h03",
-       "g": 56.6,
+       "time": "6h01",
+       "g": 55.9,
        "nozzle_0.6": {
-        "time": "3h00",
-        "g": 58.4
+        "time": "2h58",
+        "g": 57.6
+       }
+      },
+      {
+       "name": "Sealing front",
+       "time": "0h49",
+       "g": 9.5,
+       "nozzle_0.6": {
+        "time": "0h25",
+        "g": 10.5
        }
       },
       {
        "name": "Silica cassette",
-       "time": "0h47",
-       "g": 4.8,
+       "time": "0h46",
+       "g": 4.6,
        "mat": "petg",
        "nozzle_0.6": {
-        "time": "0h27",
-        "g": 4.7
+        "time": "0h26",
+        "g": 4.6
        }
       },
       {
@@ -3815,13 +4407,28 @@
        }
       },
       {
+       "name": "Foam strip (6 × 3 mm, self-adhesive)",
+       "mat": "foam",
+       "length_mm": 165
+      },
+      {
        "name": "Fit test pieces (once)",
-       "time": "2h39",
-       "g": 26.3,
+       "time": "2h48",
+       "g": 27.2,
        "once": true,
        "nozzle_0.6": {
-        "time": "1h17",
-        "g": 25.5
+        "time": "1h23",
+        "g": 26.4
+       }
+      },
+      {
+       "name": "Seal test cup (once, optional)",
+       "time": "2h13",
+       "g": 25.9,
+       "once": true,
+       "nozzle_0.6": {
+        "time": "1h06",
+        "g": 26.1
        }
       }
      ],
@@ -3829,23 +4436,23 @@
      "stack_extra": 1.0,
      "animations": [
       {
-       "name": "The silica cassette, opening, shutting and stacking",
+       "name": "The sealing front, the silica cassette, opening, shutting and stacking",
        "items": [
         {
          "id": "sleeve",
-         "file": "models/v4/22-lr/22-lr_sleeve.stl",
+         "file": "models/v5/22-lr/22-lr_sleeve.stl",
          "name": "Sleeve",
          "color": "#7E8A94",
          "at": [
           0,
-          0,
+          -14.0,
           -2.8
          ],
          "stand": true
         },
         {
          "id": "drawer",
-         "file": "models/v4/22-lr/22-lr_drawer.stl",
+         "file": "models/v5/22-lr/22-lr_drawer.stl",
          "name": "Drawer",
          "color": "#8E5BA6",
          "at": [
@@ -3871,8 +4478,38 @@
          ]
         },
         {
+         "id": "front",
+         "file": "models/v5/22-lr/_assembly/22-lr_sealing-front.stl",
+         "name": "Sealing front",
+         "color": "#5E6B75",
+         "at": [
+          0,
+          -184.1,
+          -2.8
+         ],
+         "group": [
+          "drawer",
+          "sealfront"
+         ]
+        },
+        {
+         "id": "strip",
+         "file": "models/v5/22-lr/_assembly/22-lr_foam-strip.stl",
+         "name": "Foam strip",
+         "color": "#1E2328",
+         "at": [
+          0,
+          -184.1,
+          -2.8
+         ],
+         "group": [
+          "drawer",
+          "sealfront"
+         ]
+        },
+        {
          "id": "drawer-latch",
-         "file": "models/v4/22-lr/_assembly/22-lr_drawer-latch.stl",
+         "file": "models/v5/22-lr/_assembly/22-lr_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#8E5BA6",
          "at": [
@@ -3888,7 +4525,7 @@
         },
         {
          "id": "sleeve-latch",
-         "file": "models/v4/22-lr/_assembly/22-lr_sleeve-latch.stl",
+         "file": "models/v5/22-lr/_assembly/22-lr_sleeve-latch.stl",
          "name": "Sleeve latch",
          "color": "#7E8A94",
          "at": [
@@ -3910,7 +4547,7 @@
          ],
          "at": [
           33.28,
-          -161.1,
+          -173.5,
           15.1
          ],
          "name": "Arrow",
@@ -3928,7 +4565,7 @@
          ],
          "at": [
           33.28,
-          -193.1,
+          -205.5,
           15.1
          ],
          "name": "Arrow",
@@ -3939,7 +4576,7 @@
         },
         {
          "id": "cas",
-         "file": "models/v4/22-lr/_assembly/22-lr_silica-cassette.stl",
+         "file": "models/v5/22-lr/_assembly/22-lr_silica-cassette.stl",
          "name": "Silica cassette",
          "color": "#E3A33B",
          "at": [
@@ -3953,7 +4590,7 @@
         },
         {
          "id": "caslid",
-         "file": "models/v4/22-lr/22-lr_silica-cassette-lid.stl",
+         "file": "models/v5/22-lr/22-lr_silica-cassette-lid.stl",
          "name": "Silica cassette lid",
          "color": "#C98A2A",
          "at": [
@@ -3969,7 +4606,7 @@
         },
         {
          "id": "ribs",
-         "file": "models/v4/22-lr/_assembly/22-lr_ribs.stl",
+         "file": "models/v5/22-lr/_assembly/22-lr_ribs.stl",
          "name": "Ribs",
          "color": "#7E8A94",
          "at": [
@@ -3981,12 +4618,12 @@
         },
         {
          "id": "sleeve2",
-         "file": "models/v4/22-lr/22-lr_sleeve.stl",
+         "file": "models/v5/22-lr/22-lr_sleeve.stl",
          "name": "Sleeve, box 2",
          "color": "#7E8A94",
          "at": [
           0,
-          0,
+          -14.0,
           75.2
          ],
          "group": [
@@ -3997,13 +4634,28 @@
         },
         {
          "id": "drawer2",
-         "file": "models/v4/22-lr/22-lr_drawer.stl",
+         "file": "models/v5/22-lr/22-lr_drawer.stl",
          "name": "Drawer, box 2",
          "color": "#8E5BA6",
          "at": [
           0,
           0,
           78.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "front2",
+         "file": "models/v5/22-lr/_assembly/22-lr_sealing-front.stl",
+         "name": "Sealing front, box 2",
+         "color": "#5E6B75",
+         "at": [
+          0,
+          0,
+          75.2
          ],
          "group": [
           "box2"
@@ -4026,7 +4678,7 @@
         },
         {
          "id": "grooves",
-         "file": "models/v4/22-lr/_assembly/22-lr_grooves.stl",
+         "file": "models/v5/22-lr/_assembly/22-lr_grooves.stl",
          "name": "Grooves",
          "color": "#7E8A94",
          "at": [
@@ -4042,6 +4694,23 @@
        ],
        "steps": [
         {
+         "caption": "First, once: push the sealing front onto the drawer. Its two hooks go through the slots in the drawer's plate, flex 0.8 mm and their barbs catch behind it; the foam strip goes in the channel round its skirt.",
+         "set": {
+          "sealfront": {
+           "move": [
+            0,
+            30.0,
+            0
+           ]
+          },
+          "front": {
+           "hl": 1
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.4
+        },
+        {
          "caption": "Optional: a silica cassette. The sleeve is 8.5 mm longer at its closed end to make room for it behind the drawer (sleeve shown see-through).",
          "set": {
           "sleeve": {
@@ -4055,7 +4724,7 @@
          "hold": 2.4
         },
         {
-         "caption": "Fill the cassette with about 4.6 g of silica gel beads and press the lid on: its lip locates inside the walls.",
+         "caption": "Fill the cassette with about 4.5 g of silica gel beads and press the lid on: its lip locates inside the walls.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -4103,7 +4772,7 @@
          "hold": 3.0
         },
         {
-         "caption": "Push the drawer in: it stops by its front plate, 0.5 mm clear of the cassette, which stays at the back. To recharge the silica, take the drawer out and tip the cassette out.",
+         "caption": "Push the drawer in: its front stops it 0.5 mm clear of the cassette, which stays at the back. To recharge the silica, take the drawer out and tip the cassette out.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -4121,6 +4790,19 @@
          "hold": 1.6
         },
         {
+         "caption": "Shut and sealed: the sealing front fills the sleeve's mouth, and a 6 × 3 mm closed-cell foam strip round its skirt presses on the mouth's walls all the way round, so the silica cassette dries a closed box.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          },
+          "strip": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.6
+        },
+        {
          "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
          "set": {
           "sleeve": {
@@ -4134,7 +4816,7 @@
          "hold": 2.6
         },
         {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
+         "caption": "Pull the front by its two grip ears: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -4155,7 +4837,7 @@
          "hold": 1.4
         },
         {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
+         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 51 mm out; then the drawer slides freely on the two floor rails.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -4163,7 +4845,7 @@
           "drawer": {
            "move": [
             0,
-            -70.10388633933675,
+            -84.10388633933675,
             0
            ]
           },
@@ -4186,7 +4868,7 @@
          "hold": 2.2
         },
         {
-         "caption": "Push it back by the front plate…",
+         "caption": "Push it back by the front…",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -4194,7 +4876,7 @@
           "drawer": {
            "move": [
             0,
-            70.10388633933675,
+            84.10388633933675,
             0
            ]
           },
@@ -4228,14 +4910,17 @@
          "hold": 2.0
         },
         {
-         "caption": "Shut.",
+         "caption": "Shut and sealed.",
          "set": {
           "sleeve": {
            "alpha": 1
+          },
+          "strip": {
+           "hl": 1
           }
          },
          "duration": 0.6,
-         "hold": 1.2
+         "hold": 1.4
         },
         {
          "caption": "Stacking: two 1 mm ribs run along the roof.",
@@ -4321,21 +5006,21 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
+     "note": "From prototypes C1 (concept D, locking stack) and C2 (A, the foam strip sealing front), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. The seal's foam squeeze and the hooks' barbs are assumptions too: print the seal test cup and one front before a set. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
      "print_files": [
       {
-       "name": "Box: sleeve and drawer",
-       "file": "models/v4/22-lr/22-lr_print-box.3mf",
+       "name": "Box: sleeve, drawer and sealing front",
+       "file": "models/v5/22-lr/22-lr_print-box.3mf",
        "material": "PLA",
        "bed_mm": [
         180,
         180
        ],
-       "note": "the sleeve standing on its closed end, the drawer flat"
+       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact), the front face down"
       },
       {
        "name": "Silica cassette",
-       "file": "models/v4/22-lr/22-lr_print-cassette.3mf",
+       "file": "models/v5/22-lr/22-lr_print-cassette.3mf",
        "material": "PETG",
        "bed_mm": [
         180,
@@ -4345,7 +5030,7 @@
       },
       {
        "name": "Silica cassette lid, two colours",
-       "file": "models/v4/22-lr/22-lr_print-lid.3mf",
+       "file": "models/v5/22-lr/22-lr_print-lid.3mf",
        "material": "PETG",
        "bed_mm": [
         180,
@@ -4355,13 +5040,23 @@
       },
       {
        "name": "Fit test",
-       "file": "models/v4/22-lr/22-lr_print-fit-test.3mf",
+       "file": "models/v5/22-lr/22-lr_print-fit-test.3mf",
        "material": "PLA",
        "bed_mm": [
         180,
         180
        ],
-       "note": "print it first; the sleeve piece standing, with a 5 mm brim"
+       "note": "print it first; the sleeve piece standing, with a 5 mm brim; a 3 mm brim on the drawer piece"
+      },
+      {
+       "name": "Seal test cup",
+       "file": "models/v5/22-lr/22-lr_print-seal-test.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "optional, once: standing on its back; push a sealing front with its foam strip in to feel the seal"
       }
      ]
     },
@@ -4583,41 +5278,65 @@
      "layer_pitch": 78.7,
      "open": [
       0,
-      -116.84,
+      -130.84,
       0
      ],
      "files": {
-      "insert": "models/v4/308-win/308-win_drawer.stl",
-      "sleeve": "models/v4/308-win/308-win_sleeve.stl",
-      "coupon_sleeve": "models/v4/308-win/308-win_coupon-sleeve.stl",
-      "coupon_drawer": "models/v4/308-win/308-win_coupon-drawer.stl",
-      "silica_cassette": "models/v4/308-win/308-win_silica-cassette.stl",
-      "silica_cassette_lid": "models/v4/308-win/308-win_silica-cassette-lid.stl"
+      "insert": "models/v5/308-win/308-win_drawer.stl",
+      "sleeve": "models/v5/308-win/308-win_sleeve.stl",
+      "front": "models/v5/308-win/308-win_sealing-front.stl",
+      "seal_test": "models/v5/308-win/308-win_seal-test-cup.stl",
+      "coupon_sleeve": "models/v5/308-win/308-win_coupon-sleeve.stl",
+      "coupon_drawer": "models/v5/308-win/308-win_coupon-drawer.stl",
+      "silica_cassette": "models/v5/308-win/308-win_silica-cassette.stl",
+      "silica_cassette_lid": "models/v5/308-win/308-win_silica-cassette-lid.stl"
      },
      "parts": [
       {
-       "file": "models/v4/308-win/308-win_sleeve.stl",
+       "file": "models/v5/308-win/308-win_sleeve.stl",
        "name": "Sleeve",
        "color": "#7E8A94",
        "at": [
         0,
-        0,
+        -14.0,
         -2.8
        ],
        "stand": true
       },
       {
-       "file": "models/v4/308-win/_assembly/308-win_silica-cassette.stl",
+       "file": "models/v5/308-win/_assembly/308-win_sealing-front.stl",
+       "name": "Sealing front",
+       "color": "#5E6B75",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "models/v5/308-win/_assembly/308-win_foam-strip.stl",
+       "name": "Foam strip",
+       "color": "#1E2328",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "models/v5/308-win/_assembly/308-win_silica-cassette.stl",
        "name": "Silica cassette",
        "color": "#E3A33B",
        "at": [
         0,
         0,
-        0.0
+        0.6
        ]
       },
       {
-       "file": "models/v4/308-win/308-win_silica-cassette-lid.stl",
+       "file": "models/v5/308-win/308-win_silica-cassette-lid.stl",
        "name": "Silica cassette lid",
        "color": "#C98A2A",
        "at": [
@@ -4630,43 +5349,55 @@
      ],
      "specs": {
       "Holds": "50 rounds of .308 Winchester, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "91.9 × 161.8 × 79.7 mm with the ribs; boxes stack 78.7 mm apart",
+      "Box": "99.9 × 174.2 × 79.7 mm with the ribs, the front and its ears; boxes stack 78.7 mm apart",
+      "Seal": "a sealing front clicks onto the drawer's plate (two hooks, 0.8 mm barbs) and fills the sleeve's 14 mm mouth; a 6 × 3 mm self-adhesive closed-cell foam strip (about 307 mm) in a channel round its skirt is squeezed 0.9 mm (30 %) against the mouth all round",
+      "Rails": "two 0.6 mm rails along the sleeve floor run in grooves under the drawer (0.15 mm per flank) and carry the silica cassette",
       "Drawer": "hexagonal holes 13.01 across flats × 30.00 deep (the cartridge inserts' hole), 10 rows of 5 at 14.81 × 14.246 mm",
-      "Print": "about 31h48, 339.0 g PLA: sleeve 14h14, 149.3 g standing on its closed end; drawer 17h34, 189.7 g flat (slicer estimates); with a 0.6 mm nozzle about 16h15",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Print": "about 34h53, 376.7 g PLA: sleeve 15h39, 163.4 g standing on its closed end; drawer 17h25, 188.5 g flat; sealing front 1h49, 24.8 g face down (slicer estimates); with a 0.6 mm nozzle about 17h52",
+      "Use": "Click the sealing front onto the drawer once (its two hooks go through the slots in the drawer's plate). Pull the front by its grip ears; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.18 mm under the roof",
-      "Fit test": "print 308-win_coupon-sleeve.stl (standing, with a brim) and 308-win_coupon-drawer.stl first: about 4h35, 46.3 g",
-      "Silica": "optional: a cassette of about 18.5 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 2h23, 18.8 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h09, 1.4 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
+      "Fit test": "print 308-win_coupon-sleeve.stl (standing, with a brim) and 308-win_coupon-drawer.stl (a 3 mm brim) first: about 4h46, 47.5 g",
+      "Seal test": "optional: 308-win_seal-test-cup.stl is the sleeve's mouth closed at the back (4h11, 52.6 g, standing on its back): push the front with its strip in and feel it seal before printing a set",
+      "Silica": "optional: a cassette of about 18.3 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid, the caliber on the lid; slid in with the drawer out, it clicks in place (0.6 mm bumps on tabs in its ends, dimples in the sleeve walls) and stays 0.5 mm behind the shut drawer. Cassette 2h22, 18.6 g (standing, on four 0.4 mm corner pads to snip off) and lid 0h09, 1.4 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
-     "silica_g": 18.5,
+     "silica_g": 18.3,
      "print_parts": [
       {
        "name": "Sleeve",
-       "time": "14h14",
-       "g": 149.3,
+       "time": "15h39",
+       "g": 163.4,
        "nozzle_0.6": {
-        "time": "7h03",
-        "g": 149.3
+        "time": "7h51",
+        "g": 163.3
        }
       },
       {
        "name": "Drawer",
-       "time": "17h34",
-       "g": 189.7,
+       "time": "17h25",
+       "g": 188.5,
        "nozzle_0.6": {
-        "time": "9h12",
-        "g": 190.6
+        "time": "9h05",
+        "g": 188.5
+       }
+      },
+      {
+       "name": "Sealing front",
+       "time": "1h49",
+       "g": 24.8,
+       "nozzle_0.6": {
+        "time": "0h56",
+        "g": 28.3
        }
       },
       {
        "name": "Silica cassette",
-       "time": "2h23",
-       "g": 18.8,
+       "time": "2h22",
+       "g": 18.6,
        "mat": "petg",
        "nozzle_0.6": {
-        "time": "1h19",
-        "g": 18.5
+        "time": "1h18",
+        "g": 18.3
        }
       },
       {
@@ -4680,13 +5411,28 @@
        }
       },
       {
+       "name": "Foam strip (6 × 3 mm, self-adhesive)",
+       "mat": "foam",
+       "length_mm": 307
+      },
+      {
        "name": "Fit test pieces (once)",
-       "time": "4h35",
-       "g": 46.3,
+       "time": "4h46",
+       "g": 47.5,
        "once": true,
        "nozzle_0.6": {
-        "time": "2h15",
-        "g": 46.5
+        "time": "2h22",
+        "g": 47.5
+       }
+      },
+      {
+       "name": "Seal test cup (once, optional)",
+       "time": "4h11",
+       "g": 52.6,
+       "once": true,
+       "nozzle_0.6": {
+        "time": "2h04",
+        "g": 53.8
        }
       }
      ],
@@ -4694,23 +5440,23 @@
      "stack_extra": 1.0,
      "animations": [
       {
-       "name": "The silica cassette, opening, shutting and stacking",
+       "name": "The sealing front, the silica cassette, opening, shutting and stacking",
        "items": [
         {
          "id": "sleeve",
-         "file": "models/v4/308-win/308-win_sleeve.stl",
+         "file": "models/v5/308-win/308-win_sleeve.stl",
          "name": "Sleeve",
          "color": "#7E8A94",
          "at": [
           0,
-          0,
+          -14.0,
           -2.8
          ],
          "stand": true
         },
         {
          "id": "drawer",
-         "file": "models/v4/308-win/308-win_drawer.stl",
+         "file": "models/v5/308-win/308-win_drawer.stl",
          "name": "Drawer",
          "color": "#D9822B",
          "at": [
@@ -4736,8 +5482,38 @@
          ]
         },
         {
+         "id": "front",
+         "file": "models/v5/308-win/_assembly/308-win_sealing-front.stl",
+         "name": "Sealing front",
+         "color": "#5E6B75",
+         "at": [
+          0,
+          -226.84,
+          -2.8
+         ],
+         "group": [
+          "drawer",
+          "sealfront"
+         ]
+        },
+        {
+         "id": "strip",
+         "file": "models/v5/308-win/_assembly/308-win_foam-strip.stl",
+         "name": "Foam strip",
+         "color": "#1E2328",
+         "at": [
+          0,
+          -226.84,
+          -2.8
+         ],
+         "group": [
+          "drawer",
+          "sealfront"
+         ]
+        },
+        {
          "id": "drawer-latch",
-         "file": "models/v4/308-win/_assembly/308-win_drawer-latch.stl",
+         "file": "models/v5/308-win/_assembly/308-win_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#D9822B",
          "at": [
@@ -4753,7 +5529,7 @@
         },
         {
          "id": "sleeve-latch",
-         "file": "models/v4/308-win/_assembly/308-win_sleeve-latch.stl",
+         "file": "models/v5/308-win/_assembly/308-win_sleeve-latch.stl",
          "name": "Sleeve latch",
          "color": "#7E8A94",
          "at": [
@@ -4775,7 +5551,7 @@
          ],
          "at": [
           45.93,
-          -203.84,
+          -216.24,
           37.95
          ],
          "name": "Arrow",
@@ -4793,7 +5569,7 @@
          ],
          "at": [
           45.93,
-          -235.84,
+          -248.24,
           37.95
          ],
          "name": "Arrow",
@@ -4804,7 +5580,7 @@
         },
         {
          "id": "cas",
-         "file": "models/v4/308-win/_assembly/308-win_silica-cassette.stl",
+         "file": "models/v5/308-win/_assembly/308-win_silica-cassette.stl",
          "name": "Silica cassette",
          "color": "#E3A33B",
          "at": [
@@ -4818,7 +5594,7 @@
         },
         {
          "id": "caslid",
-         "file": "models/v4/308-win/308-win_silica-cassette-lid.stl",
+         "file": "models/v5/308-win/308-win_silica-cassette-lid.stl",
          "name": "Silica cassette lid",
          "color": "#C98A2A",
          "at": [
@@ -4834,7 +5610,7 @@
         },
         {
          "id": "ribs",
-         "file": "models/v4/308-win/_assembly/308-win_ribs.stl",
+         "file": "models/v5/308-win/_assembly/308-win_ribs.stl",
          "name": "Ribs",
          "color": "#7E8A94",
          "at": [
@@ -4846,12 +5622,12 @@
         },
         {
          "id": "sleeve2",
-         "file": "models/v4/308-win/308-win_sleeve.stl",
+         "file": "models/v5/308-win/308-win_sleeve.stl",
          "name": "Sleeve, box 2",
          "color": "#7E8A94",
          "at": [
           0,
-          0,
+          -14.0,
           120.9
          ],
          "group": [
@@ -4862,13 +5638,28 @@
         },
         {
          "id": "drawer2",
-         "file": "models/v4/308-win/308-win_drawer.stl",
+         "file": "models/v5/308-win/308-win_drawer.stl",
          "name": "Drawer, box 2",
          "color": "#D9822B",
          "at": [
           0,
           0,
           123.7
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "front2",
+         "file": "models/v5/308-win/_assembly/308-win_sealing-front.stl",
+         "name": "Sealing front, box 2",
+         "color": "#5E6B75",
+         "at": [
+          0,
+          0,
+          120.9
          ],
          "group": [
           "box2"
@@ -4891,7 +5682,7 @@
         },
         {
          "id": "grooves",
-         "file": "models/v4/308-win/_assembly/308-win_grooves.stl",
+         "file": "models/v5/308-win/_assembly/308-win_grooves.stl",
          "name": "Grooves",
          "color": "#7E8A94",
          "at": [
@@ -4907,6 +5698,23 @@
        ],
        "steps": [
         {
+         "caption": "First, once: push the sealing front onto the drawer. Its two hooks go through the slots in the drawer's plate, flex 0.8 mm and their barbs catch behind it; the foam strip goes in the channel round its skirt.",
+         "set": {
+          "sealfront": {
+           "move": [
+            0,
+            30.0,
+            0
+           ]
+          },
+          "front": {
+           "hl": 1
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.4
+        },
+        {
          "caption": "Optional: a silica cassette. The sleeve is 8.5 mm longer at its closed end to make room for it behind the drawer (sleeve shown see-through).",
          "set": {
           "sleeve": {
@@ -4920,7 +5728,7 @@
          "hold": 2.4
         },
         {
-         "caption": "Fill the cassette with about 18.5 g of silica gel beads and press the lid on: its lip locates inside the walls.",
+         "caption": "Fill the cassette with about 18.3 g of silica gel beads and press the lid on: its lip locates inside the walls.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -4968,7 +5776,7 @@
          "hold": 3.0
         },
         {
-         "caption": "Push the drawer in: it stops by its front plate, 0.5 mm clear of the cassette, which stays at the back. To recharge the silica, take the drawer out and tip the cassette out.",
+         "caption": "Push the drawer in: its front stops it 0.5 mm clear of the cassette, which stays at the back. To recharge the silica, take the drawer out and tip the cassette out.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -4986,6 +5794,19 @@
          "hold": 1.6
         },
         {
+         "caption": "Shut and sealed: the sealing front fills the sleeve's mouth, and a 6 × 3 mm closed-cell foam strip round its skirt presses on the mouth's walls all the way round, so the silica cassette dries a closed box.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          },
+          "strip": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.6
+        },
+        {
          "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
          "set": {
           "sleeve": {
@@ -4999,7 +5820,7 @@
          "hold": 2.6
         },
         {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
+         "caption": "Pull the front by its two grip ears: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -5020,7 +5841,7 @@
          "hold": 1.4
         },
         {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
+         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 51 mm out; then the drawer slides freely on the two floor rails.",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -5028,7 +5849,7 @@
           "drawer": {
            "move": [
             0,
-            -112.83665400431406,
+            -126.83665400431406,
             0
            ]
           },
@@ -5051,7 +5872,7 @@
          "hold": 2.2
         },
         {
-         "caption": "Push it back by the front plate…",
+         "caption": "Push it back by the front…",
          "set": {
           "sleeve": {
            "alpha": 0.3
@@ -5059,7 +5880,7 @@
           "drawer": {
            "move": [
             0,
-            112.83665400431406,
+            126.83665400431406,
             0
            ]
           },
@@ -5093,14 +5914,17 @@
          "hold": 2.0
         },
         {
-         "caption": "Shut.",
+         "caption": "Shut and sealed.",
          "set": {
           "sleeve": {
            "alpha": 1
+          },
+          "strip": {
+           "hl": 1
           }
          },
          "duration": 0.6,
-         "hold": 1.2
+         "hold": 1.4
         },
         {
          "caption": "Stacking: two 1 mm ribs run along the roof.",
@@ -5186,21 +6010,21 @@
        ]
       }
      ],
-     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand 71.12 mm high. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
+     "note": "From prototypes C1 (concept D, locking stack) and C2 (A, the foam strip sealing front), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand 71.12 mm high. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. The seal's foam squeeze and the hooks' barbs are assumptions too: print the seal test cup and one front before a set. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure; so is its click (0.3 mm of tab flex): print the cassette and one sleeve before a set.",
      "print_files": [
       {
-       "name": "Box: sleeve and drawer",
-       "file": "models/v4/308-win/308-win_print-box.3mf",
+       "name": "Box: sleeve, drawer and sealing front",
+       "file": "models/v5/308-win/308-win_print-box.3mf",
        "material": "PLA",
        "bed_mm": [
         250,
         210
        ],
-       "note": "the sleeve standing on its closed end, the drawer flat"
+       "note": "the sleeve standing on its closed end, the drawer flat with a 3 mm brim (the rail grooves underneath take some of its bed contact), the front face down"
       },
       {
        "name": "Silica cassette",
-       "file": "models/v4/308-win/308-win_print-cassette.3mf",
+       "file": "models/v5/308-win/308-win_print-cassette.3mf",
        "material": "PETG",
        "bed_mm": [
         180,
@@ -5210,7 +6034,7 @@
       },
       {
        "name": "Silica cassette lid, two colours",
-       "file": "models/v4/308-win/308-win_print-lid.3mf",
+       "file": "models/v5/308-win/308-win_print-lid.3mf",
        "material": "PETG",
        "bed_mm": [
         180,
@@ -5220,13 +6044,23 @@
       },
       {
        "name": "Fit test",
-       "file": "models/v4/308-win/308-win_print-fit-test.3mf",
+       "file": "models/v5/308-win/308-win_print-fit-test.3mf",
        "material": "PLA",
        "bed_mm": [
         180,
         180
        ],
-       "note": "print it first; the sleeve piece standing, with a 5 mm brim"
+       "note": "print it first; the sleeve piece standing, with a 5 mm brim; a 3 mm brim on the drawer piece"
+      },
+      {
+       "name": "Seal test cup",
+       "file": "models/v5/308-win/308-win_print-seal-test.3mf",
+       "material": "PLA",
+       "bed_mm": [
+        180,
+        180
+       ],
+       "note": "optional, once: standing on its back; push a sealing front with its foam strip in to feel the seal"
       }
      ]
     }

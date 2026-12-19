@@ -21,13 +21,13 @@
    "id": "cartridge-slider",
    "name": "Cartridge slider",
    "path": "products/cartridge-slider/",
-   "summary": "A stackable 50-round box for six calibers: a sleeve and a click drawer with our hexagonal holes, and a bay for an optional silica cassette at the closed end."
+   "summary": "A stackable, sealed 50-round box for six calibers: a sleeve and a click drawer with our hexagonal holes, a sealing front with a foam strip, rails along the floor, and a bay for an optional silica cassette at the closed end."
   },
   {
    "id": "foam-cartridge-slider",
    "name": "Foam cartridge slider",
    "path": "products/foam-cartridge-slider/",
-   "summary": "The cartridge slider with a light foam drawer for six calibers: a drop-in closed-cell foam pad holds 50 rounds upright on the drawer floor; an optional silica cassette fits behind the drawer."
+   "summary": "The cartridge slider with a light foam drawer for six calibers: a drop-in closed-cell foam pad holds 50 rounds upright on the drawer floor; a sealing front closes the box and an optional silica cassette fits behind the drawer."
   }
  ]
 }

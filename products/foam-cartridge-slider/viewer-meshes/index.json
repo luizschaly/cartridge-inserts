@@ -1,14 +1,14 @@
 {
-"models/v2/22-lr/22-lr_drawer-foam.stl": "b72fd552efd63d0ba5b5877a00e894be115d1b36",
-"models/v2/22-lr/22-lr_foam-pad.stl": "b1512b705e19899adf1ba13a655a28dc73199437",
-"models/v2/308-win/308-win_drawer-foam.stl": "0066ca63dada0db78ccf6ed912f94dfb09f8dedc",
-"models/v2/308-win/308-win_foam-pad.stl": "d27bcbe0ea32bc8b27e902f0ccbad60248dfd217",
-"models/v2/357-mag/357-mag_drawer-foam.stl": "7734b7f288a7e4b8011045b5a30710f2ab5e6033",
-"models/v2/357-mag/357-mag_foam-pad.stl": "d11c5b557223bf111b670d8396957036d6d45e4c",
-"models/v2/38-tpc/38-tpc_drawer-foam.stl": "193bc0f2bfd0b88f70ef5b0bb914e43ccd84464b",
-"models/v2/38-tpc/38-tpc_foam-pad.stl": "e63d92960fa1de5d00b98d9f00c7d182cc3af7a8",
-"models/v2/45-acp/45-acp_drawer-foam.stl": "9563b20b0a4b9321571ad6dc7e0bc634aeef013c",
-"models/v2/45-acp/45-acp_foam-pad.stl": "1f57400934eb4320fc4f3b4bc3a2e6e8c5a7c5f3",
-"models/v2/9mm-luger/9mm-luger_drawer-foam.stl": "6fe33bc0b2dc7c3c7437812c0e615cff003388bd",
-"models/v2/9mm-luger/9mm-luger_foam-pad.stl": "c7ea352b45268c18c844ccf9fbdb8f970381bd03"
+"models/v3/22-lr/22-lr_drawer-foam.stl": "c5b1688c8f1303241b5dd5989cf6b62620607af0",
+"models/v3/22-lr/22-lr_foam-pad.stl": "b1512b705e19899adf1ba13a655a28dc73199437",
+"models/v3/308-win/308-win_drawer-foam.stl": "b1fc5cd98a37c29b2b186022fd0d5c4d1717093b",
+"models/v3/308-win/308-win_foam-pad.stl": "d27bcbe0ea32bc8b27e902f0ccbad60248dfd217",
+"models/v3/357-mag/357-mag_drawer-foam.stl": "e07179d1cf006e456f6d9d6cb429115f8833a3c0",
+"models/v3/357-mag/357-mag_foam-pad.stl": "d11c5b557223bf111b670d8396957036d6d45e4c",
+"models/v3/38-tpc/38-tpc_drawer-foam.stl": "1b16d72d1b5a626ef6d75dd7129b036db8a8e0f7",
+"models/v3/38-tpc/38-tpc_foam-pad.stl": "e63d92960fa1de5d00b98d9f00c7d182cc3af7a8",
+"models/v3/45-acp/45-acp_drawer-foam.stl": "2e49aaf1f95f734dda93822a5ac4e2c3b6184eba",
+"models/v3/45-acp/45-acp_foam-pad.stl": "1f57400934eb4320fc4f3b4bc3a2e6e8c5a7c5f3",
+"models/v3/9mm-luger/9mm-luger_drawer-foam.stl": "408a7f4443d3c59d3d5724b6f902bbcfbfec12c6",
+"models/v3/9mm-luger/9mm-luger_foam-pad.stl": "c7ea352b45268c18c844ccf9fbdb8f970381bd03"
 }

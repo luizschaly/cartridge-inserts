@@ -1,12 +1,12 @@
 # Prototypes
 
-Design iterations of the cartridge slider. Each iteration gets its own folder (`c2/`, `c3/` …) and shows up in the
+Design iterations of the cartridge slider. Each iteration gets its own folder (`c3/`, `c4/` …) and shows up in the
 viewer under **Prototypes** by itself.
 
-- **C2: sealed slider** (9mm Luger, in development): the product's box with a sealing front locked onto the drawer
-  that seals the open end, so the silica cassette dries a closed box; the drawer still opens with one pull. A: foam seal
-  (PLA or PETG with a bought foam strip), B: TPU seal. See
-  [`c2/README.md`](c2/README.md).
+- **C2: sealed slider** (9mm Luger): a sealing front locked onto the drawer that seals the sleeve's open end, so the
+  silica cassette dries a closed box. A: foam strip seal, B: TPU wipers. A is the product's design (v5); C2 is in the
+  repository's history:
+  [`0bf1bb3`](https://github.com/luizschaly/gun-3d-accessories/tree/0bf1bb3/products/cartridge-slider/prototype/c2).
 
 - **C1: sleeve and drawer, five ways** (9mm Luger): matchbox, click drawer, stop drawer, locking stack, foam drawer. D
   (locking stack) was chosen and is the product's design; the foam drawer became the foam cartridge slider. C1 is in the

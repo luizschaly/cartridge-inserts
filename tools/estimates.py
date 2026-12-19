@@ -30,6 +30,10 @@ def slider_files(c, part):
         return [f[k] for k in ("coupon_sleeve", "coupon_drawer")]
     if n == "sleeve":
         return [f["sleeve"]]
+    if n == "sealing front":
+        return [f["front"]]
+    if n.startswith("seal test cup"):
+        return [f["seal_test"]]
     if n in ("silica cassette", "silica cassette lid"):
         return [f[n.replace(" ", "_")]]
     if n in ("drawer", "foam drawer"):

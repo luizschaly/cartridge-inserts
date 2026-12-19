@@ -1,0 +1,131 @@
+{
+ "slide_flex_mm": 0.3,
+ "shut_overlap_mm3": 0.0,
+ "rounds_to_roof_mm": 1.21,
+ "stacked_overlap_mm3": 0.0,
+ "sleeve_print_mm": [
+  89.2,
+  49.0,
+  153.3
+ ],
+ "drawer_print_mm": [
+  85.8,
+  132.3,
+  42.9
+ ],
+ "box_mm": [
+  97.2,
+  155.7,
+  49.0
+ ],
+ "sleeve_g": 119.1,
+ "drawer_g": 129.6,
+ "rails_steer_mm3": 0.74,
+ "front_sleeve_overlap_mm3": 0.0,
+ "front_drawer_overlap_mm3": 0.0,
+ "front_rounds_overlap_mm3": 0.0,
+ "front_strip_overlap_mm3": 0.0,
+ "foam_reach_mm": 0.9,
+ "foam_squeeze_pct": 30,
+ "foam_seal_gap_mm3": 0.0,
+ "barb_catch_mm": 0.55,
+ "hook_flex_mm": 0.8,
+ "barbs_catch_pulled_mm3": 3.08,
+ "skirt_stops_pushed_mm3": 72.1,
+ "flexed_hooks_through_slots_mm3": 0.0,
+ "hook_arm_strain_pct": 0.89,
+ "drawer_out_overlap_mm3": 0.0,
+ "stacked_with_fronts_overlap_mm3": 0.0,
+ "rail_flank_clearance_mm": 0.15,
+ "front_g": 17.9,
+ "strip_length_mm": 240,
+ "cassette_sleeve_overlap_mm3": 0.0,
+ "cassette_drawer_overlap_mm3": 0.0,
+ "cassette_slide_overlap_mm3": 0.0,
+ "cassette_click_mm": 0.3,
+ "cassette_bump_out_of_dimple_mm3": 1.94,
+ "silica_g": 10.0,
+ "cassette_g_petg": [
+  10.6,
+  1.4
+ ],
+ "light_saves_g": 46.2,
+ "posts": [
+  [
+   19.39,
+   12.73,
+   2.0
+  ],
+  [
+   69.79,
+   115.15,
+   2.0
+  ],
+  [
+   62.59,
+   12.73,
+   2.0
+  ],
+  [
+   26.59,
+   115.15,
+   2.0
+  ],
+  [
+   40.99,
+   25.02,
+   2.0
+  ],
+  [
+   48.19,
+   102.86,
+   2.0
+  ],
+  [
+   19.39,
+   37.31,
+   2.0
+  ],
+  [
+   69.79,
+   90.57,
+   2.0
+  ],
+  [
+   19.39,
+   86.48,
+   2.0
+  ],
+  [
+   69.79,
+   41.41,
+   2.0
+  ],
+  [
+   19.39,
+   61.89,
+   2.0
+  ],
+  [
+   69.79,
+   65.99,
+   2.0
+  ],
+  [
+   40.99,
+   49.6,
+   2.0
+  ],
+  [
+   48.19,
+   78.28,
+   2.0
+  ]
+ ],
+ "rounds_overlap_mm3": 0.0,
+ "foam_shut_overlap_mm3": 0.0,
+ "pad_overlap_mm3": 0.0,
+ "pad_hole": 8.67,
+ "thinnest_foam_mm": 2.0,
+ "drawer_foam_g": 57.1
+}

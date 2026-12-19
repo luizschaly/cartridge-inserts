@@ -2,7 +2,7 @@
  "plate_mm": [
   142.0,
   96.1,
-  50.0
+  51.0
  ],
  "pieces": {
   "tray plate": {
@@ -47,16 +47,16 @@
     45.5,
     13.0
    ],
-   "mass_g": 9.8,
+   "mass_g": 9.6,
    "material": "PLA"
   },
   "slide sleeve": {
    "size_mm": [
     23.6,
     16.5,
-    50.0
+    51.0
    ],
-   "mass_g": 6.7,
+   "mass_g": 7.5,
    "material": "PLA"
   }
  },
