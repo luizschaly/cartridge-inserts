@@ -1,7 +1,6 @@
-"""Shared helpers for the foam cartridge inserts: the v8 tray from the cartridge inserts' generator, the foam regions
-over the hole blocks, SVG cut files and fit strips. Used by build.py and the prototype build scripts."""
+"""Shared helpers for the foam products: the foam regions over the cartridge inserts' hole blocks, the light deck under
+a pad, SVG cut sheets and fit strips. Used by build.py here and by the cartridge slider's generator."""
 import sys
-from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -13,108 +12,25 @@ sys.path.insert(0, str(CI / "generator"))
 from manifold3d import CrossSection, JoinType, Manifold, OpType   # noqa: E402
 
 import build as B                                                  # noqa: E402
-import geometry as G                                               # noqa: E402
-import layout as LAY                                               # noqa: E402
-from geometry import L, W, PETG, PLA, circle, ext, flip, prism, rrect, text2d, to_mesh, union   # noqa: E402,F401  (re-exported)
+from geometry import L, W, circle, ext, text2d, union              # noqa: E402
 
 SHEET_PAD = 6.35          # 1/4 inch: a common closed-cell foam sheet thickness
 RIM_WALL = 1.2           # printed wall kept round a foam region
 PAD_CLR = 0.25           # foam pad smaller than its recess, per side
 RECESS = SHEET_PAD + 0.1  # recess over the hole blocks: the pad's top sits 0.1 mm under the deck
 
-C_CAS, C_FOAM, C_FOAM2, C_TRAY, C_STRIP = "#E3A33B", "#3B4550", "#2E3742", "#7E8A94", "#B0742F"
-
-
-@contextmanager
-def patched(*triples):
-    old = [(o, n, getattr(o, n)) for o, n, _ in triples]
-    for o, n, v in triples:
-        setattr(o, n, v)
-    try:
-        yield
-    finally:
-        for o, n, v in old:
-            setattr(o, n, v)
-
-
-def fmt(v):
-    return "±0.0" if abs(v) < 1e-9 else f"{v:+.1f}".replace("-", "−")
+C_FOAM = "#3B4550"
 
 
 def circles(points, dia, seg=64):
     return union([circle(dia / 2, x, y, seg) for x, y in points])
 
 
-def vol(m):
-    return m.volume() / 1000.0          # cm3
-
-
-def smooth(cs, r=1.0):
-    """Close up v8's 0.8 mm side flutes: grip grooves are for printed trays, not for foam."""
-    return cs.offset(r, JoinType.Round).offset(-r, JoinType.Round)
-
-
 def inside_pts(region, pts):
     return [(x, y) for x, y in pts if (circle(0.05, x, y, 8) - region).area() < 1e-9]
 
 
-def save(m, path, flip_it=False):
-    """Write a part in its print / cut pose (resting on z = 0, turned over if flip_it); return the z it came from."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    b = m.bounding_box()
-    m = m.translate((0, 0, -b[2]))
-    if flip_it:
-        m = flip(m)
-    mesh = to_mesh(m)
-    assert mesh.is_watertight, path
-    mesh.export(path)
-    return round(b[2], 3)
-
-
-# ---------------------------------------------------------------- v8 tray, with variations
-def round_hole_cutter(dia, chamfer=0.8):
-    def cutter(d):
-        H, depth, r = d.H, d.cal["depth"], dia / 2
-        c = Manifold.cylinder(depth + 1, r, r, 64).translate((0, 0, H - depth))
-        c += Manifold.cylinder(chamfer + 0.01, r, r + chamfer + 0.01, 64).translate((0, 0, H - chamfer))
-        fo = d.cal["opening"] / 2
-        return c + Manifold.cylinder(H + 2, fo, fo, 64).translate((0, 0, -1))
-    return cutter
-
-
-def no_texture(orig):
-    def design(*a, **k):
-        d = orig(*a, **k)
-        d.texture = {}
-        return d
-    return design
-
-
-def core_outside(regions):
-    """v8 core pockets, kept out of the foam regions (they are open at the bottom and would pierce the floor)."""
-    orig = G.core_pocket
-    keep_out = union([r.offset(RIM_WALL, JoinType.Round) for r in regions])
-
-    def core(d):
-        m, pocket = orig(d)
-        return m - ext(keep_out, -2, d.H + 2), pocket - keep_out
-    return core
-
-
-def v8_parts(c, hole_dia=None, texture=True, core_regions=None, wrap=None):
-    patches = []
-    if hole_dia:
-        patches.append((G, "hole_cutter", round_hole_cutter(hole_dia)))
-    if not texture:
-        patches.append((LAY, "design", no_texture(LAY.design)))
-    if core_regions:
-        patches.append((G, "core_pocket", core_outside(core_regions)))
-    if wrap:
-        patches.append((B, "make_tray_body", wrap(B.make_tray_body)))
-    with patched(*patches):
-        return B.parts(c)
-
-
+# ---------------------------------------------------------------- the foam regions
 def foam_regions(p):
     """The two hole blocks as foam regions: the deck outline less RIM_WALL (with straight long sides), from the end cassette band to the centre
     pocket (front block) and mirrored (back block). Every hole of a block lies inside its region."""
@@ -183,24 +99,13 @@ def labels(xs, y, dias, cap=2.4):
     return union([text2d(f"{dd:.2f}", cap).translate((x, y)) for x, dd in zip(xs, dias)])
 
 
-def foam_strip(cal, dias, folder, stem, thick, note):
-    w, h, xs, yh = strip_layout(cal, len(dias))
-    cs = rrect(w, h, 2.0) - union([circle(dd / 2, x, yh) for x, dd in zip(xs, dias)])
-    lab = labels(xs, h - 3.4, dias)
-    svg(folder / f"{stem}_fit-strip_{thick:g}mm.svg", [(cs, "cut"), (lab, "engrave")], note)
-    save(ext(cs, 0, thick) - ext(lab, thick - 0.3, thick + 1), folder / f"{stem}_fit-strip.stl")
-    return f"{stem}_fit-strip.stl"
-
-
-def recess_wrap(rec, H, then=None):
-    """Wrap the tray builder: recess `rec` from the top by RECESS, core pockets stop 1.6 mm under it. then(d): more changes."""
+def recess_wrap(rec):
+    """Wrap a tray builder: recess `rec` from the top by RECESS, core pockets stop 1.6 mm under it."""
     def wrap(orig):
         def body(d):
             d.zone = d.zone + rec.offset(1.0, JoinType.Round)
-            d.zone_top = min(d.zone_top, H - RECESS - 1.6)       # 1.6 mm deck under the pad, over the core pockets
-            d.extra = d.extra + [ext(rec, H - RECESS, H + 1)]
-            if then:
-                then(d)
+            d.zone_top = min(d.zone_top, d.H - RECESS - 1.6)     # 1.6 mm deck under the pad, over the core pockets
+            d.extra = d.extra + [ext(rec, d.H - RECESS, d.H + 1)]
             return orig(d)
         return body
     return wrap

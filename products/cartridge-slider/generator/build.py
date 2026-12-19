@@ -19,16 +19,17 @@ rounds stand on the floor, the foam holds them upright.
 Coordinates in config.json are the drawer's: the drawer stands on z = 0, shut; the sleeve sits fl (its floor) lower.
 """
 import json
-import subprocess
+import math
 import sys
 from pathlib import Path
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import slider as C                                                   # noqa: E402
-from slider import F, PLA, ext, grams                               # noqa: E402
+from slider import F, PLA, ext, grams, save                         # noqa: E402
+from geometry import refresh_viewer                                  # noqa: E402
 
-PROD, ROOT = C.PROD, C.ROOT
+PROD = C.PROD
 C_PAD = F.C_FOAM
 ALL = [c["id"] for c in C.CI_CALS]                                   # 9mm, .45, .38 TPC, .357, .22 LR, .308
 VERSION = dict(key="v6", drawer="std", title="Modular sealed stack with a silica cassette", version="6.0",
@@ -121,18 +122,22 @@ def anim_items(box, ov, rel, oy=0.0, foam=False):
     return sleeve, d, lat, arrows
 
 
+def other_box(n, rel, foam, x, y, z, fl):
+    """Box n of an animation, hidden at first: its sleeve, drawer (shut, at x, y, z), foam pad, front and rounds."""
+    cid, g, b = C.CID, [f"box{n}"], f", box {n}"
+    items = [C.A_item(f"sleeve{n}", rel + f"{cid}_sleeve.stl", "Sleeve" + b, C.C_SLEEVE, (x, y - C.POCKET, z - fl), g, stand=True, alpha=0),
+             C.A_item(f"drawer{n}", rel + f"{cid}_drawer{'-foam' if foam else ''}.stl", "Drawer" + b, C.C_DRAWER, (x, y, z), g, alpha=0)]
+    if foam:
+        items.append(C.A_item(f"pad{n}", rel + f"{cid}_foam-pad.stl", "Foam pad" + b, C_PAD, (x, y, z + C.HD - F.RECESS), g, alpha=0))
+    return items + [C.A_item(f"front{n}", rel + f"_assembly/{cid}_sealing-front.stl", "Sealing front" + b, C.C_FRONT, (x, y, z - fl), g, alpha=0),
+                    {"id": f"rounds{n}", "rounds": True, "name": "Rounds" + b, "at": [round(x, 2), round(y, 2), round(z, 2)], "group": g, "alpha": 0}]
+
+
 def stack_part(box, ov, rel, foam):
     """A second box above the first, and the ribs and grooves that line them up."""
-    fl, hs, rise, cid = box.floor, box.hs, box.hs + 45, C.CID
-    main = rel + f"{cid}_drawer{'-foam' if foam else ''}.stl"
-    items = [C.A_item("ribs", rel + ov["ribs"], "Ribs", C.C_SLEEVE, (0, 0, -fl), overlay=True),
-             C.A_item("sleeve2", rel + f"{cid}_sleeve.stl", "Sleeve, box 2", C.C_SLEEVE, (0, -C.POCKET, rise - fl), ["box2"], stand=True, alpha=0),
-             C.A_item("drawer2", main, "Drawer, box 2", C.C_DRAWER, (0, 0, rise), ["box2"], alpha=0),
-             C.A_item("front2", rel + f"_assembly/{cid}_sealing-front.stl", "Sealing front, box 2", C.C_FRONT, (0, 0, rise - fl), ["box2"], alpha=0),
-             {"id": "rounds2", "rounds": True, "name": "Rounds, box 2", "at": [0, 0, round(rise, 2)], "group": ["box2"], "alpha": 0},
-             C.A_item("grooves", rel + ov["grooves"], "Grooves", C.C_SLEEVE, (0, 0, rise - fl), ["box2"], overlay=True)]
-    if foam:
-        items.insert(3, C.A_item("pad2", rel + f"{cid}_foam-pad.stl", "Foam pad, box 2", C_PAD, (0, 0, rise + C.HD - F.RECESS), ["box2"], alpha=0))
+    fl, hs, rise = box.floor, box.hs, box.hs + 45
+    items = [C.A_item("ribs", rel + ov["ribs"], "Ribs", C.C_SLEEVE, (0, 0, -fl), overlay=True)] + other_box(2, rel, foam, 0, 0, rise, fl) + \
+            [C.A_item("grooves", rel + ov["grooves"], "Grooves", C.C_SLEEVE, (0, 0, rise - fl), ["box2"], overlay=True)]
     S_ = C.S_
     steps = [
         S_(f"Stacking: two {C.RIB[2]:g} mm ribs run along the roof.", {"ribs": {"hl": 1}}, 0.6, 2.0),
@@ -147,16 +152,9 @@ def stack_part(box, ov, rel, foam):
 
 def row_part(box, ov, rel, foam):
     """A third box joined beside the first: it slides back along the side dovetail from a box length ahead."""
-    fl, cid, pitch, slide = box.floor, C.CID, C.WS + C.DOVE_Q, box.ls + C.POCKET + 20
-    main = rel + f"{cid}_drawer{'-foam' if foam else ''}.stl"
-    items = [C.A_item("rail", rel + ov["rail"], "Side rail", C.C_SLEEVE, (0, 0, -fl), overlay=True),
-             C.A_item("sleeve3", rel + f"{cid}_sleeve.stl", "Sleeve, box 3", C.C_SLEEVE, (pitch, -C.POCKET - slide, -fl), ["box3"], stand=True, alpha=0),
-             C.A_item("drawer3", main, "Drawer, box 3", C.C_DRAWER, (pitch, -slide, 0), ["box3"], alpha=0),
-             C.A_item("front3", rel + f"_assembly/{cid}_sealing-front.stl", "Sealing front, box 3", C.C_FRONT, (pitch, -slide, -fl), ["box3"], alpha=0),
-             {"id": "rounds3", "rounds": True, "name": "Rounds, box 3", "at": [round(pitch, 2), round(-slide, 2), 0], "group": ["box3"], "alpha": 0},
-             C.A_item("channel3", rel + ov["channel"], "Side channel", C.C_SLEEVE, (pitch, -slide, -fl), ["box3"], overlay=True)]
-    if foam:
-        items.insert(3, C.A_item("pad3", rel + f"{cid}_foam-pad.stl", "Foam pad, box 3", C_PAD, (pitch, -slide, C.HD - F.RECESS), ["box3"], alpha=0))
+    fl, pitch, slide = box.floor, C.WS + C.DOVE_Q, box.ls + C.POCKET + 20
+    items = [C.A_item("rail", rel + ov["rail"], "Side rail", C.C_SLEEVE, (0, 0, -fl), overlay=True)] + other_box(3, rel, foam, pitch, -slide, 0, fl) + \
+            [C.A_item("channel3", rel + ov["channel"], "Side channel", C.C_SLEEVE, (pitch, -slide, -fl), ["box3"], overlay=True)]
     S_, see = C.S_, {"box3": {"alpha": 0}, "sleeve3": {"alpha": 0.16}, "rail": {"hl": 1}, "channel3": {"hl": 1}}
     steps = [
         S_(f"Side by side: a dovetail rail on each box's right side, in two {C.DOVE_SEG:g} mm pieces.", {"rail": {"hl": 1}}, 0.6, 2.0),
@@ -341,10 +339,10 @@ def build_caliber(prod, ver, spec, cid):
     box, S, D, rep = C.build()
     fl = box.floor
     S, cb, cl, cp, gel_g = silica_cassette(box, S, D, rep)
-    F.save(C.stand_pose(S, box.ls), out / f"{st}_sleeve.stl")
-    cas_z = round(F.save(cp, out / f"{st}_silica-cassette.stl") - fl, 2)                   # as printed: with its pads
-    F.save(cb, out / "_assembly" / f"{st}_silica-cassette.stl")                            # as used, for the viewer
-    lid_z = round(F.save(cl, out / f"{st}_silica-cassette-lid.stl", flip_it=True) - fl, 2)   # plate on the bed, lip up
+    save(C.stand_pose(S, box.ls), out / f"{st}_sleeve.stl")
+    cas_z = round(save(cp, out / f"{st}_silica-cassette.stl") - fl, 2)                   # as printed: with its pads
+    save(cb, out / "_assembly" / f"{st}_silica-cassette.stl")                            # as used, for the viewer
+    lid_z = round(save(cl, out / f"{st}_silica-cassette-lid.stl", flip_it=True) - fl, 2)   # plate on the bed, lip up
     pads = posts = dias = None
     if foam:
         Df, pads = C.foam_pad(box, D)
@@ -364,20 +362,20 @@ def build_caliber(prod, ver, spec, cid):
         assert rep["foam_shut_overlap_mm3"] < 0.01, rep
         rep["pad_overlap_mm3"], rep["pad_hole"], rep["thinnest_foam_mm"] = pads["overlap"], pads["dia"], pads["web"]
         rep["drawer_foam_g"] = grams(Df, PLA)
-        F.save(Df, out / f"{st}_drawer-foam.stl")
-        F.save(pads["solid"], out / f"{st}_foam-pad.stl")
+        save(Df, out / f"{st}_drawer-foam.stl")
+        save(pads["solid"], out / f"{st}_foam-pad.stl")
         words = prod.name.replace("-", " ")
         tag, title = f"{INS['name']} {words.replace('cartridge ', '')} {ver}", f"{words.capitalize()} {ver}, {INS['name']}"
         dias = C.pad_svg(out / f"{st}_foam-pad_6.35mm.svg", pads, tag, title)
     else:
-        F.save(D, out / f"{st}_drawer.stl")
-    F.save(dc, out / f"{st}_coupon-drawer.stl")
-    F.save(C.stand_pose(sc, sy1), out / f"{st}_coupon-sleeve.stl")
-    F.save(C.front_print(box.front), out / f"{st}_sealing-front.stl")                     # face down
-    C.save_raw(box.front, out / "_assembly" / f"{st}_sealing-front.stl")                    # assembled, for the viewer
-    C.save_raw(box.strip, out / "_assembly" / f"{st}_foam-strip.stl")
+        save(D, out / f"{st}_drawer.stl")
+    save(dc, out / f"{st}_coupon-drawer.stl")
+    save(C.stand_pose(sc, sy1), out / f"{st}_coupon-sleeve.stl")
+    save(C.front_print(box.front), out / f"{st}_sealing-front.stl")                     # face down
+    save(box.front, out / "_assembly" / f"{st}_sealing-front.stl", rest=False)             # assembled, for the viewer
+    save(box.strip, out / "_assembly" / f"{st}_foam-strip.stl", rest=False)
     cup, cup_l = box.seal_cup()
-    F.save(C.stand_pose(cup, cup_l), out / f"{st}_seal-test-cup.stl")                     # standing on its back
+    save(C.stand_pose(cup, cup_l), out / f"{st}_seal-test-cup.stl")                     # standing on its back
     ov = C.overlays(box, S, D, out, st)
     print(ver, cid, json.dumps(rep), flush=True)
 
@@ -520,7 +518,7 @@ def module_validation(prod, ver, cals):
     rows = []
     for c in cals:
         m, lay = chk[c["id"]]["module"], chk[c["id"]]["layout"]
-        k = round(__import__("math").log2(ref["height_mm"] / m["height_mm"]), 9)
+        k = round(math.log2(ref["height_mm"] / m["height_mm"]), 9)
         row = dict(id=c["id"], name=c["name"], width_mm=m["width_mm"], height_mm=m["height_mm"], depth_mm=m["depth_mm"],
                    outline_mm=m["outline_mm"], width_factor=m["width_mm"] / ref["width_mm"], height_factor=m["height_mm"] / ref["height_mm"],
                    rounds=lay["rounds"], layout=lay)
@@ -543,11 +541,10 @@ def write_config(prod, spec, top):
     C.BAY = 0.0
     cfg = {"title": top["title"], "description": top["description"], "status": ver, "calibers": {c["id"]: c["name"] for c in cals},
            "variants": top["variants"], "unit": top["unit"], "print": {"profiles": PROFILES},
-           "versions": {ver: {"title": spec["title"], "version": spec["version"], "design": "C1-D", "description": spec["description"],
-                              "calibers": cals}}}
-    cfg["versions"][ver]["design"] = "C1-D + C2-A"
+           "versions": {ver: {"title": spec["title"], "version": spec["version"], "design": "C1-D + C2-A",
+                              "description": spec["description"], "calibers": cals}}}
     (prod / "config.json").write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n")
-    subprocess.run([sys.executable, str(ROOT / "tools" / "viewer_meshes.py")], check=True, cwd=ROOT)
+    refresh_viewer()
 
 
 def main():

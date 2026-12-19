@@ -23,14 +23,13 @@ caliber in config.json; keeps the slicer estimates already there. The foam cartr
 """
 import json
 import sys
-from contextlib import contextmanager
 from pathlib import Path
 
-from manifold3d import CrossSection, JoinType, Manifold, OpType
+from manifold3d import CrossSection, JoinType
 
 import build as B
 import geometry as G
-from geometry import W, PLA, circle, cut_from_top, ext, grams, to_mesh
+from geometry import W, PLA, add, circle, cut_from_top, ext, grams, rect, refresh_viewer, save
 
 REPO = Path(__file__).resolve().parent.parent
 Y0 = 125.0              # the cut, half way along the 250 mm tray
@@ -44,32 +43,12 @@ ASSEMBLY = (f"Put the two halves end to end, {DX:g} mm out of line, push them to
 HALF = CrossSection.square((140, 160)).translate((-30, Y0 - 160))     # plan: everything in front of the joint
 
 
-def rect(x0, y0, x1, y1):
-    return CrossSection.square((x1 - x0, y1 - y0)).translate((x0, y0))
-
-
 def rot2(cs):
     return cs.rotate(180).translate((W, 2 * Y0))
 
 
 def rot3(m):
     return m.rotate((0, 0, 180)).translate((W, 2 * Y0, 0))
-
-
-def union3(ms):
-    return Manifold.batch_boolean(ms, OpType.Add)
-
-
-@contextmanager
-def patched(*triples):
-    old = [(o, n, getattr(o, n)) for o, n, _ in triples]
-    for o, n, v in triples:
-        setattr(o, n, v)
-    try:
-        yield
-    finally:
-        for o, n, v in old:
-            setattr(o, n, v)
 
 
 # ---------------------------------------------------------------- the joint
@@ -87,20 +66,17 @@ def cut(T, slabs, back=False):
     """One half of tray T: the front half, or (back=True) the back half from the turned regions."""
     mine = (lambda o: rot2(o)) if back else (lambda o: o)
     other = (lambda o: o) if back else (lambda o: rot2(o))
-    half = T ^ union3([ext(mine(o).offset(-CLR / 2, JoinType.Miter), z0, z1) for z0, z1, o in slabs])
+    half = T ^ add([ext(mine(o).offset(-CLR / 2, JoinType.Miter), z0, z1) for z0, z1, o in slabs])
     # height clearance where the other half's region changes from one band to the next
-    return half - union3([ext(other(o).offset(CLR / 2, JoinType.Miter), z0 - CLR / 2, z1 + CLR / 2) for z0, z1, o in slabs])
+    return half - add([ext(other(o).offset(CLR / 2, JoinType.Miter), z0 - CLR / 2, z1 + CLR / 2) for z0, z1, o in slabs])
 
 
 # ---------------------------------------------------------------- the tray to cut
-def solid_band(orig):
-    keep = ext(rect(-5, Y0 - BAND - 1.2, W + 5, Y0 + BAND + 1.2), -5, 200)
+def solid_band(d):
+    """The core pockets, none near the joint."""
     band2d = rect(-5, Y0 - BAND - 1.2, W + 5, Y0 + BAND + 1.2)
-
-    def core(d):
-        m, pocket = orig(d)
-        return m - keep, pocket - band2d
-    return core
+    m, pocket = G.core_pocket(d)
+    return m - ext(band2d, -5, 200), pocket - band2d
 
 
 def two_labels(d):
@@ -114,20 +90,15 @@ def two_labels(d):
     return small + rot2(small)
 
 
-def label_wrap(orig):
-    def body(d):
-        d.extra = [d.extra[0], cut_from_top(two_labels(d), d.H - B.POCKET_D, B.TEXT_D)] + d.extra[2:]
-        return orig(d)
-    return body
+def split_body(d):
+    """The tray to cut: the joint band solid, the caliber name twice, small."""
+    d.extra = [d.extra[0], cut_from_top(two_labels(d), d.H - B.POCKET_D, B.TEXT_D)] + d.extra[2:]
+    return G.make_tray_body(d, core=solid_band)
 
 
-def tray_for_split(c, wrap=None, patches=()):
-    """B.parts(c) with the joint band solid and the two small labels. wrap: a further make_tray_body wrapper (foam)."""
-    body = label_wrap(B.make_tray_body)
-    if wrap:
-        body = wrap(body)
-    with patched((G, "core_pocket", solid_band(G.core_pocket)), (B, "make_tray_body", body), *patches):
-        return B.parts(c)
+def tray_for_split(c, wrap=None):
+    """B.parts(c) with the tray to cut. wrap: a further tray builder wrapper (the foam inserts' recess)."""
+    return B.parts(c, body=wrap(split_body) if wrap else split_body)
 
 
 def same_turned(p):
@@ -159,7 +130,7 @@ def split_caliber(p, extra_check=None):
     assert over < 0.05, (cal["id"], "halves overlap", over)
     clashes, bosses_ok, _ = B.check({**p, "tray": both})
     assert not clashes and bosses_ok, (cal["id"], clashes, bosses_ok)
-    pins = union3([ext(circle(1.85, x, y), 0.01, 3.99) for x, y in p["tray_pins"] + p["pins_cen"]])
+    pins = add([ext(circle(1.85, x, y), 0.01, 3.99) for x, y in p["tray_pins"] + p["pins_cen"]])
     assert (both ^ pins).volume() < 0.05, (cal["id"], "pin holes")
     # the cassettes stand on the deck as on the full tray: the assembled top matches the full tray's within the gaps
     if extra_check:
@@ -168,27 +139,17 @@ def split_caliber(p, extra_check=None):
     return front, back, facts
 
 
-def save(m, path):
-    b = m.bounding_box()
-    assert abs(b[2]) < 1e-6, (path, b[2])
-    mesh = to_mesh(m)
-    assert mesh.is_watertight, path
-    path.parent.mkdir(parents=True, exist_ok=True)
-    mesh.export(path)
-
-
 def write(c, front, back, facts, folder, rel, old=None):
     """Write the half STL file(s) and return the caliber's "split" entry (keeping old slicer estimates)."""
     cid = c["id"]
     if facts["same_half"]:
         names = {"half": f"{cid}_insert-half.stl"}
-        save(front, folder / names["half"])
+        assert save(front, folder / names["half"]) == 0
         for stale in ("front", "back"):
             (folder / f"{cid}_insert-half-{stale}.stl").unlink(missing_ok=True)
     else:
         names = {"front": f"{cid}_insert-half-front.stl", "back": f"{cid}_insert-half-back.stl"}
-        save(front, folder / names["front"])
-        save(back, folder / names["back"])
+        assert save(front, folder / names["front"]) == save(back, folder / names["back"]) == 0
         (folder / f"{cid}_insert-half.stl").unlink(missing_ok=True)
     f, b = facts["front"], facts["back"]
     entry = {
@@ -224,6 +185,5 @@ def main(only):
 
 
 if __name__ == "__main__":
-    import subprocess
     main(sys.argv[1:])
-    subprocess.run([sys.executable, str(REPO.parent.parent / "tools" / "viewer_meshes.py")], check=True)
+    refresh_viewer()

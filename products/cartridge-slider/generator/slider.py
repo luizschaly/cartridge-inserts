@@ -30,9 +30,9 @@ PROD = Path(__file__).resolve().parent.parent                       # products/c
 ROOT = PROD.parent.parent
 sys.path.insert(0, str(PROD.parent / "foam-cartridge-inserts" / "generator"))
 import common as F                                                   # noqa: E402  (also puts the cartridge inserts generator on the path)
-from common import CrossSection, JoinType, Manifold, OpType, ext, union   # noqa: E402
+from common import JoinType, Manifold, ext, union                    # noqa: E402
 import geometry as G                                                 # noqa: E402
-from geometry import PLA, grams                                      # noqa: E402
+from geometry import PLA, add, grams, poly, rect, save               # noqa: E402
 
 # ---------------------------------------------------------------- sizes
 CI_CFG = json.loads((ROOT / "products" / "cartridge-inserts" / "config.json").read_text())
@@ -142,19 +142,6 @@ set_caliber("9mm-luger")
 
 C_SLEEVE, C_ROUND = "#7E8A94", "#C9A54C"
 C_FRONT, C_STRIP = "#5E6B75", "#1E2328"
-
-
-def rect(x0, y0, x1, y1):
-    return CrossSection.square((x1 - x0, y1 - y0)).translate((x0, y0))
-
-
-def poly(pts):
-    a = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))
-    return CrossSection([pts if a > 0 else pts[::-1]])
-
-
-def add(ms):
-    return Manifold.batch_boolean(ms, OpType.Add)
 
 
 def along_y(cs, y0, y1):
@@ -627,14 +614,6 @@ def coupons(box, S, D):
 
 
 # ---------------------------------------------------------------- animations (config.json "animations", played by the viewer)
-def save_raw(m, path, dz=0.0):
-    """Write an overlay in assembled coordinates (no drop to z = 0), moved by dz like the part it belongs to."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    mesh = G.to_mesh(m.translate((0, 0, dz)))
-    assert mesh.is_watertight, path
-    mesh.export(path)
-
-
 def zone(x0, y0, x1, y1, z0, z1):
     b = ext(rect(x0, y0, x1, y1), z0, z1)
     return add([b, mirror_box(b, WS / 2)])
@@ -646,22 +625,18 @@ def overlays(box, S, D, folder, stem):
     fl = box.floor
     y0, y1 = ARM_B
     yb = y1 - 2.0
-    sl = S ^ zone(-1, yb - 3, WALL + 0.01, yb + 3, fl - 0.5, fl + HD + 1)
-    dl = D ^ zone(X0 - 1.5, y0 - 0.5, X0 + SIDE + 0.01, y1 + SLOT + 0.5, -1, 80)
-    save_raw(dl, folder / "_assembly" / f"{stem}_drawer-latch.stl", -fl)
-    save_raw(sl, folder / "_assembly" / f"{stem}_sleeve-latch.stl")
-    out = dict(drawer="_assembly/" + f"{stem}_drawer-latch.stl", sleeve="_assembly/" + f"{stem}_sleeve-latch.stl")
     xs = (WS * 0.25, WS * 0.75)
-    ribs_ = S ^ add([ext(rect(x - 3.5, -1, x + 3.5, box.ls + 1), box.hs - 0.01, box.hs + 3) for x in xs])
-    grv = S ^ add([ext(rect(x - 4.5, -1, x + 4.5, box.ls + 1), -0.5, RIB[2] + RIB_CLR + 0.6) for x in xs])
-    save_raw(ribs_, folder / "_assembly" / f"{stem}_ribs.stl")
-    save_raw(grv, folder / "_assembly" / f"{stem}_grooves.stl")
-    out.update(ribs="_assembly/" + f"{stem}_ribs.stl", grooves="_assembly/" + f"{stem}_grooves.stl")
-    rail = S ^ zone(WS + 0.01, -POCKET - 1, WS + DOVE[0] + 1, box.ls + 1, -1, box.hs / 2)
-    chan = S ^ zone(-DOVE_Q - 1, -POCKET - 1, -0.01, box.ls + 1, -1, box.hs / 2)
-    save_raw(rail, folder / "_assembly" / f"{stem}_side-rail.stl")
-    save_raw(chan, folder / "_assembly" / f"{stem}_side-channel.stl")
-    out.update(rail="_assembly/" + f"{stem}_side-rail.stl", channel="_assembly/" + f"{stem}_side-channel.stl")
+    parts = {   # key: (file name, overlay in assembled coordinates, the drawer's moved fl down like the drawer)
+        "drawer": ("drawer-latch", (D ^ zone(X0 - 1.5, y0 - 0.5, X0 + SIDE + 0.01, y1 + SLOT + 0.5, -1, 80)).translate((0, 0, -fl))),
+        "sleeve": ("sleeve-latch", S ^ zone(-1, yb - 3, WALL + 0.01, yb + 3, fl - 0.5, fl + HD + 1)),
+        "ribs": ("ribs", S ^ add([ext(rect(x - 3.5, -1, x + 3.5, box.ls + 1), box.hs - 0.01, box.hs + 3) for x in xs])),
+        "grooves": ("grooves", S ^ add([ext(rect(x - 4.5, -1, x + 4.5, box.ls + 1), -0.5, RIB[2] + RIB_CLR + 0.6) for x in xs])),
+        "rail": ("side-rail", S ^ zone(WS + 0.01, -POCKET - 1, WS + DOVE[0] + 1, box.ls + 1, -1, box.hs / 2)),
+        "channel": ("side-channel", S ^ zone(-DOVE_Q - 1, -POCKET - 1, -0.01, box.ls + 1, -1, box.hs / 2))}
+    out = {}
+    for k, (name, m) in parts.items():
+        out[k] = f"_assembly/{stem}_{name}.stl"
+        save(m, folder / out[k], rest=False)
     return out
 
 

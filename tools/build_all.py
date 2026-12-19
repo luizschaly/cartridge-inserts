@@ -23,27 +23,16 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-P = "products/"
-GENERATORS = [
-    (P + "cartridge-inserts/generator/build.py", []),
-    (P + "cartridge-inserts/generator/split.py", []),
-    (P + "foam-cartridge-inserts/generator/build.py", []),
-    (P + "cartridge-slider/generator/build.py", []),
-    (P + "foam-cartridge-slider/generator/build.py", []),
-    ("calibration/build.py", []),
-]
-AFTER = [
-    ("tools/print_3mf.py", []),
-    ("tools/dedupe.py", []),
-    ("tools/viewer_meshes.py", ["--now"]),
-    ("tools/estimates.py", []),
-    ("tools/dedupe.py", ["--check"]),
-]
+GENERATORS = ["products/cartridge-inserts/generator/build.py", "products/cartridge-inserts/generator/split.py",
+              "products/foam-cartridge-inserts/generator/build.py", "products/cartridge-slider/generator/build.py",
+              "products/foam-cartridge-slider/generator/build.py", "calibration/build.py"]
+AFTER = ["tools/print_3mf.py", "tools/dedupe.py", "tools/viewer_meshes.py --now", "tools/estimates.py", "tools/dedupe.py --check"]
 
 
-def run(script, args, env):
+def run(step, env):
     t0 = time.time()
-    print(f"== {script} {' '.join(args)}", flush=True)
+    print(f"== {step}", flush=True)
+    script, *args = step.split()
     script = ROOT / script
     r = subprocess.run([sys.executable, str(script), *args], cwd=script.parent.parent if "generator" in script.parts else ROOT,
                        env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
@@ -54,17 +43,13 @@ def run(script, args, env):
 
 def main(args):
     env = {**os.environ, "BUILD_ALL": "1"}
-    for script, a in GENERATORS:
-        if run(script, a, env):
-            print(f"stopped: {script} failed")
-            return 1
     warned = 0
-    for script, a in AFTER:
-        code = run(script, a, env)
-        if code and script.endswith("estimates.py"):
+    for step in GENERATORS + AFTER:
+        code = run(step, env)
+        if code and step.endswith("estimates.py"):
             warned = 1                       # out-of-date estimates are a warning: slice those parts again
         elif code:
-            print(f"stopped: {script} failed")
+            print(f"stopped: {step} failed")
             return 1
     print("done" + (": some slicer estimates are out of date (tools/estimates.py lists them)" if warned else ""))
     return 0

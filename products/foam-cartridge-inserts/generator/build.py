@@ -20,14 +20,13 @@ and uses the helpers in common.py.
 """
 import json
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common as F                                                 # noqa: E402  (also puts the cartridge generator on the path)
-from common import B, JoinType, ext, rrect, union   # noqa: E402
-from geometry import PLA, W, grams                                 # noqa: E402
+from common import B, JoinType, ext, union                         # noqa: E402
+from geometry import PLA, W, grams, make_tray_body, refresh_viewer, rrect, save   # noqa: E402
 import split as SPLIT                                              # noqa: E402  (the cartridge inserts' split trays)
 
 PROD, CI = F.PROD, F.CI
@@ -66,7 +65,7 @@ def build_caliber(c, ver):
     regions = F.foam_regions(p0)
     block_holes = [F.inside_pts(r, holes) for r in regions]
     assert sum(map(len, block_holes)) == len(holes) == c["capacity"], (cid, [len(b) for b in block_holes])
-    p = F.v8_parts(c, wrap=F.recess_wrap(union(regions), H))
+    p = B.parts(c, body=F.recess_wrap(union(regions))(make_tray_body))
     zpad = H - F.RECESS
     spacing = POST_SPACING
 
@@ -95,11 +94,11 @@ def build_caliber(c, ver):
         shutil.rmtree(out)
     out.mkdir(parents=True)
     rel = lambda n: f"models/{ver}/{cid}/{n}"
-    z = F.save(p["tray"], out / f"{cid}_insert.stl")
+    z = save(p["tray"], out / f"{cid}_insert.stl")
     assert z == 0, z
     pad_solids = [ext(pp, zpad, zpad + PAD_T) for pp in pads]
     for pp, nm in zip(pad_solids, ("front", "back")):
-        F.save(pp, out / f"{cid}_foam-pad-{nm}.stl")
+        save(pp, out / f"{cid}_foam-pad-{nm}.stl")
 
     # the pads must stay clear of the tray and of the supports, on this layer and under the next one
     cb, cl, _ = p["centre"]
@@ -113,7 +112,7 @@ def build_caliber(c, ver):
     w, h, xs, yh = F.strip_layout({"rim": max(cal["rim"], 7.0)}, len(dias))
     strip_cs = rrect(w, h, 2.0) - union([F.circle(dd / 2, x, yh) for x, dd in zip(xs, dias)])
     strip_lab = F.labels(xs, h - 3.4, dias)
-    F.save(ext(strip_cs, 0, PAD_T) - ext(strip_lab, PAD_T - 0.3, PAD_T + 1), out / f"{cid}_fit-strip.stl")
+    save(ext(strip_cs, 0, PAD_T) - ext(strip_lab, PAD_T - 0.3, PAD_T + 1), out / f"{cid}_fit-strip.stl")
     b0, b1 = pads[0].bounds(), pads[1].bounds()
     back = pads[1].translate((W + 6 - b1[0] + b0[0], b0[1] - b1[1]))
     sy = b0[1] - h - 8
@@ -171,7 +170,7 @@ def build_caliber(c, ver):
 
     def pads_fit(both):
         assert sum((sp ^ both).volume() for sp in solid_pads) < 0.5, (cid, "pads in the split tray")
-    ps = SPLIT.tray_for_split(c, wrap=F.recess_wrap(union(regions), H))
+    ps = SPLIT.tray_for_split(c, wrap=F.recess_wrap(union(regions)))
     ps["tray"] = lighten(ps["tray"])[0]
     front, back, facts = SPLIT.split_caliber(ps, extra_check=pads_fit)
     entry["split"] = SPLIT.write(c, front, back, facts, out, rel)
@@ -218,4 +217,4 @@ def main(only):
 if __name__ == "__main__":
     rep = main(sys.argv[1:])
     print(json.dumps(rep, indent=1))
-    subprocess.run([sys.executable, str(PROD.parent.parent / "tools" / "viewer_meshes.py")], check=True)
+    refresh_viewer()

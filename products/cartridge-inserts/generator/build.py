@@ -23,17 +23,15 @@ it prints.
 """
 import json
 import math
-import re
-import subprocess
 import sys
 import time
 from pathlib import Path
 
-from manifold3d import CrossSection, JoinType, Manifold, OpType
+from manifold3d import CrossSection, JoinType, Manifold
 
 import layout as LAY
-from geometry import (W, L, PLA, PETG, rrect, circle, ext, prism, cut_from_top, to_mesh, grams, drop, flip, hexagon,
-                      caliber, make_tray_body, hole_disks, cassette)
+from geometry import (W, L, PLA, PETG, add, rrect, circle, ext, prism, cut_from_top, to_mesh, grams, drop, flip, hexagon,
+                      caliber, make_tray_body, hole_disks, cassette, refresh_viewer)
 
 REPO = Path(__file__).resolve().parent.parent          # the product folder, products/cartridge-inserts
 VERSION = "v10"
@@ -54,10 +52,6 @@ NOTES = {                    # caliber notes kept in config.json
 }
 
 
-def add(ms):
-    return Manifold.batch_boolean([m for m in ms if m is not None], OpType.Add)
-
-
 def bands(d):
     """Support footprints (x0, x1, y0, y1): the caliber band in the middle and the front end band."""
     end_y1 = END_Y1.get(d.cal["id"]) or min(hole_disks(d).bounds()[1] - 0.6, 15.0)
@@ -67,7 +61,8 @@ def bands(d):
     return dict(centre=(pb[0] - 2.5, pb[2] + 2.5, pb[1] - 1.4, pb[3] + 1.4), end=(x0, W - x0, 1.0, round(end_y1, 2)))
 
 
-def parts(c):
+def parts(c, body=make_tray_body):
+    """The parts of one layer. body(d): the tray builder (the split trays and the foam inserts pass their own)."""
     cal = caliber(c)
     cid, H, P = cal["id"], cal["H"], cal["layer_pitch"]
     G = round(P - H, 2)
@@ -86,18 +81,18 @@ def parts(c):
     d.smooth = [pocket2d.offset(1.0, JoinType.Round)]
     d.deck, d.zone, d.zone_top = deck, pocket2d.offset(1.0, JoinType.Round), H - POCKET_D - TEXT_D - 1.6
     d.extra = [cut_from_top(pocket2d, H, POCKET_D), cut_from_top(d.notes["label"], H - POCKET_D, TEXT_D)]
-    tray = make_tray_body(d)
+    tray = body(d)
     # bosses under the six support pins of the layer below, blind holes in them, pins on the end bands
     bosses = [ext(circle(3.6, x, y), 0, H - deck + 0.5) for x, y in tray_pins] + \
              [ext(circle(3.6, x, y), 0, d.zone_top + 0.5) for x, y in pins_cen]
-    tray += Manifold.batch_boolean(bosses, OpType.Add)
-    tray -= Manifold.batch_boolean([ext(circle(1.85, x, y), -1, 4.0) for x, y in tray_pins + pins_cen], OpType.Add)
-    tray += Manifold.batch_boolean([prism(circle(1.55, x, y), H - 0.3, H + 2.2, top=("chamfer", 0.5)) for x, y in tray_pins], OpType.Add)
+    tray += add(bosses)
+    tray -= add([ext(circle(1.85, x, y), -1, 4.0) for x, y in tray_pins + pins_cen])
+    tray += add([prism(circle(1.55, x, y), H - 0.3, H + 2.2, top=("chamfer", 0.5)) for x, y in tray_pins])
 
     # supports (z = 0 on the deck of their tray): the centre cassette reaches POCKET_D down into the pocket
     cb, cl, _, cs = cassette((cx0, cx1, cy0, cy1), G + POCKET_D, label=cal["label"], blocks=BL)
     cb, cl = cb.translate((0, 0, -POCKET_D)), cl.translate((0, 0, -POCKET_D))
-    cb += Manifold.batch_boolean([prism(circle(PIN_R, x, y), G - 0.01, G + PIN_H, top=("chamfer", 0.5)) for x, y in pins_cen], OpType.Add)
+    cb += add([prism(circle(PIN_R, x, y), G - 0.01, G + PIN_H, top=("chamfer", 0.5)) for x, y in pins_cen])
     return dict(cal=cal, d=d, bd=bd, G=G, deck=deck, tray=tray, tray_pins=tray_pins, pins_cen=pins_cen,
                 centre=(cb, cl, cs), rails=rail_columns(pins_end, G), back=L - ey0 - ey1)
 
@@ -199,13 +194,7 @@ def export(c, p, bearing):
 
 
 def write_config(cfg):
-    """Two-space JSON with short number lists on one line, as the file has always been formatted."""
-    s = json.dumps(cfg, indent=2, ensure_ascii=False)
-    item = r"(?:\[[^\[\]\n]*\]|[^\[\]{}\n,]+)"
-    pat = re.compile(r"\[\s*\n\s*(" + item + r"(?:,\s*\n\s*" + item + r")*)\s*\n\s*\]")
-    for _ in range(2):
-        s = pat.sub(lambda m: "[" + re.sub(r",\s*\n\s*", ", ", m.group(1)) + "]", s)
-    (REPO / "config.json").write_text(s + "\n")
+    (REPO / "config.json").write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n")
 
 
 def main(only):
@@ -223,7 +212,7 @@ def main(only):
               f"silica {c['supports']['silica_g_per_layer']:5.1f} g/layer  walls {c['layout']['min_wall_between_holes']}  "
               f"watertight {watertight}  bosses clear {bosses_clear}  clashes {clashes or 'none'}  ({time.time() - t0:.0f} s)", flush=True)
     write_config(cfg)
-    subprocess.run([sys.executable, str(REPO.parent.parent / "tools" / "viewer_meshes.py")], check=True)
+    refresh_viewer()
     return ok
 
 

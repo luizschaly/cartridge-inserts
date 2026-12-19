@@ -21,7 +21,6 @@ material, note}], which the viewer links to.
 """
 import itertools
 import json
-import re
 import sys
 import zipfile
 from pathlib import Path
@@ -240,25 +239,10 @@ def build_caliber(prod, c, cache):
     return entries
 
 
-def dump(cfg, old):
-    """The config in the file's own style: one-space indent, or (the cartridge inserts) two spaces with short number
-    lists on one line, as their generator writes it."""
-    s = json.dumps(cfg, indent=1, ensure_ascii=False) + "\n"
-    if old.startswith('{\n "'):
-        return s
-    s = json.dumps(cfg, indent=2, ensure_ascii=False)
-    item = r"(?:\[[^\[\]\n]*\]|[^\[\]{}\n,]+)"
-    pat = re.compile(r"\[\s*\n\s*(" + item + r"(?:,\s*\n\s*" + item + r")*)\s*\n\s*\]")
-    for _ in range(2):
-        s = pat.sub(lambda m: "[" + re.sub(r",\s*\n\s*", ", ", m.group(1)) + "]", s)
-    return s + "\n"
-
-
 def main(args):
     for cfg_path in sorted(ROOT.glob("products/*/config.json")):
         prod = cfg_path.parent
-        old = cfg_path.read_text()
-        cfg = json.loads(old)
+        cfg = json.loads(cfg_path.read_text())
         cache, n = {}, 0
         for ver in cfg["versions"].values():
             for c in ver["calibers"]:
@@ -266,7 +250,7 @@ def main(args):
                     continue
                 c["print_files"] = build_caliber(prod, c, cache)
                 n += len(c["print_files"])
-        cfg_path.write_text(dump(cfg, old))
+        cfg_path.write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n")
         print(f"{prod.name}: {n} 3MF files")
     return 0
 

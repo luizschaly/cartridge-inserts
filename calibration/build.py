@@ -35,8 +35,8 @@ sys.path.append(str(ROOT / "products" / "cartridge-slider" / "generator"))
 import build as B                                                    # noqa: E402  (the cartridge inserts' builder)
 import split as SP                                                   # noqa: E402
 import geometry as G                                                 # noqa: E402
-from geometry import PLA, PETG, rrect, circle, ext, prism, grams, to_mesh   # noqa: E402
-from manifold3d import CrossSection, JoinType, Manifold, OpType      # noqa: E402
+from geometry import PLA, PETG, add, rrect, rect, circle, ext, patched, prism, grams, to_mesh   # noqa: E402
+from manifold3d import JoinType                                      # noqa: E402
 import slider as C                                                   # noqa: E402
 
 GAP = 6.0                                     # between pieces on the plate
@@ -50,12 +50,8 @@ DOVE_CLRS = (0.1, C.DOVE_CLR, 0.3)            # side joint: channel clearance al
 DOVE_RAIL, DOVE_CHAN = 20.0, 26.0             # side joint: rail length, channel piece length
 
 
-def add(ms):
-    return Manifold.batch_boolean(list(ms), OpType.Add)
-
-
 def box(x0, y0, x1, y1, z0, z1):
-    return ext(CrossSection.square((x1 - x0, y1 - y0)).translate((x0, y0)), z0, z1)
+    return ext(rect(x0, y0, x1, y1), z0, z1)
 
 
 def label(text, x, y, z_top, cap=TEXT_H, max_w=None):
@@ -106,7 +102,7 @@ def split_joint():
     w = 96.0
     y0 = SP.Y0
     block = box(14, y0 - 14, w - 14, y0 + 14, 0, 10.0)                # over LOCK_Z, so the top roofs the hooks over
-    with SP.patched((SP, "W", w)):
+    with patched((SP, "W", w)):
         slabs = SP.joint()
         front = SP.cut(block, slabs)
         back = SP.cut(block, slabs, back=True)
@@ -161,7 +157,7 @@ def side_joint():
     bx.ls = y0 + DOVE_CHAN                                         # the channel piece: open at the back, here
     chans = []
     for c in DOVE_CLRS:
-        with SP.patched((C, "DOVE_CLR", c)):
+        with patched((C, "DOVE_CLR", c)):
             chans.append(bx.dovetail()[2])
     y_r = y0 + 1.0 + C.DOVE_CLR                                    # the rail's front, as on the sleeve
     bx.ls = y_r + DOVE_RAIL + 1.0                                  # one rail piece, DOVE_RAIL long, its ends at 45 degrees

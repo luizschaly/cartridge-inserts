@@ -441,6 +441,7 @@ if (gl) {
   gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 }
 
+const up = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };   // a GPU buffer
 const meshes = new Map();                            // path -> Promise<{pos, nrm, count, min, max, tris}>
 // flip: the file is stored in its print pose (from v8 the lids lie plate-down); turn it 180 degrees about X inside
 // its own bounding box to show it assembled. turn: [x, y], turn it 180 degrees about the vertical line through that
@@ -465,7 +466,6 @@ function mesh(path, flip = false, turn = null, stand = false) {
   const key = BASE + path + (flip ? "#flip" : "") + (turn ? "#turn" + turn.join(",") : "") + (stand ? "#stand" : "");
   if (!meshes.has(key)) {
     const p = loadGeometry(path).then(m => {
-      const up = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
       if (flip) {
         const sy = m.min[1] + m.max[1], sz = m.min[2] + m.max[2];
         for (let i = 0; i < m.v.length; i += 3) { m.v[i+1] = sy - m.v[i+1]; m.v[i+2] = sz - m.v[i+2]; m.nrm[i+1] = -m.nrm[i+1]; m.nrm[i+2] = -m.nrm[i+2]; }
@@ -1007,7 +1007,6 @@ function lathe(prof, places, seg = 18, dir = null) {
       put(nrm, o, nr * c, nr * s, nz); o += 3;
     }
   }
-  const up = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
   let min = [0, 1, 2].map(a => Math.min(...places.map(p => p[a])) - (a < 2 ? prof[0][0] : 0));
   let max = [0, 1, 2].map(a => Math.max(...places.map(p => p[a])) + (a < 2 ? prof[0][0] : Math.max(...prof.map(q => q[1]))));
   if (B) { min = [Infinity, Infinity, Infinity]; max = [-Infinity, -Infinity, -Infinity];
@@ -1412,7 +1411,7 @@ function playTiles() {
     v.push(x0, y0, z, x1, y0, z, x1, y1, z, x0, y0, z, x1, y1, z, x0, y1, z);
   }
   if (PL.tiles) { gl.deleteBuffer(PL.tiles.pos); gl.deleteBuffer(PL.tiles.nrm); }
-  const m = finish(new Float32Array(v)), up = arr => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW); return b; };
+  const m = finish(new Float32Array(v));
   PL.tiles = { pos: up(m.v), nrm: up(m.nrm), count: m.v.length / 3, min: m.min, max: m.max };
   PL.cells = cells;
   PL.tileItems = [{ m: PL.tiles, off: [0, 0, 0], col: [0.8, 0.83, 0.87], name: "Grid", tile: true }];

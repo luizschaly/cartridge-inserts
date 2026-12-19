@@ -2,7 +2,11 @@
 cassette. Coordinates: x across the tray (0..W), y along it (0..L, front end at y = 0), z up; millimetres.
 """
 import math
+import subprocess
+import sys
+from contextlib import contextmanager
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 import trimesh
@@ -34,6 +38,10 @@ def poly(pts):
     if np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1)) < 0:
         p = p[::-1]
     return CrossSection([p])
+
+
+def rect(x0, y0, x1, y1):
+    return CrossSection.square((x1 - x0, y1 - y0)).translate((x0, y0))
 
 
 def rrect(w, h, r, x=0.0, y=0.0):
@@ -113,14 +121,9 @@ def text_cutter(text, height, depth, max_w=None, font=FONT):
     fp = FontProperties(family=family, weight=weight or "normal")
     cs = CrossSection()
     for p in TextPath((0, 0), text, size=1.0, prop=fp).to_polygons():
-        if len(p) < 3:
-            continue
-        p = np.asarray(p, dtype=float)
-        x, y = p[:, 0], p[:, 1]
-        if np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1)) < 0:
-            p = p[::-1]
-        c = CrossSection(p)
-        cs = (cs - c) + (c - cs)
+        if len(p) >= 3:
+            c = poly(p)
+            cs = (cs - c) + (c - cs)
     ref = TextPath((0, 0), "H", size=1.0, prop=fp).get_extents()
     lo = np.array(cs.bounds()[:2])
     s = height / ref.height
@@ -160,6 +163,10 @@ def prism(cs, z0, z1, top=None, bottom=None, step=0.1):
     return Manifold.batch_boolean(parts, OpType.Add)
 
 
+def add(ms):
+    return Manifold.batch_boolean([m for m in ms if m is not None], OpType.Add)
+
+
 def cut_from_top(cs, H, depth):
     return Manifold.extrude(cs, depth + 1.0).translate((0, 0, H - depth))
 
@@ -185,9 +192,38 @@ def flip(m):
     return m.rotate((180, 0, 0)).translate((0, b[1] + b[4], b[2] + b[5]))
 
 
-def rot180(m):
-    """The same part at the other end of the tray."""
-    return m.rotate((0, 0, 180)).translate((W, L, 0))
+def save(m, path, flip_it=False, rest=True):
+    """Write a part as STL: resting on z = 0 (turned over if flip_it), or where it is (rest=False). Returns the z it was
+    moved from."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    z = m.bounding_box()[2] if rest else 0.0
+    if rest:
+        m = m.translate((0, 0, -z))
+    if flip_it:
+        m = flip(m)
+    mesh = to_mesh(m)
+    assert mesh.is_watertight, path
+    mesh.export(path)
+    return round(z, 3)
+
+
+@contextmanager
+def patched(*triples):
+    """Set module attributes for the length of a with block: (module, name, value), ..."""
+    old = [(o, n, getattr(o, n)) for o, n, _ in triples]
+    for o, n, v in triples:
+        setattr(o, n, v)
+    try:
+        yield
+    finally:
+        for o, n, v in old:
+            setattr(o, n, v)
+
+
+def refresh_viewer():
+    """Refresh the viewer's small copies of the models (tools/viewer_meshes.py; skipped while tools/build_all.py runs)."""
+    root = Path(__file__).resolve().parents[3]
+    subprocess.run([sys.executable, str(root / "tools" / "viewer_meshes.py")], check=True, cwd=root)
 
 
 # ---------------------------------------------------------------- caliber
@@ -353,8 +389,9 @@ def core_pocket(d):
     return m, pocket
 
 
-def make_tray_body(d):
-    """The tray without its stacking features: body, holes, texture, end-face lettering, core pockets, extras."""
+def make_tray_body(d, core=core_pocket):
+    """The tray without its stacking features: body, holes, texture, end-face lettering, core pockets (core(d): the
+    cutter and its plan), extras."""
     H, nf = d.H, d.notch_floor
     body = prism(d.outline, 0, nf + 0.01, bottom=d.bottom_edge) + prism(d.deck_outline(), nf, H, top=d.top_edge)
     hc = hole_cutter(d)
@@ -366,7 +403,7 @@ def make_tray_body(d):
         rx = text_cutter(text, cap, 0.6, max_w=W - 20).rotate((90, 0, 0))
         zc = (H + nf) / 2 if nf > 2 else H / 2
         cut += [rx.translate((W / 2, 0, zc)), rx.rotate((0, 0, 180)).translate((W / 2, L, zc))]
-    cut.append(core_pocket(d)[0])
+    cut.append(core(d)[0])
     cut += d.extra
     return body - Manifold.batch_boolean(cut, OpType.Add)
 
