@@ -257,7 +257,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 // repository root; read(path) is the same inside the chosen product's folder (BASE).
 let readRoot = path => fetch(path).then(r => { if (!r.ok) throw new Error(path + ": " + r.status); return r.arrayBuffer(); });
 let BASE = "";
-const read = path => readRoot(BASE + path);
+// "a/b/../c" -> "a/c": a product's file may live in another product ("../cartridge-inserts/models/v8/…")
+const normPath = p => p.split("/").reduce((o, s) => (s === ".." ? o.pop() : s !== "." && o.push(s), o), []).join("/");
+const read = path => readRoot(normPath(BASE + path));
 let localFiles = null;                                // [{path, file}] with repo-relative paths, in folder mode
 
 function useFiles(files) {           // files: [{path, file}] with paths relative to anything above the repo
@@ -273,7 +275,7 @@ const readText = p => read(p).then(b => new TextDecoder().decode(b));
 const readJSON = p => readText(p).then(JSON.parse);
 const blobs = new Map();
 function assetURL(path) {                             // URL for an image or a link to a product file
-  path = BASE + path;
+  path = normPath(BASE + path);
   if (!localFiles) return path.split("/").map(encodeURIComponent).join("/");
   if (!blobs.has(path)) { const f = localFiles.find(f => f.path === path); blobs.set(path, f ? URL.createObjectURL(f.file) : "#"); }
   return blobs.get(path);
@@ -291,7 +293,7 @@ async function boot() {
 async function openFiles(list) {
   if (!useFiles(list)) { status("No products.json in that folder: pick the repository folder.", 4000); return; }
   $("open").style.display = "none";
-  meshes.clear();                                   // the picked files may differ from the server's
+  meshes.clear(); otherIndex.clear();               // the picked files may differ from the server's
   boot();
 }
 
@@ -407,8 +409,18 @@ const meshes = new Map();                            // path -> Promise<{pos, nr
 // Prefers the product's small copy in viewer-meshes/ when viewer-meshes/index.json lists the file; falls back to the STL.
 let meshIndex = {};
 const small = path => "viewer-meshes/" + path.replace(/\.stl$/i, ".mesh.gz");
-const loadGeometry = path => !meshIndex[path] ? read(path).then(parseSTL)
-  : read(small(path)).then(gunzip).then(parseMesh).catch(err => { console.warn(small(path), err); return read(path).then(parseSTL); });
+const otherIndex = new Map();                        // another product's viewer-meshes/index.json, for files it holds
+async function loadGeometry(path) {
+  const full = normPath(BASE + path), m = /^(products\/[^/]+\/)(.*)$/.exec(full);
+  let dir = BASE, rel = path, index = meshIndex;
+  if (m && m[1] !== BASE) {
+    [dir, rel] = [m[1], m[2]];
+    if (!otherIndex.has(dir)) otherIndex.set(dir, readRoot(dir + "viewer-meshes/index.json").then(b => JSON.parse(new TextDecoder().decode(b))).catch(() => ({})));
+    index = await otherIndex.get(dir);
+  }
+  if (!index[rel]) return readRoot(full).then(parseSTL);
+  return readRoot(dir + small(rel)).then(gunzip).then(parseMesh).catch(err => { console.warn(small(rel), err); return readRoot(full).then(parseSTL); });
+}
 function mesh(path, flip = false, turn = null, stand = false) {
   const key = BASE + path + (flip ? "#flip" : "") + (turn ? "#turn" + turn.join(",") : "") + (stand ? "#stand" : "");
   if (!meshes.has(key)) {
@@ -1224,13 +1236,14 @@ function planner() {
   const price = { tray: parseFloat(stored("planner.price.tray")), petg: parseFloat(stored("planner.price.petg")) };
   const sum = mat => rows.filter(r => !mat || r.mat === mat).reduce((a, r) => a + r.qty * (r.g || 0), 0);
   const printed = rows.filter(r => r.mat !== "foam"), time = printed.reduce((a, r) => a + r.qty * r.t, 0), cost = m => price[m] > 0 ? ` (cost ${(sum(m) / 1000 * price[m]).toFixed(2)})` : "";
+  const petg = !!sup(c) || rows.some(r => r.mat === "petg");                 // slider: a silica cassette in PETG
   const pin = sup(c) ? sup(c).pin_height || 0 : 0, stack = trays * c.layer_pitch + pin, foam = rows.find(r => r.mat === "foam" && r.area);
   const num = (id, label, v, extra = "") => `<label for="${id}">${label}</label><input type="number" id="${id}" value="${esc(v)}" ${extra}>`;
   el.innerHTML = `<h2><span style="color:${c.color}">Print planner · ${esc(c.name)} <small style="color:#5b636d;font-weight:400">v${esc(set.version)}</small></span><button id="planx" aria-label="Close the planner">✕</button></h2>
     <div class="in">${num("p-rounds", "Rounds to store", R, 'min="1" step="1" inputmode="numeric"')}
       ${est ? `<label for="p-noz">Nozzle</label><select id="p-noz">${Object.keys(cfg.print.profiles).map(k => `<option value="${k}"${k === nozzle ? " selected" : ""}>${k} mm, ${cfg.print.profiles[k].layer_height} mm layers</option>`).join("")}</select>` : ""}
       ${num("p-ptray", `${c.print_parts ? "PLA" : "Tray filament"}, price / kg`, stored("planner.price.tray"), 'min="0" step="any" inputmode="decimal" placeholder="optional"')}
-      ${sup(c) ? num("p-ppetg", "PETG, price / kg", stored("planner.price.petg"), 'min="0" step="any" inputmode="decimal" placeholder="optional"') : ""}</div>
+      ${petg ? num("p-ppetg", "PETG, price / kg", stored("planner.price.petg"), 'min="0" step="any" inputmode="decimal" placeholder="optional"') : ""}</div>
     <table><tr><th>Part</th><th>Qty</th><th>g each</th><th>g total</th><th>Time</th></tr>
     ${rows.map(r => `<tr><td>${esc(r.name)}${r.mat === "petg" ? " <small>PETG</small>" : ""}</td><td>${r.qty}</td><td>${r.g != null ? g1(r.g) : "–"}</td><td>${r.g != null ? g1(r.qty * r.g) : "–"}</td><td>${isNaN(r.t) ? "–" : hm(r.qty * r.t)}</td></tr>`).join("")}
     <tr class="tot"><td>Total printed</td><td>${printed.reduce((a, r) => a + r.qty, 0)}</td><td></td><td>${g1(sum())}</td><td>${isNaN(time) ? "–" : hm(time)}</td></tr></table>
@@ -1239,7 +1252,8 @@ function planner() {
       ${foam ? `<dt>Foam</dt><dd>${foam.qty} pad${foam.qty > 1 ? "s" : ""}, ${(foam.area * foam.qty).toFixed(0)} cm² of ${foam.thickness} mm closed-cell foam sheet, plus waste</dd>` : ""}
       ${c.print_parts && c.layer_pitch ? `<dt>Stack height</dt><dd>${(trays * c.layer_pitch + (c.stack_extra || 0)).toFixed(1)} mm${trays > 1 ? ` for ${trays} ${units} stacked` : ", one " + unit.toLowerCase()}</dd>` : ""}
       ${c.pad && !c.print_parts ? `<dt>Foam</dt><dd>${c.pad.count * trays} pads, ${(c.pad.area_cm2 * trays).toFixed(0)} cm² of ${c.pad.thickness} mm closed-cell foam sheet, plus waste</dd>` : ""}
-      <dt>Filament</dt><dd>${g1(sum("tray"))} g ${c.print_parts ? "of PLA" : "for trays"}${cost("tray")}${sup(c) ? ` · ${g1(sum("petg"))} g PETG${cost("petg")}` : ""}</dd>
+      <dt>Filament</dt><dd>${g1(sum("tray"))} g ${c.print_parts ? "of PLA" : "for trays"}${cost("tray")}${petg ? ` · ${g1(sum("petg"))} g PETG${cost("petg")}` : ""}</dd>
+      ${c.silica_g ? `<dt>Silica gel</dt><dd>${g1(trays * c.silica_g)} g to fill the cassette${trays > 1 ? "s" : ""} (${c.silica_g} g per ${unit.toLowerCase()})</dd>` : ""}
       ${sup(c) ? `${sup(c).silica_g_per_layer ? `<dt>Silica gel</dt><dd>${g1(trays * sup(c).silica_g_per_layer)} g to fill the cassette${c.supports ? "" : "s"} (${sup(c).silica_g_per_layer} g per layer)</dd>` : ""}
       <dt>Stack height</dt><dd>${stack.toFixed(1)} mm with the pins on top; a box needs ${(stack + 0.2).toFixed(1)} mm inside</dd>` : ""}
       ${est && sup(c) && sup(c).items.some(i => i.flip) ? `<dt>Colour</dt><dd><span class="swatch" style="background:${c.color}"></span>Lids in the caliber colour; centre lid lettering: filament change at Z 0.6 mm</dd>` : ""}
@@ -1394,7 +1408,8 @@ async function modelMeta(model) {
 function resolvePath(base, rel) {                    // base: a folder path ending in "/"
   const out = [];
   for (const s of (rel.startsWith("/") ? rel.slice(1) : base + rel).split("/")) {
-    if (s === "..") out.pop(); else if (s && s !== ".") out.push(s);
+    if (s === "..") out.length && out[out.length - 1] !== ".." ? out.pop() : out.push(".."); // may leave the product's folder
+    else if (s && s !== ".") out.push(s);
   }
   return out.join("/");
 }

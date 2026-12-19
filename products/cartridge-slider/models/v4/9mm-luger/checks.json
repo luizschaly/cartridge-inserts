@@ -1,0 +1,36 @@
+{
+ "slide_flex_mm": 0.3,
+ "shut_overlap_mm3": 0.0,
+ "rounds_to_roof_mm": 1.21,
+ "stacked_overlap_mm3": 0.0,
+ "sleeve_print_mm": [
+  80.2,
+  38.3,
+  126.5
+ ],
+ "drawer_print_mm": [
+  80.2,
+  119.5,
+  34.5
+ ],
+ "box_mm": [
+  80.2,
+  130.5,
+  38.3
+ ],
+ "sleeve_g": 82.4,
+ "drawer_g": 82.4,
+ "cassette_sleeve_overlap_mm3": 0.0,
+ "cassette_drawer_overlap_mm3": 0.0,
+ "cassette_slide_overlap_mm3": 0.0,
+ "silica_g": 6.6,
+ "cassette_g_petg": [
+  7.0,
+  1.2
+ ],
+ "same_as_prototype": {
+  "drawer": true,
+  "coupon-sleeve": true,
+  "coupon-drawer": true
+ }
+}

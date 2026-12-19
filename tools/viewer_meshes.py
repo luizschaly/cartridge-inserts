@@ -17,6 +17,7 @@ Format (before gzip), little-endian:
 import gzip
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -108,6 +109,8 @@ def update(pdir, check):
 
 
 if __name__ == "__main__":
+    if os.environ.get("BUILD_ALL") and "--now" not in sys.argv:
+        sys.exit(0)                         # tools/build_all.py runs this once, after every generator and tools/dedupe.py
     check = "--check" in sys.argv
     ok = all([update(p, check) for p in product_dirs()])
     sys.exit(0 if ok or not check else 1)

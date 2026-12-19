@@ -410,7 +410,7 @@ def model_json(m, stem, files, rep, base, H, G, zpad, gz, cal):
         "Use": USE[k],
     }
     parts = [{"file": f["file"], "name": f["name"], "color": C_LID if f["role"] == "lid" else C_SUP} for f in files.values()]
-    return {"code": m["code"], "name": m["name"], "status": "chosen" if m["code"] == "C" else "concept", "summary": m["summary"], "specs": specs, "caliber": CID,
+    return {"code": m["code"], "name": m["name"], "status": "chosen" if m["code"] == "K1-C" else "concept", "summary": m["summary"], "specs": specs, "caliber": CID,
             "parts": parts, "views": views, "animations": anims,
             "roles": {"support": "Supports (PETG)", "tray": "Tray and foam pads", "rounds": "Rounds (stand-ins)", "silica": "Silica"}}
 

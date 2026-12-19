@@ -1,0 +1,31 @@
+{
+ "slide_flex_mm": 0.3,
+ "shut_overlap_mm3": 0.0,
+ "rounds_to_roof_mm": 1.18,
+ "stacked_overlap_mm3": 0.0,
+ "sleeve_print_mm": [
+  91.9,
+  79.7,
+  157.8
+ ],
+ "drawer_print_mm": [
+  91.9,
+  150.8,
+  75.9
+ ],
+ "box_mm": [
+  91.9,
+  161.8,
+  79.7
+ ],
+ "sleeve_g": 151.8,
+ "drawer_g": 252.4,
+ "cassette_sleeve_overlap_mm3": 0.0,
+ "cassette_drawer_overlap_mm3": 0.0,
+ "cassette_slide_overlap_mm3": 0.0,
+ "silica_g": 18.5,
+ "cassette_g_petg": [
+  19.5,
+  1.4
+ ]
+}

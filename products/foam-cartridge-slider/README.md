@@ -5,8 +5,14 @@ shut in a sleeve, and a drop-in 6.35 mm closed-cell foam pad that holds the roun
 .45 ACP, .38 TPC, .357 Magnum, .22 LR and .308 Win. Open it in the
 [viewer](https://luizschaly.github.io/gun-3d-accessories/viewer.html#foam-cartridge-slider).
 
-**Current version: v1.** It is the cartridge slider's v2 foam drawer (9mm Luger), now its own product and made for
-every caliber.
+**Current version: v2**: v1 with the cartridge slider v4's sleeve, 8.5 mm longer at its closed end, with room behind
+the drawer for an optional silica cassette (1.2 mm PETG walls, 1.0 mm vent slots, a vented lid). The foam drawer, pad,
+fit test and stacking ribs are v1's: v1 and v2 boxes stack together. Sizes, print times and silica per caliber: the
+[cartridge slider's v4 table](../cartridge-slider/README.md#v4-silica-cassette) (the same sleeve, cassette and lid
+files); add v1's foam drawer below instead of the standard drawer. The silica mass is an estimate (0.70 g/cm³ beads
+filled to 85 %); how much 50 rounds in a closed box need is not measured.
+
+**v1** is the cartridge slider's v2 foam drawer (9mm Luger), now its own product and made for every caliber.
 
 - The sleeve is the cartridge slider's (prototype C1-D, the locking stack): a closed end, dimples for the drawer's two
   0.6 mm click bumps, two 1 mm ribs on the roof and two grooves underneath so stacked boxes line up.
@@ -30,13 +36,14 @@ every caliber.
 
 PrusaSlicer 2.7.2 estimates: 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not timed prints. The pad is
 cut from 6.35 mm (1/4 in) closed-cell polyethylene (XLPE) or EVA foam, not printed. The sleeves and fit tests are the
-same files as the cartridge slider v3's, byte for byte; the 9mm foam drawer is the slider v2's.
+same files as the cartridge slider v3's, byte for byte; the 9mm foam drawer is the slider v2's. Those files are
+stored once, in `../cartridge-slider/models/`; config.json gives every path.
 
 **Not printed yet.** The 0.3 mm clearance per side, the 0.6 mm bumps and the 1.6 mm arms are assumptions for a 0.4 mm
 nozzle in PLA: print the fit test first. Whether the foam alone keeps the rounds upright is untested: cut the fit strip
 first.
 
-Files in `models/v1/<caliber>/`:
+Files of v1 (in `models/v1/<caliber>/` or, when shared, in the cartridge slider's folder):
 
 | File | What |
 |---|---|
@@ -50,9 +57,12 @@ Files in `models/v1/<caliber>/`:
 ## What's here
 
 ```
-config.json                 the product for the viewer (written by generator/build.py)
-generator/build.py          builds v1 with the cartridge slider's generator (../cartridge-slider/generator/)
-models/v1/<caliber>/        the files to print and cut (table above)
+config.json                 the product for the viewer, v2 and v1 (written by generator/build.py; v2 inherits from v1)
+generator/build.py          builds v2 and v1 with the cartridge slider's generator (../cartridge-slider/generator/)
+models/v1/<caliber>/        the files new in this product: foam drawers, pads, cut sheets, checks.json (the rest
+                            is the cartridge slider's)
+models/v2/<caliber>/        v2: the cut sheet and checks.json; its sleeve, cassette and lid are the cartridge slider
+                            v4's, its foam drawer and pad v1's
 viewer-meshes/              small copies of the STL files for the viewer (tools/viewer_meshes.py)
 ```
 

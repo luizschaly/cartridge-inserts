@@ -187,7 +187,9 @@ development right now; the v10 rail columns come from the foam inserts' prototyp
 
 ## What's here
 
-Paths are relative to this folder, `products/cartridge-inserts/`.
+Paths are relative to this folder, `products/cartridge-inserts/`. A version folder holds only the files new in that
+version: a file that an earlier version already had is stored there once (some v8 cassettes are in `models/v7/`;
+config.json gives every path).
 
 ```
 models/v8/<caliber>/<caliber>_insert.stl              tray
@@ -196,7 +198,7 @@ models/v8/<caliber>/<caliber>_insert-half.stl         the tray split in two: pri
 models/v8/<caliber>/<caliber>_centre-cassette.stl     centre cassette, 1 per layer (+ _centre-cassette-lid)
 models/v8/<caliber>/<caliber>_end-cassette.stl        end cassette, 2 per layer (+ _end-cassette-lid)
 models/v10/<caliber>/<caliber>_rail-columns.stl       v10: rail columns, 2 per layer (the trays and centre cassette are v8's)
-models/v7/ … models/v3.2/                             previous versions (v6 reuses the v5 trays and posts)
+models/v7/ … models/v3.2/                             previous versions
 prototype/                                            design iterations (empty for now)
 generator/                                            the code that builds v8, the split halves and the v10 rail columns (see generator/README.md)
 config.json                                           every dimension, capacity, mass and file path, by version

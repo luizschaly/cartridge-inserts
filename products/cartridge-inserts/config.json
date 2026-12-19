@@ -968,7 +968,7 @@
       "insert": "models/v8/9mm-luger/9mm-luger_insert.stl",
       "centre_cassette": "models/v8/9mm-luger/9mm-luger_centre-cassette.stl",
       "centre_cassette_lid": "models/v8/9mm-luger/9mm-luger_centre-cassette-lid.stl",
-      "end_cassette": "models/v8/9mm-luger/9mm-luger_end-cassette.stl",
+      "end_cassette": "models/v7/9mm-luger/9mm-luger_end-cassette.stl",
       "end_cassette_lid": "models/v8/9mm-luger/9mm-luger_end-cassette-lid.stl"
      },
      "cassettes": {
@@ -1044,7 +1044,7 @@
         "flip": true
        },
        {
-        "file": "models/v8/9mm-luger/9mm-luger_end-cassette.stl",
+        "file": "models/v7/9mm-luger/9mm-luger_end-cassette.stl",
         "name": "End cassette, front",
         "at": [
          0,
@@ -1065,7 +1065,7 @@
         "flip": true
        },
        {
-        "file": "models/v8/9mm-luger/9mm-luger_end-cassette.stl",
+        "file": "models/v7/9mm-luger/9mm-luger_end-cassette.stl",
         "name": "End cassette, back",
         "at": [
          -0.0,
@@ -1689,7 +1689,7 @@
       "insert": "models/v8/45-acp/45-acp_insert.stl",
       "centre_cassette": "models/v8/45-acp/45-acp_centre-cassette.stl",
       "centre_cassette_lid": "models/v8/45-acp/45-acp_centre-cassette-lid.stl",
-      "end_cassette": "models/v8/45-acp/45-acp_end-cassette.stl",
+      "end_cassette": "models/v7/45-acp/45-acp_end-cassette.stl",
       "end_cassette_lid": "models/v8/45-acp/45-acp_end-cassette-lid.stl"
      },
      "cassettes": {
@@ -1765,7 +1765,7 @@
         "flip": true
        },
        {
-        "file": "models/v8/45-acp/45-acp_end-cassette.stl",
+        "file": "models/v7/45-acp/45-acp_end-cassette.stl",
         "name": "End cassette, front",
         "at": [
          0,
@@ -1786,7 +1786,7 @@
         "flip": true
        },
        {
-        "file": "models/v8/45-acp/45-acp_end-cassette.stl",
+        "file": "models/v7/45-acp/45-acp_end-cassette.stl",
         "name": "End cassette, back",
         "at": [
          -0.0,
@@ -2912,7 +2912,7 @@
       "insert": "models/v8/357-mag/357-mag_insert.stl",
       "centre_cassette": "models/v8/357-mag/357-mag_centre-cassette.stl",
       "centre_cassette_lid": "models/v8/357-mag/357-mag_centre-cassette-lid.stl",
-      "end_cassette": "models/v8/357-mag/357-mag_end-cassette.stl",
+      "end_cassette": "models/v7/357-mag/357-mag_end-cassette.stl",
       "end_cassette_lid": "models/v8/357-mag/357-mag_end-cassette-lid.stl"
      },
      "note": "75 rounds in two blocks (40 + 35) with standard 1.0 mm clearance over the rim and 2.06 mm walls. 75 is odd, so the back block has one row fewer, spaced a little wider.",
@@ -2989,7 +2989,7 @@
         "flip": true
        },
        {
-        "file": "models/v8/357-mag/357-mag_end-cassette.stl",
+        "file": "models/v7/357-mag/357-mag_end-cassette.stl",
         "name": "End cassette, front",
         "at": [
          0,
@@ -3010,7 +3010,7 @@
         "flip": true
        },
        {
-        "file": "models/v8/357-mag/357-mag_end-cassette.stl",
+        "file": "models/v7/357-mag/357-mag_end-cassette.stl",
         "name": "End cassette, back",
         "at": [
          -0.0,
@@ -3533,7 +3533,7 @@
       "insert": "models/v8/22-lr/22-lr_insert.stl",
       "centre_cassette": "models/v8/22-lr/22-lr_centre-cassette.stl",
       "centre_cassette_lid": "models/v8/22-lr/22-lr_centre-cassette-lid.stl",
-      "end_cassette": "models/v8/22-lr/22-lr_end-cassette.stl",
+      "end_cassette": "models/v7/22-lr/22-lr_end-cassette.stl",
       "end_cassette_lid": "models/v8/22-lr/22-lr_end-cassette-lid.stl"
      },
      "cassettes": {
@@ -3609,7 +3609,7 @@
         "flip": true
        },
        {
-        "file": "models/v8/22-lr/22-lr_end-cassette.stl",
+        "file": "models/v7/22-lr/22-lr_end-cassette.stl",
         "name": "End cassette, front",
         "at": [
          0,
@@ -3630,7 +3630,7 @@
         "flip": true
        },
        {
-        "file": "models/v8/22-lr/22-lr_end-cassette.stl",
+        "file": "models/v7/22-lr/22-lr_end-cassette.stl",
         "name": "End cassette, back",
         "at": [
          -0.0,
@@ -4454,7 +4454,7 @@
       "insert": "models/v8/308-win/308-win_insert.stl",
       "centre_cassette": "models/v8/308-win/308-win_centre-cassette.stl",
       "centre_cassette_lid": "models/v8/308-win/308-win_centre-cassette-lid.stl",
-      "end_cassette": "models/v8/308-win/308-win_end-cassette.stl",
+      "end_cassette": "models/v7/308-win/308-win_end-cassette.stl",
       "end_cassette_lid": "models/v8/308-win/308-win_end-cassette-lid.stl"
      },
      "cassettes": {
@@ -4530,7 +4530,7 @@
         "flip": true
        },
        {
-        "file": "models/v8/308-win/308-win_end-cassette.stl",
+        "file": "models/v7/308-win/308-win_end-cassette.stl",
         "name": "End cassette, front",
         "at": [
          0,
@@ -4551,7 +4551,7 @@
         "flip": true
        },
        {
-        "file": "models/v8/308-win/308-win_end-cassette.stl",
+        "file": "models/v7/308-win/308-win_end-cassette.stl",
         "name": "End cassette, back",
         "at": [
          -0.0,
@@ -7329,7 +7329,7 @@
      "files": {
       "insert": "models/v4/9mm-luger/9mm-luger_insert.stl",
       "insert_ridged": "models/v4/9mm-luger/9mm-luger_insert-ridged.stl",
-      "post": "models/v4/9mm-luger/9mm-luger_stack-post.stl"
+      "post": "models/v3.2/9mm-luger/9mm-luger_stack-post.stl"
      }
     },
     {
@@ -7470,7 +7470,7 @@
      "files": {
       "insert": "models/v4/38-tpc/38-tpc_insert.stl",
       "insert_ridged": "models/v4/38-tpc/38-tpc_insert-ridged.stl",
-      "post": "models/v4/38-tpc/38-tpc_stack-post.stl"
+      "post": "models/v3.2/38-tpc/38-tpc_stack-post.stl"
      },
      "note": "Rim and OAL derived from the 9mm Luger parent case with an 18 mm case; verify against Taurus/CBC data."
     },
@@ -7593,7 +7593,7 @@
      "files": {
       "insert": "models/v4/22-lr/22-lr_insert.stl",
       "insert_ridged": "models/v4/22-lr/22-lr_insert-ridged.stl",
-      "post": "models/v4/22-lr/22-lr_stack-post.stl"
+      "post": "models/v3.2/22-lr/22-lr_stack-post.stl"
      }
     },
     {

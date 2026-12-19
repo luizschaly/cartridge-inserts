@@ -85,7 +85,7 @@
      "role": "rounds"
     },
     {
-     "file": "../../../../models/v1/9mm-luger/9mm-luger_centre-cassette.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_centre-cassette.stl",
      "name": "Centre cassette",
      "color": "#E3A33B",
      "at": [
@@ -96,7 +96,7 @@
      "role": "silica"
     },
     {
-     "file": "../../../../models/v1/9mm-luger/9mm-luger_centre-cassette-lid.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_centre-cassette-lid.stl",
      "name": "Centre cassette lid",
      "color": "#C98A2A",
      "at": [
@@ -108,7 +108,7 @@
      "flip": true
     },
     {
-     "file": "../../../../models/v1/9mm-luger/9mm-luger_end-cassette.stl",
+     "file": "../../../../../cartridge-inserts/models/v7/9mm-luger/9mm-luger_end-cassette.stl",
      "name": "End cassette, front",
      "color": "#E3A33B",
      "at": [
@@ -119,7 +119,7 @@
      "role": "silica"
     },
     {
-     "file": "../../../../models/v1/9mm-luger/9mm-luger_end-cassette-lid.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_end-cassette-lid.stl",
      "name": "End cassette lid, front",
      "color": "#C98A2A",
      "at": [
@@ -131,7 +131,7 @@
      "flip": true
     },
     {
-     "file": "../../../../models/v1/9mm-luger/9mm-luger_end-cassette.stl",
+     "file": "../../../../../cartridge-inserts/models/v7/9mm-luger/9mm-luger_end-cassette.stl",
      "name": "End cassette, back",
      "color": "#E3A33B",
      "at": [
@@ -142,7 +142,7 @@
      "role": "silica"
     },
     {
-     "file": "../../../../models/v1/9mm-luger/9mm-luger_end-cassette-lid.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_end-cassette-lid.stl",
      "name": "End cassette lid, back",
      "color": "#C98A2A",
      "at": [
@@ -323,7 +323,7 @@
      "alpha": 0
     },
     {
-     "file": "../../../../models/v1/9mm-luger/9mm-luger_centre-cassette.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_centre-cassette.stl",
      "name": "Centre cassette",
      "color": "#E3A33B",
      "at": [
@@ -337,7 +337,7 @@
      "alpha": 0
     },
     {
-     "file": "../../../../models/v1/9mm-luger/9mm-luger_centre-cassette-lid.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_centre-cassette-lid.stl",
      "name": "Centre cassette lid",
      "color": "#C98A2A",
      "at": [
@@ -352,7 +352,7 @@
      "alpha": 0
     },
     {
-     "file": "../../../../models/v1/9mm-luger/9mm-luger_end-cassette.stl",
+     "file": "../../../../../cartridge-inserts/models/v7/9mm-luger/9mm-luger_end-cassette.stl",
      "name": "End cassette, front",
      "color": "#E3A33B",
      "at": [
@@ -366,7 +366,7 @@
      "alpha": 0
     },
     {
-     "file": "../../../../models/v1/9mm-luger/9mm-luger_end-cassette-lid.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_end-cassette-lid.stl",
      "name": "End cassette lid, front",
      "color": "#C98A2A",
      "at": [
@@ -381,7 +381,7 @@
      "alpha": 0
     },
     {
-     "file": "../../../../models/v1/9mm-luger/9mm-luger_end-cassette.stl",
+     "file": "../../../../../cartridge-inserts/models/v7/9mm-luger/9mm-luger_end-cassette.stl",
      "name": "End cassette, back",
      "color": "#E3A33B",
      "at": [
@@ -395,7 +395,7 @@
      "alpha": 0
     },
     {
-     "file": "../../../../models/v1/9mm-luger/9mm-luger_end-cassette-lid.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_end-cassette-lid.stl",
      "name": "End cassette lid, back",
      "color": "#C98A2A",
      "at": [

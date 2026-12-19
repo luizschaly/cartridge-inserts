@@ -36,7 +36,7 @@
      "role": "tray"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-front.stl",
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-front.stl",
      "name": "Foam pad",
      "color": "#2E3742",
      "at": [
@@ -47,7 +47,7 @@
      "role": "tray"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-back.stl",
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-back.stl",
      "name": "Foam pad",
      "color": "#2E3742",
      "at": [
@@ -69,7 +69,7 @@
      "role": "rounds"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_centre-cassette.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_centre-cassette.stl",
      "name": "Centre cassette (v2)",
      "color": "#E3A33B",
      "at": [
@@ -80,7 +80,7 @@
      "role": "cassette"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_centre-cassette-lid.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_centre-cassette-lid.stl",
      "name": "Centre cassette lid (v2)",
      "color": "#C98A2A",
      "at": [
@@ -131,7 +131,7 @@
      "role": "tray"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-front.stl",
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-front.stl",
      "name": "Foam pad",
      "color": "#2E3742",
      "at": [
@@ -142,7 +142,7 @@
      "role": "tray"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-back.stl",
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-back.stl",
      "name": "Foam pad",
      "color": "#2E3742",
      "at": [
@@ -164,7 +164,7 @@
      "role": "rounds"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_centre-cassette.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_centre-cassette.stl",
      "name": "Centre cassette (v2)",
      "color": "#E3A33B",
      "at": [
@@ -175,7 +175,7 @@
      "role": "cassette"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_centre-cassette-lid.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_centre-cassette-lid.stl",
      "name": "Centre cassette lid (v2)",
      "color": "#C98A2A",
      "at": [
@@ -268,7 +268,7 @@
      "id": "t0"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-front.stl",
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-front.stl",
      "name": "Foam pad",
      "color": "#2E3742",
      "at": [
@@ -280,7 +280,7 @@
      "id": "t1"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-back.stl",
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-back.stl",
      "name": "Foam pad",
      "color": "#2E3742",
      "at": [
@@ -304,7 +304,7 @@
      "id": "t3"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_centre-cassette.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_centre-cassette.stl",
      "name": "Centre cassette (v2)",
      "color": "#E3A33B",
      "at": [
@@ -320,7 +320,7 @@
      "alpha": 0
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_centre-cassette-lid.stl",
+     "file": "../../../../../cartridge-inserts/models/v8/9mm-luger/9mm-luger_centre-cassette-lid.stl",
      "name": "Centre cassette lid (v2)",
      "color": "#C98A2A",
      "at": [

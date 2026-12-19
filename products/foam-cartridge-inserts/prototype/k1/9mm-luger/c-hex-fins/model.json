@@ -41,7 +41,7 @@
      "role": "tray"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-front.stl",
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-front.stl",
      "name": "Foam pad",
      "color": "#2E3742",
      "at": [
@@ -52,7 +52,7 @@
      "role": "tray"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-back.stl",
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-back.stl",
      "name": "Foam pad",
      "color": "#2E3742",
      "at": [
@@ -124,7 +124,7 @@
      "role": "tray"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-front.stl",
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-front.stl",
      "name": "Foam pad",
      "color": "#2E3742",
      "at": [
@@ -135,7 +135,7 @@
      "role": "tray"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-back.stl",
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-back.stl",
      "name": "Foam pad",
      "color": "#2E3742",
      "at": [
@@ -260,7 +260,7 @@
      "id": "t0"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-front.stl",
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-front.stl",
      "name": "Foam pad",
      "color": "#2E3742",
      "at": [
@@ -272,7 +272,7 @@
      "id": "t1"
     },
     {
-     "file": "../../../../models/v2/9mm-luger/9mm-luger_foam-pad-back.stl",
+     "file": "../../../../models/v1/9mm-luger/9mm-luger_foam-pad-back.stl",
      "name": "Foam pad",
      "color": "#2E3742",
      "at": [

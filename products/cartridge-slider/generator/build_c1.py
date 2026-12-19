@@ -65,6 +65,7 @@ FRONT_GAP = 1.6     # drawer: front plate to the first hole
 REAR = 2.0          # drawer: last hole to the rear face
 PLATE = 4.0         # front plate thickness
 REAR_CLR = 0.5      # drawer rear face to the sleeve's closed end
+BAY = 0.0           # silica bay: the sleeve this much longer behind the drawer (set by the slider builder; C1 has none)
 HEAD = 1.2          # room between the rounds' tips and the roof (assumption)
 CH = 2.0            # sleeve outer edge chamfer (along y)
 
@@ -144,7 +145,8 @@ class Box:
         self.hin = round(CAL["floor"] + CAL["oal"] + HEAD - 0.01, 1)   # inside height over the floor: rounds + HEAD
         self.hs = floor + self.hin + WALL
         self.closed = closed
-        self.ls = LD + (REAR_CLR + WALL if closed else 0.0)
+        self.bay = BAY if closed else 0.0
+        self.ls = LD + (REAR_CLR + self.bay + WALL if closed else 0.0)
 
     # sleeve ----------------------------------------------------------
     def sleeve(self):
@@ -254,7 +256,7 @@ def ribs(box):
     another lines up across and along."""
     b, t, h = RIB
     xs = (WS * 0.25, WS * 0.75)
-    ya, yb = 8.0, box.ls - 8.0
+    ya, yb = 8.0, box.ls - box.bay - 8.0                # as long as without a silica bay: boxes with and without stack
     rib = add([along_y(poly([(x - b / 2, box.hs - 0.01), (x + b / 2, box.hs - 0.01), (x + t / 2, box.hs + h), (x - t / 2, box.hs + h)]), ya, yb) for x in xs])
     c = RIB_CLR
     grv = add([along_y(poly([(x - b / 2 - c, -1), (x + b / 2 + c, -1), (x + b / 2 + c, 0), (x + t / 2 + c, h + c), (x - t / 2 - c, h + c), (x - b / 2 - c, 0)]), ya - c, yb + c) for x in xs])

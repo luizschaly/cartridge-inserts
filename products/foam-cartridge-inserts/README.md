@@ -153,11 +153,13 @@ detent fingers, slide-lock hooks, arrow pegs).
 
 ```
 config.json        v4, v2 and v1 for every caliber: sizes, pads, files, slicer estimates (drives the viewer)
-models/v4/<cal>/   v4: <cal>_rail-columns.stl (2 per layer), checks.json; the trays and centre cassette are v2's
-models/v2/<cal>/   v2, the same files as v1's below (the pads, cut sheet, fit strip and cassettes are the same)
+models/v4/<cal>/   v4: checks.json; its trays and centre cassette are v2's, its rail columns the cartridge inserts'
+                   v10 files (byte for byte the same, stored there once)
+models/v2/<cal>/   v2: the trays, split halves and cut sheet; the pads, fit strip and cassettes are v1's
 models/v1/<cal>/   <cal>_insert.stl (tray), <cal>_insert-half.stl (split tray: print twice; .357 and .308 have
                    -half-front and -half-back), <cal>_foam-pad-front/back.stl, <cal>_foam-pads_6.35mm.svg (cut sheet),
-                   <cal>_fit-strip.stl, the four v8 cassette and lid STL files
+                   <cal>_fit-strip.stl; the cassettes and lids are the cartridge inserts' v8 files, stored there
+                   (config.json gives every path)
 prototype/         design iterations: S1, the five split-tray joints (D was chosen); K1, five lighter tray supports (C was chosen); K2, five end supports with the centre cassette kept (B was chosen)
 generator/         build.py (v2 and v1), rails.py (v4), build_s1.py (S1), build_k1.py (K1), build_k2.py (K2) and common.py, built on the cartridge inserts' generator
 viewer-meshes/     small copies of the STL files for the viewer (tools/viewer_meshes.py)

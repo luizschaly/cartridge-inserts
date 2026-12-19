@@ -20,6 +20,11 @@ sys.path.insert(0, str(PROD.parent / "cartridge-slider" / "generator"))
 import build as S                                                    # noqa: E402  (the cartridge slider's builder)
 
 VERSIONS = {                                           # newest first
+    "v2": dict(drawers={"insert": "light"}, calibers=S.ALL, silica=True, inherits="v1", title="Silica cassette at the closed end",
+               version="2.0",
+               description="v1 with the cartridge slider v4's sleeve, 8.5 mm longer at its closed end: room behind the drawer for "
+                           "an optional silica cassette (PETG, vented walls and lid). The foam drawer, the fit test and the "
+                           "stacking ribs are v1's."),
     "v1": dict(drawers={"insert": "light"}, calibers=S.ALL, title="Light foam drawer", version="1.0",
                description="The cartridge slider's sleeve with the light foam drawer (its v2 foam drawer) for all six calibers, "
                            "50 rounds each: a 6.35 mm closed-cell foam pad over the floor and a few posts that carry it."),

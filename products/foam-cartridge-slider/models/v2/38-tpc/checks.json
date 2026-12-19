@@ -1,0 +1,90 @@
+{
+ "slide_flex_mm": 0.3,
+ "shut_overlap_mm3": 0.0,
+ "rounds_to_roof_mm": 1.21,
+ "stacked_overlap_mm3": 0.0,
+ "sleeve_print_mm": [
+  80.2,
+  38.3,
+  126.5
+ ],
+ "drawer_print_mm": [
+  80.2,
+  119.5,
+  34.5
+ ],
+ "box_mm": [
+  80.2,
+  130.5,
+  38.3
+ ],
+ "sleeve_g": 82.4,
+ "drawer_g": 82.5,
+ "cassette_sleeve_overlap_mm3": 0.0,
+ "cassette_drawer_overlap_mm3": 0.0,
+ "cassette_slide_overlap_mm3": 0.0,
+ "silica_g": 6.6,
+ "cassette_g_petg": [
+  7.0,
+  1.2
+ ],
+ "light_saves_g": 21.1,
+ "posts": [
+  [
+   62.33,
+   103.53,
+   1.86
+  ],
+  [
+   17.92,
+   11.6,
+   1.86
+  ],
+  [
+   24.26,
+   103.53,
+   1.86
+  ],
+  [
+   55.98,
+   11.6,
+   1.86
+  ],
+  [
+   62.33,
+   81.47,
+   1.86
+  ],
+  [
+   17.92,
+   33.66,
+   1.86
+  ],
+  [
+   17.92,
+   77.79,
+   1.86
+  ],
+  [
+   62.33,
+   37.34,
+   1.86
+  ],
+  [
+   17.92,
+   55.73,
+   1.86
+  ],
+  [
+   62.33,
+   59.4,
+   1.86
+  ]
+ ],
+ "rounds_overlap_mm3": 0.0,
+ "foam_shut_overlap_mm3": 0.0,
+ "pad_overlap_mm3": 0.0,
+ "pad_hole": 8.94,
+ "thinnest_foam_mm": 1.2,
+ "drawer_foam_g": 41.2
+}

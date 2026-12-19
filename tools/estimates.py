@@ -1,0 +1,111 @@
+"""Check that the slicer estimates in config.json still belong to the files they were made from.
+
+Every print time and filament mass in a config.json was read off PrusaSlicer for one STL file. tools/estimates.json keeps
+a fingerprint (SHA-1) of that file next to each estimate. When a generator changes a file, its estimate is out of date:
+this script says which, so the part can be sliced again.
+
+    python3 tools/estimates.py              check: list estimates whose file changed or has no fingerprint (exit 1 if any)
+    python3 tools/estimates.py --record     after slicing again and updating the estimates: store the files' fingerprints
+    python3 tools/estimates.py --record X   the same, only for the estimates whose key contains X ("9mm-luger", "v10 ")
+
+An estimate's key is "<product> <version> <caliber> <part>". The fingerprint follows the file's content, not its path,
+so tools/dedupe.py moving a file changes nothing here.
+"""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import configlib  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+STORE = ROOT / "tools" / "estimates.json"
+
+
+def slider_files(c, part):
+    """The files a slider's print_parts entry was sliced from (the names are the generator's)."""
+    f, n = c["files"], part["name"].lower()
+    if part.get("mat") == "foam":
+        return []                                   # cut from a sheet, not printed
+    if n.startswith("fit test"):
+        return [f[k] for k in ("coupon_sleeve", "coupon_drawer")]
+    if n == "sleeve":
+        return [f["sleeve"]]
+    if n == "foam drawer":
+        return [f.get("insert_foam", f["insert"])]
+    if n in ("silica cassette", "silica cassette lid"):
+        return [f[n.replace(" ", "_")]]
+    if n == "drawer":
+        return [f["insert"]]
+    raise KeyError(f"no file known for the part {part['name']!r}")
+
+
+def estimates():
+    """Yield (key, [files relative to the repository]) for every slicer estimate in every product's config.json."""
+    for cfg_path in sorted(ROOT.glob("products/*/config.json")):
+        prod = cfg_path.parent
+        rel = lambda p: (prod / p).resolve().relative_to(ROOT).as_posix()
+        for ver, v in configlib.load(cfg_path)["versions"].items():
+            for c in v["calibers"]:
+                key = f"{prod.name} {ver} {c['id']}"
+                pe = c.get("print_estimate")
+                if pe:
+                    est = next(pe[k] for k in pe if k.startswith("nozzle_"))
+                    yield f"{key} tray", [rel(c["files"]["insert"])]
+                    for part in est.get("parts", {}):
+                        yield f"{key} {part}", [rel(c["files"][part.replace("-", "_")])]
+                spe = (c.get("split") or {}).get("print_estimate")
+                if spe:
+                    est = next(spe[k] for k in spe if k.startswith("nozzle_"))
+                    for part in est:
+                        yield f"{key} split {part}", [rel(c["split"]["files"][part])]
+                for part in c.get("print_parts", []):
+                    files = slider_files(c, part)
+                    if files:
+                        yield f"{key} {part['name']}", [rel(p) for p in files]
+
+
+def fingerprint(files):
+    h = hashlib.sha1()
+    for p in files:
+        h.update(hashlib.sha1((ROOT / p).read_bytes()).digest())
+    return h.hexdigest()[:16]
+
+
+def main(args):
+    stored = json.loads(STORE.read_text()) if STORE.exists() else {}
+    record = "--record" in args
+    only = [a for a in args if a != "--record"]
+    current, stale, missing = {}, [], []
+    for key, files in estimates():
+        absent = [p for p in files if not (ROOT / p).exists()]
+        if absent:
+            print(f"missing file for {key}: {', '.join(absent)}")
+            continue
+        current[key] = fp = fingerprint(files)
+        if key not in stored:
+            missing.append(key)
+        elif stored[key] != fp:
+            stale.append((key, files))
+    if record:
+        chosen = [k for k in current if not only or any(o in k for o in only)]
+        new = {k: v for k, v in stored.items() if k in current}      # drop estimates no config has any more
+        new.update({k: current[k] for k in chosen})
+        STORE.write_text(json.dumps(dict(sorted(new.items())), indent=0) + "\n")
+        print(f"recorded {len(chosen)} fingerprints ({len(new)} in {STORE.relative_to(ROOT)})")
+        return 0
+    for key, files in stale:
+        print(f"changed since sliced: {key}  ({', '.join(files)})")
+    for key in missing:
+        print(f"no fingerprint: {key}")
+    if stale or missing:
+        print(f"{len(stale)} estimates out of date, {len(missing)} without a fingerprint, of {len(current)}. "
+              "Slice those files again, update the estimates, then run tools/estimates.py --record <key>.")
+        return 1
+    print(f"all {len(current)} slicer estimates match their files")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

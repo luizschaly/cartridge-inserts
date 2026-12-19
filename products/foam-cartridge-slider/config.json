@@ -5,7 +5,7 @@
   "insert": "Foam drawer"
  },
  "unit": "Box",
- "status": "v1",
+ "status": "v2",
  "calibers": {
   "9mm-luger": "9mm Luger",
   "45-acp": ".45 ACP",
@@ -15,6 +15,3645 @@
   "308-win": ".308 Winchester"
  },
  "versions": {
+  "v2": {
+   "title": "Silica cassette at the closed end",
+   "version": "2.0",
+   "design": "C1-D",
+   "description": "v1 with the cartridge slider v4's sleeve, 8.5 mm longer at its closed end: room behind the drawer for an optional silica cassette (PETG, vented walls and lid). The foam drawer, the fit test and the stacking ribs are v1's.",
+   "inherits": "v1",
+   "calibers": [
+    {
+     "id": "9mm-luger",
+     "files": {
+      "insert": "../cartridge-slider/models/v2/9mm-luger/9mm-luger_drawer-foam.stl",
+      "sleeve": "../cartridge-slider/models/v4/9mm-luger/9mm-luger_sleeve.stl",
+      "foam_pad": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_foam-pad.stl",
+      "cut_sheet": "models/v2/9mm-luger/9mm-luger_foam-pad_6.35mm.svg",
+      "coupon_sleeve": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_coupon-sleeve.stl",
+      "coupon_drawer": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_coupon-drawer.stl",
+      "silica_cassette": "../cartridge-slider/models/v4/9mm-luger/9mm-luger_silica-cassette.stl",
+      "silica_cassette_lid": "../cartridge-slider/models/v4/9mm-luger/9mm-luger_silica-cassette-lid.stl"
+     },
+     "parts": [
+      {
+       "file": "../cartridge-slider/models/v4/9mm-luger/9mm-luger_sleeve.stl",
+       "name": "Sleeve",
+       "color": "#7E8A94",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "stand": true
+      },
+      {
+       "file": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_foam-pad.stl",
+       "name": "Foam pad",
+       "color": "#3B4550",
+       "at": [
+        0,
+        0,
+        8.51
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "../cartridge-slider/models/v4/9mm-luger/9mm-luger_silica-cassette.stl",
+       "name": "Silica cassette",
+       "color": "#E3A33B",
+       "at": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "file": "../cartridge-slider/models/v4/9mm-luger/9mm-luger_silica-cassette-lid.stl",
+       "name": "Silica cassette lid",
+       "color": "#C98A2A",
+       "at": [
+        0,
+        0,
+        28.8
+       ],
+       "flip": true
+      }
+     ],
+     "specs": {
+      "Holds": "50 rounds of 9mm Luger, case head down through a foam pad onto the drawer floor (10 rows of 5)",
+      "Box": "80.2 × 130.5 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
+      "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø7.96 openings and 10 posts (Ø3.7) that carry the pad; the rounds stand on the floor and the foam holds them upright",
+      "Foam pad": "45.5 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.94 (0.90 × the 9.93 mm case base; fit strip 8.34–9.53); cut sheet 9mm-luger_foam-pad_6.35mm.svg",
+      "Print": "about 11h31, 117.2 g PLA: sleeve 8h01, 81.1 g standing on its closed end; foam drawer 3h30, 36.1 g flat (slicer estimates)",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
+      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
+      "Fit test": "print 9mm-luger_coupon-sleeve.stl (standing, with a brim) and 9mm-luger_coupon-drawer.stl first: about 2h59, 29.5 g",
+      "Silica": "optional: a cassette of about 6.6 g of silica gel in a 8.5 mm bay at the closed end (the sleeve is that much longer), behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h02, 6.7 g (standing, with a brim) and lid 0h08, 1.2 g PETG. The ribs keep v3's length: boxes with and without the bay stack, fronts in line"
+     },
+     "silica_g": 6.6,
+     "print_parts": [
+      {
+       "name": "Sleeve",
+       "time": "8h01",
+       "g": 81.1
+      },
+      {
+       "name": "Foam drawer",
+       "time": "3h30",
+       "g": 36.1
+      },
+      {
+       "name": "Silica cassette",
+       "time": "1h02",
+       "g": 6.7,
+       "mat": "petg"
+      },
+      {
+       "name": "Silica cassette lid",
+       "time": "0h08",
+       "g": 1.2,
+       "mat": "petg"
+      },
+      {
+       "name": "Foam pad (cut, 6.35 mm sheet)",
+       "mat": "foam",
+       "area_cm2": 45.5,
+       "thickness": 6.35
+      },
+      {
+       "name": "Fit test pieces (once)",
+       "time": "2h59",
+       "g": 29.5,
+       "once": true
+      }
+     ],
+     "animations": [
+      {
+       "name": "The silica cassette, the foam pad, shutting and stacking",
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "../cartridge-slider/models/v4/9mm-luger/9mm-luger_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "../cartridge-slider/models/v2/9mm-luger/9mm-luger_drawer-foam.stl",
+         "name": "Foam drawer",
+         "color": "#3E6FB0",
+         "at": [
+          0,
+          -165.53,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          -165.53,
+          70
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad",
+         "file": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_foam-pad.stl",
+         "name": "Foam pad",
+         "color": "#3B4550",
+         "at": [
+          0,
+          -165.53,
+          48.51
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "drawer-latch",
+         "file": "../cartridge-slider/models/v1/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#3E6FB0",
+         "at": [
+          0,
+          -165.53,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "../cartridge-slider/models/v4/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          40.12,
+          -172.53,
+          17.25
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          40.12,
+          -204.53,
+          17.25
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "cas",
+         "file": "../cartridge-slider/models/v4/9mm-luger/9mm-luger_silica-cassette.stl",
+         "name": "Silica cassette",
+         "color": "#E3A33B",
+         "at": [
+          0,
+          -156.03,
+          0
+         ],
+         "group": [
+          "cassette"
+         ]
+        },
+        {
+         "id": "caslid",
+         "file": "../cartridge-slider/models/v4/9mm-luger/9mm-luger_silica-cassette-lid.stl",
+         "name": "Silica cassette lid",
+         "color": "#C98A2A",
+         "at": [
+          0,
+          -156.03,
+          58.8
+         ],
+         "group": [
+          "cassette"
+         ],
+         "flip": true,
+         "alpha": 0
+        },
+        {
+         "id": "ribs",
+         "file": "../cartridge-slider/models/v4/9mm-luger/_assembly/9mm-luger_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "../cartridge-slider/models/v4/9mm-luger/9mm-luger_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          79.5
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "../cartridge-slider/models/v2/9mm-luger/9mm-luger_drawer-foam.stl",
+         "name": "Drawer, box 2",
+         "color": "#3E6FB0",
+         "at": [
+          0,
+          0,
+          82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad2",
+         "file": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_foam-pad.stl",
+         "name": "Foam pad, box 2",
+         "color": "#3B4550",
+         "at": [
+          0,
+          0,
+          90.81
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "../cartridge-slider/models/v4/9mm-luger/_assembly/9mm-luger_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          79.5
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "Optional: a silica cassette. The sleeve is 8.5 mm longer at its closed end to make room for it behind the drawer (sleeve shown see-through).",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cas": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.4
+        },
+        {
+         "caption": "Fill the cassette with about 6.6 g of silica gel beads and press the lid on: its lip locates inside the walls.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "caslid": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -30.0
+           ]
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "With the drawer out, slide the cassette into the sleeve, lid up…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cassette": {
+           "move": [
+            0,
+            156.03451790063662,
+            0
+           ]
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.4
+        },
+        {
+         "caption": "…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cassette": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 2.4
+        },
+        {
+         "caption": "Put the drawer back in front of it: shut, the drawer stops by its front plate, 0.5 mm clear of the cassette. To recharge the silica, take the drawer out and tip the cassette out.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            80.00000000000001,
+            0
+           ]
+          },
+          "push": {}
+         },
+         "duration": 2.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 10 posts that carry the pad.",
+         "set": {},
+         "duration": 0.4,
+         "hold": 2.2
+        },
+        {
+         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+         "set": {
+          "pad": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -40
+           ],
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The rounds go in through the pad's Ø8.94 holes (0.90 × the 9.93 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
+         "set": {
+          "rounds": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -70
+           ]
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.6
+        },
+        {
+         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            81.5345179006366,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.6
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 37.3 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     ],
+     "note": "The chosen design from prototype C1 (C1-D, locking stack). Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the sleeve is 8.5 mm longer for it; the drawer, the fit test and the stacking are unchanged. The 8 mm cassette size is an assumption, not a tested humidity figure."
+    },
+    {
+     "id": "45-acp",
+     "files": {
+      "insert": "models/v1/45-acp/45-acp_drawer-foam.stl",
+      "sleeve": "../cartridge-slider/models/v4/45-acp/45-acp_sleeve.stl",
+      "foam_pad": "models/v1/45-acp/45-acp_foam-pad.stl",
+      "cut_sheet": "models/v2/45-acp/45-acp_foam-pad_6.35mm.svg",
+      "coupon_sleeve": "../cartridge-slider/models/v3/45-acp/45-acp_coupon-sleeve.stl",
+      "coupon_drawer": "../cartridge-slider/models/v3/45-acp/45-acp_coupon-drawer.stl",
+      "silica_cassette": "../cartridge-slider/models/v4/45-acp/45-acp_silica-cassette.stl",
+      "silica_cassette_lid": "../cartridge-slider/models/v4/45-acp/45-acp_silica-cassette-lid.stl"
+     },
+     "parts": [
+      {
+       "file": "../cartridge-slider/models/v4/45-acp/45-acp_sleeve.stl",
+       "name": "Sleeve",
+       "color": "#7E8A94",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "stand": true
+      },
+      {
+       "file": "models/v1/45-acp/45-acp_foam-pad.stl",
+       "name": "Foam pad",
+       "color": "#3B4550",
+       "at": [
+        0,
+        0,
+        9.73
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "../cartridge-slider/models/v4/45-acp/45-acp_silica-cassette.stl",
+       "name": "Silica cassette",
+       "color": "#E3A33B",
+       "at": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "file": "../cartridge-slider/models/v4/45-acp/45-acp_silica-cassette-lid.stl",
+       "name": "Silica cassette lid",
+       "color": "#C98A2A",
+       "at": [
+        0,
+        0,
+        31.5
+       ],
+       "flip": true
+      }
+     ],
+     "specs": {
+      "Holds": "50 rounds of .45 ACP, case head down through a foam pad onto the drawer floor (10 rows of 5)",
+      "Box": "95.5 × 167.1 × 41.0 mm with the ribs; boxes stack 40 mm apart",
+      "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø10.19 openings and 15 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
+      "Foam pad": "78.2 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø10.88 (0.90 × the 12.09 mm case base; fit strip 10.16–11.61); cut sheet 45-acp_foam-pad_6.35mm.svg",
+      "Print": "about 16h38, 173.2 g PLA: sleeve 11h49, 121.5 g standing on its closed end; foam drawer 4h49, 51.7 g flat (slicer estimates)",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
+      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
+      "Fit test": "print 45-acp_coupon-sleeve.stl (standing, with a brim) and 45-acp_coupon-drawer.stl first: about 3h15, 33.5 g",
+      "Silica": "optional: a cassette of about 8.7 g of silica gel in a 8.5 mm bay at the closed end (the sleeve is that much longer), behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h17, 8.7 g (standing, with a brim) and lid 0h09, 1.5 g PETG. The ribs keep v3's length: boxes with and without the bay stack, fronts in line"
+     },
+     "silica_g": 8.7,
+     "print_parts": [
+      {
+       "name": "Sleeve",
+       "time": "11h49",
+       "g": 121.5
+      },
+      {
+       "name": "Foam drawer",
+       "time": "4h49",
+       "g": 51.7
+      },
+      {
+       "name": "Silica cassette",
+       "time": "1h17",
+       "g": 8.7,
+       "mat": "petg"
+      },
+      {
+       "name": "Silica cassette lid",
+       "time": "0h09",
+       "g": 1.5,
+       "mat": "petg"
+      },
+      {
+       "name": "Foam pad (cut, 6.35 mm sheet)",
+       "mat": "foam",
+       "area_cm2": 78.2,
+       "thickness": 6.35
+      },
+      {
+       "name": "Fit test pieces (once)",
+       "time": "3h15",
+       "g": 33.5,
+       "once": true
+      }
+     ],
+     "animations": [
+      {
+       "name": "The silica cassette, the foam pad, shutting and stacking",
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "../cartridge-slider/models/v4/45-acp/45-acp_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "models/v1/45-acp/45-acp_drawer-foam.stl",
+         "name": "Foam drawer",
+         "color": "#C8463D",
+         "at": [
+          0,
+          -202.14,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          -202.14,
+          70
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad",
+         "file": "models/v1/45-acp/45-acp_foam-pad.stl",
+         "name": "Foam pad",
+         "color": "#3B4550",
+         "at": [
+          0,
+          -202.14,
+          49.73
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "drawer-latch",
+         "file": "../cartridge-slider/models/v3/45-acp/_assembly/45-acp_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#C8463D",
+         "at": [
+          0,
+          -202.14,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "../cartridge-slider/models/v4/45-acp/_assembly/45-acp_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          47.77,
+          -209.14,
+          18.6
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          47.77,
+          -241.14,
+          18.6
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "cas",
+         "file": "../cartridge-slider/models/v4/45-acp/45-acp_silica-cassette.stl",
+         "name": "Silica cassette",
+         "color": "#E3A33B",
+         "at": [
+          0,
+          -192.64,
+          0
+         ],
+         "group": [
+          "cassette"
+         ]
+        },
+        {
+         "id": "caslid",
+         "file": "../cartridge-slider/models/v4/45-acp/45-acp_silica-cassette-lid.stl",
+         "name": "Silica cassette lid",
+         "color": "#C98A2A",
+         "at": [
+          0,
+          -192.64,
+          61.5
+         ],
+         "group": [
+          "cassette"
+         ],
+         "flip": true,
+         "alpha": 0
+        },
+        {
+         "id": "ribs",
+         "file": "../cartridge-slider/models/v4/45-acp/_assembly/45-acp_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "../cartridge-slider/models/v4/45-acp/45-acp_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          82.2
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "models/v1/45-acp/45-acp_drawer-foam.stl",
+         "name": "Drawer, box 2",
+         "color": "#C8463D",
+         "at": [
+          0,
+          0,
+          85.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad2",
+         "file": "models/v1/45-acp/45-acp_foam-pad.stl",
+         "name": "Foam pad, box 2",
+         "color": "#3B4550",
+         "at": [
+          0,
+          0,
+          94.73
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          85.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "../cartridge-slider/models/v4/45-acp/_assembly/45-acp_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          82.2
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "Optional: a silica cassette. The sleeve is 8.5 mm longer at its closed end to make room for it behind the drawer (sleeve shown see-through).",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cas": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.4
+        },
+        {
+         "caption": "Fill the cassette with about 8.7 g of silica gel beads and press the lid on: its lip locates inside the walls.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "caslid": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -30.0
+           ]
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "With the drawer out, slide the cassette into the sleeve, lid up…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cassette": {
+           "move": [
+            0,
+            192.63850010122232,
+            0
+           ]
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.4
+        },
+        {
+         "caption": "…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cassette": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 2.4
+        },
+        {
+         "caption": "Put the drawer back in front of it: shut, the drawer stops by its front plate, 0.5 mm clear of the cassette. To recharge the silica, take the drawer out and tip the cassette out.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            80.0,
+            0
+           ]
+          },
+          "push": {}
+         },
+         "duration": 2.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 15 posts that carry the pad.",
+         "set": {},
+         "duration": 0.4,
+         "hold": 2.2
+        },
+        {
+         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+         "set": {
+          "pad": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -40
+           ],
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The rounds go in through the pad's Ø10.88 holes (0.90 × the 12.09 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
+         "set": {
+          "rounds": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -70
+           ]
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.6
+        },
+        {
+         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            118.13850010122232,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.6
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 40 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     ],
+     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the sleeve is 8.5 mm longer for it; the drawer, the fit test and the stacking are unchanged. The 8 mm cassette size is an assumption, not a tested humidity figure."
+    },
+    {
+     "id": "38-tpc",
+     "files": {
+      "insert": "models/v1/38-tpc/38-tpc_drawer-foam.stl",
+      "sleeve": "../cartridge-slider/models/v4/38-tpc/38-tpc_sleeve.stl",
+      "foam_pad": "models/v1/38-tpc/38-tpc_foam-pad.stl",
+      "cut_sheet": "models/v2/38-tpc/38-tpc_foam-pad_6.35mm.svg",
+      "coupon_sleeve": "../cartridge-slider/models/v3/38-tpc/38-tpc_coupon-sleeve.stl",
+      "coupon_drawer": "../cartridge-slider/models/v3/38-tpc/38-tpc_coupon-drawer.stl",
+      "silica_cassette": "../cartridge-slider/models/v4/38-tpc/38-tpc_silica-cassette.stl",
+      "silica_cassette_lid": "../cartridge-slider/models/v4/38-tpc/38-tpc_silica-cassette-lid.stl"
+     },
+     "parts": [
+      {
+       "file": "../cartridge-slider/models/v4/38-tpc/38-tpc_sleeve.stl",
+       "name": "Sleeve",
+       "color": "#7E8A94",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "stand": true
+      },
+      {
+       "file": "models/v1/38-tpc/38-tpc_foam-pad.stl",
+       "name": "Foam pad",
+       "color": "#3B4550",
+       "at": [
+        0,
+        0,
+        8.51
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "../cartridge-slider/models/v4/38-tpc/38-tpc_silica-cassette.stl",
+       "name": "Silica cassette",
+       "color": "#E3A33B",
+       "at": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "file": "../cartridge-slider/models/v4/38-tpc/38-tpc_silica-cassette-lid.stl",
+       "name": "Silica cassette lid",
+       "color": "#C98A2A",
+       "at": [
+        0,
+        0,
+        28.8
+       ],
+       "flip": true
+      }
+     ],
+     "specs": {
+      "Holds": "50 rounds of .38 TPC (Taurus), case head down through a foam pad onto the drawer floor (10 rows of 5)",
+      "Box": "80.2 × 130.5 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
+      "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø7.95 openings and 10 posts (Ø3.7) that carry the pad; the rounds stand on the floor and the foam holds them upright",
+      "Foam pad": "45.5 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.94 (0.90 × the 9.93 mm case base; fit strip 8.34–9.53); cut sheet 38-tpc_foam-pad_6.35mm.svg",
+      "Print": "about 11h32, 117.2 g PLA: sleeve 8h01, 81.1 g standing on its closed end; foam drawer 3h31, 36.1 g flat (slicer estimates)",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
+      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
+      "Fit test": "print 38-tpc_coupon-sleeve.stl (standing, with a brim) and 38-tpc_coupon-drawer.stl first: about 2h59, 29.5 g",
+      "Silica": "optional: a cassette of about 6.6 g of silica gel in a 8.5 mm bay at the closed end (the sleeve is that much longer), behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h01, 6.7 g (standing, with a brim) and lid 0h08, 1.2 g PETG. The ribs keep v3's length: boxes with and without the bay stack, fronts in line"
+     },
+     "silica_g": 6.6,
+     "print_parts": [
+      {
+       "name": "Sleeve",
+       "time": "8h01",
+       "g": 81.1
+      },
+      {
+       "name": "Foam drawer",
+       "time": "3h31",
+       "g": 36.1
+      },
+      {
+       "name": "Silica cassette",
+       "time": "1h01",
+       "g": 6.7,
+       "mat": "petg"
+      },
+      {
+       "name": "Silica cassette lid",
+       "time": "0h08",
+       "g": 1.2,
+       "mat": "petg"
+      },
+      {
+       "name": "Foam pad (cut, 6.35 mm sheet)",
+       "mat": "foam",
+       "area_cm2": 45.5,
+       "thickness": 6.35
+      },
+      {
+       "name": "Fit test pieces (once)",
+       "time": "2h59",
+       "g": 29.5,
+       "once": true
+      }
+     ],
+     "animations": [
+      {
+       "name": "The silica cassette, the foam pad, shutting and stacking",
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "../cartridge-slider/models/v4/38-tpc/38-tpc_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "models/v1/38-tpc/38-tpc_drawer-foam.stl",
+         "name": "Foam drawer",
+         "color": "#3F9A5B",
+         "at": [
+          0,
+          -165.53,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          -165.53,
+          70
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad",
+         "file": "models/v1/38-tpc/38-tpc_foam-pad.stl",
+         "name": "Foam pad",
+         "color": "#3B4550",
+         "at": [
+          0,
+          -165.53,
+          48.51
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "drawer-latch",
+         "file": "../cartridge-slider/models/v3/38-tpc/_assembly/38-tpc_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#3F9A5B",
+         "at": [
+          0,
+          -165.53,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "../cartridge-slider/models/v4/38-tpc/_assembly/38-tpc_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          40.12,
+          -172.53,
+          17.25
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          40.12,
+          -204.53,
+          17.25
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "cas",
+         "file": "../cartridge-slider/models/v4/38-tpc/38-tpc_silica-cassette.stl",
+         "name": "Silica cassette",
+         "color": "#E3A33B",
+         "at": [
+          0,
+          -156.03,
+          0
+         ],
+         "group": [
+          "cassette"
+         ]
+        },
+        {
+         "id": "caslid",
+         "file": "../cartridge-slider/models/v4/38-tpc/38-tpc_silica-cassette-lid.stl",
+         "name": "Silica cassette lid",
+         "color": "#C98A2A",
+         "at": [
+          0,
+          -156.03,
+          58.8
+         ],
+         "group": [
+          "cassette"
+         ],
+         "flip": true,
+         "alpha": 0
+        },
+        {
+         "id": "ribs",
+         "file": "../cartridge-slider/models/v4/38-tpc/_assembly/38-tpc_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "../cartridge-slider/models/v4/38-tpc/38-tpc_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          79.5
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "models/v1/38-tpc/38-tpc_drawer-foam.stl",
+         "name": "Drawer, box 2",
+         "color": "#3F9A5B",
+         "at": [
+          0,
+          0,
+          82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad2",
+         "file": "models/v1/38-tpc/38-tpc_foam-pad.stl",
+         "name": "Foam pad, box 2",
+         "color": "#3B4550",
+         "at": [
+          0,
+          0,
+          90.81
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          82.3
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "../cartridge-slider/models/v4/38-tpc/_assembly/38-tpc_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          79.5
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "Optional: a silica cassette. The sleeve is 8.5 mm longer at its closed end to make room for it behind the drawer (sleeve shown see-through).",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cas": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.4
+        },
+        {
+         "caption": "Fill the cassette with about 6.6 g of silica gel beads and press the lid on: its lip locates inside the walls.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "caslid": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -30.0
+           ]
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "With the drawer out, slide the cassette into the sleeve, lid up…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cassette": {
+           "move": [
+            0,
+            156.0319708952528,
+            0
+           ]
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.4
+        },
+        {
+         "caption": "…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cassette": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 2.4
+        },
+        {
+         "caption": "Put the drawer back in front of it: shut, the drawer stops by its front plate, 0.5 mm clear of the cassette. To recharge the silica, take the drawer out and tip the cassette out.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            80.00000000000001,
+            0
+           ]
+          },
+          "push": {}
+         },
+         "duration": 2.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 10 posts that carry the pad.",
+         "set": {},
+         "duration": 0.4,
+         "hold": 2.2
+        },
+        {
+         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+         "set": {
+          "pad": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -40
+           ],
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The rounds go in through the pad's Ø8.94 holes (0.90 × the 9.93 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
+         "set": {
+          "rounds": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -70
+           ]
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.6
+        },
+        {
+         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            81.5319708952528,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.6
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 37.3 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     ],
+     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the sleeve is 8.5 mm longer for it; the drawer, the fit test and the stacking are unchanged. The 8 mm cassette size is an assumption, not a tested humidity figure."
+    },
+    {
+     "id": "357-mag",
+     "files": {
+      "insert": "models/v1/357-mag/357-mag_drawer-foam.stl",
+      "sleeve": "../cartridge-slider/models/v4/357-mag/357-mag_sleeve.stl",
+      "foam_pad": "models/v1/357-mag/357-mag_foam-pad.stl",
+      "cut_sheet": "models/v2/357-mag/357-mag_foam-pad_6.35mm.svg",
+      "coupon_sleeve": "../cartridge-slider/models/v3/357-mag/357-mag_coupon-sleeve.stl",
+      "coupon_drawer": "../cartridge-slider/models/v3/357-mag/357-mag_coupon-drawer.stl",
+      "silica_cassette": "../cartridge-slider/models/v4/357-mag/357-mag_silica-cassette.stl",
+      "silica_cassette_lid": "../cartridge-slider/models/v4/357-mag/357-mag_silica-cassette-lid.stl"
+     },
+     "parts": [
+      {
+       "file": "../cartridge-slider/models/v4/357-mag/357-mag_sleeve.stl",
+       "name": "Sleeve",
+       "color": "#7E8A94",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "stand": true
+      },
+      {
+       "file": "models/v1/357-mag/357-mag_foam-pad.stl",
+       "name": "Foam pad",
+       "color": "#3B4550",
+       "at": [
+        0,
+        0,
+        13.33
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "../cartridge-slider/models/v4/357-mag/357-mag_silica-cassette.stl",
+       "name": "Silica cassette",
+       "color": "#E3A33B",
+       "at": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "file": "../cartridge-slider/models/v4/357-mag/357-mag_silica-cassette-lid.stl",
+       "name": "Silica cassette lid",
+       "color": "#C98A2A",
+       "at": [
+        0,
+        0,
+        39.5
+       ],
+       "flip": true
+      }
+     ],
+     "specs": {
+      "Holds": "50 rounds of .357 Magnum, case head down through a foam pad onto the drawer floor (10 rows of 5)",
+      "Box": "89.2 × 143.3 × 49.0 mm with the ribs; boxes stack 48 mm apart",
+      "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø9.18 openings and 14 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
+      "Foam pad": "67.2 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.67 (0.90 × the 9.63 mm case base; fit strip 8.09–9.24); cut sheet 357-mag_foam-pad_6.35mm.svg",
+      "Print": "about 15h19, 156.4 g PLA: sleeve 10h23, 105.4 g standing on its closed end; foam drawer 4h56, 51.0 g flat (slicer estimates)",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
+      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
+      "Fit test": "print 357-mag_coupon-sleeve.stl (standing, with a brim) and 357-mag_coupon-drawer.stl first: about 3h33, 35.9 g",
+      "Silica": "optional: a cassette of about 10.1 g of silica gel in a 8.5 mm bay at the closed end (the sleeve is that much longer), behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h26, 10.1 g (standing, with a brim) and lid 0h09, 1.4 g PETG. The ribs keep v3's length: boxes with and without the bay stack, fronts in line"
+     },
+     "silica_g": 10.1,
+     "print_parts": [
+      {
+       "name": "Sleeve",
+       "time": "10h23",
+       "g": 105.4
+      },
+      {
+       "name": "Foam drawer",
+       "time": "4h56",
+       "g": 51.0
+      },
+      {
+       "name": "Silica cassette",
+       "time": "1h26",
+       "g": 10.1,
+       "mat": "petg"
+      },
+      {
+       "name": "Silica cassette lid",
+       "time": "0h09",
+       "g": 1.4,
+       "mat": "petg"
+      },
+      {
+       "name": "Foam pad (cut, 6.35 mm sheet)",
+       "mat": "foam",
+       "area_cm2": 67.2,
+       "thickness": 6.35
+      },
+      {
+       "name": "Fit test pieces (once)",
+       "time": "3h33",
+       "g": 35.9,
+       "once": true
+      }
+     ],
+     "animations": [
+      {
+       "name": "The silica cassette, the foam pad, shutting and stacking",
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "../cartridge-slider/models/v4/357-mag/357-mag_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "models/v1/357-mag/357-mag_drawer-foam.stl",
+         "name": "Foam drawer",
+         "color": "#2B8C93",
+         "at": [
+          0,
+          -178.28,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          -178.28,
+          70
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad",
+         "file": "models/v1/357-mag/357-mag_foam-pad.stl",
+         "name": "Foam pad",
+         "color": "#3B4550",
+         "at": [
+          0,
+          -178.28,
+          53.33
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "drawer-latch",
+         "file": "../cartridge-slider/models/v3/357-mag/_assembly/357-mag_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#2B8C93",
+         "at": [
+          0,
+          -178.28,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "../cartridge-slider/models/v4/357-mag/_assembly/357-mag_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          44.59,
+          -185.28,
+          22.6
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          44.59,
+          -217.28,
+          22.6
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "cas",
+         "file": "../cartridge-slider/models/v4/357-mag/357-mag_silica-cassette.stl",
+         "name": "Silica cassette",
+         "color": "#E3A33B",
+         "at": [
+          0,
+          -168.78,
+          0
+         ],
+         "group": [
+          "cassette"
+         ]
+        },
+        {
+         "id": "caslid",
+         "file": "../cartridge-slider/models/v4/357-mag/357-mag_silica-cassette-lid.stl",
+         "name": "Silica cassette lid",
+         "color": "#C98A2A",
+         "at": [
+          0,
+          -168.78,
+          69.5
+         ],
+         "group": [
+          "cassette"
+         ],
+         "flip": true,
+         "alpha": 0
+        },
+        {
+         "id": "ribs",
+         "file": "../cartridge-slider/models/v4/357-mag/_assembly/357-mag_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "../cartridge-slider/models/v4/357-mag/357-mag_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          90.2
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "models/v1/357-mag/357-mag_drawer-foam.stl",
+         "name": "Drawer, box 2",
+         "color": "#2B8C93",
+         "at": [
+          0,
+          0,
+          93.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad2",
+         "file": "models/v1/357-mag/357-mag_foam-pad.stl",
+         "name": "Foam pad, box 2",
+         "color": "#3B4550",
+         "at": [
+          0,
+          0,
+          106.33
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          93.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "../cartridge-slider/models/v4/357-mag/_assembly/357-mag_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          90.2
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "Optional: a silica cassette. The sleeve is 8.5 mm longer at its closed end to make room for it behind the drawer (sleeve shown see-through).",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cas": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.4
+        },
+        {
+         "caption": "Fill the cassette with about 10.1 g of silica gel beads and press the lid on: its lip locates inside the walls.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "caslid": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -30.0
+           ]
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "With the drawer out, slide the cassette into the sleeve, lid up…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cassette": {
+           "move": [
+            0,
+            168.78325255745926,
+            0
+           ]
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.4
+        },
+        {
+         "caption": "…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cassette": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 2.4
+        },
+        {
+         "caption": "Put the drawer back in front of it: shut, the drawer stops by its front plate, 0.5 mm clear of the cassette. To recharge the silica, take the drawer out and tip the cassette out.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            80.0,
+            0
+           ]
+          },
+          "push": {}
+         },
+         "duration": 2.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 14 posts that carry the pad.",
+         "set": {},
+         "duration": 0.4,
+         "hold": 2.2
+        },
+        {
+         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+         "set": {
+          "pad": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -40
+           ],
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The rounds go in through the pad's Ø8.67 holes (0.90 × the 9.63 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
+         "set": {
+          "rounds": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -70
+           ]
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.6
+        },
+        {
+         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            94.28325255745926,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.6
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 48 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     ],
+     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the sleeve is 8.5 mm longer for it; the drawer, the fit test and the stacking are unchanged. The 8 mm cassette size is an assumption, not a tested humidity figure."
+    },
+    {
+     "id": "22-lr",
+     "files": {
+      "insert": "models/v1/22-lr/22-lr_drawer-foam.stl",
+      "sleeve": "../cartridge-slider/models/v4/22-lr/22-lr_sleeve.stl",
+      "foam_pad": "models/v1/22-lr/22-lr_foam-pad.stl",
+      "cut_sheet": "models/v2/22-lr/22-lr_foam-pad_6.35mm.svg",
+      "coupon_sleeve": "../cartridge-slider/models/v3/22-lr/22-lr_coupon-sleeve.stl",
+      "coupon_drawer": "../cartridge-slider/models/v3/22-lr/22-lr_coupon-drawer.stl",
+      "silica_cassette": "../cartridge-slider/models/v4/22-lr/22-lr_silica-cassette.stl",
+      "silica_cassette_lid": "../cartridge-slider/models/v4/22-lr/22-lr_silica-cassette-lid.stl"
+     },
+     "parts": [
+      {
+       "file": "../cartridge-slider/models/v4/22-lr/22-lr_sleeve.stl",
+       "name": "Sleeve",
+       "color": "#7E8A94",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "stand": true
+      },
+      {
+       "file": "models/v1/22-lr/22-lr_foam-pad.stl",
+       "name": "Foam pad",
+       "color": "#3B4550",
+       "at": [
+        0,
+        0,
+        6.58
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "../cartridge-slider/models/v4/22-lr/22-lr_silica-cassette.stl",
+       "name": "Silica cassette",
+       "color": "#E3A33B",
+       "at": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "file": "../cartridge-slider/models/v4/22-lr/22-lr_silica-cassette-lid.stl",
+       "name": "Silica cassette lid",
+       "color": "#C98A2A",
+       "at": [
+        0,
+        0,
+        24.5
+       ],
+       "flip": true
+      }
+     ],
+     "specs": {
+      "Holds": "50 rounds of .22 Long Rifle, case head down through a foam pad onto the drawer floor (10 rows of 5)",
+      "Box": "66.6 × 119.1 × 34.0 mm with the ribs; boxes stack 33 mm apart",
+      "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø5.06 openings and 9 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
+      "Foam pad": "44.7 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø5.17 (0.90 × the 5.74 mm case base; fit strip 4.82–5.51); cut sheet 22-lr_foam-pad_6.35mm.svg",
+      "Print": "about 8h57, 89.7 g PLA: sleeve 6h14, 61.3 g standing on its closed end; foam drawer 2h43, 28.4 g flat (slicer estimates)",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
+      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.2 mm under the roof",
+      "Fit test": "print 22-lr_coupon-sleeve.stl (standing, with a brim) and 22-lr_coupon-drawer.stl first: about 2h39, 26.3 g",
+      "Silica": "optional: a cassette of about 4.6 g of silica gel in a 8.5 mm bay at the closed end (the sleeve is that much longer), behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 0h46, 4.7 g (standing, with a brim) and lid 0h06, 1.0 g PETG. The ribs keep v3's length: boxes with and without the bay stack, fronts in line"
+     },
+     "silica_g": 4.6,
+     "print_parts": [
+      {
+       "name": "Sleeve",
+       "time": "6h14",
+       "g": 61.3
+      },
+      {
+       "name": "Foam drawer",
+       "time": "2h43",
+       "g": 28.4
+      },
+      {
+       "name": "Silica cassette",
+       "time": "0h46",
+       "g": 4.7,
+       "mat": "petg"
+      },
+      {
+       "name": "Silica cassette lid",
+       "time": "0h06",
+       "g": 1.0,
+       "mat": "petg"
+      },
+      {
+       "name": "Foam pad (cut, 6.35 mm sheet)",
+       "mat": "foam",
+       "area_cm2": 44.7,
+       "thickness": 6.35
+      },
+      {
+       "name": "Fit test pieces (once)",
+       "time": "2h39",
+       "g": 26.3,
+       "once": true
+      }
+     ],
+     "animations": [
+      {
+       "name": "The silica cassette, the foam pad, shutting and stacking",
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "../cartridge-slider/models/v4/22-lr/22-lr_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "models/v1/22-lr/22-lr_drawer-foam.stl",
+         "name": "Foam drawer",
+         "color": "#8E5BA6",
+         "at": [
+          0,
+          -154.1,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          -154.1,
+          70
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad",
+         "file": "models/v1/22-lr/22-lr_foam-pad.stl",
+         "name": "Foam pad",
+         "color": "#3B4550",
+         "at": [
+          0,
+          -154.1,
+          46.58
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "drawer-latch",
+         "file": "../cartridge-slider/models/v3/22-lr/_assembly/22-lr_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#8E5BA6",
+         "at": [
+          0,
+          -154.1,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "../cartridge-slider/models/v4/22-lr/_assembly/22-lr_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          33.28,
+          -161.1,
+          15.1
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          33.28,
+          -193.1,
+          15.1
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "cas",
+         "file": "../cartridge-slider/models/v4/22-lr/22-lr_silica-cassette.stl",
+         "name": "Silica cassette",
+         "color": "#E3A33B",
+         "at": [
+          0,
+          -144.6,
+          0
+         ],
+         "group": [
+          "cassette"
+         ]
+        },
+        {
+         "id": "caslid",
+         "file": "../cartridge-slider/models/v4/22-lr/22-lr_silica-cassette-lid.stl",
+         "name": "Silica cassette lid",
+         "color": "#C98A2A",
+         "at": [
+          0,
+          -144.6,
+          54.5
+         ],
+         "group": [
+          "cassette"
+         ],
+         "flip": true,
+         "alpha": 0
+        },
+        {
+         "id": "ribs",
+         "file": "../cartridge-slider/models/v4/22-lr/_assembly/22-lr_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "../cartridge-slider/models/v4/22-lr/22-lr_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          75.2
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "models/v1/22-lr/22-lr_drawer-foam.stl",
+         "name": "Drawer, box 2",
+         "color": "#8E5BA6",
+         "at": [
+          0,
+          0,
+          78.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad2",
+         "file": "models/v1/22-lr/22-lr_foam-pad.stl",
+         "name": "Foam pad, box 2",
+         "color": "#3B4550",
+         "at": [
+          0,
+          0,
+          84.58
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          78.0
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "../cartridge-slider/models/v4/22-lr/_assembly/22-lr_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          75.2
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "Optional: a silica cassette. The sleeve is 8.5 mm longer at its closed end to make room for it behind the drawer (sleeve shown see-through).",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cas": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.4
+        },
+        {
+         "caption": "Fill the cassette with about 4.6 g of silica gel beads and press the lid on: its lip locates inside the walls.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "caslid": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -30.0
+           ]
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "With the drawer out, slide the cassette into the sleeve, lid up…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cassette": {
+           "move": [
+            0,
+            144.60388633933675,
+            0
+           ]
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.4
+        },
+        {
+         "caption": "…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cassette": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 2.4
+        },
+        {
+         "caption": "Put the drawer back in front of it: shut, the drawer stops by its front plate, 0.5 mm clear of the cassette. To recharge the silica, take the drawer out and tip the cassette out.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            80.0,
+            0
+           ]
+          },
+          "push": {}
+         },
+         "duration": 2.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 9 posts that carry the pad.",
+         "set": {},
+         "duration": 0.4,
+         "hold": 2.2
+        },
+        {
+         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+         "set": {
+          "pad": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -40
+           ],
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The rounds go in through the pad's Ø5.17 holes (0.90 × the 5.74 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
+         "set": {
+          "rounds": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -70
+           ]
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.6
+        },
+        {
+         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            70.10388633933675,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.6
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 33 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     ],
+     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the sleeve is 8.5 mm longer for it; the drawer, the fit test and the stacking are unchanged. The 8 mm cassette size is an assumption, not a tested humidity figure."
+    },
+    {
+     "id": "308-win",
+     "files": {
+      "insert": "models/v1/308-win/308-win_drawer-foam.stl",
+      "sleeve": "../cartridge-slider/models/v4/308-win/308-win_sleeve.stl",
+      "foam_pad": "models/v1/308-win/308-win_foam-pad.stl",
+      "cut_sheet": "models/v2/308-win/308-win_foam-pad_6.35mm.svg",
+      "coupon_sleeve": "../cartridge-slider/models/v3/308-win/308-win_coupon-sleeve.stl",
+      "coupon_drawer": "../cartridge-slider/models/v3/308-win/308-win_coupon-drawer.stl",
+      "silica_cassette": "../cartridge-slider/models/v4/308-win/308-win_silica-cassette.stl",
+      "silica_cassette_lid": "../cartridge-slider/models/v4/308-win/308-win_silica-cassette-lid.stl"
+     },
+     "parts": [
+      {
+       "file": "../cartridge-slider/models/v4/308-win/308-win_sleeve.stl",
+       "name": "Sleeve",
+       "color": "#7E8A94",
+       "at": [
+        0,
+        0,
+        -2.8
+       ],
+       "stand": true
+      },
+      {
+       "file": "models/v1/308-win/308-win_foam-pad.stl",
+       "name": "Foam pad",
+       "color": "#3B4550",
+       "at": [
+        0,
+        0,
+        25.15
+       ],
+       "with_drawer": true
+      },
+      {
+       "file": "../cartridge-slider/models/v4/308-win/308-win_silica-cassette.stl",
+       "name": "Silica cassette",
+       "color": "#E3A33B",
+       "at": [
+        0,
+        0,
+        0.0
+       ]
+      },
+      {
+       "file": "../cartridge-slider/models/v4/308-win/308-win_silica-cassette-lid.stl",
+       "name": "Silica cassette lid",
+       "color": "#C98A2A",
+       "at": [
+        0,
+        0,
+        70.2
+       ],
+       "flip": true
+      }
+     ],
+     "specs": {
+      "Holds": "50 rounds of .308 Winchester, case head down through a foam pad onto the drawer floor (10 rows of 5)",
+      "Box": "91.9 × 161.8 × 79.7 mm with the ribs; boxes stack 78.7 mm apart",
+      "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø10.01 openings and 15 posts (Ø4.0) that carry the pad; the rounds stand on the floor and the foam holds them upright",
+      "Foam pad": "69.4 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø10.76 (0.90 × the 11.96 mm case base; fit strip 10.05–11.48); cut sheet 308-win_foam-pad_6.35mm.svg",
+      "Print": "about 22h13, 232.8 g PLA: sleeve 14h09, 149.0 g standing on its closed end; foam drawer 8h04, 83.8 g flat (slicer estimates)",
+      "Use": "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
+      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
+      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.18 mm under the roof",
+      "Fit test": "print 308-win_coupon-sleeve.stl (standing, with a brim) and 308-win_coupon-drawer.stl first: about 4h35, 46.3 g",
+      "Silica": "optional: a cassette of about 18.5 g of silica gel in a 8.5 mm bay at the closed end (the sleeve is that much longer), behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 2h18, 18.7 g (standing, with a brim) and lid 0h09, 1.4 g PETG. The ribs keep v3's length: boxes with and without the bay stack, fronts in line"
+     },
+     "silica_g": 18.5,
+     "print_parts": [
+      {
+       "name": "Sleeve",
+       "time": "14h09",
+       "g": 149.0
+      },
+      {
+       "name": "Foam drawer",
+       "time": "8h04",
+       "g": 83.8
+      },
+      {
+       "name": "Silica cassette",
+       "time": "2h18",
+       "g": 18.7,
+       "mat": "petg"
+      },
+      {
+       "name": "Silica cassette lid",
+       "time": "0h09",
+       "g": 1.4,
+       "mat": "petg"
+      },
+      {
+       "name": "Foam pad (cut, 6.35 mm sheet)",
+       "mat": "foam",
+       "area_cm2": 69.4,
+       "thickness": 6.35
+      },
+      {
+       "name": "Fit test pieces (once)",
+       "time": "4h35",
+       "g": 46.3,
+       "once": true
+      }
+     ],
+     "animations": [
+      {
+       "name": "The silica cassette, the foam pad, shutting and stacking",
+       "items": [
+        {
+         "id": "sleeve",
+         "file": "../cartridge-slider/models/v4/308-win/308-win_sleeve.stl",
+         "name": "Sleeve",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "stand": true
+        },
+        {
+         "id": "drawer",
+         "file": "models/v1/308-win/308-win_drawer-foam.stl",
+         "name": "Foam drawer",
+         "color": "#D9822B",
+         "at": [
+          0,
+          -196.84,
+          0
+         ],
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "rounds",
+         "rounds": true,
+         "name": "Rounds",
+         "at": [
+          0,
+          -196.84,
+          70
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad",
+         "file": "models/v1/308-win/308-win_foam-pad.stl",
+         "name": "Foam pad",
+         "color": "#3B4550",
+         "at": [
+          0,
+          -196.84,
+          65.15
+         ],
+         "group": [
+          "drawer"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "drawer-latch",
+         "file": "../cartridge-slider/models/v3/308-win/_assembly/308-win_drawer-latch.stl",
+         "name": "Drawer latch",
+         "color": "#D9822B",
+         "at": [
+          0,
+          -196.84,
+          0
+         ],
+         "group": [
+          "drawer",
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve-latch",
+         "file": "../cartridge-slider/models/v4/308-win/_assembly/308-win_sleeve-latch.stl",
+         "name": "Sleeve latch",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "group": [
+          "latch"
+         ],
+         "overlay": true
+        },
+        {
+         "id": "pull",
+         "arrow": [
+          0,
+          -30,
+          0
+         ],
+         "at": [
+          45.93,
+          -203.84,
+          37.95
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "push",
+         "arrow": [
+          0,
+          30,
+          0
+         ],
+         "at": [
+          45.93,
+          -235.84,
+          37.95
+         ],
+         "name": "Arrow",
+         "color": "#E8542F",
+         "group": [
+          "drawer"
+         ]
+        },
+        {
+         "id": "cas",
+         "file": "../cartridge-slider/models/v4/308-win/308-win_silica-cassette.stl",
+         "name": "Silica cassette",
+         "color": "#E3A33B",
+         "at": [
+          0,
+          -187.34,
+          0
+         ],
+         "group": [
+          "cassette"
+         ]
+        },
+        {
+         "id": "caslid",
+         "file": "../cartridge-slider/models/v4/308-win/308-win_silica-cassette-lid.stl",
+         "name": "Silica cassette lid",
+         "color": "#C98A2A",
+         "at": [
+          0,
+          -187.34,
+          100.2
+         ],
+         "group": [
+          "cassette"
+         ],
+         "flip": true,
+         "alpha": 0
+        },
+        {
+         "id": "ribs",
+         "file": "../cartridge-slider/models/v4/308-win/_assembly/308-win_ribs.stl",
+         "name": "Ribs",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          -2.8
+         ],
+         "overlay": true
+        },
+        {
+         "id": "sleeve2",
+         "file": "../cartridge-slider/models/v4/308-win/308-win_sleeve.stl",
+         "name": "Sleeve, box 2",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          120.9
+         ],
+         "group": [
+          "box2"
+         ],
+         "stand": true,
+         "alpha": 0
+        },
+        {
+         "id": "drawer2",
+         "file": "models/v1/308-win/308-win_drawer-foam.stl",
+         "name": "Drawer, box 2",
+         "color": "#D9822B",
+         "at": [
+          0,
+          0,
+          123.7
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "pad2",
+         "file": "models/v1/308-win/308-win_foam-pad.stl",
+         "name": "Foam pad, box 2",
+         "color": "#3B4550",
+         "at": [
+          0,
+          0,
+          148.85
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "rounds2",
+         "rounds": true,
+         "name": "Rounds, box 2",
+         "at": [
+          0,
+          0,
+          123.7
+         ],
+         "group": [
+          "box2"
+         ],
+         "alpha": 0
+        },
+        {
+         "id": "grooves",
+         "file": "../cartridge-slider/models/v4/308-win/_assembly/308-win_grooves.stl",
+         "name": "Grooves",
+         "color": "#7E8A94",
+         "at": [
+          0,
+          0,
+          120.9
+         ],
+         "group": [
+          "box2"
+         ],
+         "overlay": true
+        }
+       ],
+       "steps": [
+        {
+         "caption": "Optional: a silica cassette. The sleeve is 8.5 mm longer at its closed end to make room for it behind the drawer (sleeve shown see-through).",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cas": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.4
+        },
+        {
+         "caption": "Fill the cassette with about 18.5 g of silica gel beads and press the lid on: its lip locates inside the walls.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "caslid": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -30.0
+           ]
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "With the drawer out, slide the cassette into the sleeve, lid up…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cassette": {
+           "move": [
+            0,
+            187.33665400431406,
+            0
+           ]
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.4
+        },
+        {
+         "caption": "…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "cassette": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 2.4
+        },
+        {
+         "caption": "Put the drawer back in front of it: shut, the drawer stops by its front plate, 0.5 mm clear of the cassette. To recharge the silica, take the drawer out and tip the cassette out.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            80.0,
+            0
+           ]
+          },
+          "push": {}
+         },
+         "duration": 2.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 15 posts that carry the pad.",
+         "set": {},
+         "duration": 0.4,
+         "hold": 2.2
+        },
+        {
+         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
+         "set": {
+          "pad": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -40
+           ],
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 1.6
+        },
+        {
+         "caption": "The rounds go in through the pad's Ø10.76 holes (0.90 × the 11.96 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
+         "set": {
+          "rounds": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -70
+           ]
+          }
+         },
+         "duration": 1.6,
+         "hold": 2.6
+        },
+        {
+         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            112.83665400431406,
+            0
+           ]
+          },
+          "push": {},
+          "drawer-latch": {
+           "hl": 1
+          }
+         },
+         "duration": 2.4,
+         "hold": 0.3
+        },
+        {
+         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
+         "set": {
+          "sleeve": {
+           "alpha": 0.3
+          },
+          "drawer": {
+           "move": [
+            0,
+            4,
+            0
+           ]
+          },
+          "push": {},
+          "latch": {
+           "hl": 1
+          }
+         },
+         "duration": 0.8,
+         "hold": 2.6
+        },
+        {
+         "caption": "Shut.",
+         "set": {
+          "sleeve": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 1.2
+        },
+        {
+         "caption": "Stacking: two 1 mm ribs run along the roof.",
+         "set": {
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        },
+        {
+         "caption": "A second box comes down on top…",
+         "set": {
+          "box2": {
+           "alpha": 1,
+           "move": [
+            0,
+            0,
+            -27
+           ]
+          },
+          "ribs": {
+           "hl": 1
+          }
+         },
+         "duration": 1.4,
+         "hold": 0.6
+        },
+        {
+         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
+         "set": {
+          "box2": {
+           "alpha": 0,
+           "move": [
+            0,
+            0,
+            -18
+           ]
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 1.2,
+         "hold": 2.2
+        },
+        {
+         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
+         "set": {
+          "box2": {
+           "alpha": 0
+          },
+          "sleeve2": {
+           "alpha": 0.16
+          },
+          "ribs": {
+           "hl": 1
+          },
+          "grooves": {
+           "hl": 1
+          }
+         },
+         "duration": 0.4,
+         "hold": 3.0
+        },
+        {
+         "caption": "Stacked: one box every 78.7 mm.",
+         "set": {
+          "box2": {
+           "alpha": 1
+          }
+         },
+         "duration": 0.6,
+         "hold": 2.0
+        }
+       ]
+      }
+     ],
+     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand 71.12 mm high. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first. Silica cassette: the sleeve is 8.5 mm longer for it; the drawer, the fit test and the stacking are unchanged. The 8 mm cassette size is an assumption, not a tested humidity figure."
+    }
+   ]
+  },
   "v1": {
    "title": "Light foam drawer",
    "version": "1.0",
@@ -243,16 +3882,16 @@
       0
      ],
      "files": {
-      "insert": "models/v1/9mm-luger/9mm-luger_drawer-foam.stl",
-      "sleeve": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-      "foam_pad": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
+      "insert": "../cartridge-slider/models/v2/9mm-luger/9mm-luger_drawer-foam.stl",
+      "sleeve": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_sleeve.stl",
+      "foam_pad": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_foam-pad.stl",
       "cut_sheet": "models/v1/9mm-luger/9mm-luger_foam-pad_6.35mm.svg",
-      "coupon_sleeve": "models/v1/9mm-luger/9mm-luger_coupon-sleeve.stl",
-      "coupon_drawer": "models/v1/9mm-luger/9mm-luger_coupon-drawer.stl"
+      "coupon_sleeve": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_coupon-sleeve.stl",
+      "coupon_drawer": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_coupon-drawer.stl"
      },
      "parts": [
       {
-       "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
+       "file": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_sleeve.stl",
        "name": "Sleeve",
        "color": "#7E8A94",
        "at": [
@@ -263,7 +3902,7 @@
        "stand": true
       },
       {
-       "file": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
+       "file": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_foam-pad.stl",
        "name": "Foam pad",
        "color": "#3B4550",
        "at": [
@@ -317,7 +3956,7 @@
        "items": [
         {
          "id": "sleeve",
-         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
+         "file": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_sleeve.stl",
          "name": "Sleeve",
          "color": "#7E8A94",
          "at": [
@@ -329,7 +3968,7 @@
         },
         {
          "id": "drawer",
-         "file": "models/v1/9mm-luger/9mm-luger_drawer-foam.stl",
+         "file": "../cartridge-slider/models/v2/9mm-luger/9mm-luger_drawer-foam.stl",
          "name": "Foam drawer",
          "color": "#3E6FB0",
          "at": [
@@ -357,7 +3996,7 @@
         },
         {
          "id": "pad",
-         "file": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
+         "file": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_foam-pad.stl",
          "name": "Foam pad",
          "color": "#3B4550",
          "at": [
@@ -372,7 +4011,7 @@
         },
         {
          "id": "drawer-latch",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
+         "file": "../cartridge-slider/models/v1/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#3E6FB0",
          "at": [
@@ -388,7 +4027,7 @@
         },
         {
          "id": "sleeve-latch",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
+         "file": "../cartridge-slider/models/v1/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
          "name": "Sleeve latch",
          "color": "#7E8A94",
          "at": [
@@ -439,7 +4078,7 @@
         },
         {
          "id": "ribs",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_ribs.stl",
+         "file": "../cartridge-slider/models/v1/9mm-luger/_assembly/9mm-luger_ribs.stl",
          "name": "Ribs",
          "color": "#7E8A94",
          "at": [
@@ -451,7 +4090,7 @@
         },
         {
          "id": "sleeve2",
-         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
+         "file": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_sleeve.stl",
          "name": "Sleeve, box 2",
          "color": "#7E8A94",
          "at": [
@@ -467,7 +4106,7 @@
         },
         {
          "id": "drawer2",
-         "file": "models/v1/9mm-luger/9mm-luger_drawer-foam.stl",
+         "file": "../cartridge-slider/models/v2/9mm-luger/9mm-luger_drawer-foam.stl",
          "name": "Drawer, box 2",
          "color": "#3E6FB0",
          "at": [
@@ -482,7 +4121,7 @@
         },
         {
          "id": "pad2",
-         "file": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
+         "file": "../cartridge-slider/models/v1/9mm-luger/9mm-luger_foam-pad.stl",
          "name": "Foam pad, box 2",
          "color": "#3B4550",
          "at": [
@@ -511,7 +4150,7 @@
         },
         {
          "id": "grooves",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_grooves.stl",
+         "file": "../cartridge-slider/models/v1/9mm-luger/_assembly/9mm-luger_grooves.stl",
          "name": "Grooves",
          "color": "#7E8A94",
          "at": [
@@ -924,15 +4563,15 @@
      ],
      "files": {
       "insert": "models/v1/45-acp/45-acp_drawer-foam.stl",
-      "sleeve": "models/v1/45-acp/45-acp_sleeve.stl",
+      "sleeve": "../cartridge-slider/models/v3/45-acp/45-acp_sleeve.stl",
       "foam_pad": "models/v1/45-acp/45-acp_foam-pad.stl",
       "cut_sheet": "models/v1/45-acp/45-acp_foam-pad_6.35mm.svg",
-      "coupon_sleeve": "models/v1/45-acp/45-acp_coupon-sleeve.stl",
-      "coupon_drawer": "models/v1/45-acp/45-acp_coupon-drawer.stl"
+      "coupon_sleeve": "../cartridge-slider/models/v3/45-acp/45-acp_coupon-sleeve.stl",
+      "coupon_drawer": "../cartridge-slider/models/v3/45-acp/45-acp_coupon-drawer.stl"
      },
      "parts": [
       {
-       "file": "models/v1/45-acp/45-acp_sleeve.stl",
+       "file": "../cartridge-slider/models/v3/45-acp/45-acp_sleeve.stl",
        "name": "Sleeve",
        "color": "#7E8A94",
        "at": [
@@ -997,7 +4636,7 @@
        "items": [
         {
          "id": "sleeve",
-         "file": "models/v1/45-acp/45-acp_sleeve.stl",
+         "file": "../cartridge-slider/models/v3/45-acp/45-acp_sleeve.stl",
          "name": "Sleeve",
          "color": "#7E8A94",
          "at": [
@@ -1052,7 +4691,7 @@
         },
         {
          "id": "drawer-latch",
-         "file": "models/v1/45-acp/_assembly/45-acp_drawer-latch.stl",
+         "file": "../cartridge-slider/models/v3/45-acp/_assembly/45-acp_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#C8463D",
          "at": [
@@ -1068,7 +4707,7 @@
         },
         {
          "id": "sleeve-latch",
-         "file": "models/v1/45-acp/_assembly/45-acp_sleeve-latch.stl",
+         "file": "../cartridge-slider/models/v3/45-acp/_assembly/45-acp_sleeve-latch.stl",
          "name": "Sleeve latch",
          "color": "#7E8A94",
          "at": [
@@ -1119,7 +4758,7 @@
         },
         {
          "id": "ribs",
-         "file": "models/v1/45-acp/_assembly/45-acp_ribs.stl",
+         "file": "../cartridge-slider/models/v3/45-acp/_assembly/45-acp_ribs.stl",
          "name": "Ribs",
          "color": "#7E8A94",
          "at": [
@@ -1131,7 +4770,7 @@
         },
         {
          "id": "sleeve2",
-         "file": "models/v1/45-acp/45-acp_sleeve.stl",
+         "file": "../cartridge-slider/models/v3/45-acp/45-acp_sleeve.stl",
          "name": "Sleeve, box 2",
          "color": "#7E8A94",
          "at": [
@@ -1191,7 +4830,7 @@
         },
         {
          "id": "grooves",
-         "file": "models/v1/45-acp/_assembly/45-acp_grooves.stl",
+         "file": "../cartridge-slider/models/v3/45-acp/_assembly/45-acp_grooves.stl",
          "name": "Grooves",
          "color": "#7E8A94",
          "at": [
@@ -1604,15 +5243,15 @@
      ],
      "files": {
       "insert": "models/v1/38-tpc/38-tpc_drawer-foam.stl",
-      "sleeve": "models/v1/38-tpc/38-tpc_sleeve.stl",
+      "sleeve": "../cartridge-slider/models/v3/38-tpc/38-tpc_sleeve.stl",
       "foam_pad": "models/v1/38-tpc/38-tpc_foam-pad.stl",
       "cut_sheet": "models/v1/38-tpc/38-tpc_foam-pad_6.35mm.svg",
-      "coupon_sleeve": "models/v1/38-tpc/38-tpc_coupon-sleeve.stl",
-      "coupon_drawer": "models/v1/38-tpc/38-tpc_coupon-drawer.stl"
+      "coupon_sleeve": "../cartridge-slider/models/v3/38-tpc/38-tpc_coupon-sleeve.stl",
+      "coupon_drawer": "../cartridge-slider/models/v3/38-tpc/38-tpc_coupon-drawer.stl"
      },
      "parts": [
       {
-       "file": "models/v1/38-tpc/38-tpc_sleeve.stl",
+       "file": "../cartridge-slider/models/v3/38-tpc/38-tpc_sleeve.stl",
        "name": "Sleeve",
        "color": "#7E8A94",
        "at": [
@@ -1677,7 +5316,7 @@
        "items": [
         {
          "id": "sleeve",
-         "file": "models/v1/38-tpc/38-tpc_sleeve.stl",
+         "file": "../cartridge-slider/models/v3/38-tpc/38-tpc_sleeve.stl",
          "name": "Sleeve",
          "color": "#7E8A94",
          "at": [
@@ -1732,7 +5371,7 @@
         },
         {
          "id": "drawer-latch",
-         "file": "models/v1/38-tpc/_assembly/38-tpc_drawer-latch.stl",
+         "file": "../cartridge-slider/models/v3/38-tpc/_assembly/38-tpc_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#3F9A5B",
          "at": [
@@ -1748,7 +5387,7 @@
         },
         {
          "id": "sleeve-latch",
-         "file": "models/v1/38-tpc/_assembly/38-tpc_sleeve-latch.stl",
+         "file": "../cartridge-slider/models/v3/38-tpc/_assembly/38-tpc_sleeve-latch.stl",
          "name": "Sleeve latch",
          "color": "#7E8A94",
          "at": [
@@ -1799,7 +5438,7 @@
         },
         {
          "id": "ribs",
-         "file": "models/v1/38-tpc/_assembly/38-tpc_ribs.stl",
+         "file": "../cartridge-slider/models/v3/38-tpc/_assembly/38-tpc_ribs.stl",
          "name": "Ribs",
          "color": "#7E8A94",
          "at": [
@@ -1811,7 +5450,7 @@
         },
         {
          "id": "sleeve2",
-         "file": "models/v1/38-tpc/38-tpc_sleeve.stl",
+         "file": "../cartridge-slider/models/v3/38-tpc/38-tpc_sleeve.stl",
          "name": "Sleeve, box 2",
          "color": "#7E8A94",
          "at": [
@@ -1871,7 +5510,7 @@
         },
         {
          "id": "grooves",
-         "file": "models/v1/38-tpc/_assembly/38-tpc_grooves.stl",
+         "file": "../cartridge-slider/models/v3/38-tpc/_assembly/38-tpc_grooves.stl",
          "name": "Grooves",
          "color": "#7E8A94",
          "at": [
@@ -2284,15 +5923,15 @@
      ],
      "files": {
       "insert": "models/v1/357-mag/357-mag_drawer-foam.stl",
-      "sleeve": "models/v1/357-mag/357-mag_sleeve.stl",
+      "sleeve": "../cartridge-slider/models/v3/357-mag/357-mag_sleeve.stl",
       "foam_pad": "models/v1/357-mag/357-mag_foam-pad.stl",
       "cut_sheet": "models/v1/357-mag/357-mag_foam-pad_6.35mm.svg",
-      "coupon_sleeve": "models/v1/357-mag/357-mag_coupon-sleeve.stl",
-      "coupon_drawer": "models/v1/357-mag/357-mag_coupon-drawer.stl"
+      "coupon_sleeve": "../cartridge-slider/models/v3/357-mag/357-mag_coupon-sleeve.stl",
+      "coupon_drawer": "../cartridge-slider/models/v3/357-mag/357-mag_coupon-drawer.stl"
      },
      "parts": [
       {
-       "file": "models/v1/357-mag/357-mag_sleeve.stl",
+       "file": "../cartridge-slider/models/v3/357-mag/357-mag_sleeve.stl",
        "name": "Sleeve",
        "color": "#7E8A94",
        "at": [
@@ -2357,7 +5996,7 @@
        "items": [
         {
          "id": "sleeve",
-         "file": "models/v1/357-mag/357-mag_sleeve.stl",
+         "file": "../cartridge-slider/models/v3/357-mag/357-mag_sleeve.stl",
          "name": "Sleeve",
          "color": "#7E8A94",
          "at": [
@@ -2412,7 +6051,7 @@
         },
         {
          "id": "drawer-latch",
-         "file": "models/v1/357-mag/_assembly/357-mag_drawer-latch.stl",
+         "file": "../cartridge-slider/models/v3/357-mag/_assembly/357-mag_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#2B8C93",
          "at": [
@@ -2428,7 +6067,7 @@
         },
         {
          "id": "sleeve-latch",
-         "file": "models/v1/357-mag/_assembly/357-mag_sleeve-latch.stl",
+         "file": "../cartridge-slider/models/v3/357-mag/_assembly/357-mag_sleeve-latch.stl",
          "name": "Sleeve latch",
          "color": "#7E8A94",
          "at": [
@@ -2479,7 +6118,7 @@
         },
         {
          "id": "ribs",
-         "file": "models/v1/357-mag/_assembly/357-mag_ribs.stl",
+         "file": "../cartridge-slider/models/v3/357-mag/_assembly/357-mag_ribs.stl",
          "name": "Ribs",
          "color": "#7E8A94",
          "at": [
@@ -2491,7 +6130,7 @@
         },
         {
          "id": "sleeve2",
-         "file": "models/v1/357-mag/357-mag_sleeve.stl",
+         "file": "../cartridge-slider/models/v3/357-mag/357-mag_sleeve.stl",
          "name": "Sleeve, box 2",
          "color": "#7E8A94",
          "at": [
@@ -2551,7 +6190,7 @@
         },
         {
          "id": "grooves",
-         "file": "models/v1/357-mag/_assembly/357-mag_grooves.stl",
+         "file": "../cartridge-slider/models/v3/357-mag/_assembly/357-mag_grooves.stl",
          "name": "Grooves",
          "color": "#7E8A94",
          "at": [
@@ -2964,15 +6603,15 @@
      ],
      "files": {
       "insert": "models/v1/22-lr/22-lr_drawer-foam.stl",
-      "sleeve": "models/v1/22-lr/22-lr_sleeve.stl",
+      "sleeve": "../cartridge-slider/models/v3/22-lr/22-lr_sleeve.stl",
       "foam_pad": "models/v1/22-lr/22-lr_foam-pad.stl",
       "cut_sheet": "models/v1/22-lr/22-lr_foam-pad_6.35mm.svg",
-      "coupon_sleeve": "models/v1/22-lr/22-lr_coupon-sleeve.stl",
-      "coupon_drawer": "models/v1/22-lr/22-lr_coupon-drawer.stl"
+      "coupon_sleeve": "../cartridge-slider/models/v3/22-lr/22-lr_coupon-sleeve.stl",
+      "coupon_drawer": "../cartridge-slider/models/v3/22-lr/22-lr_coupon-drawer.stl"
      },
      "parts": [
       {
-       "file": "models/v1/22-lr/22-lr_sleeve.stl",
+       "file": "../cartridge-slider/models/v3/22-lr/22-lr_sleeve.stl",
        "name": "Sleeve",
        "color": "#7E8A94",
        "at": [
@@ -3037,7 +6676,7 @@
        "items": [
         {
          "id": "sleeve",
-         "file": "models/v1/22-lr/22-lr_sleeve.stl",
+         "file": "../cartridge-slider/models/v3/22-lr/22-lr_sleeve.stl",
          "name": "Sleeve",
          "color": "#7E8A94",
          "at": [
@@ -3092,7 +6731,7 @@
         },
         {
          "id": "drawer-latch",
-         "file": "models/v1/22-lr/_assembly/22-lr_drawer-latch.stl",
+         "file": "../cartridge-slider/models/v3/22-lr/_assembly/22-lr_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#8E5BA6",
          "at": [
@@ -3108,7 +6747,7 @@
         },
         {
          "id": "sleeve-latch",
-         "file": "models/v1/22-lr/_assembly/22-lr_sleeve-latch.stl",
+         "file": "../cartridge-slider/models/v3/22-lr/_assembly/22-lr_sleeve-latch.stl",
          "name": "Sleeve latch",
          "color": "#7E8A94",
          "at": [
@@ -3159,7 +6798,7 @@
         },
         {
          "id": "ribs",
-         "file": "models/v1/22-lr/_assembly/22-lr_ribs.stl",
+         "file": "../cartridge-slider/models/v3/22-lr/_assembly/22-lr_ribs.stl",
          "name": "Ribs",
          "color": "#7E8A94",
          "at": [
@@ -3171,7 +6810,7 @@
         },
         {
          "id": "sleeve2",
-         "file": "models/v1/22-lr/22-lr_sleeve.stl",
+         "file": "../cartridge-slider/models/v3/22-lr/22-lr_sleeve.stl",
          "name": "Sleeve, box 2",
          "color": "#7E8A94",
          "at": [
@@ -3231,7 +6870,7 @@
         },
         {
          "id": "grooves",
-         "file": "models/v1/22-lr/_assembly/22-lr_grooves.stl",
+         "file": "../cartridge-slider/models/v3/22-lr/_assembly/22-lr_grooves.stl",
          "name": "Grooves",
          "color": "#7E8A94",
          "at": [
@@ -3644,15 +7283,15 @@
      ],
      "files": {
       "insert": "models/v1/308-win/308-win_drawer-foam.stl",
-      "sleeve": "models/v1/308-win/308-win_sleeve.stl",
+      "sleeve": "../cartridge-slider/models/v3/308-win/308-win_sleeve.stl",
       "foam_pad": "models/v1/308-win/308-win_foam-pad.stl",
       "cut_sheet": "models/v1/308-win/308-win_foam-pad_6.35mm.svg",
-      "coupon_sleeve": "models/v1/308-win/308-win_coupon-sleeve.stl",
-      "coupon_drawer": "models/v1/308-win/308-win_coupon-drawer.stl"
+      "coupon_sleeve": "../cartridge-slider/models/v3/308-win/308-win_coupon-sleeve.stl",
+      "coupon_drawer": "../cartridge-slider/models/v3/308-win/308-win_coupon-drawer.stl"
      },
      "parts": [
       {
-       "file": "models/v1/308-win/308-win_sleeve.stl",
+       "file": "../cartridge-slider/models/v3/308-win/308-win_sleeve.stl",
        "name": "Sleeve",
        "color": "#7E8A94",
        "at": [
@@ -3717,7 +7356,7 @@
        "items": [
         {
          "id": "sleeve",
-         "file": "models/v1/308-win/308-win_sleeve.stl",
+         "file": "../cartridge-slider/models/v3/308-win/308-win_sleeve.stl",
          "name": "Sleeve",
          "color": "#7E8A94",
          "at": [
@@ -3772,7 +7411,7 @@
         },
         {
          "id": "drawer-latch",
-         "file": "models/v1/308-win/_assembly/308-win_drawer-latch.stl",
+         "file": "../cartridge-slider/models/v3/308-win/_assembly/308-win_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#D9822B",
          "at": [
@@ -3788,7 +7427,7 @@
         },
         {
          "id": "sleeve-latch",
-         "file": "models/v1/308-win/_assembly/308-win_sleeve-latch.stl",
+         "file": "../cartridge-slider/models/v3/308-win/_assembly/308-win_sleeve-latch.stl",
          "name": "Sleeve latch",
          "color": "#7E8A94",
          "at": [
@@ -3839,7 +7478,7 @@
         },
         {
          "id": "ribs",
-         "file": "models/v1/308-win/_assembly/308-win_ribs.stl",
+         "file": "../cartridge-slider/models/v3/308-win/_assembly/308-win_ribs.stl",
          "name": "Ribs",
          "color": "#7E8A94",
          "at": [
@@ -3851,7 +7490,7 @@
         },
         {
          "id": "sleeve2",
-         "file": "models/v1/308-win/308-win_sleeve.stl",
+         "file": "../cartridge-slider/models/v3/308-win/308-win_sleeve.stl",
          "name": "Sleeve, box 2",
          "color": "#7E8A94",
          "at": [
@@ -3911,7 +7550,7 @@
         },
         {
          "id": "grooves",
-         "file": "models/v1/308-win/_assembly/308-win_grooves.stl",
+         "file": "../cartridge-slider/models/v3/308-win/_assembly/308-win_grooves.stl",
          "name": "Grooves",
          "color": "#7E8A94",
          "at": [

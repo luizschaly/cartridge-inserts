@@ -62,6 +62,8 @@ relative to the product folder.
   of the version itself (`title`, `stacking`, …) are not inherited. The viewer and `tools/configlib.py` resolve it the
   same way. Use it only on a version the generators never rewrite, or one whose generator writes both (cartridge
   inserts v10 inherits from v8, whose trays it uses). Remove a version only after no other version inherits from it.
+- File paths are relative to the product folder and may lead into another product's (`../cartridge-inserts/models/v8/…`):
+  `tools/dedupe.py` stores a byte-identical file once and points every config at that copy. Run it after a generator.
 - **▶ Animate** builds an assembly animation from these fields by itself: each layer's insert (or halves), `post`s,
   `parts`, rounds (`holes`), cassettes and lids drop in, layer by layer. Nothing to add.
 - `light_deck` (per item; the foam inserts v2): `{posts, post_diameter_min, floor, saves_g}` adds an **Under the pads**
@@ -75,7 +77,8 @@ relative to the product folder.
   - `"open": [x, y, z]`: how far the main model slides out; adds the **Drawer open** switch (the top item of a stack).
   - `"variant_specs": {"<variant>": {label: text}}`: info panel lines that replace or add to `specs` for that variant.
   - `"print_parts": [{name, time, g, variants, once, mat}]` and `"print_source"`: the planner's parts per item (`once`:
-    one for the whole order, like a fit test; `mat: "foam"` with `area_cm2` and `thickness` for a cut foam pad);
+    one for the whole order, like a fit test; `mat: "foam"` with `area_cm2` and `thickness` for a cut foam pad;
+    `mat: "petg"` for a PETG part, totalled apart from the PLA); `"silica_g"`: silica gel per item (planner);
     `"stack_extra"`: mm a stack adds on top of `layer_pitch` × items (ribs).
   - `"animations": [{name, variants, items, steps}]`: **▶ Animate** plays the first one for the chosen variant instead
     of building an assembly. Items and steps as in a prototype's `model.json` (see
