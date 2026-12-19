@@ -1,84 +1,61 @@
-"""Cartridge slider: the chosen design, prototype C1-D (locking stack), for every caliber.
+"""Cartridge slider: a stackable box for 50 rounds, a sleeve and a click drawer with our hexagonal holes, for every
+caliber, with a bay at the sleeve's closed end for an optional silica cassette.
 
     cd products/cartridge-slider
-    python3 generator/build.py              # every version below
-    python3 generator/build.py v3           # only these versions; the others keep their config.json entries
+    python3 generator/build.py
 
-Writes models/<version>/<caliber>/ for the versions built and their "versions" entries in config.json, then refreshes
-the viewer's small copies. The geometry is prototype C1's (generator/build_c1.py): the D sleeve (closed end, dimples,
-roof ribs, floor grooves) and the D drawer (two arms with click bumps), sized for each caliber from the cartridge inserts
-v8 hole, pitch and block height: 50 rounds, 10 staggered rows of 5.
+Writes models/v4/<caliber>/ and config.json, then refreshes the viewer's small copies. The geometry is in
+generator/slider.py (prototype C1's concept D, locking stack): the sleeve (closed end, dimples, roof ribs, floor
+grooves) and the drawer (two arms with click bumps), sized for each caliber from the cartridge inserts' hole, pitch and
+block height: 50 rounds, 10 staggered rows of 5. The sleeve is SILICA_T + SILICA_CLR longer at its closed end than the
+drawer needs: the bay for the silica cassette.
 
-v3: the standard drawer, all six calibers. The foam drawer is now its own product (products/foam-cartridge-slider, whose
-generator calls write_config() below). v2 and v1, 9mm Luger only, also had a foam drawer: the standard drawer with
-C1-E's 6.45 mm recess and a drop-in 6.35 mm closed-cell foam pad (v1), or the light one (v2: under the pad only the
-floor with the round openings and a few posts that carry the pad; the rounds stand on the floor, the foam holds them
-upright).
+The foam cartridge slider (products/foam-cartridge-slider) calls write_config() below with its light foam drawer: under
+a drop-in 6.35 mm closed-cell foam pad only the floor with the round openings and a few posts that carry the pad; the
+rounds stand on the floor, the foam holds them upright.
 
 Coordinates in config.json are the drawer's: the drawer stands on z = 0, shut; the sleeve sits fl (its floor) lower.
 """
-import hashlib
 import json
 import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
-import configlib                                                     # noqa: E402
-import build_c1 as C                                                 # noqa: E402
-from build_c1 import F, PLA, grams                                  # noqa: E402
+import slider as C                                                   # noqa: E402
+from slider import F, PLA, grams                                    # noqa: E402
 
 PROD, ROOT = C.PROD, C.ROOT
 C_PAD = F.C_FOAM
-ALL = [c["id"] for c in C.CI_CFG["versions"]["v8"]["calibers"]]     # 9mm, .45, .38 TPC, .357, .22 LR, .308
-VERSIONS = {                                           # newest first; drawers: variant key -> "std", "foam" or "light"
-    "v4": dict(drawers={"insert": "std"}, calibers=ALL, silica=True, inherits="v3", title="Silica cassette at the closed end",
-               version="4.0",
-               description="v3 with a sleeve 8.5 mm longer at its closed end: room behind the drawer for an optional silica "
-                           "cassette (the cartridge inserts' cassette design, PETG, vented walls and lid). The drawer, the fit "
-                           "test and the stacking ribs are v3's: v3 and v4 boxes stack together."),
-    "v3": dict(drawers={"insert": "std"}, calibers=ALL, title="Locking stack, every caliber", version="3.0",
-               description="The standard drawer for all six calibers, 50 rounds each (10 rows of 5), sized from the cartridge "
-                           "inserts v8 holes, pitch and height. The foam drawer is now its own product, the foam cartridge "
-                           "slider. Sleeve, drawer and fit test as v1."),
-    "v2": dict(drawers={"insert": "std", "insert_foam": "light"}, calibers=["9mm-luger"],
-               title="Locking stack, light foam drawer", version="2.0",
-               description="v1 with a lighter foam drawer: under the foam pad only the floor (with the round openings) and "
-                           "a few posts that carry the pad are left. The rounds stand on the floor; the foam holds them "
-                           "upright. Sleeve, standard drawer and fit test as v1."),
-    "v1": dict(drawers={"insert": "std", "insert_foam": "foam"}, calibers=["9mm-luger"],
-               title="Locking stack (C1-D)", version="1.0",
-               description="A sleeve and a click drawer for 50 rounds, stackable rib into groove, with a standard drawer or "
-                           "a foam drawer (a 6.35 mm closed-cell foam pad over the holes). From prototype C1, concept D."),
-}
+ALL = [c["id"] for c in C.CI_CALS]                                   # 9mm, .45, .38 TPC, .357, .22 LR, .308
+VERSION = dict(key="v4", drawer="std", title="Locking stack with a silica cassette", version="4.0",
+               description="A sleeve and a click drawer for 50 rounds (10 rows of 5) in every caliber, stackable rib into "
+                           "groove, sized from the cartridge inserts' holes, pitch and height. The sleeve's closed end has a "
+                           "bay for an optional silica cassette (the cartridge inserts' cassette design, PETG, vented walls "
+                           "and lid).")
 SILICA_T = 8.0                                         # silica cassette: thickness along the box, 1.2 mm walls (assumption)
 SILICA_CLR = 0.5                                       # ... to the sleeve's closed end and under the roof (assumption)
 C_CAS, C_LID = "#E3A33B", "#C98A2A"                    # the cartridge inserts' cassette colours
 POST_SPACING = 22.0                                    # light drawer: posts at least this far apart (mm), as the foam inserts
 
-# PrusaSlicer 2.7.2 estimates of the files below (0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA): time,
-# grams, per caliber and part ("drawer-foam": v1's foam drawer, "drawer-light": the light one). Refreshed by hand after
-# a change (see the README).
+# PrusaSlicer 2.7.2 estimates of the files below (0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid): time, grams,
+# per caliber and part. PLA for the sleeve (standing), the drawers (flat; "drawer-light": the foam cartridge slider's) and
+# the fit test pieces; PETG with the cartridge inserts' cassette settings for the silica cassette and lid. PrusaSlicer
+# warns about the tall, thin cassette's stability: print it with a brim. Refreshed by hand after a change (see the README;
+# tools/estimates.py tells which).
 SLICED = {
-    "9mm-luger": {"sleeve": ("7h44", 75.9), "drawer": ("6h57", 66.8), "drawer-foam": ("5h18", 52.2), "drawer-light": ("3h30", 36.1),
-                  "coupon-sleeve": ("1h31", 16.1), "coupon-drawer": ("1h28", 13.4)},
-    "45-acp": {"sleeve": ("11h17", 115.4), "drawer": ("10h14", 110.6), "drawer-light": ("4h49", 51.7), "coupon-sleeve": ("1h46", 19.1), "coupon-drawer": ("1h29", 14.4)},
-    "38-tpc": {"sleeve": ("7h46", 75.9), "drawer": ("6h58", 66.9), "drawer-light": ("3h31", 36.1), "coupon-sleeve": ("1h31", 16.1), "coupon-drawer": ("1h28", 13.4)},
-    "357-mag": {"sleeve": ("9h49", 99.5), "drawer": ("11h21", 104.1), "drawer-light": ("4h56", 51.0), "coupon-sleeve": ("1h45", 18.9), "coupon-drawer": ("1h48", 17.0)},
-    "22-lr": {"sleeve": ("5h50", 56.9), "drawer": ("6h03", 56.6), "drawer-light": ("2h43", 28.4), "coupon-sleeve": ("1h17", 13.3), "coupon-drawer": ("1h22", 13.0)},
-    "308-win": {"sleeve": ("13h35", 141.9), "drawer": ("17h34", 189.7), "drawer-light": ("8h04", 83.8), "coupon-sleeve": ("2h07", 23.1), "coupon-drawer": ("2h28", 23.2)},
-}
-# The silica versions (v4 here, the foam cartridge slider's v2): the longer sleeve in PLA as above, the cassette and its
-# lid in PETG with the cartridge inserts' cassette settings (0.4 mm nozzle). PrusaSlicer warns about the tall, thin
-# cassette's stability: print it with a brim.
-SLICED_SILICA = {
-    "9mm-luger": {"sleeve": ("8h01", 81.1), "cassette": ("1h02", 6.7), "cassette-lid": ("0h08", 1.2)},
-    "45-acp": {"sleeve": ("11h49", 121.5), "cassette": ("1h17", 8.7), "cassette-lid": ("0h09", 1.5)},
-    "38-tpc": {"sleeve": ("8h01", 81.1), "cassette": ("1h01", 6.7), "cassette-lid": ("0h08", 1.2)},
-    "357-mag": {"sleeve": ("10h23", 105.4), "cassette": ("1h26", 10.1), "cassette-lid": ("0h09", 1.4)},
-    "22-lr": {"sleeve": ("6h14", 61.3), "cassette": ("0h46", 4.7), "cassette-lid": ("0h06", 1.0)},
-    "308-win": {"sleeve": ("14h09", 149.0), "cassette": ("2h18", 18.7), "cassette-lid": ("0h09", 1.4)},
+    "9mm-luger": {"sleeve": ("8h01", 81.1), "drawer": ("6h57", 66.8), "drawer-light": ("3h30", 36.1),
+                  "coupon-sleeve": ("1h31", 16.1), "coupon-drawer": ("1h28", 13.4), "cassette": ("1h02", 6.7), "cassette-lid": ("0h08", 1.2)},
+    "45-acp": {"sleeve": ("11h49", 121.5), "drawer": ("10h14", 110.6), "drawer-light": ("4h49", 51.7),
+               "coupon-sleeve": ("1h46", 19.1), "coupon-drawer": ("1h29", 14.4), "cassette": ("1h17", 8.7), "cassette-lid": ("0h09", 1.5)},
+    "38-tpc": {"sleeve": ("8h01", 81.1), "drawer": ("6h58", 66.9), "drawer-light": ("3h31", 36.1),
+               "coupon-sleeve": ("1h31", 16.1), "coupon-drawer": ("1h28", 13.4), "cassette": ("1h01", 6.7), "cassette-lid": ("0h08", 1.2)},
+    "357-mag": {"sleeve": ("10h23", 105.4), "drawer": ("11h21", 104.1), "drawer-light": ("4h56", 51.0),
+                "coupon-sleeve": ("1h45", 18.9), "coupon-drawer": ("1h48", 17.0), "cassette": ("1h26", 10.1), "cassette-lid": ("0h09", 1.4)},
+    "22-lr": {"sleeve": ("6h14", 61.3), "drawer": ("6h03", 56.6), "drawer-light": ("2h43", 28.4),
+              "coupon-sleeve": ("1h17", 13.3), "coupon-drawer": ("1h22", 13.0), "cassette": ("0h46", 4.7), "cassette-lid": ("0h06", 1.0)},
+    "308-win": {"sleeve": ("14h09", 149.0), "drawer": ("17h34", 189.7), "drawer-light": ("8h04", 83.8),
+                "coupon-sleeve": ("2h07", 23.1), "coupon-drawer": ("2h28", 23.2), "cassette": ("2h18", 18.7), "cassette-lid": ("0h09", 1.4)},
 }
 
 
@@ -87,12 +64,8 @@ def tsum(*ts):
     return f"{m // 60}h{m % 60:02d}"
 
 
-def sha(p):
-    return hashlib.sha1(p.read_bytes()).hexdigest()
-
-
-def sliced(cid, part, table=None):
-    t = (SLICED if table is None else table).get(cid, {}).get(part)
+def sliced(cid, part):
+    t = SLICED.get(cid, {}).get(part)
     if t is None:                                      # not sliced yet: slice it and add it above
         print(f"  no slicer estimate for {cid} {part}", flush=True)
         return ("0h00", 0.0)
@@ -174,7 +147,7 @@ def silica_intro(box, rel, cas_at, gel_g, end_y):
         S_(f"Fill the cassette with about {gel_g:g} g of silica gel beads and press the lid on: its lip locates inside the walls.",
            {**GHOST, "caslid": {"alpha": 1, "move": [0, 0, -lift]}}, 1.4, 1.6),
         S_("With the drawer out, slide the cassette into the sleeve, lid up…", {**GHOST, "cassette": {"move": [0, y_in, 0]}}, 2.4, 0.4),
-        S_(f"…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
+        S_("…to the closed end. 1.0 mm vent slots in its two long walls and in the lid let the air at the silica.",
            {**GHOST, "cassette": {"hl": 1}}, 0.4, 2.4),
         S_((f"Push the drawer in: it stops by its front plate, {C.REAR_CLR:g} mm clear of the cassette, which stays at the back. "
             if end_y == 0 else f"Put the drawer back in front of it: shut, the drawer stops by its front plate, {C.REAR_CLR:g} mm "
@@ -187,13 +160,13 @@ GHOST, SOLID = {"sleeve": {"alpha": 0.3}}, {"sleeve": {"alpha": 1}}
 HL_ALL, HL_D = {"latch": {"hl": 1}}, {"drawer-latch": {"hl": 1}}
 
 
-def std_animation(box, ov, rel, silica=None):
+def std_animation(box, ov, rel, silica):
     S_, oy = C.S_, -(C.LD - 30.0)
-    start, xitems, xsteps = silica_intro(box, rel, *silica, 0.0) if silica else (0.0, [], [])
+    start, xitems, xsteps = silica_intro(box, rel, *silica, 0.0)
     sleeve, d, lat, arrows = anim_items(box, ov, rel, start)
     sitems, ssteps = stack_part(box, ov, rel, False)
     yb = C.ARM_B[1] - 2.0
-    return {"name": "The silica cassette, opening, shutting and stacking" if silica else "Opening, shutting and stacking",
+    return {"name": "The silica cassette, opening, shutting and stacking",
             "items": [sleeve] + d + lat + arrows + xitems + sitems, "steps": xsteps + [
         S_(f"Shut. Two arms in the drawer's sides carry {C.BUMP:g} mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
            {**GHOST, **HL_ALL}, 1.0, 2.6),
@@ -207,23 +180,21 @@ def std_animation(box, ov, rel, silica=None):
         S_("Shut.", SOLID, 0.6, 1.2)] + ssteps}
 
 
-def foam_animation(box, ov, rel, pads, posts, silica=None):
+def foam_animation(box, ov, rel, pads, posts, silica):
     S_, oy = C.S_, -(C.LD - 30.0)
-    start, xitems, xsteps = silica_intro(box, rel, *silica, oy) if silica else (oy, [], [])
+    start, xitems, xsteps = silica_intro(box, rel, *silica, oy)
     sleeve, d, lat, arrows = anim_items(box, ov, rel, start, foam=True)
     lift = 40
     pad = C.A_item("pad", rel + f"{C.CID}_foam-pad.stl", "Foam pad", C_PAD, (0, start, C.HD - F.RECESS + lift), ["drawer"], alpha=0)
     d[1] = {**d[1], "at": [0, round(start, 2), lift + 30], "alpha": 0}
     sitems, ssteps = stack_part(box, ov, rel, True)
-    return {"name": "The silica cassette, the foam pad, shutting and stacking" if silica else "The foam pad, shutting and stacking",
+    return {"name": "The silica cassette, the foam pad, shutting and stacking",
             "items": [sleeve] + d + [pad] + lat + arrows + xitems + sitems, "steps": xsteps + [
-        S_(f"The foam drawer, pulled out of its sleeve: under the pad there's only the floor and {len(posts)} posts that carry the pad."
-           if posts else f"The foam drawer, pulled out of its sleeve: a {F.RECESS:.2f} mm recess over the holes takes the pad.", {}, 0.4, 2.2),
+        S_(f"The foam drawer, pulled out of its sleeve: under the pad there's only the floor and {len(posts)} posts that carry the pad.", {}, 0.4, 2.2),
         S_(f"Cut the pad from {F.SHEET_PAD} mm closed-cell foam (cut sheet included) and drop it into the recess.",
            {"pad": {"alpha": 1, "move": [0, 0, -lift], "hl": 1}}, 1.4, 1.6),
-        S_(f"The rounds go in through the pad's Ø{pads['dia']:.2f} holes (0.90 × the {C.case_base()} mm case base) " +
-           ("and stand on the floor; the foam holds them upright and stops them rattling." if posts else
-            "into the hexagonal holes under it. The foam is there to stop them rattling."),
+        S_(f"The rounds go in through the pad's Ø{pads['dia']:.2f} holes (0.90 × the {C.case_base()} mm case base) "
+           "and stand on the floor; the foam holds them upright and stops them rattling.",
            {"rounds": {"alpha": 1, "move": [0, 0, -lift - 30]}}, 1.6, 2.6),
         S_("Push the drawer in by the front plate (sleeve shown see-through)…", {**GHOST, "drawer": {"move": [0, -oy - 4, 0]}, "push": {}, **HL_D}, 2.4, 0.3),
         S_(f"…until the {C.BUMP:g} mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. "
@@ -232,39 +203,37 @@ def foam_animation(box, ov, rel, pads, posts, silica=None):
 
 
 def build_caliber(prod, ver, spec, cid):
-    """One caliber of one version: writes <prod>/models/<ver>/<cid>/ and returns its config.json entry."""
+    """One caliber: writes <prod>/models/<ver>/<cid>/ and returns its config.json entry."""
     C.set_caliber(cid)
-    CAL, V8 = C.CAL, C.V8
+    CAL, INS = C.CAL, C.INS
     out, rel, st = prod / "models" / ver / cid, f"models/{ver}/{cid}/", cid
     for f in out.rglob("*") if out.exists() else []:
         if f.is_file():
             f.unlink()
-    drawers, silica = spec["drawers"], spec.get("silica", False)
-    foam_kind = next((k for k in drawers.values() if k != "std"), None)
-    C.BAY = SILICA_T + SILICA_CLR if silica else 0.0       # a longer sleeve: room for the silica cassette
-    box, S, D, _, rep, extra = C.build(next(m for m in C.CONCEPTS if m["key"] == "d"))
+    foam = spec["drawer"] == "light"
+    C.BAY = 0.0                                             # the fit test: cut from the sleeve without the bay (the same
+    box0, S0, D0, _ = C.build()                             # piece, and the file its slicer estimate was made from)
+    dc, sc, sy1 = C.coupons(box0, S0, D0)
+    C.BAY = SILICA_T + SILICA_CLR                           # a longer sleeve: room for the silica cassette
+    box, S, D, rep = C.build()
     fl = box.floor
     F.save(C.stand_pose(S, box.ls), out / f"{st}_sleeve.stl")
-    if silica:
-        cb, cl, gel_g = silica_cassette(box, S, D, rep)
-        cas_z = round(F.save(cb, out / f"{st}_silica-cassette.stl") - fl, 2)
-        lid_z = round(F.save(cl, out / f"{st}_silica-cassette-lid.stl", flip_it=True) - fl, 2)   # plate on the bed, lip up
-    if "std" in drawers.values():
-        F.save(D, out / f"{st}_drawer.stl")
+    cb, cl, gel_g = silica_cassette(box, S, D, rep)
+    cas_z = round(F.save(cb, out / f"{st}_silica-cassette.stl") - fl, 2)
+    lid_z = round(F.save(cl, out / f"{st}_silica-cassette-lid.stl", flip_it=True) - fl, 2)   # plate on the bed, lip up
     pads = posts = dias = None
-    if foam_kind:
+    if foam:
         Df, pads = C.foam_pad(box, D)
-        if foam_kind == "light":
-            cav = C.rect(C.X0 + C.PAD_INSET, 0.8, C.X0 + C.WD - C.PAD_INSET, C.LD - 1.2)     # the recess, all the way down
-            light, posts = F.lighten(Df, cav, C.holes(), CAL["rim"], CAL["opening"], fl, fl + CAL["floor"], fl + C.HD - F.RECESS, POST_SPACING)
-            rep["light_saves_g"] = round(grams(Df, PLA) - grams(light, PLA), 1)
-            rep["posts"] = [[round(x, 2), round(y, 2), round(r, 2)] for x, y, r in posts]
-            rounds = F.stand_in_rounds(CAL, C.holes(), fl + CAL["floor"])
-            rep["rounds_overlap_mm3"] = round((rounds ^ light).volume(), 3)
-            assert rep["rounds_overlap_mm3"] < 0.01, rep
-            Df = light
-            pads["overlap"] = round((pads["solid"] ^ Df).volume(), 3)
-            assert pads["overlap"] < 0.5, pads["overlap"]
+        cav = C.rect(C.X0 + C.PAD_INSET, 0.8, C.X0 + C.WD - C.PAD_INSET, C.LD - 1.2)     # the recess, all the way down
+        light, posts = F.lighten(Df, cav, C.holes(), CAL["rim"], CAL["opening"], fl, fl + CAL["floor"], fl + C.HD - F.RECESS, POST_SPACING)
+        rep["light_saves_g"] = round(grams(Df, PLA) - grams(light, PLA), 1)
+        rep["posts"] = [[round(x, 2), round(y, 2), round(r, 2)] for x, y, r in posts]
+        rounds = F.stand_in_rounds(CAL, C.holes(), fl + CAL["floor"])
+        rep["rounds_overlap_mm3"] = round((rounds ^ light).volume(), 3)
+        assert rep["rounds_overlap_mm3"] < 0.01, rep
+        Df = light
+        pads["overlap"] = round((pads["solid"] ^ Df).volume(), 3)
+        assert pads["overlap"] < 0.5, pads["overlap"]
         assert C.components(Df) == 1
         rep["foam_shut_overlap_mm3"] = round((S ^ Df).volume(), 3)
         assert rep["foam_shut_overlap_mm3"] < 0.01, rep
@@ -272,129 +241,79 @@ def build_caliber(prod, ver, spec, cid):
         rep["drawer_foam_g"] = grams(Df, PLA)
         F.save(Df, out / f"{st}_drawer-foam.stl")
         F.save(pads["solid"], out / f"{st}_foam-pad.stl")
-        if prod == PROD:
-            tag, title = f"{V8['name']} slider {ver}", f"Cartridge slider {ver}, {V8['name']}"
-        else:
-            words = prod.name.replace("-", " ")
-            tag, title = f"{V8['name']} {words.replace('cartridge ', '')} {ver}", f"{words.capitalize()} {ver}, {V8['name']}"
+        words = prod.name.replace("-", " ")
+        tag, title = f"{INS['name']} {words.replace('cartridge ', '')} {ver}", f"{words.capitalize()} {ver}, {INS['name']}"
         dias = C.pad_svg(out / f"{st}_foam-pad_6.35mm.svg", pads, tag, title)
-    if silica:                                              # the fit test is v3's: cut from the sleeve without the bay
-        C.BAY = 0.0
-        box0, S0, D0, _, _, extra0 = C.build(next(m for m in C.CONCEPTS if m["key"] == "d"))
-        C.BAY = SILICA_T + SILICA_CLR
-        dc, sc, sy1 = C.coupons("d", box0, S0, D0, extra0)
     else:
-        dc, sc, sy1 = C.coupons("d", box, S, D, extra)
+        F.save(D, out / f"{st}_drawer.stl")
     F.save(dc, out / f"{st}_coupon-drawer.stl")
     F.save(C.stand_pose(sc, sy1), out / f"{st}_coupon-sleeve.stl")
-    ov = C.overlays("d", box, S, D, extra, out, st)
-    (out / ov.pop("coupon_sleeve")).unlink()                # the fit test's overlay: only the prototype's animation uses it
-    if cid == "9mm-luger":                                  # the prototype's parts: its slicer estimates hold for them
-        c1 = PROD / "prototype" / "c1" / cid
-        same = {"sleeve": c1 / "d-locking-stack" / f"{cid}_c1d_sleeve.stl", "drawer": c1 / "d-locking-stack" / f"{cid}_c1d_drawer.stl",
-                "drawer-foam": c1 / "e-foam-drawer" / f"{cid}_c1e_drawer.stl",
-                "coupon-sleeve": c1 / "d-locking-stack" / f"{cid}_c1d_coupon-sleeve.stl", "coupon-drawer": c1 / "d-locking-stack" / f"{cid}_c1d_coupon-drawer.stl"}
-        rep["same_as_prototype"] = {k: sha(out / f"{st}_{k}.stl") == sha(p) for k, p in same.items()
-                                    if (out / f"{st}_{k}.stl").exists() and not (silica and k == "sleeve")}
+    ov = C.overlays(box, S, D, out, st)
     print(ver, cid, json.dumps(rep), flush=True)
 
-    T = {k: sliced(cid, k) for k in ("sleeve", "drawer", "coupon-sleeve", "coupon-drawer")}
-    if silica:
-        T.update({k: sliced(cid, k, SLICED_SILICA) for k in ("sleeve", "cassette", "cassette-lid")})
-    if foam_kind:
-        T["drawer-foam"] = sliced(cid, "drawer-light" if foam_kind == "light" else "drawer-foam")
+    T = {k: sliced(cid, k) for k in ("sleeve", "coupon-sleeve", "coupon-drawer", "cassette", "cassette-lid")}
+    T["drawer"] = sliced(cid, "drawer-light" if foam else "drawer")
     pitch = round(box.hs, 2)
     oy = round(-(C.LD - 30.0), 2)
     fit_t, fit_g = tsum(T["coupon-sleeve"][0], T["coupon-drawer"][0]), round(T["coupon-sleeve"][1] + T["coupon-drawer"][1], 1)
-    names = {"insert": "drawer.stl" if drawers["insert"] == "std" else "drawer-foam.stl", "insert_foam": "drawer-foam.stl",
-             "sleeve": "sleeve.stl", "foam_pad": "foam-pad.stl", "cut_sheet": "foam-pad_6.35mm.svg",
-             "coupon_sleeve": "coupon-sleeve.stl", "coupon_drawer": "coupon-drawer.stl"}
-    keep = set(drawers) | {"sleeve", "coupon_sleeve", "coupon_drawer"} | ({"foam_pad", "cut_sheet"} if foam_kind else set())
-    files = {k: rel + f"{st}_{v}" for k, v in names.items() if k in keep}
-    if silica:
-        files.update(silica_cassette=rel + f"{st}_silica-cassette.stl", silica_cassette_lid=rel + f"{st}_silica-cassette-lid.stl")
-    foam_keys = [k for k, v in drawers.items() if v != "std"]
+    files = {"insert": rel + f"{st}_drawer{'-foam' if foam else ''}.stl", "sleeve": rel + f"{st}_sleeve.stl",
+             "coupon_sleeve": rel + f"{st}_coupon-sleeve.stl", "coupon_drawer": rel + f"{st}_coupon-drawer.stl"}
+    if foam:
+        files.update(foam_pad=rel + f"{st}_foam-pad.stl", cut_sheet=rel + f"{st}_foam-pad_6.35mm.svg")
+    files.update(silica_cassette=rel + f"{st}_silica-cassette.stl", silica_cassette_lid=rel + f"{st}_silica-cassette-lid.stl")
     rows, n = f"{C.ROWS} rows of {C.COLS}", len(C.holes())
     area = round(pads["cs"].area() / 100, 1) if pads else None
-
-    def drawer_t(kind):
-        return T["drawer"] if kind == "std" else T["drawer-foam"]
-
-    def kind_specs(kind):
-        t_, g_ = drawer_t(kind)
-        o = {}
-        if kind == "std":
-            o["Drawer"] = (f"hexagonal holes {CAL['d']:.2f} across flats × {CAL['depth']:.2f} deep (the cartridge inserts v8 hole), "
-                           f"{rows} at {C.PX} × {C.PY} mm")
-        else:
-            o["Drawer"] = ((f"light foam drawer: under the {F.SHEET_PAD} mm closed-cell foam pad only the {CAL['floor']} mm floor with "
-                            f"Ø{CAL['opening']:.2f} openings and {len(posts)} posts (Ø{2 * min(r for _, _, r in posts):.1f}) that carry the pad; "
-                            "the rounds stand on the floor and the foam holds them upright") if kind == "light" else
-                           f"the standard drawer with a {F.RECESS:.2f} mm recess over the holes for a {F.SHEET_PAD} mm closed-cell foam pad")
-            o["Foam pad"] = (f"{area} cm² of {F.SHEET_PAD} mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø{pads['dia']:.2f} (0.90 × the "
-                             f"{C.case_base()} mm case base; fit strip {dias[0]}–{dias[-1]}); cut sheet {st}_foam-pad_6.35mm.svg")
-        o["Print"] = (f"about {tsum(T['sleeve'][0], t_)}, {round(T['sleeve'][1] + g_, 1)} g PLA: sleeve {T['sleeve'][0]}, {T['sleeve'][1]} g "
-                      f"standing on its closed end; {'drawer' if kind == 'std' else 'foam drawer'} {t_}, {g_} g flat (slicer estimates)")
-        return o
-
-    main_kind = drawers["insert"]
     use = "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove."
+    bay = SILICA_T + SILICA_CLR
     specs = {
-        "Holds": (f"{n} rounds of {V8['name']}, case head down in hexagonal holes ({rows})" if main_kind == "std" else
-                  f"{n} rounds of {V8['name']}, case head down through a foam pad onto the drawer floor ({rows})"),
-        "Box": f"{rep['box_mm'][0]} × {rep['box_mm'][1]} × {rep['box_mm'][2]} mm with the ribs; boxes stack {pitch:g} mm apart",
-        **kind_specs(main_kind),
-        "Use": use if main_kind == "std" else "Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. " + use,
+        "Holds": (f"{n} rounds of {INS['name']}, case head down through a foam pad onto the drawer floor ({rows})" if foam else
+                  f"{n} rounds of {INS['name']}, case head down in hexagonal holes ({rows})"),
+        "Box": f"{rep['box_mm'][0]} × {rep['box_mm'][1]} × {rep['box_mm'][2]} mm with the ribs; boxes stack {pitch:g} mm apart"}
+    if foam:
+        specs["Drawer"] = (f"light foam drawer: under the {F.SHEET_PAD} mm closed-cell foam pad only the {CAL['floor']} mm floor with "
+                           f"Ø{CAL['opening']:.2f} openings and {len(posts)} posts (Ø{2 * min(r for _, _, r in posts):.1f}) that carry the pad; "
+                           "the rounds stand on the floor and the foam holds them upright")
+        specs["Foam pad"] = (f"{area} cm² of {F.SHEET_PAD} mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø{pads['dia']:.2f} (0.90 × the "
+                             f"{C.case_base()} mm case base; fit strip {dias[0]}–{dias[-1]}); cut sheet {st}_foam-pad_6.35mm.svg")
+    else:
+        specs["Drawer"] = (f"hexagonal holes {CAL['d']:.2f} across flats × {CAL['depth']:.2f} deep (the cartridge inserts' hole), "
+                           f"{rows} at {C.PX} × {C.PY} mm")
+    specs.update({
+        "Print": (f"about {tsum(T['sleeve'][0], T['drawer'][0])}, {round(T['sleeve'][1] + T['drawer'][1], 1)} g PLA: sleeve {T['sleeve'][0]}, "
+                  f"{T['sleeve'][1]} g standing on its closed end; {'foam drawer' if foam else 'drawer'} {T['drawer'][0]}, {T['drawer'][1]} g "
+                  "flat (slicer estimates)"),
+        "Use": ("Cut the pad from the cut sheet (try the fit strip first) and drop it into the drawer. " if foam else "") + use,
         "Holds shut": f"two {C.BUMP:g} mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
         "Fit": f"{C.CLR} mm per side drawer to sleeve; rounds {rep['rounds_to_roof_mm']} mm under the roof",
         "Fit test": f"print {st}_coupon-sleeve.stl (standing, with a brim) and {st}_coupon-drawer.stl first: about {fit_t}, {fit_g} g",
-    }
-    if silica:
-        specs["Silica"] = (f"optional: a cassette of about {gel_g:g} g of silica gel in a {SILICA_T + SILICA_CLR:g} mm bay at the closed end "
-                           f"(the sleeve is that much longer), behind 1.0 mm vent slots in its long walls and lid; slid in with the "
-                           f"drawer out, it stays {C.REAR_CLR:g} mm behind the shut drawer. Cassette {T['cassette'][0]}, {T['cassette'][1]} g "
-                           f"(standing, with a brim) and lid {T['cassette-lid'][0]}, {T['cassette-lid'][1]} g PETG. The ribs keep v3's length: boxes with and "
-                           "without the bay stack, fronts in line")
-    one = len(drawers) == 1                                 # one drawer: nothing to filter by variant
+        "Silica": (f"optional: a cassette of about {gel_g:g} g of silica gel in a {bay:g} mm bay at the closed end, behind 1.0 mm vent "
+                   f"slots in its long walls and lid; slid in with the drawer out, it stays {C.REAR_CLR:g} mm behind the shut drawer. "
+                   f"Cassette {T['cassette'][0]}, {T['cassette'][1]} g (standing, with a brim) and lid {T['cassette-lid'][0]}, "
+                   f"{T['cassette-lid'][1]} g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line")})
     parts = [{"file": files["sleeve"], "name": "Sleeve", "color": C.C_SLEEVE, "at": [0, 0, -round(fl, 2)], "stand": True}]
-    if foam_kind:
-        parts.append({"file": files["foam_pad"], "name": "Foam pad", "color": C_PAD, "at": [0, 0, round(C.HD - F.RECESS, 2)],
-                      **({} if one else {"variants": foam_keys}), "with_drawer": True})
-    print_parts = [{"name": "Sleeve", "time": T["sleeve"][0], "g": T["sleeve"][1]}]
-    if silica:
-        parts += [{"file": files["silica_cassette"], "name": "Silica cassette", "color": C_CAS, "at": [0, 0, cas_z]},
-                  {"file": files["silica_cassette_lid"], "name": "Silica cassette lid", "color": C_LID, "at": [0, 0, lid_z], "flip": True}]
-    for k, kind in drawers.items():
-        t_, g_ = drawer_t(kind)
-        print_parts.append({"name": "Drawer" if kind == "std" else "Foam drawer", "time": t_, "g": g_, **({} if one else {"variants": [k]})})
-    if silica:
-        print_parts += [{"name": "Silica cassette", "time": T["cassette"][0], "g": T["cassette"][1], "mat": "petg"},
-                        {"name": "Silica cassette lid", "time": T["cassette-lid"][0], "g": T["cassette-lid"][1], "mat": "petg"}]
-    if foam_kind:
-        print_parts.append({"name": f"Foam pad (cut, {F.SHEET_PAD} mm sheet)", "mat": "foam", "area_cm2": area, "thickness": F.SHEET_PAD,
-                            **({} if one else {"variants": foam_keys})})
+    if foam:
+        parts.append({"file": files["foam_pad"], "name": "Foam pad", "color": C_PAD, "at": [0, 0, round(C.HD - F.RECESS, 2)], "with_drawer": True})
+    parts += [{"file": files["silica_cassette"], "name": "Silica cassette", "color": C_CAS, "at": [0, 0, cas_z]},
+              {"file": files["silica_cassette_lid"], "name": "Silica cassette lid", "color": C_LID, "at": [0, 0, lid_z], "flip": True}]
+    print_parts = [{"name": "Sleeve", "time": T["sleeve"][0], "g": T["sleeve"][1]},
+                   {"name": "Foam drawer" if foam else "Drawer", "time": T["drawer"][0], "g": T["drawer"][1]},
+                   {"name": "Silica cassette", "time": T["cassette"][0], "g": T["cassette"][1], "mat": "petg"},
+                   {"name": "Silica cassette lid", "time": T["cassette-lid"][0], "g": T["cassette-lid"][1], "mat": "petg"}]
+    if foam:
+        print_parts.append({"name": f"Foam pad (cut, {F.SHEET_PAD} mm sheet)", "mat": "foam", "area_cm2": area, "thickness": F.SHEET_PAD})
     print_parts.append({"name": "Fit test pieces (once)", "time": fit_t, "g": fit_g, "once": True})
-    anims = []
-    for k, kind in drawers.items():
-        sil = (lid_z, gel_g) if silica else None
-        a = std_animation(box, ov, rel, sil) if kind == "std" else foam_animation(box, ov, rel, pads, posts, sil)
-        anims.append({"name": a["name"], **({} if one else {"variants": [k]}), "items": a["items"], "steps": a["steps"]})
-    note = "The chosen design from prototype C1 (C1-D, locking stack)."
-    if cid != "9mm-luger":
-        note += (" C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, "
-                 "pitch and height.")
+    a = foam_animation(box, ov, rel, pads, posts, (lid_z, gel_g)) if foam else std_animation(box, ov, rel, (lid_z, gel_g))
+    note = ("From prototype C1 (concept D, locking stack), prototyped in 9mm Luger" +
+            (". " if cid == "9mm-luger" else ": this caliber is the same box sized from the cartridge inserts' hole, pitch and height. "))
     if cid == "308-win":
-        note += (" Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand "
-                 f"{CAL['oal']} mm high.")
-    note += (" Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, "
+        note += f"Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand {CAL['oal']} mm high. "
+    note += ("Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, "
              "so print the fit test first.")
-    if posts:
+    if foam:
         note += " Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first."
-    if silica:
-        note += (f" Silica cassette: the sleeve is {SILICA_T + SILICA_CLR:g} mm longer for it; the drawer, the fit test and the stacking "
-                 f"are unchanged. The {SILICA_T:g} mm cassette size is an assumption, not a tested humidity figure.")
+    note += f" Silica cassette: the {SILICA_T:g} mm cassette size is an assumption, not a tested humidity figure."
     cal = {
-        "id": cid, "name": V8["name"], "label": V8["label"], "color": V8["color"], "capacity": n,
+        "id": cid, "name": INS["name"], "label": INS["label"], "color": INS["color"], "capacity": n,
         "cartridge": {"rim_diameter": CAL["rim"], "overall_length": CAL["oal"], "case_base_diameter": C.case_base()},
         "height": round(C.HD, 2), "hole_depth": round(CAL["depth"], 2),
         "holes": [[round(x, 2), round(y, 2)] for x, y in C.holes()],
@@ -403,61 +322,36 @@ def build_caliber(prod, ver, spec, cid):
         "files": files,
         "parts": parts,
         "specs": specs,
-    }
-    if silica:
-        cal["silica_g"] = gel_g
-    if not one:
-        cal["variant_specs"] = {k: kind_specs(kind) for k, kind in drawers.items() if k != "insert"}
-    cal.update({"print_parts": print_parts,
-                "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
-                "stack_extra": C.RIB[2], "animations": anims, "note": note})
+        "silica_g": gel_g,
+        "print_parts": print_parts,
+        "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+        "stack_extra": C.RIB[2], "animations": [a], "note": note}
     (out / "checks.json").write_text(json.dumps(rep, indent=1) + "\n")
     return cal
 
 
-def build_version(prod, ver, spec):
-    cals = [build_caliber(prod, ver, spec, cid) for cid in spec["calibers"]]
-    C.set_caliber("9mm-luger")
+def write_config(prod, spec, top):
+    """Build version spec["key"] for every caliber and write config.json; `top` holds the product's own fields (title,
+    description, variants, unit)."""
+    ver = spec["key"]
+    cals = [build_caliber(prod, ver, spec, cid) for cid in ALL]
+    C.set_caliber(ALL[0])
     C.BAY = 0.0
-    return {"title": spec["title"], "version": spec["version"], "design": "C1-D", "description": spec["description"], "calibers": cals}
-
-
-def inherit(new, ver, base):
-    """Store version ver as differences from version base (tools/configlib.py)."""
-    e = new[ver]
-    cals = configlib.compact({"versions": new}, base, e["calibers"])
-    new[ver] = {**{k: v for k, v in e.items() if k != "calibers"}, "inherits": base, "calibers": cals}
-
-
-def write_config(prod, versions, which, top):
-    """Build the versions named in `which`, keep the others' stored config.json entries (newest first); `top` holds the
-    product's own fields (title, description, variants, unit)."""
-    cfg_p = prod / "config.json"
-    cfg = json.loads(cfg_p.read_text()) if cfg_p.exists() else {}
-    old = cfg.get("versions", {})
-    new = {ver: build_version(prod, ver, spec) if ver in which else old[ver] for ver, spec in versions.items() if ver in which or ver in old}
-    for ver in which:
-        if versions[ver].get("inherits") in new:
-            inherit(new, ver, versions[ver]["inherits"])
-    names = {c["id"]: c["name"] for v in configlib.resolve({"versions": new})["versions"].values() for c in v["calibers"]}
-    cfg.update(top)
-    cfg["status"] = next(iter(new))
-    cfg["calibers"] = {cid: names[cid] for cid in ALL if cid in names}
-    cfg["variants"] = top["variants"]
-    cfg["unit"] = top["unit"]
-    cfg["versions"] = new
-    cfg_p.write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n")
+    cfg = {"title": top["title"], "description": top["description"], "status": ver, "calibers": {c["id"]: c["name"] for c in cals},
+           "variants": top["variants"], "unit": top["unit"],
+           "versions": {ver: {"title": spec["title"], "version": spec["version"], "design": "C1-D", "description": spec["description"],
+                              "calibers": cals}}}
+    (prod / "config.json").write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n")
     subprocess.run([sys.executable, str(ROOT / "tools" / "viewer_meshes.py")], check=True, cwd=ROOT)
 
 
 def main():
-    write_config(PROD, VERSIONS, sys.argv[1:] or list(VERSIONS), {
+    write_config(PROD, VERSION, {
         "title": "Cartridge slider",
         "description": "A stackable box for 50 rounds in six calibers: a sleeve and a click drawer with our hexagonal holes "
-                       "(prototype C1's concept D). v3 (models/v3) has every caliber; the foam drawer is now its own product, "
-                       "the foam cartridge slider. v2 and v1 (9mm Luger, standard and foam drawers) stay in models/v2 and "
-                       "models/v1, the other C1 concepts in prototype/c1.",
-        "variants": {"insert": "Standard drawer", "insert_foam": "Foam drawer"},
+                       "(prototype C1's concept D), with a bay at the closed end for an optional silica cassette. The foam "
+                       "drawer is its own product, the foam cartridge slider.",
+        "variants": {"insert": "Standard drawer"},
         "unit": "Box"})
 
 

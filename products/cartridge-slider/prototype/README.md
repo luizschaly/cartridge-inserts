@@ -1,9 +1,12 @@
 # Prototypes
 
-Design iterations of the cartridge slider. Each iteration has its own folder (`c1/`, `c2/` …); earlier rounds stay for
-comparison until a design is chosen.
+Design iterations of the cartridge slider. Each iteration gets its own folder (`c2/`, `c3/` …) and shows up in the
+viewer under **Prototypes** by itself. None are in development right now.
 
-- **C1: sleeve and drawer, five ways** (9mm Luger). D was chosen and is v1. See [`c1/README.md`](c1/README.md).
+- **C1: sleeve and drawer, five ways** (9mm Luger): matchbox, click drawer, stop drawer, locking stack, foam drawer. D
+  (locking stack) was chosen and is the product's design; the foam drawer became the foam cartridge slider. C1 is in the
+  repository's history:
+  [`a538232`](https://github.com/luizschaly/gun-3d-accessories/tree/a538232/products/cartridge-slider/prototype/c1).
 
 The folder layout, `prototype.json` and `model.json` work as in the cartridge inserts; see
 [`../../cartridge-inserts/prototype/README.md`](../../cartridge-inserts/prototype/README.md). One addition: a view item

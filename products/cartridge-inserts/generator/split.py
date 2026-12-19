@@ -2,7 +2,7 @@
 (prototype S1-D of the foam cartridge inserts).
 
     cd products/cartridge-inserts
-    python3 generator/split.py                 # the v8 trays, every caliber
+    python3 generator/split.py                 # the current trays, every caliber
     python3 generator/split.py 22-lr           # one or more calibers
 
 The tray is cut at y = 125 mm, in the middle of the centre cassette band, where there are no holes. Each half has one
@@ -18,7 +18,7 @@ the centre pocket twice, small, once on each side of the joint (one reads from e
 front half owns a plan region: everything in front of the joint plus its hook, less the room the other half's hook
 needs to slide. Both halves shrink by half of CLR, so every sliding face has CLR between them.
 
-Writes models/v8/<caliber>/<caliber>_insert-half.stl (or _insert-half-front/-back.stl) and the "split" entry of each
+Writes models/v10/<caliber>/<caliber>_insert-half.stl (or _insert-half-front/-back.stl) and the "split" entry of each
 caliber in config.json; keeps the slicer estimates already there. The foam cartridge inserts use the same code.
 """
 import json
@@ -157,7 +157,7 @@ def split_caliber(p, extra_check=None):
         facts[nm] = {"size_mm": [round(b[3] - b[0], 1), round(b[4] - b[1], 1), round(b[5] - b[2], 2)], "mass_g": grams(h, PLA)}
     over = (front ^ back).volume()
     assert over < 0.05, (cal["id"], "halves overlap", over)
-    clashes, bosses_ok = B.check({**p, "tray": both})
+    clashes, bosses_ok, _ = B.check({**p, "tray": both})
     assert not clashes and bosses_ok, (cal["id"], clashes, bosses_ok)
     pins = union3([ext(circle(1.85, x, y), 0.01, 3.99) for x, y in p["tray_pins"] + p["pins_cen"]])
     assert (both ^ pins).volume() < 0.05, (cal["id"], "pin holes")

@@ -7,13 +7,12 @@
 Two files are merged only if they have the same name and the same bytes, so a file keeps its name wherever it is used
 (the viewer's print planner and the slicer estimates go by name). The copy that stays is, in this order of preference:
 a released model rather than a prototype's; one in the plain product rather than its foam variant (cartridge inserts,
-then cartridge slider, then the foam products); the oldest version (old versions never change, newer ones are
-rebuilt). References are rewritten in every products/*/config.json (paths relative to the product folder) and every
-prototype model.json (paths relative to its folder); a reference may point into another product ("../cartridge-inserts/
-models/v8/..."). The generators write their own copies again when they rebuild; tools/build_all.py runs this afterwards,
+then cartridge slider, then the foam products). References are rewritten in every products/*/config.json (paths
+relative to the product folder) and every prototype model.json (paths relative to its folder); a reference may point
+into another product ("../cartridge-inserts/models/v10/..."). The generators write their own copies again when they rebuild; tools/build_all.py runs this afterwards,
 so the result is the same every time.
 
-Removing a version: run --check afterwards. A file another version or product uses must be moved, not deleted.
+Removing files: run --check afterwards. A file another product uses must be moved, not deleted.
 """
 import collections
 import hashlib

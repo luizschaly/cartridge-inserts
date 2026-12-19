@@ -257,7 +257,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 // repository root; read(path) is the same inside the chosen product's folder (BASE).
 let readRoot = path => fetch(path).then(r => { if (!r.ok) throw new Error(path + ": " + r.status); return r.arrayBuffer(); });
 let BASE = "";
-// "a/b/../c" -> "a/c": a product's file may live in another product ("../cartridge-inserts/models/v8/…")
+// "a/b/../c" -> "a/c": a product's file may live in another product ("../cartridge-inserts/models/v10/…")
 const normPath = p => p.split("/").reduce((o, s) => (s === ".." ? o.pop() : s !== "." && o.push(s), o), []).join("/");
 const read = path => readRoot(normPath(BASE + path));
 let localFiles = null;                                // [{path, file}] with repo-relative paths, in folder mode
@@ -725,29 +725,7 @@ async function useProduct(prod, rest) {
 }
 // A product's config.json may use the generic names: "items" for the button row and "files.main" for the model, "parts"
 // for extra parts ({file, at, color, name, flip}) and "specs" ({label: text}) for the info panel.
-// A version with "inherits": "<version>" lists, for each caliber, only what differs from that version's caliber (a key set
-// to null is removed); tools/configlib.py does the same in Python.
-function inherit(config) {
-  const vs = config.versions || {}, done = new Set();
-  const expand = (v, seen = []) => {
-    const e = vs[v];
-    if (done.has(v) || !e) return;
-    if (e.inherits && vs[e.inherits] && !seen.includes(e.inherits)) {
-      expand(e.inherits, [...seen, v]);
-      const parent = Object.fromEntries((vs[e.inherits].calibers || []).map(c => [c.id, c]));
-      e.calibers = (e.calibers || []).map(o => {
-        const c = structuredClone(parent[o.id] || {});
-        for (const [k, val] of Object.entries(o)) if (val === null) delete c[k]; else c[k] = val;
-        return c;
-      });
-    }
-    done.add(v);
-  };
-  Object.keys(vs).forEach(v => expand(v));
-  return config;
-}
 function normalise(config) {
-  inherit(config);
   for (const s of Object.values(config.versions || {})) {
     if (!s.calibers) s.calibers = s.items || [];
     for (const c of s.calibers) { c.files = c.files || {}; if (!c.files.insert && c.files.main) c.files.insert = c.files.main; }
@@ -774,7 +752,7 @@ function applyCurrentHash(hash, quiet) {
   let parts = decodeURIComponent(hash.replace(/^#/, "")).split("/").filter((x, i) => x || i);
   let version = VERSIONS[0];
   if (VERSIONS.includes(parts[0])) version = parts.shift();
-  else if (parts[0] && cfg.versions["v3.2"]) version = "v3.2";
+  else if (/^v\d+(\.\d+)*$/.test(parts[0] || "")) parts.shift();   // a version that is gone: the current one, same caliber
   const [id, variant, layers, flags = "", cmp] = parts;
   const fl = flags.split(",");
   if (layers) $("layers").value = layers;
@@ -801,11 +779,11 @@ function useVersion(version, id, variant, quiet) {
   const names = variantNames(), keys = Object.keys(names).filter(k => set.calibers.some(c => c.files[k]));
   $("variant").replaceChildren(...keys.map(k => new Option(names[k], k)));
   $("variant").value = keys.includes(variant) ? variant : "insert";
-  $("variant").hidden = keys.length < 2;                               // only v4 and v3.2 have a ridged variant
+  $("variant").hidden = keys.length < 2;
   $("casl").hidden = !set.calibers.some(sup);
   $("casn").textContent = set.calibers.some(c => c.supports) ? "Supports" : "Cassettes";
   $("splitl").hidden = !set.calibers.some(c => c.split);                // split trays for 180 mm beds
-  $("postsl").hidden = !set.calibers.some(c => c.files.post);          // v7 has no posts
+  $("postsl").hidden = !set.calibers.some(c => c.files.post);
   $("layers").hidden = !set.calibers.some(c => c.layer_pitch);         // stacking products only
   $("layers").options[0].text = cfg.unit ? "1 " + cfg.unit.toLowerCase() : "1 layer";
   $("openl").hidden = !set.calibers.some(c => c.open);                  // a drawer that slides out
@@ -828,7 +806,7 @@ function select(id, quiet) {
   const keep = pendingCmp || $("ccmp").value;
   $("ccmp").replaceChildren(new Option("Compare: off", ""), ...others.map(v => new Option("Compare with " + v, v)));
   $("ccmp").value = others.includes(keep) ? keep : "";
-  $("ccmp").disabled = !others.length; pendingCmp = "";
+  $("ccmp").disabled = !others.length; $("ccmp").hidden = !others.length; pendingCmp = "";   // one version: nothing to compare
   if (!quiet) show(false);
 }
 

@@ -86,10 +86,5 @@
  "pad_overlap_mm3": 0.0,
  "pad_hole": 8.94,
  "thinnest_foam_mm": 1.2,
- "drawer_foam_g": 41.2,
- "same_as_prototype": {
-  "drawer-foam": false,
-  "coupon-sleeve": true,
-  "coupon-drawer": true
- }
+ "drawer_foam_g": 41.2
 }

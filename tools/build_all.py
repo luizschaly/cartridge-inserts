@@ -1,11 +1,10 @@
 """Rebuild every product from its generator, in the order the generators depend on each other, then tidy up.
 
-    python3 tools/build_all.py                 the released versions of every product
-    python3 tools/build_all.py --prototypes    the same, then the prototypes (C1, S1, K1, K2): slower
+    python3 tools/build_all.py
 
-Order: the cartridge inserts first (v8 trays and cassettes, then their split halves, then v10's rail columns), because
-the foam cartridge inserts copy their cassettes and reuse their geometry; then the foam inserts v1 and v2, and v4 on v2;
-then the cartridge slider, whose generator the foam cartridge slider calls. After the generators:
+Order: the cartridge inserts first (trays, centre cassettes and rail columns, then their split halves), because the foam
+cartridge inserts use their cassettes and rail columns and reuse their geometry; then the foam inserts; then the
+cartridge slider, whose generator the foam cartridge slider calls. After the generators:
 
     tools/dedupe.py        the generators write every file again: store each identical file once
     tools/viewer_meshes.py the viewer's small copies (the generators skip it while this runs)
@@ -26,18 +25,9 @@ P = "products/"
 GENERATORS = [
     (P + "cartridge-inserts/generator/build.py", []),
     (P + "cartridge-inserts/generator/split.py", []),
-    (P + "cartridge-inserts/generator/rails.py", []),
-    (P + "foam-cartridge-inserts/generator/build.py", ["v1"]),
-    (P + "foam-cartridge-inserts/generator/build.py", ["v2"]),
-    (P + "foam-cartridge-inserts/generator/rails.py", []),
+    (P + "foam-cartridge-inserts/generator/build.py", []),
     (P + "cartridge-slider/generator/build.py", []),
     (P + "foam-cartridge-slider/generator/build.py", []),
-]
-PROTOTYPES = [
-    (P + "cartridge-slider/generator/build_c1.py", []),
-    (P + "foam-cartridge-inserts/generator/build_s1.py", []),
-    (P + "foam-cartridge-inserts/generator/build_k1.py", []),
-    (P + "foam-cartridge-inserts/generator/build_k2.py", []),
 ]
 AFTER = [
     ("tools/dedupe.py", []),
@@ -60,8 +50,7 @@ def run(script, args, env):
 
 def main(args):
     env = {**os.environ, "BUILD_ALL": "1"}
-    steps = GENERATORS + (PROTOTYPES if "--prototypes" in args else [])
-    for script, a in steps:
+    for script, a in GENERATORS:
         if run(script, a, env):
             print(f"stopped: {script} failed")
             return 1

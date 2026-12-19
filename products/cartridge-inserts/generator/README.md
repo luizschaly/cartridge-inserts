@@ -1,7 +1,6 @@
 # Generator
 
-The code that builds the current models (v8) from [`config.json`](../config.json). Only the latest design is kept
-here; older versions stay in `models/` as finished files.
+The code that builds the current models (v10) from [`config.json`](../config.json).
 
 ```
 cd products/cartridge-inserts
@@ -9,22 +8,21 @@ pip install -r generator/requirements.txt
 python3 generator/build.py                 # every caliber, about 15 s
 python3 generator/build.py 308-win         # one or more calibers
 python3 generator/split.py                 # the split halves (180 mm beds), every caliber, about 20 s
-python3 generator/rails.py                 # v10: the v8 trays and centre cassette with rail columns, about 10 s
 ```
 
-It writes `models/v8/<caliber>/*.stl`, refreshes the viewer's small copies of them (`viewer-meshes/`, with
+It writes `models/v10/<caliber>/*.stl`, refreshes the viewer's small copies of them (`viewer-meshes/`, with
 [`tools/viewer_meshes.py`](../../../tools/viewer_meshes.py)) and updates the computed fields of each caliber in `config.json` (sizes,
-layout, hole positions, cassette sizes, masses, file list). It reads each caliber's `cartridge` (rim diameter,
-overall length) and `capacity` from `config.json`, so to change a caliber edit those and run it again. Colours,
-notes and the slicer print estimates are not computed and are left as they are. Every run checks a two-layer stack
-with stand-in rounds for overlaps and that every part is watertight; it exits with an error if a check fails.
+layout, hole positions, support sizes, masses, file list, note). It reads each caliber's `cartridge` (rim diameter,
+overall length) and `capacity` from `config.json`, so to change a caliber edit those and run it again. Colours and the
+slicer print estimates are not computed and are left as they are. Every run checks a two-layer stack with stand-in
+rounds, the centre cassette and the rail columns for overlaps, that the rail columns are one piece and every part is
+watertight, and measures how much of the supports meets the tray above; it exits with an error if a check fails.
 
 | File | What it holds |
 |---|---|
 | `geometry.py` | shapes, text, the tray body (holes, knurl texture, end-face lettering, core pockets), the silica cassette |
 | `layout.py` | the tray outline and notches, the hole layout search, the .357 Magnum's 40 + 35 layout |
-| `build.py` | the v8 tray (centre pocket, bosses, pins), the cassettes, the checks, export and `config.json` update |
-| `rails.py` | v10: the rail columns that replace the end cassettes (the centre cassette stays), their checks against the v8 trays, slicer estimates and the v10 entries; the foam cartridge inserts' v4 uses it too |
+| `build.py` | the tray (centre pocket, bosses, pins), the centre cassette, the rail columns, the checks, export and `config.json` update |
 | `split.py` | the tray cut in two halves joined by slide-lock hooks, its checks and the `split` entry of each caliber; the foam cartridge inserts use it too |
 
 `split.py` rebuilds the tray with the joint band solid, cuts it at y = 125 mm and checks that each half is one piece
@@ -32,15 +30,11 @@ and fits 180 × 180 mm, that the halves don't overlap, that the assembled tray p
 keeps its pin holes. It keeps the slicer estimates in each `split` entry; re-slice the halves after changing them.
 Run it after `build.py`.
 
-`rails.py` copies each v8 caliber entry (tray files, split halves, centre cassette, estimates) into v10 and puts the
-rail columns in place of the end cassettes, so run it after `build.py` and `split.py`. It checks a two-layer stack with
-stand-in rounds against the v8 tray (no overlaps, the rail columns one piece) and measures how much of the supports meets
-the tray above (`models/v10/<caliber>/checks.json`). The rail columns' slicer estimates are in `SLICED` in `rails.py`.
-
 Design rules worth knowing before changing anything:
 
 - Holes are hexagons 1.0 mm over the rim across flats, 45 % of the round deep (30 mm at most) on a 1.6 mm floor; the
   layer pitch is floor + round length + 2 mm.
 - Walls between holes are at least 1.6 mm and grow up to 2.4 mm (1.8 mm on the .308) when there's room.
-- The cassettes carry the tray above on their 6 mm end blocks; don't hollow the tray underside above them.
+- The centre cassette carries the tray above on its 6 mm end blocks, the rail columns on their tops; don't hollow the
+  tray underside above them.
 - The text is in DejaVu Sans Mono Bold, which comes with matplotlib, so the lettering is identical on any machine.

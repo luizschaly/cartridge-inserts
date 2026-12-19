@@ -8,26 +8,26 @@
    "id": "foam-cartridge-inserts",
    "name": "Foam cartridge inserts",
    "path": "products/foam-cartridge-inserts/",
-   "summary": "Stackable storage trays for six calibers in a 90 × 255 mm box: v8 trays with drop-in closed-cell foam pads and tighter holes, only the floor and a few posts under the pads; v4 keeps the centre silica gel cassette in every layer and carries the tray above on light rail columns at the ends."
+   "summary": "Stackable storage trays for six calibers in a 90 × 255 mm box, with drop-in closed-cell foam pads and tighter holes: only the floor and a few posts under the pads. Each layer carries the next on a centre silica gel cassette and light rail columns at the ends."
   },
   {
    "id": "cartridge-inserts",
    "name": "Cartridge inserts",
    "path": "products/cartridge-inserts/",
-   "summary": "The original trays without foam: stackable storage trays for six calibers in a 90 × 255 mm box; v10 keeps the v8 trays and centre silica gel cassette and replaces the end cassettes with light rail columns. The foam inserts build on these.",
+   "summary": "The original trays without foam: stackable storage trays for six calibers in a 90 × 255 mm box, carried by a centre silica gel cassette and light rail columns at the ends. The foam inserts build on these.",
    "legacy_links": true
   },
   {
    "id": "cartridge-slider",
    "name": "Cartridge slider",
    "path": "products/cartridge-slider/",
-   "summary": "A stackable 50-round box for six calibers: a sleeve and a click drawer with our hexagonal holes (v3). v1 and v2 (9mm) also had a foam drawer, now the foam cartridge slider."
+   "summary": "A stackable 50-round box for six calibers: a sleeve and a click drawer with our hexagonal holes, and a bay for an optional silica cassette at the closed end."
   },
   {
    "id": "foam-cartridge-slider",
    "name": "Foam cartridge slider",
    "path": "products/foam-cartridge-slider/",
-   "summary": "The cartridge slider with a light foam drawer for six calibers: a drop-in closed-cell foam pad holds 50 rounds upright on the drawer floor."
+   "summary": "The cartridge slider with a light foam drawer for six calibers: a drop-in closed-cell foam pad holds 50 rounds upright on the drawer floor; an optional silica cassette fits behind the drawer."
   }
  ]
 }

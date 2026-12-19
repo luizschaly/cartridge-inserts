@@ -1,6 +1,6 @@
 {
  "title": "Cartridge slider",
- "description": "A stackable box for 50 rounds in six calibers: a sleeve and a click drawer with our hexagonal holes (prototype C1's concept D). v3 (models/v3) has every caliber; the foam drawer is now its own product, the foam cartridge slider. v2 and v1 (9mm Luger, standard and foam drawers) stay in models/v2 and models/v1, the other C1 concepts in prototype/c1.",
+ "description": "A stackable box for 50 rounds in six calibers: a sleeve and a click drawer with our hexagonal holes (prototype C1's concept D), with a bay at the closed end for an optional silica cassette. The foam drawer is its own product, the foam cartridge slider.",
  "status": "v4",
  "calibers": {
   "9mm-luger": "9mm Luger",
@@ -11,25 +11,242 @@
   "308-win": ".308 Winchester"
  },
  "variants": {
-  "insert": "Standard drawer",
-  "insert_foam": "Foam drawer"
+  "insert": "Standard drawer"
  },
  "unit": "Box",
  "versions": {
   "v4": {
-   "title": "Silica cassette at the closed end",
+   "title": "Locking stack with a silica cassette",
    "version": "4.0",
    "design": "C1-D",
-   "description": "v3 with a sleeve 8.5 mm longer at its closed end: room behind the drawer for an optional silica cassette (the cartridge inserts' cassette design, PETG, vented walls and lid). The drawer, the fit test and the stacking ribs are v3's: v3 and v4 boxes stack together.",
-   "inherits": "v3",
+   "description": "A sleeve and a click drawer for 50 rounds (10 rows of 5) in every caliber, stackable rib into groove, sized from the cartridge inserts' holes, pitch and height. The sleeve's closed end has a bay for an optional silica cassette (the cartridge inserts' cassette design, PETG, vented walls and lid).",
    "calibers": [
     {
      "id": "9mm-luger",
+     "name": "9mm Luger",
+     "label": "9MM",
+     "color": "#3E6FB0",
+     "capacity": 50,
+     "cartridge": {
+      "rim_diameter": 9.96,
+      "overall_length": 29.69,
+      "case_base_diameter": 9.93
+     },
+     "height": 14.96,
+     "hole_depth": 13.36,
+     "holes": [
+      [
+       11.58,
+       7.93
+      ],
+      [
+       24.27,
+       7.93
+      ],
+      [
+       36.95,
+       7.93
+      ],
+      [
+       49.63,
+       7.93
+      ],
+      [
+       62.32,
+       7.93
+      ],
+      [
+       17.92,
+       18.96
+      ],
+      [
+       30.61,
+       18.96
+      ],
+      [
+       43.29,
+       18.96
+      ],
+      [
+       55.98,
+       18.96
+      ],
+      [
+       68.66,
+       18.96
+      ],
+      [
+       11.58,
+       29.99
+      ],
+      [
+       24.27,
+       29.99
+      ],
+      [
+       36.95,
+       29.99
+      ],
+      [
+       49.63,
+       29.99
+      ],
+      [
+       62.32,
+       29.99
+      ],
+      [
+       17.92,
+       41.02
+      ],
+      [
+       30.61,
+       41.02
+      ],
+      [
+       43.29,
+       41.02
+      ],
+      [
+       55.98,
+       41.02
+      ],
+      [
+       68.66,
+       41.02
+      ],
+      [
+       11.58,
+       52.05
+      ],
+      [
+       24.27,
+       52.05
+      ],
+      [
+       36.95,
+       52.05
+      ],
+      [
+       49.63,
+       52.05
+      ],
+      [
+       62.32,
+       52.05
+      ],
+      [
+       17.92,
+       63.08
+      ],
+      [
+       30.61,
+       63.08
+      ],
+      [
+       43.29,
+       63.08
+      ],
+      [
+       55.98,
+       63.08
+      ],
+      [
+       68.66,
+       63.08
+      ],
+      [
+       11.58,
+       74.11
+      ],
+      [
+       24.27,
+       74.11
+      ],
+      [
+       36.95,
+       74.11
+      ],
+      [
+       49.63,
+       74.11
+      ],
+      [
+       62.32,
+       74.11
+      ],
+      [
+       17.92,
+       85.14
+      ],
+      [
+       30.61,
+       85.14
+      ],
+      [
+       43.29,
+       85.14
+      ],
+      [
+       55.98,
+       85.14
+      ],
+      [
+       68.66,
+       85.14
+      ],
+      [
+       11.58,
+       96.18
+      ],
+      [
+       24.27,
+       96.18
+      ],
+      [
+       36.95,
+       96.18
+      ],
+      [
+       49.63,
+       96.18
+      ],
+      [
+       62.32,
+       96.18
+      ],
+      [
+       17.92,
+       107.21
+      ],
+      [
+       30.61,
+       107.21
+      ],
+      [
+       43.29,
+       107.21
+      ],
+      [
+       55.98,
+       107.21
+      ],
+      [
+       68.66,
+       107.21
+      ]
+     ],
+     "layer_pitch": 37.3,
+     "open": [
+      0,
+      -85.53,
+      0
+     ],
      "files": {
-      "insert": "models/v1/9mm-luger/9mm-luger_drawer.stl",
+      "insert": "models/v4/9mm-luger/9mm-luger_drawer.stl",
       "sleeve": "models/v4/9mm-luger/9mm-luger_sleeve.stl",
-      "coupon_sleeve": "models/v1/9mm-luger/9mm-luger_coupon-sleeve.stl",
-      "coupon_drawer": "models/v1/9mm-luger/9mm-luger_coupon-drawer.stl",
+      "coupon_sleeve": "models/v4/9mm-luger/9mm-luger_coupon-sleeve.stl",
+      "coupon_drawer": "models/v4/9mm-luger/9mm-luger_coupon-drawer.stl",
       "silica_cassette": "models/v4/9mm-luger/9mm-luger_silica-cassette.stl",
       "silica_cassette_lid": "models/v4/9mm-luger/9mm-luger_silica-cassette-lid.stl"
      },
@@ -70,13 +287,13 @@
      "specs": {
       "Holds": "50 rounds of 9mm Luger, case head down in hexagonal holes (10 rows of 5)",
       "Box": "80.2 × 130.5 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
-      "Drawer": "hexagonal holes 10.96 across flats × 13.36 deep (the cartridge inserts v8 hole), 10 rows of 5 at 12.685 × 11.031 mm",
+      "Drawer": "hexagonal holes 10.96 across flats × 13.36 deep (the cartridge inserts' hole), 10 rows of 5 at 12.685 × 11.031 mm",
       "Print": "about 14h58, 147.9 g PLA: sleeve 8h01, 81.1 g standing on its closed end; drawer 6h57, 66.8 g flat (slicer estimates)",
       "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
       "Fit test": "print 9mm-luger_coupon-sleeve.stl (standing, with a brim) and 9mm-luger_coupon-drawer.stl first: about 2h59, 29.5 g",
-      "Silica": "optional: a cassette of about 6.6 g of silica gel in a 8.5 mm bay at the closed end (the sleeve is that much longer), behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h02, 6.7 g (standing, with a brim) and lid 0h08, 1.2 g PETG. The ribs keep v3's length: boxes with and without the bay stack, fronts in line"
+      "Silica": "optional: a cassette of about 6.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h02, 6.7 g (standing, with a brim) and lid 0h08, 1.2 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 6.6,
      "print_parts": [
@@ -109,6 +326,8 @@
        "once": true
       }
      ],
+     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "stack_extra": 1.0,
      "animations": [
       {
        "name": "The silica cassette, opening, shutting and stacking",
@@ -127,7 +346,7 @@
         },
         {
          "id": "drawer",
-         "file": "models/v1/9mm-luger/9mm-luger_drawer.stl",
+         "file": "models/v4/9mm-luger/9mm-luger_drawer.stl",
          "name": "Drawer",
          "color": "#3E6FB0",
          "at": [
@@ -154,7 +373,7 @@
         },
         {
          "id": "drawer-latch",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
+         "file": "models/v4/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#3E6FB0",
          "at": [
@@ -279,7 +498,7 @@
         },
         {
          "id": "drawer2",
-         "file": "models/v1/9mm-luger/9mm-luger_drawer.stl",
+         "file": "models/v4/9mm-luger/9mm-luger_drawer.stl",
          "name": "Drawer, box 2",
          "color": "#3E6FB0",
          "at": [
@@ -603,15 +822,234 @@
        ]
       }
      ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the sleeve is 8.5 mm longer for it; the drawer, the fit test and the stacking are unchanged. The 8 mm cassette size is an assumption, not a tested humidity figure."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure."
     },
     {
      "id": "45-acp",
+     "name": ".45 ACP",
+     "label": ".45 ACP",
+     "color": "#C8463D",
+     "capacity": 50,
+     "cartridge": {
+      "rim_diameter": 12.19,
+      "overall_length": 32.39,
+      "case_base_diameter": 12.09
+     },
+     "height": 16.18,
+     "hole_depth": 14.58,
+     "holes": [
+      [
+       12.7,
+       9.22
+      ],
+      [
+       28.29,
+       9.22
+      ],
+      [
+       43.88,
+       9.22
+      ],
+      [
+       59.46,
+       9.22
+      ],
+      [
+       75.06,
+       9.22
+      ],
+      [
+       20.49,
+       24.03
+      ],
+      [
+       36.08,
+       24.03
+      ],
+      [
+       51.67,
+       24.03
+      ],
+      [
+       67.26,
+       24.03
+      ],
+      [
+       82.85,
+       24.03
+      ],
+      [
+       12.7,
+       38.84
+      ],
+      [
+       28.29,
+       38.84
+      ],
+      [
+       43.88,
+       38.84
+      ],
+      [
+       59.46,
+       38.84
+      ],
+      [
+       75.06,
+       38.84
+      ],
+      [
+       20.49,
+       53.65
+      ],
+      [
+       36.08,
+       53.65
+      ],
+      [
+       51.67,
+       53.65
+      ],
+      [
+       67.26,
+       53.65
+      ],
+      [
+       82.85,
+       53.65
+      ],
+      [
+       12.7,
+       68.46
+      ],
+      [
+       28.29,
+       68.46
+      ],
+      [
+       43.88,
+       68.46
+      ],
+      [
+       59.46,
+       68.46
+      ],
+      [
+       75.06,
+       68.46
+      ],
+      [
+       20.49,
+       83.28
+      ],
+      [
+       36.08,
+       83.28
+      ],
+      [
+       51.67,
+       83.28
+      ],
+      [
+       67.26,
+       83.28
+      ],
+      [
+       82.85,
+       83.28
+      ],
+      [
+       12.7,
+       98.09
+      ],
+      [
+       28.29,
+       98.09
+      ],
+      [
+       43.88,
+       98.09
+      ],
+      [
+       59.46,
+       98.09
+      ],
+      [
+       75.06,
+       98.09
+      ],
+      [
+       20.49,
+       112.9
+      ],
+      [
+       36.08,
+       112.9
+      ],
+      [
+       51.67,
+       112.9
+      ],
+      [
+       67.26,
+       112.9
+      ],
+      [
+       82.85,
+       112.9
+      ],
+      [
+       12.7,
+       127.71
+      ],
+      [
+       28.29,
+       127.71
+      ],
+      [
+       43.88,
+       127.71
+      ],
+      [
+       59.46,
+       127.71
+      ],
+      [
+       75.06,
+       127.71
+      ],
+      [
+       20.49,
+       142.52
+      ],
+      [
+       36.08,
+       142.52
+      ],
+      [
+       51.67,
+       142.52
+      ],
+      [
+       67.26,
+       142.52
+      ],
+      [
+       82.85,
+       142.52
+      ]
+     ],
+     "layer_pitch": 40.0,
+     "open": [
+      0,
+      -122.14,
+      0
+     ],
      "files": {
-      "insert": "models/v3/45-acp/45-acp_drawer.stl",
+      "insert": "models/v4/45-acp/45-acp_drawer.stl",
       "sleeve": "models/v4/45-acp/45-acp_sleeve.stl",
-      "coupon_sleeve": "models/v3/45-acp/45-acp_coupon-sleeve.stl",
-      "coupon_drawer": "models/v3/45-acp/45-acp_coupon-drawer.stl",
+      "coupon_sleeve": "models/v4/45-acp/45-acp_coupon-sleeve.stl",
+      "coupon_drawer": "models/v4/45-acp/45-acp_coupon-drawer.stl",
       "silica_cassette": "models/v4/45-acp/45-acp_silica-cassette.stl",
       "silica_cassette_lid": "models/v4/45-acp/45-acp_silica-cassette-lid.stl"
      },
@@ -652,13 +1090,13 @@
      "specs": {
       "Holds": "50 rounds of .45 ACP, case head down in hexagonal holes (10 rows of 5)",
       "Box": "95.5 × 167.1 × 41.0 mm with the ribs; boxes stack 40 mm apart",
-      "Drawer": "hexagonal holes 13.19 across flats × 14.58 deep (the cartridge inserts v8 hole), 10 rows of 5 at 15.59 × 14.812 mm",
+      "Drawer": "hexagonal holes 13.19 across flats × 14.58 deep (the cartridge inserts' hole), 10 rows of 5 at 15.59 × 14.812 mm",
       "Print": "about 22h03, 232.1 g PLA: sleeve 11h49, 121.5 g standing on its closed end; drawer 10h14, 110.6 g flat (slicer estimates)",
       "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
       "Fit test": "print 45-acp_coupon-sleeve.stl (standing, with a brim) and 45-acp_coupon-drawer.stl first: about 3h15, 33.5 g",
-      "Silica": "optional: a cassette of about 8.7 g of silica gel in a 8.5 mm bay at the closed end (the sleeve is that much longer), behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h17, 8.7 g (standing, with a brim) and lid 0h09, 1.5 g PETG. The ribs keep v3's length: boxes with and without the bay stack, fronts in line"
+      "Silica": "optional: a cassette of about 8.7 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h17, 8.7 g (standing, with a brim) and lid 0h09, 1.5 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 8.7,
      "print_parts": [
@@ -691,6 +1129,8 @@
        "once": true
       }
      ],
+     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "stack_extra": 1.0,
      "animations": [
       {
        "name": "The silica cassette, opening, shutting and stacking",
@@ -709,7 +1149,7 @@
         },
         {
          "id": "drawer",
-         "file": "models/v3/45-acp/45-acp_drawer.stl",
+         "file": "models/v4/45-acp/45-acp_drawer.stl",
          "name": "Drawer",
          "color": "#C8463D",
          "at": [
@@ -736,7 +1176,7 @@
         },
         {
          "id": "drawer-latch",
-         "file": "models/v3/45-acp/_assembly/45-acp_drawer-latch.stl",
+         "file": "models/v4/45-acp/_assembly/45-acp_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#C8463D",
          "at": [
@@ -861,7 +1301,7 @@
         },
         {
          "id": "drawer2",
-         "file": "models/v3/45-acp/45-acp_drawer.stl",
+         "file": "models/v4/45-acp/45-acp_drawer.stl",
          "name": "Drawer, box 2",
          "color": "#C8463D",
          "at": [
@@ -1185,15 +1625,234 @@
        ]
       }
      ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the sleeve is 8.5 mm longer for it; the drawer, the fit test and the stacking are unchanged. The 8 mm cassette size is an assumption, not a tested humidity figure."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure."
     },
     {
      "id": "38-tpc",
+     "name": ".38 TPC (Taurus)",
+     "label": ".38 TPC",
+     "color": "#3F9A5B",
+     "capacity": 50,
+     "cartridge": {
+      "rim_diameter": 9.95,
+      "overall_length": 29.69,
+      "case_base_diameter": 9.93
+     },
+     "height": 14.96,
+     "hole_depth": 13.36,
+     "holes": [
+      [
+       11.57,
+       7.92
+      ],
+      [
+       24.26,
+       7.92
+      ],
+      [
+       36.95,
+       7.92
+      ],
+      [
+       49.64,
+       7.92
+      ],
+      [
+       62.33,
+       7.92
+      ],
+      [
+       17.92,
+       18.95
+      ],
+      [
+       30.61,
+       18.95
+      ],
+      [
+       43.3,
+       18.95
+      ],
+      [
+       55.98,
+       18.95
+      ],
+      [
+       68.67,
+       18.95
+      ],
+      [
+       11.57,
+       29.99
+      ],
+      [
+       24.26,
+       29.99
+      ],
+      [
+       36.95,
+       29.99
+      ],
+      [
+       49.64,
+       29.99
+      ],
+      [
+       62.33,
+       29.99
+      ],
+      [
+       17.92,
+       41.02
+      ],
+      [
+       30.61,
+       41.02
+      ],
+      [
+       43.3,
+       41.02
+      ],
+      [
+       55.98,
+       41.02
+      ],
+      [
+       68.67,
+       41.02
+      ],
+      [
+       11.57,
+       52.05
+      ],
+      [
+       24.26,
+       52.05
+      ],
+      [
+       36.95,
+       52.05
+      ],
+      [
+       49.64,
+       52.05
+      ],
+      [
+       62.33,
+       52.05
+      ],
+      [
+       17.92,
+       63.08
+      ],
+      [
+       30.61,
+       63.08
+      ],
+      [
+       43.3,
+       63.08
+      ],
+      [
+       55.98,
+       63.08
+      ],
+      [
+       68.67,
+       63.08
+      ],
+      [
+       11.57,
+       74.11
+      ],
+      [
+       24.26,
+       74.11
+      ],
+      [
+       36.95,
+       74.11
+      ],
+      [
+       49.64,
+       74.11
+      ],
+      [
+       62.33,
+       74.11
+      ],
+      [
+       17.92,
+       85.15
+      ],
+      [
+       30.61,
+       85.15
+      ],
+      [
+       43.3,
+       85.15
+      ],
+      [
+       55.98,
+       85.15
+      ],
+      [
+       68.67,
+       85.15
+      ],
+      [
+       11.57,
+       96.18
+      ],
+      [
+       24.26,
+       96.18
+      ],
+      [
+       36.95,
+       96.18
+      ],
+      [
+       49.64,
+       96.18
+      ],
+      [
+       62.33,
+       96.18
+      ],
+      [
+       17.92,
+       107.21
+      ],
+      [
+       30.61,
+       107.21
+      ],
+      [
+       43.3,
+       107.21
+      ],
+      [
+       55.98,
+       107.21
+      ],
+      [
+       68.67,
+       107.21
+      ]
+     ],
+     "layer_pitch": 37.3,
+     "open": [
+      0,
+      -85.53,
+      0
+     ],
      "files": {
-      "insert": "models/v3/38-tpc/38-tpc_drawer.stl",
+      "insert": "models/v4/38-tpc/38-tpc_drawer.stl",
       "sleeve": "models/v4/38-tpc/38-tpc_sleeve.stl",
-      "coupon_sleeve": "models/v3/38-tpc/38-tpc_coupon-sleeve.stl",
-      "coupon_drawer": "models/v3/38-tpc/38-tpc_coupon-drawer.stl",
+      "coupon_sleeve": "models/v4/38-tpc/38-tpc_coupon-sleeve.stl",
+      "coupon_drawer": "models/v4/38-tpc/38-tpc_coupon-drawer.stl",
       "silica_cassette": "models/v4/38-tpc/38-tpc_silica-cassette.stl",
       "silica_cassette_lid": "models/v4/38-tpc/38-tpc_silica-cassette-lid.stl"
      },
@@ -1234,13 +1893,13 @@
      "specs": {
       "Holds": "50 rounds of .38 TPC (Taurus), case head down in hexagonal holes (10 rows of 5)",
       "Box": "80.2 × 130.5 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
-      "Drawer": "hexagonal holes 10.95 across flats × 13.36 deep (the cartridge inserts v8 hole), 10 rows of 5 at 12.688 × 11.032 mm",
+      "Drawer": "hexagonal holes 10.95 across flats × 13.36 deep (the cartridge inserts' hole), 10 rows of 5 at 12.688 × 11.032 mm",
       "Print": "about 14h59, 148.0 g PLA: sleeve 8h01, 81.1 g standing on its closed end; drawer 6h58, 66.9 g flat (slicer estimates)",
       "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
       "Fit test": "print 38-tpc_coupon-sleeve.stl (standing, with a brim) and 38-tpc_coupon-drawer.stl first: about 2h59, 29.5 g",
-      "Silica": "optional: a cassette of about 6.6 g of silica gel in a 8.5 mm bay at the closed end (the sleeve is that much longer), behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h01, 6.7 g (standing, with a brim) and lid 0h08, 1.2 g PETG. The ribs keep v3's length: boxes with and without the bay stack, fronts in line"
+      "Silica": "optional: a cassette of about 6.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h01, 6.7 g (standing, with a brim) and lid 0h08, 1.2 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 6.6,
      "print_parts": [
@@ -1273,6 +1932,8 @@
        "once": true
       }
      ],
+     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "stack_extra": 1.0,
      "animations": [
       {
        "name": "The silica cassette, opening, shutting and stacking",
@@ -1291,7 +1952,7 @@
         },
         {
          "id": "drawer",
-         "file": "models/v3/38-tpc/38-tpc_drawer.stl",
+         "file": "models/v4/38-tpc/38-tpc_drawer.stl",
          "name": "Drawer",
          "color": "#3F9A5B",
          "at": [
@@ -1318,7 +1979,7 @@
         },
         {
          "id": "drawer-latch",
-         "file": "models/v3/38-tpc/_assembly/38-tpc_drawer-latch.stl",
+         "file": "models/v4/38-tpc/_assembly/38-tpc_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#3F9A5B",
          "at": [
@@ -1443,7 +2104,7 @@
         },
         {
          "id": "drawer2",
-         "file": "models/v3/38-tpc/38-tpc_drawer.stl",
+         "file": "models/v4/38-tpc/38-tpc_drawer.stl",
          "name": "Drawer, box 2",
          "color": "#3F9A5B",
          "at": [
@@ -1767,15 +2428,234 @@
        ]
       }
      ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the sleeve is 8.5 mm longer for it; the drawer, the fit test and the stacking are unchanged. The 8 mm cassette size is an assumption, not a tested humidity figure."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure."
     },
     {
      "id": "357-mag",
+     "name": ".357 Magnum",
+     "label": ".357 MAG",
+     "color": "#2B8C93",
+     "capacity": 50,
+     "cartridge": {
+      "rim_diameter": 11.18,
+      "overall_length": 40.39,
+      "case_base_diameter": 9.63
+     },
+     "height": 19.78,
+     "hole_depth": 18.18,
+     "holes": [
+      [
+       12.19,
+       8.63
+      ],
+      [
+       26.59,
+       8.63
+      ],
+      [
+       40.99,
+       8.63
+      ],
+      [
+       55.39,
+       8.63
+      ],
+      [
+       69.79,
+       8.63
+      ],
+      [
+       19.39,
+       20.92
+      ],
+      [
+       33.79,
+       20.92
+      ],
+      [
+       48.19,
+       20.92
+      ],
+      [
+       62.59,
+       20.92
+      ],
+      [
+       76.99,
+       20.92
+      ],
+      [
+       12.19,
+       33.21
+      ],
+      [
+       26.59,
+       33.21
+      ],
+      [
+       40.99,
+       33.21
+      ],
+      [
+       55.39,
+       33.21
+      ],
+      [
+       69.79,
+       33.21
+      ],
+      [
+       19.39,
+       45.51
+      ],
+      [
+       33.79,
+       45.51
+      ],
+      [
+       48.19,
+       45.51
+      ],
+      [
+       62.59,
+       45.51
+      ],
+      [
+       76.99,
+       45.51
+      ],
+      [
+       12.19,
+       57.8
+      ],
+      [
+       26.59,
+       57.8
+      ],
+      [
+       40.99,
+       57.8
+      ],
+      [
+       55.39,
+       57.8
+      ],
+      [
+       69.79,
+       57.8
+      ],
+      [
+       19.39,
+       70.09
+      ],
+      [
+       33.79,
+       70.09
+      ],
+      [
+       48.19,
+       70.09
+      ],
+      [
+       62.59,
+       70.09
+      ],
+      [
+       76.99,
+       70.09
+      ],
+      [
+       12.19,
+       82.38
+      ],
+      [
+       26.59,
+       82.38
+      ],
+      [
+       40.99,
+       82.38
+      ],
+      [
+       55.39,
+       82.38
+      ],
+      [
+       69.79,
+       82.38
+      ],
+      [
+       19.39,
+       94.67
+      ],
+      [
+       33.79,
+       94.67
+      ],
+      [
+       48.19,
+       94.67
+      ],
+      [
+       62.59,
+       94.67
+      ],
+      [
+       76.99,
+       94.67
+      ],
+      [
+       12.19,
+       106.96
+      ],
+      [
+       26.59,
+       106.96
+      ],
+      [
+       40.99,
+       106.96
+      ],
+      [
+       55.39,
+       106.96
+      ],
+      [
+       69.79,
+       106.96
+      ],
+      [
+       19.39,
+       119.25
+      ],
+      [
+       33.79,
+       119.25
+      ],
+      [
+       48.19,
+       119.25
+      ],
+      [
+       62.59,
+       119.25
+      ],
+      [
+       76.99,
+       119.25
+      ]
+     ],
+     "layer_pitch": 48.0,
+     "open": [
+      0,
+      -98.28,
+      0
+     ],
      "files": {
-      "insert": "models/v3/357-mag/357-mag_drawer.stl",
+      "insert": "models/v4/357-mag/357-mag_drawer.stl",
       "sleeve": "models/v4/357-mag/357-mag_sleeve.stl",
-      "coupon_sleeve": "models/v3/357-mag/357-mag_coupon-sleeve.stl",
-      "coupon_drawer": "models/v3/357-mag/357-mag_coupon-drawer.stl",
+      "coupon_sleeve": "models/v4/357-mag/357-mag_coupon-sleeve.stl",
+      "coupon_drawer": "models/v4/357-mag/357-mag_coupon-drawer.stl",
       "silica_cassette": "models/v4/357-mag/357-mag_silica-cassette.stl",
       "silica_cassette_lid": "models/v4/357-mag/357-mag_silica-cassette-lid.stl"
      },
@@ -1816,13 +2696,13 @@
      "specs": {
       "Holds": "50 rounds of .357 Magnum, case head down in hexagonal holes (10 rows of 5)",
       "Box": "89.2 × 143.3 × 49.0 mm with the ribs; boxes stack 48 mm apart",
-      "Drawer": "hexagonal holes 12.18 across flats × 18.18 deep (the cartridge inserts v8 hole), 10 rows of 5 at 14.4 × 12.291 mm",
+      "Drawer": "hexagonal holes 12.18 across flats × 18.18 deep (the cartridge inserts' hole), 10 rows of 5 at 14.4 × 12.291 mm",
       "Print": "about 21h44, 209.5 g PLA: sleeve 10h23, 105.4 g standing on its closed end; drawer 11h21, 104.1 g flat (slicer estimates)",
       "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
       "Fit test": "print 357-mag_coupon-sleeve.stl (standing, with a brim) and 357-mag_coupon-drawer.stl first: about 3h33, 35.9 g",
-      "Silica": "optional: a cassette of about 10.1 g of silica gel in a 8.5 mm bay at the closed end (the sleeve is that much longer), behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h26, 10.1 g (standing, with a brim) and lid 0h09, 1.4 g PETG. The ribs keep v3's length: boxes with and without the bay stack, fronts in line"
+      "Silica": "optional: a cassette of about 10.1 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 1h26, 10.1 g (standing, with a brim) and lid 0h09, 1.4 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 10.1,
      "print_parts": [
@@ -1855,6 +2735,8 @@
        "once": true
       }
      ],
+     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "stack_extra": 1.0,
      "animations": [
       {
        "name": "The silica cassette, opening, shutting and stacking",
@@ -1873,7 +2755,7 @@
         },
         {
          "id": "drawer",
-         "file": "models/v3/357-mag/357-mag_drawer.stl",
+         "file": "models/v4/357-mag/357-mag_drawer.stl",
          "name": "Drawer",
          "color": "#2B8C93",
          "at": [
@@ -1900,7 +2782,7 @@
         },
         {
          "id": "drawer-latch",
-         "file": "models/v3/357-mag/_assembly/357-mag_drawer-latch.stl",
+         "file": "models/v4/357-mag/_assembly/357-mag_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#2B8C93",
          "at": [
@@ -2025,7 +2907,7 @@
         },
         {
          "id": "drawer2",
-         "file": "models/v3/357-mag/357-mag_drawer.stl",
+         "file": "models/v4/357-mag/357-mag_drawer.stl",
          "name": "Drawer, box 2",
          "color": "#2B8C93",
          "at": [
@@ -2349,15 +3231,234 @@
        ]
       }
      ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the sleeve is 8.5 mm longer for it; the drawer, the fit test and the stacking are unchanged. The 8 mm cassette size is an assumption, not a tested humidity figure."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure."
     },
     {
      "id": "22-lr",
+     "name": ".22 Long Rifle",
+     "label": ".22 LR",
+     "color": "#8E5BA6",
+     "capacity": 50,
+     "cartridge": {
+      "rim_diameter": 7.06,
+      "overall_length": 25.4,
+      "case_base_diameter": 5.74
+     },
+     "height": 13.03,
+     "hole_depth": 11.43,
+     "holes": [
+      [
+       10.13,
+       6.25
+      ],
+      [
+       20.42,
+       6.25
+      ],
+      [
+       30.71,
+       6.25
+      ],
+      [
+       41.0,
+       6.25
+      ],
+      [
+       51.29,
+       6.25
+      ],
+      [
+       15.28,
+       16.39
+      ],
+      [
+       25.57,
+       16.39
+      ],
+      [
+       35.86,
+       16.39
+      ],
+      [
+       46.15,
+       16.39
+      ],
+      [
+       56.44,
+       16.39
+      ],
+      [
+       10.13,
+       26.52
+      ],
+      [
+       20.42,
+       26.52
+      ],
+      [
+       30.71,
+       26.52
+      ],
+      [
+       41.0,
+       26.52
+      ],
+      [
+       51.29,
+       26.52
+      ],
+      [
+       15.28,
+       36.65
+      ],
+      [
+       25.57,
+       36.65
+      ],
+      [
+       35.86,
+       36.65
+      ],
+      [
+       46.15,
+       36.65
+      ],
+      [
+       56.44,
+       36.65
+      ],
+      [
+       10.13,
+       46.79
+      ],
+      [
+       20.42,
+       46.79
+      ],
+      [
+       30.71,
+       46.79
+      ],
+      [
+       41.0,
+       46.79
+      ],
+      [
+       51.29,
+       46.79
+      ],
+      [
+       15.28,
+       56.92
+      ],
+      [
+       25.57,
+       56.92
+      ],
+      [
+       35.86,
+       56.92
+      ],
+      [
+       46.15,
+       56.92
+      ],
+      [
+       56.44,
+       56.92
+      ],
+      [
+       10.13,
+       67.05
+      ],
+      [
+       20.42,
+       67.05
+      ],
+      [
+       30.71,
+       67.05
+      ],
+      [
+       41.0,
+       67.05
+      ],
+      [
+       51.29,
+       67.05
+      ],
+      [
+       15.28,
+       77.18
+      ],
+      [
+       25.57,
+       77.18
+      ],
+      [
+       35.86,
+       77.18
+      ],
+      [
+       46.15,
+       77.18
+      ],
+      [
+       56.44,
+       77.18
+      ],
+      [
+       10.13,
+       87.32
+      ],
+      [
+       20.42,
+       87.32
+      ],
+      [
+       30.71,
+       87.32
+      ],
+      [
+       41.0,
+       87.32
+      ],
+      [
+       51.29,
+       87.32
+      ],
+      [
+       15.28,
+       97.45
+      ],
+      [
+       25.57,
+       97.45
+      ],
+      [
+       35.86,
+       97.45
+      ],
+      [
+       46.15,
+       97.45
+      ],
+      [
+       56.44,
+       97.45
+      ]
+     ],
+     "layer_pitch": 33.0,
+     "open": [
+      0,
+      -74.1,
+      0
+     ],
      "files": {
-      "insert": "models/v3/22-lr/22-lr_drawer.stl",
+      "insert": "models/v4/22-lr/22-lr_drawer.stl",
       "sleeve": "models/v4/22-lr/22-lr_sleeve.stl",
-      "coupon_sleeve": "models/v3/22-lr/22-lr_coupon-sleeve.stl",
-      "coupon_drawer": "models/v3/22-lr/22-lr_coupon-drawer.stl",
+      "coupon_sleeve": "models/v4/22-lr/22-lr_coupon-sleeve.stl",
+      "coupon_drawer": "models/v4/22-lr/22-lr_coupon-drawer.stl",
       "silica_cassette": "models/v4/22-lr/22-lr_silica-cassette.stl",
       "silica_cassette_lid": "models/v4/22-lr/22-lr_silica-cassette-lid.stl"
      },
@@ -2398,13 +3499,13 @@
      "specs": {
       "Holds": "50 rounds of .22 Long Rifle, case head down in hexagonal holes (10 rows of 5)",
       "Box": "66.6 × 119.1 × 34.0 mm with the ribs; boxes stack 33 mm apart",
-      "Drawer": "hexagonal holes 8.06 across flats × 11.43 deep (the cartridge inserts v8 hole), 10 rows of 5 at 10.291 × 10.133 mm",
+      "Drawer": "hexagonal holes 8.06 across flats × 11.43 deep (the cartridge inserts' hole), 10 rows of 5 at 10.291 × 10.133 mm",
       "Print": "about 12h17, 117.9 g PLA: sleeve 6h14, 61.3 g standing on its closed end; drawer 6h03, 56.6 g flat (slicer estimates)",
       "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.2 mm under the roof",
       "Fit test": "print 22-lr_coupon-sleeve.stl (standing, with a brim) and 22-lr_coupon-drawer.stl first: about 2h39, 26.3 g",
-      "Silica": "optional: a cassette of about 4.6 g of silica gel in a 8.5 mm bay at the closed end (the sleeve is that much longer), behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 0h46, 4.7 g (standing, with a brim) and lid 0h06, 1.0 g PETG. The ribs keep v3's length: boxes with and without the bay stack, fronts in line"
+      "Silica": "optional: a cassette of about 4.6 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 0h46, 4.7 g (standing, with a brim) and lid 0h06, 1.0 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 4.6,
      "print_parts": [
@@ -2437,6 +3538,8 @@
        "once": true
       }
      ],
+     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "stack_extra": 1.0,
      "animations": [
       {
        "name": "The silica cassette, opening, shutting and stacking",
@@ -2455,7 +3558,7 @@
         },
         {
          "id": "drawer",
-         "file": "models/v3/22-lr/22-lr_drawer.stl",
+         "file": "models/v4/22-lr/22-lr_drawer.stl",
          "name": "Drawer",
          "color": "#8E5BA6",
          "at": [
@@ -2482,7 +3585,7 @@
         },
         {
          "id": "drawer-latch",
-         "file": "models/v3/22-lr/_assembly/22-lr_drawer-latch.stl",
+         "file": "models/v4/22-lr/_assembly/22-lr_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#8E5BA6",
          "at": [
@@ -2607,7 +3710,7 @@
         },
         {
          "id": "drawer2",
-         "file": "models/v3/22-lr/22-lr_drawer.stl",
+         "file": "models/v4/22-lr/22-lr_drawer.stl",
          "name": "Drawer, box 2",
          "color": "#8E5BA6",
          "at": [
@@ -2931,15 +4034,234 @@
        ]
       }
      ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the sleeve is 8.5 mm longer for it; the drawer, the fit test and the stacking are unchanged. The 8 mm cassette size is an assumption, not a tested humidity figure."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure."
     },
     {
      "id": "308-win",
+     "name": ".308 Winchester",
+     "label": ".308 WIN",
+     "color": "#D9822B",
+     "capacity": 50,
+     "cartridge": {
+      "rim_diameter": 12.01,
+      "overall_length": 71.12,
+      "case_base_diameter": 11.96
+     },
+     "height": 31.6,
+     "hole_depth": 30.0,
+     "holes": [
+      [
+       12.61,
+       9.11
+      ],
+      [
+       27.41,
+       9.11
+      ],
+      [
+       42.23,
+       9.11
+      ],
+      [
+       57.03,
+       9.11
+      ],
+      [
+       71.84,
+       9.11
+      ],
+      [
+       20.01,
+       23.36
+      ],
+      [
+       34.82,
+       23.36
+      ],
+      [
+       49.63,
+       23.36
+      ],
+      [
+       64.44,
+       23.36
+      ],
+      [
+       79.25,
+       23.36
+      ],
+      [
+       12.61,
+       37.6
+      ],
+      [
+       27.41,
+       37.6
+      ],
+      [
+       42.23,
+       37.6
+      ],
+      [
+       57.03,
+       37.6
+      ],
+      [
+       71.84,
+       37.6
+      ],
+      [
+       20.01,
+       51.85
+      ],
+      [
+       34.82,
+       51.85
+      ],
+      [
+       49.63,
+       51.85
+      ],
+      [
+       64.44,
+       51.85
+      ],
+      [
+       79.25,
+       51.85
+      ],
+      [
+       12.61,
+       66.1
+      ],
+      [
+       27.41,
+       66.1
+      ],
+      [
+       42.23,
+       66.1
+      ],
+      [
+       57.03,
+       66.1
+      ],
+      [
+       71.84,
+       66.1
+      ],
+      [
+       20.01,
+       80.34
+      ],
+      [
+       34.82,
+       80.34
+      ],
+      [
+       49.63,
+       80.34
+      ],
+      [
+       64.44,
+       80.34
+      ],
+      [
+       79.25,
+       80.34
+      ],
+      [
+       12.61,
+       94.59
+      ],
+      [
+       27.41,
+       94.59
+      ],
+      [
+       42.23,
+       94.59
+      ],
+      [
+       57.03,
+       94.59
+      ],
+      [
+       71.84,
+       94.59
+      ],
+      [
+       20.01,
+       108.83
+      ],
+      [
+       34.82,
+       108.83
+      ],
+      [
+       49.63,
+       108.83
+      ],
+      [
+       64.44,
+       108.83
+      ],
+      [
+       79.25,
+       108.83
+      ],
+      [
+       12.61,
+       123.08
+      ],
+      [
+       27.41,
+       123.08
+      ],
+      [
+       42.23,
+       123.08
+      ],
+      [
+       57.03,
+       123.08
+      ],
+      [
+       71.84,
+       123.08
+      ],
+      [
+       20.01,
+       137.33
+      ],
+      [
+       34.82,
+       137.33
+      ],
+      [
+       49.63,
+       137.33
+      ],
+      [
+       64.44,
+       137.33
+      ],
+      [
+       79.25,
+       137.33
+      ]
+     ],
+     "layer_pitch": 78.7,
+     "open": [
+      0,
+      -116.84,
+      0
+     ],
      "files": {
-      "insert": "models/v3/308-win/308-win_drawer.stl",
+      "insert": "models/v4/308-win/308-win_drawer.stl",
       "sleeve": "models/v4/308-win/308-win_sleeve.stl",
-      "coupon_sleeve": "models/v3/308-win/308-win_coupon-sleeve.stl",
-      "coupon_drawer": "models/v3/308-win/308-win_coupon-drawer.stl",
+      "coupon_sleeve": "models/v4/308-win/308-win_coupon-sleeve.stl",
+      "coupon_drawer": "models/v4/308-win/308-win_coupon-drawer.stl",
       "silica_cassette": "models/v4/308-win/308-win_silica-cassette.stl",
       "silica_cassette_lid": "models/v4/308-win/308-win_silica-cassette-lid.stl"
      },
@@ -2980,13 +4302,13 @@
      "specs": {
       "Holds": "50 rounds of .308 Winchester, case head down in hexagonal holes (10 rows of 5)",
       "Box": "91.9 × 161.8 × 79.7 mm with the ribs; boxes stack 78.7 mm apart",
-      "Drawer": "hexagonal holes 13.01 across flats × 30.00 deep (the cartridge inserts v8 hole), 10 rows of 5 at 14.81 × 14.246 mm",
+      "Drawer": "hexagonal holes 13.01 across flats × 30.00 deep (the cartridge inserts' hole), 10 rows of 5 at 14.81 × 14.246 mm",
       "Print": "about 31h43, 338.7 g PLA: sleeve 14h09, 149.0 g standing on its closed end; drawer 17h34, 189.7 g flat (slicer estimates)",
       "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
       "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
       "Fit": "0.3 mm per side drawer to sleeve; rounds 1.18 mm under the roof",
       "Fit test": "print 308-win_coupon-sleeve.stl (standing, with a brim) and 308-win_coupon-drawer.stl first: about 4h35, 46.3 g",
-      "Silica": "optional: a cassette of about 18.5 g of silica gel in a 8.5 mm bay at the closed end (the sleeve is that much longer), behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 2h18, 18.7 g (standing, with a brim) and lid 0h09, 1.4 g PETG. The ribs keep v3's length: boxes with and without the bay stack, fronts in line"
+      "Silica": "optional: a cassette of about 18.5 g of silica gel in a 8.5 mm bay at the closed end, behind 1.0 mm vent slots in its long walls and lid; slid in with the drawer out, it stays 0.5 mm behind the shut drawer. Cassette 2h18, 18.7 g (standing, with a brim) and lid 0h09, 1.4 g PETG. The ribs stop short of the bay: boxes with and without it stack, fronts in line"
      },
      "silica_g": 18.5,
      "print_parts": [
@@ -3019,6 +4341,8 @@
        "once": true
       }
      ],
+     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
+     "stack_extra": 1.0,
      "animations": [
       {
        "name": "The silica cassette, opening, shutting and stacking",
@@ -3037,7 +4361,7 @@
         },
         {
          "id": "drawer",
-         "file": "models/v3/308-win/308-win_drawer.stl",
+         "file": "models/v4/308-win/308-win_drawer.stl",
          "name": "Drawer",
          "color": "#D9822B",
          "at": [
@@ -3064,7 +4388,7 @@
         },
         {
          "id": "drawer-latch",
-         "file": "models/v3/308-win/_assembly/308-win_drawer-latch.stl",
+         "file": "models/v4/308-win/_assembly/308-win_drawer-latch.stl",
          "name": "Drawer latch",
          "color": "#D9822B",
          "at": [
@@ -3189,7 +4513,7 @@
         },
         {
          "id": "drawer2",
-         "file": "models/v3/308-win/308-win_drawer.stl",
+         "file": "models/v4/308-win/308-win_drawer.stl",
          "name": "Drawer, box 2",
          "color": "#D9822B",
          "at": [
@@ -3513,6159 +4837,7 @@
        ]
       }
      ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand 71.12 mm high. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the sleeve is 8.5 mm longer for it; the drawer, the fit test and the stacking are unchanged. The 8 mm cassette size is an assumption, not a tested humidity figure."
-    }
-   ]
-  },
-  "v3": {
-   "title": "Locking stack, every caliber",
-   "version": "3.0",
-   "design": "C1-D",
-   "description": "The standard drawer for all six calibers, 50 rounds each (10 rows of 5), sized from the cartridge inserts v8 holes, pitch and height. The foam drawer is now its own product, the foam cartridge slider. Sleeve, drawer and fit test as v1.",
-   "calibers": [
-    {
-     "id": "9mm-luger",
-     "name": "9mm Luger",
-     "label": "9MM",
-     "color": "#3E6FB0",
-     "capacity": 50,
-     "cartridge": {
-      "rim_diameter": 9.96,
-      "overall_length": 29.69,
-      "case_base_diameter": 9.93
-     },
-     "height": 14.96,
-     "hole_depth": 13.36,
-     "holes": [
-      [
-       11.58,
-       7.93
-      ],
-      [
-       24.27,
-       7.93
-      ],
-      [
-       36.95,
-       7.93
-      ],
-      [
-       49.63,
-       7.93
-      ],
-      [
-       62.32,
-       7.93
-      ],
-      [
-       17.92,
-       18.96
-      ],
-      [
-       30.61,
-       18.96
-      ],
-      [
-       43.29,
-       18.96
-      ],
-      [
-       55.98,
-       18.96
-      ],
-      [
-       68.66,
-       18.96
-      ],
-      [
-       11.58,
-       29.99
-      ],
-      [
-       24.27,
-       29.99
-      ],
-      [
-       36.95,
-       29.99
-      ],
-      [
-       49.63,
-       29.99
-      ],
-      [
-       62.32,
-       29.99
-      ],
-      [
-       17.92,
-       41.02
-      ],
-      [
-       30.61,
-       41.02
-      ],
-      [
-       43.29,
-       41.02
-      ],
-      [
-       55.98,
-       41.02
-      ],
-      [
-       68.66,
-       41.02
-      ],
-      [
-       11.58,
-       52.05
-      ],
-      [
-       24.27,
-       52.05
-      ],
-      [
-       36.95,
-       52.05
-      ],
-      [
-       49.63,
-       52.05
-      ],
-      [
-       62.32,
-       52.05
-      ],
-      [
-       17.92,
-       63.08
-      ],
-      [
-       30.61,
-       63.08
-      ],
-      [
-       43.29,
-       63.08
-      ],
-      [
-       55.98,
-       63.08
-      ],
-      [
-       68.66,
-       63.08
-      ],
-      [
-       11.58,
-       74.11
-      ],
-      [
-       24.27,
-       74.11
-      ],
-      [
-       36.95,
-       74.11
-      ],
-      [
-       49.63,
-       74.11
-      ],
-      [
-       62.32,
-       74.11
-      ],
-      [
-       17.92,
-       85.14
-      ],
-      [
-       30.61,
-       85.14
-      ],
-      [
-       43.29,
-       85.14
-      ],
-      [
-       55.98,
-       85.14
-      ],
-      [
-       68.66,
-       85.14
-      ],
-      [
-       11.58,
-       96.18
-      ],
-      [
-       24.27,
-       96.18
-      ],
-      [
-       36.95,
-       96.18
-      ],
-      [
-       49.63,
-       96.18
-      ],
-      [
-       62.32,
-       96.18
-      ],
-      [
-       17.92,
-       107.21
-      ],
-      [
-       30.61,
-       107.21
-      ],
-      [
-       43.29,
-       107.21
-      ],
-      [
-       55.98,
-       107.21
-      ],
-      [
-       68.66,
-       107.21
-      ]
-     ],
-     "layer_pitch": 37.3,
-     "open": [
-      0,
-      -85.53,
-      0
-     ],
-     "files": {
-      "insert": "models/v1/9mm-luger/9mm-luger_drawer.stl",
-      "sleeve": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-      "coupon_sleeve": "models/v1/9mm-luger/9mm-luger_coupon-sleeve.stl",
-      "coupon_drawer": "models/v1/9mm-luger/9mm-luger_coupon-drawer.stl"
-     },
-     "parts": [
-      {
-       "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-       "name": "Sleeve",
-       "color": "#7E8A94",
-       "at": [
-        0,
-        0,
-        -2.8
-       ],
-       "stand": true
-      }
-     ],
-     "specs": {
-      "Holds": "50 rounds of 9mm Luger, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "80.2 × 122.0 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
-      "Drawer": "hexagonal holes 10.96 across flats × 13.36 deep (the cartridge inserts v8 hole), 10 rows of 5 at 12.685 × 11.031 mm",
-      "Print": "about 14h41, 142.7 g PLA: sleeve 7h44, 75.9 g standing on its closed end; drawer 6h57, 66.8 g flat (slicer estimates)",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
-      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
-      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
-      "Fit test": "print 9mm-luger_coupon-sleeve.stl (standing, with a brim) and 9mm-luger_coupon-drawer.stl first: about 2h59, 29.5 g"
-     },
-     "print_parts": [
-      {
-       "name": "Sleeve",
-       "time": "7h44",
-       "g": 75.9
-      },
-      {
-       "name": "Drawer",
-       "time": "6h57",
-       "g": 66.8
-      },
-      {
-       "name": "Fit test pieces (once)",
-       "time": "2h59",
-       "g": 29.5,
-       "once": true
-      }
-     ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
-     "stack_extra": 1.0,
-     "animations": [
-      {
-       "name": "Opening, shutting and stacking",
-       "items": [
-        {
-         "id": "sleeve",
-         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-         "name": "Sleeve",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "stand": true
-        },
-        {
-         "id": "drawer",
-         "file": "models/v1/9mm-luger/9mm-luger_drawer.stl",
-         "name": "Drawer",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "rounds",
-         "rounds": true,
-         "name": "Rounds",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "drawer-latch",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
-         "name": "Drawer latch",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer",
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve-latch",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
-         "name": "Sleeve latch",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "group": [
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "pull",
-         "arrow": [
-          0,
-          -30,
-          0
-         ],
-         "at": [
-          40.12,
-          -7.0,
-          17.25
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "push",
-         "arrow": [
-          0,
-          30,
-          0
-         ],
-         "at": [
-          40.12,
-          -39.0,
-          17.25
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "ribs",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_ribs.stl",
-         "name": "Ribs",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve2",
-         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-         "name": "Sleeve, box 2",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          79.5
-         ],
-         "group": [
-          "box2"
-         ],
-         "stand": true,
-         "alpha": 0
-        },
-        {
-         "id": "drawer2",
-         "file": "models/v1/9mm-luger/9mm-luger_drawer.stl",
-         "name": "Drawer, box 2",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          0,
-          82.3
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "rounds2",
-         "rounds": true,
-         "name": "Rounds, box 2",
-         "at": [
-          0,
-          0,
-          82.3
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "grooves",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_grooves.stl",
-         "name": "Grooves",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          79.5
-         ],
-         "group": [
-          "box2"
-         ],
-         "overlay": true
-        }
-       ],
-       "steps": [
-        {
-         "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 2.6
-        },
-        {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -4,
-            0
-           ]
-          },
-          "pull": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 1.4
-        },
-        {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -81.5345179006366,
-            0
-           ]
-          },
-          "pull": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.8
-        },
-        {
-         "caption": "Open: 8 of the 10 rows are out of the sleeve. The drawer comes out completely if you keep pulling.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.2
-        },
-        {
-         "caption": "Push it back by the front plate…",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            81.5345179006366,
-            0
-           ]
-          },
-          "push": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.3
-        },
-        {
-         "caption": "…until the bumps click into the dimples: they hold it shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            4,
-            0
-           ]
-          },
-          "push": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.0
-        },
-        {
-         "caption": "Shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 1.2
-        },
-        {
-         "caption": "Stacking: two 1 mm ribs run along the roof.",
-         "set": {
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        },
-        {
-         "caption": "A second box comes down on top…",
-         "set": {
-          "box2": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -27
-           ]
-          },
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 1.4,
-         "hold": 0.6
-        },
-        {
-         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
-         "set": {
-          "box2": {
-           "alpha": 0,
-           "move": [
-            0,
-            0,
-            -18
-           ]
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 1.2,
-         "hold": 2.2
-        },
-        {
-         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
-         "set": {
-          "box2": {
-           "alpha": 0
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 0.4,
-         "hold": 3.0
-        },
-        {
-         "caption": "Stacked: one box every 37.3 mm.",
-         "set": {
-          "box2": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        }
-       ]
-      }
-     ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first."
-    },
-    {
-     "id": "45-acp",
-     "name": ".45 ACP",
-     "label": ".45 ACP",
-     "color": "#C8463D",
-     "capacity": 50,
-     "cartridge": {
-      "rim_diameter": 12.19,
-      "overall_length": 32.39,
-      "case_base_diameter": 12.09
-     },
-     "height": 16.18,
-     "hole_depth": 14.58,
-     "holes": [
-      [
-       12.7,
-       9.22
-      ],
-      [
-       28.29,
-       9.22
-      ],
-      [
-       43.88,
-       9.22
-      ],
-      [
-       59.46,
-       9.22
-      ],
-      [
-       75.06,
-       9.22
-      ],
-      [
-       20.49,
-       24.03
-      ],
-      [
-       36.08,
-       24.03
-      ],
-      [
-       51.67,
-       24.03
-      ],
-      [
-       67.26,
-       24.03
-      ],
-      [
-       82.85,
-       24.03
-      ],
-      [
-       12.7,
-       38.84
-      ],
-      [
-       28.29,
-       38.84
-      ],
-      [
-       43.88,
-       38.84
-      ],
-      [
-       59.46,
-       38.84
-      ],
-      [
-       75.06,
-       38.84
-      ],
-      [
-       20.49,
-       53.65
-      ],
-      [
-       36.08,
-       53.65
-      ],
-      [
-       51.67,
-       53.65
-      ],
-      [
-       67.26,
-       53.65
-      ],
-      [
-       82.85,
-       53.65
-      ],
-      [
-       12.7,
-       68.46
-      ],
-      [
-       28.29,
-       68.46
-      ],
-      [
-       43.88,
-       68.46
-      ],
-      [
-       59.46,
-       68.46
-      ],
-      [
-       75.06,
-       68.46
-      ],
-      [
-       20.49,
-       83.28
-      ],
-      [
-       36.08,
-       83.28
-      ],
-      [
-       51.67,
-       83.28
-      ],
-      [
-       67.26,
-       83.28
-      ],
-      [
-       82.85,
-       83.28
-      ],
-      [
-       12.7,
-       98.09
-      ],
-      [
-       28.29,
-       98.09
-      ],
-      [
-       43.88,
-       98.09
-      ],
-      [
-       59.46,
-       98.09
-      ],
-      [
-       75.06,
-       98.09
-      ],
-      [
-       20.49,
-       112.9
-      ],
-      [
-       36.08,
-       112.9
-      ],
-      [
-       51.67,
-       112.9
-      ],
-      [
-       67.26,
-       112.9
-      ],
-      [
-       82.85,
-       112.9
-      ],
-      [
-       12.7,
-       127.71
-      ],
-      [
-       28.29,
-       127.71
-      ],
-      [
-       43.88,
-       127.71
-      ],
-      [
-       59.46,
-       127.71
-      ],
-      [
-       75.06,
-       127.71
-      ],
-      [
-       20.49,
-       142.52
-      ],
-      [
-       36.08,
-       142.52
-      ],
-      [
-       51.67,
-       142.52
-      ],
-      [
-       67.26,
-       142.52
-      ],
-      [
-       82.85,
-       142.52
-      ]
-     ],
-     "layer_pitch": 40.0,
-     "open": [
-      0,
-      -122.14,
-      0
-     ],
-     "files": {
-      "insert": "models/v3/45-acp/45-acp_drawer.stl",
-      "sleeve": "models/v3/45-acp/45-acp_sleeve.stl",
-      "coupon_sleeve": "models/v3/45-acp/45-acp_coupon-sleeve.stl",
-      "coupon_drawer": "models/v3/45-acp/45-acp_coupon-drawer.stl"
-     },
-     "parts": [
-      {
-       "file": "models/v3/45-acp/45-acp_sleeve.stl",
-       "name": "Sleeve",
-       "color": "#7E8A94",
-       "at": [
-        0,
-        0,
-        -2.8
-       ],
-       "stand": true
-      }
-     ],
-     "specs": {
-      "Holds": "50 rounds of .45 ACP, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "95.5 × 158.6 × 41.0 mm with the ribs; boxes stack 40 mm apart",
-      "Drawer": "hexagonal holes 13.19 across flats × 14.58 deep (the cartridge inserts v8 hole), 10 rows of 5 at 15.59 × 14.812 mm",
-      "Print": "about 21h31, 226.0 g PLA: sleeve 11h17, 115.4 g standing on its closed end; drawer 10h14, 110.6 g flat (slicer estimates)",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
-      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
-      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
-      "Fit test": "print 45-acp_coupon-sleeve.stl (standing, with a brim) and 45-acp_coupon-drawer.stl first: about 3h15, 33.5 g"
-     },
-     "print_parts": [
-      {
-       "name": "Sleeve",
-       "time": "11h17",
-       "g": 115.4
-      },
-      {
-       "name": "Drawer",
-       "time": "10h14",
-       "g": 110.6
-      },
-      {
-       "name": "Fit test pieces (once)",
-       "time": "3h15",
-       "g": 33.5,
-       "once": true
-      }
-     ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
-     "stack_extra": 1.0,
-     "animations": [
-      {
-       "name": "Opening, shutting and stacking",
-       "items": [
-        {
-         "id": "sleeve",
-         "file": "models/v3/45-acp/45-acp_sleeve.stl",
-         "name": "Sleeve",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "stand": true
-        },
-        {
-         "id": "drawer",
-         "file": "models/v3/45-acp/45-acp_drawer.stl",
-         "name": "Drawer",
-         "color": "#C8463D",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "rounds",
-         "rounds": true,
-         "name": "Rounds",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "drawer-latch",
-         "file": "models/v3/45-acp/_assembly/45-acp_drawer-latch.stl",
-         "name": "Drawer latch",
-         "color": "#C8463D",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer",
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve-latch",
-         "file": "models/v3/45-acp/_assembly/45-acp_sleeve-latch.stl",
-         "name": "Sleeve latch",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "group": [
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "pull",
-         "arrow": [
-          0,
-          -30,
-          0
-         ],
-         "at": [
-          47.77,
-          -7.0,
-          18.6
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "push",
-         "arrow": [
-          0,
-          30,
-          0
-         ],
-         "at": [
-          47.77,
-          -39.0,
-          18.6
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "ribs",
-         "file": "models/v3/45-acp/_assembly/45-acp_ribs.stl",
-         "name": "Ribs",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve2",
-         "file": "models/v3/45-acp/45-acp_sleeve.stl",
-         "name": "Sleeve, box 2",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          82.2
-         ],
-         "group": [
-          "box2"
-         ],
-         "stand": true,
-         "alpha": 0
-        },
-        {
-         "id": "drawer2",
-         "file": "models/v3/45-acp/45-acp_drawer.stl",
-         "name": "Drawer, box 2",
-         "color": "#C8463D",
-         "at": [
-          0,
-          0,
-          85.0
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "rounds2",
-         "rounds": true,
-         "name": "Rounds, box 2",
-         "at": [
-          0,
-          0,
-          85.0
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "grooves",
-         "file": "models/v3/45-acp/_assembly/45-acp_grooves.stl",
-         "name": "Grooves",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          82.2
-         ],
-         "group": [
-          "box2"
-         ],
-         "overlay": true
-        }
-       ],
-       "steps": [
-        {
-         "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 2.6
-        },
-        {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -4,
-            0
-           ]
-          },
-          "pull": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 1.4
-        },
-        {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -118.13850010122232,
-            0
-           ]
-          },
-          "pull": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.8
-        },
-        {
-         "caption": "Open: 8 of the 10 rows are out of the sleeve. The drawer comes out completely if you keep pulling.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.2
-        },
-        {
-         "caption": "Push it back by the front plate…",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            118.13850010122232,
-            0
-           ]
-          },
-          "push": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.3
-        },
-        {
-         "caption": "…until the bumps click into the dimples: they hold it shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            4,
-            0
-           ]
-          },
-          "push": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.0
-        },
-        {
-         "caption": "Shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 1.2
-        },
-        {
-         "caption": "Stacking: two 1 mm ribs run along the roof.",
-         "set": {
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        },
-        {
-         "caption": "A second box comes down on top…",
-         "set": {
-          "box2": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -27
-           ]
-          },
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 1.4,
-         "hold": 0.6
-        },
-        {
-         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
-         "set": {
-          "box2": {
-           "alpha": 0,
-           "move": [
-            0,
-            0,
-            -18
-           ]
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 1.2,
-         "hold": 2.2
-        },
-        {
-         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
-         "set": {
-          "box2": {
-           "alpha": 0
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 0.4,
-         "hold": 3.0
-        },
-        {
-         "caption": "Stacked: one box every 40 mm.",
-         "set": {
-          "box2": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        }
-       ]
-      }
-     ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first."
-    },
-    {
-     "id": "38-tpc",
-     "name": ".38 TPC (Taurus)",
-     "label": ".38 TPC",
-     "color": "#3F9A5B",
-     "capacity": 50,
-     "cartridge": {
-      "rim_diameter": 9.95,
-      "overall_length": 29.69,
-      "case_base_diameter": 9.93
-     },
-     "height": 14.96,
-     "hole_depth": 13.36,
-     "holes": [
-      [
-       11.57,
-       7.92
-      ],
-      [
-       24.26,
-       7.92
-      ],
-      [
-       36.95,
-       7.92
-      ],
-      [
-       49.64,
-       7.92
-      ],
-      [
-       62.33,
-       7.92
-      ],
-      [
-       17.92,
-       18.95
-      ],
-      [
-       30.61,
-       18.95
-      ],
-      [
-       43.3,
-       18.95
-      ],
-      [
-       55.98,
-       18.95
-      ],
-      [
-       68.67,
-       18.95
-      ],
-      [
-       11.57,
-       29.99
-      ],
-      [
-       24.26,
-       29.99
-      ],
-      [
-       36.95,
-       29.99
-      ],
-      [
-       49.64,
-       29.99
-      ],
-      [
-       62.33,
-       29.99
-      ],
-      [
-       17.92,
-       41.02
-      ],
-      [
-       30.61,
-       41.02
-      ],
-      [
-       43.3,
-       41.02
-      ],
-      [
-       55.98,
-       41.02
-      ],
-      [
-       68.67,
-       41.02
-      ],
-      [
-       11.57,
-       52.05
-      ],
-      [
-       24.26,
-       52.05
-      ],
-      [
-       36.95,
-       52.05
-      ],
-      [
-       49.64,
-       52.05
-      ],
-      [
-       62.33,
-       52.05
-      ],
-      [
-       17.92,
-       63.08
-      ],
-      [
-       30.61,
-       63.08
-      ],
-      [
-       43.3,
-       63.08
-      ],
-      [
-       55.98,
-       63.08
-      ],
-      [
-       68.67,
-       63.08
-      ],
-      [
-       11.57,
-       74.11
-      ],
-      [
-       24.26,
-       74.11
-      ],
-      [
-       36.95,
-       74.11
-      ],
-      [
-       49.64,
-       74.11
-      ],
-      [
-       62.33,
-       74.11
-      ],
-      [
-       17.92,
-       85.15
-      ],
-      [
-       30.61,
-       85.15
-      ],
-      [
-       43.3,
-       85.15
-      ],
-      [
-       55.98,
-       85.15
-      ],
-      [
-       68.67,
-       85.15
-      ],
-      [
-       11.57,
-       96.18
-      ],
-      [
-       24.26,
-       96.18
-      ],
-      [
-       36.95,
-       96.18
-      ],
-      [
-       49.64,
-       96.18
-      ],
-      [
-       62.33,
-       96.18
-      ],
-      [
-       17.92,
-       107.21
-      ],
-      [
-       30.61,
-       107.21
-      ],
-      [
-       43.3,
-       107.21
-      ],
-      [
-       55.98,
-       107.21
-      ],
-      [
-       68.67,
-       107.21
-      ]
-     ],
-     "layer_pitch": 37.3,
-     "open": [
-      0,
-      -85.53,
-      0
-     ],
-     "files": {
-      "insert": "models/v3/38-tpc/38-tpc_drawer.stl",
-      "sleeve": "models/v3/38-tpc/38-tpc_sleeve.stl",
-      "coupon_sleeve": "models/v3/38-tpc/38-tpc_coupon-sleeve.stl",
-      "coupon_drawer": "models/v3/38-tpc/38-tpc_coupon-drawer.stl"
-     },
-     "parts": [
-      {
-       "file": "models/v3/38-tpc/38-tpc_sleeve.stl",
-       "name": "Sleeve",
-       "color": "#7E8A94",
-       "at": [
-        0,
-        0,
-        -2.8
-       ],
-       "stand": true
-      }
-     ],
-     "specs": {
-      "Holds": "50 rounds of .38 TPC (Taurus), case head down in hexagonal holes (10 rows of 5)",
-      "Box": "80.2 × 122.0 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
-      "Drawer": "hexagonal holes 10.95 across flats × 13.36 deep (the cartridge inserts v8 hole), 10 rows of 5 at 12.688 × 11.032 mm",
-      "Print": "about 14h44, 142.8 g PLA: sleeve 7h46, 75.9 g standing on its closed end; drawer 6h58, 66.9 g flat (slicer estimates)",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
-      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
-      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
-      "Fit test": "print 38-tpc_coupon-sleeve.stl (standing, with a brim) and 38-tpc_coupon-drawer.stl first: about 2h59, 29.5 g"
-     },
-     "print_parts": [
-      {
-       "name": "Sleeve",
-       "time": "7h46",
-       "g": 75.9
-      },
-      {
-       "name": "Drawer",
-       "time": "6h58",
-       "g": 66.9
-      },
-      {
-       "name": "Fit test pieces (once)",
-       "time": "2h59",
-       "g": 29.5,
-       "once": true
-      }
-     ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
-     "stack_extra": 1.0,
-     "animations": [
-      {
-       "name": "Opening, shutting and stacking",
-       "items": [
-        {
-         "id": "sleeve",
-         "file": "models/v3/38-tpc/38-tpc_sleeve.stl",
-         "name": "Sleeve",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "stand": true
-        },
-        {
-         "id": "drawer",
-         "file": "models/v3/38-tpc/38-tpc_drawer.stl",
-         "name": "Drawer",
-         "color": "#3F9A5B",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "rounds",
-         "rounds": true,
-         "name": "Rounds",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "drawer-latch",
-         "file": "models/v3/38-tpc/_assembly/38-tpc_drawer-latch.stl",
-         "name": "Drawer latch",
-         "color": "#3F9A5B",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer",
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve-latch",
-         "file": "models/v3/38-tpc/_assembly/38-tpc_sleeve-latch.stl",
-         "name": "Sleeve latch",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "group": [
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "pull",
-         "arrow": [
-          0,
-          -30,
-          0
-         ],
-         "at": [
-          40.12,
-          -7.0,
-          17.25
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "push",
-         "arrow": [
-          0,
-          30,
-          0
-         ],
-         "at": [
-          40.12,
-          -39.0,
-          17.25
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "ribs",
-         "file": "models/v3/38-tpc/_assembly/38-tpc_ribs.stl",
-         "name": "Ribs",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve2",
-         "file": "models/v3/38-tpc/38-tpc_sleeve.stl",
-         "name": "Sleeve, box 2",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          79.5
-         ],
-         "group": [
-          "box2"
-         ],
-         "stand": true,
-         "alpha": 0
-        },
-        {
-         "id": "drawer2",
-         "file": "models/v3/38-tpc/38-tpc_drawer.stl",
-         "name": "Drawer, box 2",
-         "color": "#3F9A5B",
-         "at": [
-          0,
-          0,
-          82.3
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "rounds2",
-         "rounds": true,
-         "name": "Rounds, box 2",
-         "at": [
-          0,
-          0,
-          82.3
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "grooves",
-         "file": "models/v3/38-tpc/_assembly/38-tpc_grooves.stl",
-         "name": "Grooves",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          79.5
-         ],
-         "group": [
-          "box2"
-         ],
-         "overlay": true
-        }
-       ],
-       "steps": [
-        {
-         "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 2.6
-        },
-        {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -4,
-            0
-           ]
-          },
-          "pull": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 1.4
-        },
-        {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -81.5319708952528,
-            0
-           ]
-          },
-          "pull": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.8
-        },
-        {
-         "caption": "Open: 8 of the 10 rows are out of the sleeve. The drawer comes out completely if you keep pulling.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.2
-        },
-        {
-         "caption": "Push it back by the front plate…",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            81.5319708952528,
-            0
-           ]
-          },
-          "push": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.3
-        },
-        {
-         "caption": "…until the bumps click into the dimples: they hold it shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            4,
-            0
-           ]
-          },
-          "push": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.0
-        },
-        {
-         "caption": "Shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 1.2
-        },
-        {
-         "caption": "Stacking: two 1 mm ribs run along the roof.",
-         "set": {
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        },
-        {
-         "caption": "A second box comes down on top…",
-         "set": {
-          "box2": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -27
-           ]
-          },
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 1.4,
-         "hold": 0.6
-        },
-        {
-         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
-         "set": {
-          "box2": {
-           "alpha": 0,
-           "move": [
-            0,
-            0,
-            -18
-           ]
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 1.2,
-         "hold": 2.2
-        },
-        {
-         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
-         "set": {
-          "box2": {
-           "alpha": 0
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 0.4,
-         "hold": 3.0
-        },
-        {
-         "caption": "Stacked: one box every 37.3 mm.",
-         "set": {
-          "box2": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        }
-       ]
-      }
-     ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first."
-    },
-    {
-     "id": "357-mag",
-     "name": ".357 Magnum",
-     "label": ".357 MAG",
-     "color": "#2B8C93",
-     "capacity": 50,
-     "cartridge": {
-      "rim_diameter": 11.18,
-      "overall_length": 40.39,
-      "case_base_diameter": 9.63
-     },
-     "height": 19.78,
-     "hole_depth": 18.18,
-     "holes": [
-      [
-       12.19,
-       8.63
-      ],
-      [
-       26.59,
-       8.63
-      ],
-      [
-       40.99,
-       8.63
-      ],
-      [
-       55.39,
-       8.63
-      ],
-      [
-       69.79,
-       8.63
-      ],
-      [
-       19.39,
-       20.92
-      ],
-      [
-       33.79,
-       20.92
-      ],
-      [
-       48.19,
-       20.92
-      ],
-      [
-       62.59,
-       20.92
-      ],
-      [
-       76.99,
-       20.92
-      ],
-      [
-       12.19,
-       33.21
-      ],
-      [
-       26.59,
-       33.21
-      ],
-      [
-       40.99,
-       33.21
-      ],
-      [
-       55.39,
-       33.21
-      ],
-      [
-       69.79,
-       33.21
-      ],
-      [
-       19.39,
-       45.51
-      ],
-      [
-       33.79,
-       45.51
-      ],
-      [
-       48.19,
-       45.51
-      ],
-      [
-       62.59,
-       45.51
-      ],
-      [
-       76.99,
-       45.51
-      ],
-      [
-       12.19,
-       57.8
-      ],
-      [
-       26.59,
-       57.8
-      ],
-      [
-       40.99,
-       57.8
-      ],
-      [
-       55.39,
-       57.8
-      ],
-      [
-       69.79,
-       57.8
-      ],
-      [
-       19.39,
-       70.09
-      ],
-      [
-       33.79,
-       70.09
-      ],
-      [
-       48.19,
-       70.09
-      ],
-      [
-       62.59,
-       70.09
-      ],
-      [
-       76.99,
-       70.09
-      ],
-      [
-       12.19,
-       82.38
-      ],
-      [
-       26.59,
-       82.38
-      ],
-      [
-       40.99,
-       82.38
-      ],
-      [
-       55.39,
-       82.38
-      ],
-      [
-       69.79,
-       82.38
-      ],
-      [
-       19.39,
-       94.67
-      ],
-      [
-       33.79,
-       94.67
-      ],
-      [
-       48.19,
-       94.67
-      ],
-      [
-       62.59,
-       94.67
-      ],
-      [
-       76.99,
-       94.67
-      ],
-      [
-       12.19,
-       106.96
-      ],
-      [
-       26.59,
-       106.96
-      ],
-      [
-       40.99,
-       106.96
-      ],
-      [
-       55.39,
-       106.96
-      ],
-      [
-       69.79,
-       106.96
-      ],
-      [
-       19.39,
-       119.25
-      ],
-      [
-       33.79,
-       119.25
-      ],
-      [
-       48.19,
-       119.25
-      ],
-      [
-       62.59,
-       119.25
-      ],
-      [
-       76.99,
-       119.25
-      ]
-     ],
-     "layer_pitch": 48.0,
-     "open": [
-      0,
-      -98.28,
-      0
-     ],
-     "files": {
-      "insert": "models/v3/357-mag/357-mag_drawer.stl",
-      "sleeve": "models/v3/357-mag/357-mag_sleeve.stl",
-      "coupon_sleeve": "models/v3/357-mag/357-mag_coupon-sleeve.stl",
-      "coupon_drawer": "models/v3/357-mag/357-mag_coupon-drawer.stl"
-     },
-     "parts": [
-      {
-       "file": "models/v3/357-mag/357-mag_sleeve.stl",
-       "name": "Sleeve",
-       "color": "#7E8A94",
-       "at": [
-        0,
-        0,
-        -2.8
-       ],
-       "stand": true
-      }
-     ],
-     "specs": {
-      "Holds": "50 rounds of .357 Magnum, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "89.2 × 134.8 × 49.0 mm with the ribs; boxes stack 48 mm apart",
-      "Drawer": "hexagonal holes 12.18 across flats × 18.18 deep (the cartridge inserts v8 hole), 10 rows of 5 at 14.4 × 12.291 mm",
-      "Print": "about 21h10, 203.6 g PLA: sleeve 9h49, 99.5 g standing on its closed end; drawer 11h21, 104.1 g flat (slicer estimates)",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
-      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
-      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
-      "Fit test": "print 357-mag_coupon-sleeve.stl (standing, with a brim) and 357-mag_coupon-drawer.stl first: about 3h33, 35.9 g"
-     },
-     "print_parts": [
-      {
-       "name": "Sleeve",
-       "time": "9h49",
-       "g": 99.5
-      },
-      {
-       "name": "Drawer",
-       "time": "11h21",
-       "g": 104.1
-      },
-      {
-       "name": "Fit test pieces (once)",
-       "time": "3h33",
-       "g": 35.9,
-       "once": true
-      }
-     ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
-     "stack_extra": 1.0,
-     "animations": [
-      {
-       "name": "Opening, shutting and stacking",
-       "items": [
-        {
-         "id": "sleeve",
-         "file": "models/v3/357-mag/357-mag_sleeve.stl",
-         "name": "Sleeve",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "stand": true
-        },
-        {
-         "id": "drawer",
-         "file": "models/v3/357-mag/357-mag_drawer.stl",
-         "name": "Drawer",
-         "color": "#2B8C93",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "rounds",
-         "rounds": true,
-         "name": "Rounds",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "drawer-latch",
-         "file": "models/v3/357-mag/_assembly/357-mag_drawer-latch.stl",
-         "name": "Drawer latch",
-         "color": "#2B8C93",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer",
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve-latch",
-         "file": "models/v3/357-mag/_assembly/357-mag_sleeve-latch.stl",
-         "name": "Sleeve latch",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "group": [
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "pull",
-         "arrow": [
-          0,
-          -30,
-          0
-         ],
-         "at": [
-          44.59,
-          -7.0,
-          22.6
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "push",
-         "arrow": [
-          0,
-          30,
-          0
-         ],
-         "at": [
-          44.59,
-          -39.0,
-          22.6
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "ribs",
-         "file": "models/v3/357-mag/_assembly/357-mag_ribs.stl",
-         "name": "Ribs",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve2",
-         "file": "models/v3/357-mag/357-mag_sleeve.stl",
-         "name": "Sleeve, box 2",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          90.2
-         ],
-         "group": [
-          "box2"
-         ],
-         "stand": true,
-         "alpha": 0
-        },
-        {
-         "id": "drawer2",
-         "file": "models/v3/357-mag/357-mag_drawer.stl",
-         "name": "Drawer, box 2",
-         "color": "#2B8C93",
-         "at": [
-          0,
-          0,
-          93.0
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "rounds2",
-         "rounds": true,
-         "name": "Rounds, box 2",
-         "at": [
-          0,
-          0,
-          93.0
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "grooves",
-         "file": "models/v3/357-mag/_assembly/357-mag_grooves.stl",
-         "name": "Grooves",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          90.2
-         ],
-         "group": [
-          "box2"
-         ],
-         "overlay": true
-        }
-       ],
-       "steps": [
-        {
-         "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 2.6
-        },
-        {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -4,
-            0
-           ]
-          },
-          "pull": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 1.4
-        },
-        {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -94.28325255745926,
-            0
-           ]
-          },
-          "pull": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.8
-        },
-        {
-         "caption": "Open: 8 of the 10 rows are out of the sleeve. The drawer comes out completely if you keep pulling.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.2
-        },
-        {
-         "caption": "Push it back by the front plate…",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            94.28325255745926,
-            0
-           ]
-          },
-          "push": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.3
-        },
-        {
-         "caption": "…until the bumps click into the dimples: they hold it shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            4,
-            0
-           ]
-          },
-          "push": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.0
-        },
-        {
-         "caption": "Shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 1.2
-        },
-        {
-         "caption": "Stacking: two 1 mm ribs run along the roof.",
-         "set": {
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        },
-        {
-         "caption": "A second box comes down on top…",
-         "set": {
-          "box2": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -27
-           ]
-          },
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 1.4,
-         "hold": 0.6
-        },
-        {
-         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
-         "set": {
-          "box2": {
-           "alpha": 0,
-           "move": [
-            0,
-            0,
-            -18
-           ]
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 1.2,
-         "hold": 2.2
-        },
-        {
-         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
-         "set": {
-          "box2": {
-           "alpha": 0
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 0.4,
-         "hold": 3.0
-        },
-        {
-         "caption": "Stacked: one box every 48 mm.",
-         "set": {
-          "box2": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        }
-       ]
-      }
-     ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first."
-    },
-    {
-     "id": "22-lr",
-     "name": ".22 Long Rifle",
-     "label": ".22 LR",
-     "color": "#8E5BA6",
-     "capacity": 50,
-     "cartridge": {
-      "rim_diameter": 7.06,
-      "overall_length": 25.4,
-      "case_base_diameter": 5.74
-     },
-     "height": 13.03,
-     "hole_depth": 11.43,
-     "holes": [
-      [
-       10.13,
-       6.25
-      ],
-      [
-       20.42,
-       6.25
-      ],
-      [
-       30.71,
-       6.25
-      ],
-      [
-       41.0,
-       6.25
-      ],
-      [
-       51.29,
-       6.25
-      ],
-      [
-       15.28,
-       16.39
-      ],
-      [
-       25.57,
-       16.39
-      ],
-      [
-       35.86,
-       16.39
-      ],
-      [
-       46.15,
-       16.39
-      ],
-      [
-       56.44,
-       16.39
-      ],
-      [
-       10.13,
-       26.52
-      ],
-      [
-       20.42,
-       26.52
-      ],
-      [
-       30.71,
-       26.52
-      ],
-      [
-       41.0,
-       26.52
-      ],
-      [
-       51.29,
-       26.52
-      ],
-      [
-       15.28,
-       36.65
-      ],
-      [
-       25.57,
-       36.65
-      ],
-      [
-       35.86,
-       36.65
-      ],
-      [
-       46.15,
-       36.65
-      ],
-      [
-       56.44,
-       36.65
-      ],
-      [
-       10.13,
-       46.79
-      ],
-      [
-       20.42,
-       46.79
-      ],
-      [
-       30.71,
-       46.79
-      ],
-      [
-       41.0,
-       46.79
-      ],
-      [
-       51.29,
-       46.79
-      ],
-      [
-       15.28,
-       56.92
-      ],
-      [
-       25.57,
-       56.92
-      ],
-      [
-       35.86,
-       56.92
-      ],
-      [
-       46.15,
-       56.92
-      ],
-      [
-       56.44,
-       56.92
-      ],
-      [
-       10.13,
-       67.05
-      ],
-      [
-       20.42,
-       67.05
-      ],
-      [
-       30.71,
-       67.05
-      ],
-      [
-       41.0,
-       67.05
-      ],
-      [
-       51.29,
-       67.05
-      ],
-      [
-       15.28,
-       77.18
-      ],
-      [
-       25.57,
-       77.18
-      ],
-      [
-       35.86,
-       77.18
-      ],
-      [
-       46.15,
-       77.18
-      ],
-      [
-       56.44,
-       77.18
-      ],
-      [
-       10.13,
-       87.32
-      ],
-      [
-       20.42,
-       87.32
-      ],
-      [
-       30.71,
-       87.32
-      ],
-      [
-       41.0,
-       87.32
-      ],
-      [
-       51.29,
-       87.32
-      ],
-      [
-       15.28,
-       97.45
-      ],
-      [
-       25.57,
-       97.45
-      ],
-      [
-       35.86,
-       97.45
-      ],
-      [
-       46.15,
-       97.45
-      ],
-      [
-       56.44,
-       97.45
-      ]
-     ],
-     "layer_pitch": 33.0,
-     "open": [
-      0,
-      -74.1,
-      0
-     ],
-     "files": {
-      "insert": "models/v3/22-lr/22-lr_drawer.stl",
-      "sleeve": "models/v3/22-lr/22-lr_sleeve.stl",
-      "coupon_sleeve": "models/v3/22-lr/22-lr_coupon-sleeve.stl",
-      "coupon_drawer": "models/v3/22-lr/22-lr_coupon-drawer.stl"
-     },
-     "parts": [
-      {
-       "file": "models/v3/22-lr/22-lr_sleeve.stl",
-       "name": "Sleeve",
-       "color": "#7E8A94",
-       "at": [
-        0,
-        0,
-        -2.8
-       ],
-       "stand": true
-      }
-     ],
-     "specs": {
-      "Holds": "50 rounds of .22 Long Rifle, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "66.6 × 110.6 × 34.0 mm with the ribs; boxes stack 33 mm apart",
-      "Drawer": "hexagonal holes 8.06 across flats × 11.43 deep (the cartridge inserts v8 hole), 10 rows of 5 at 10.291 × 10.133 mm",
-      "Print": "about 11h53, 113.5 g PLA: sleeve 5h50, 56.9 g standing on its closed end; drawer 6h03, 56.6 g flat (slicer estimates)",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
-      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
-      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.2 mm under the roof",
-      "Fit test": "print 22-lr_coupon-sleeve.stl (standing, with a brim) and 22-lr_coupon-drawer.stl first: about 2h39, 26.3 g"
-     },
-     "print_parts": [
-      {
-       "name": "Sleeve",
-       "time": "5h50",
-       "g": 56.9
-      },
-      {
-       "name": "Drawer",
-       "time": "6h03",
-       "g": 56.6
-      },
-      {
-       "name": "Fit test pieces (once)",
-       "time": "2h39",
-       "g": 26.3,
-       "once": true
-      }
-     ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
-     "stack_extra": 1.0,
-     "animations": [
-      {
-       "name": "Opening, shutting and stacking",
-       "items": [
-        {
-         "id": "sleeve",
-         "file": "models/v3/22-lr/22-lr_sleeve.stl",
-         "name": "Sleeve",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "stand": true
-        },
-        {
-         "id": "drawer",
-         "file": "models/v3/22-lr/22-lr_drawer.stl",
-         "name": "Drawer",
-         "color": "#8E5BA6",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "rounds",
-         "rounds": true,
-         "name": "Rounds",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "drawer-latch",
-         "file": "models/v3/22-lr/_assembly/22-lr_drawer-latch.stl",
-         "name": "Drawer latch",
-         "color": "#8E5BA6",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer",
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve-latch",
-         "file": "models/v3/22-lr/_assembly/22-lr_sleeve-latch.stl",
-         "name": "Sleeve latch",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "group": [
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "pull",
-         "arrow": [
-          0,
-          -30,
-          0
-         ],
-         "at": [
-          33.28,
-          -7.0,
-          15.1
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "push",
-         "arrow": [
-          0,
-          30,
-          0
-         ],
-         "at": [
-          33.28,
-          -39.0,
-          15.1
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "ribs",
-         "file": "models/v3/22-lr/_assembly/22-lr_ribs.stl",
-         "name": "Ribs",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve2",
-         "file": "models/v3/22-lr/22-lr_sleeve.stl",
-         "name": "Sleeve, box 2",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          75.2
-         ],
-         "group": [
-          "box2"
-         ],
-         "stand": true,
-         "alpha": 0
-        },
-        {
-         "id": "drawer2",
-         "file": "models/v3/22-lr/22-lr_drawer.stl",
-         "name": "Drawer, box 2",
-         "color": "#8E5BA6",
-         "at": [
-          0,
-          0,
-          78.0
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "rounds2",
-         "rounds": true,
-         "name": "Rounds, box 2",
-         "at": [
-          0,
-          0,
-          78.0
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "grooves",
-         "file": "models/v3/22-lr/_assembly/22-lr_grooves.stl",
-         "name": "Grooves",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          75.2
-         ],
-         "group": [
-          "box2"
-         ],
-         "overlay": true
-        }
-       ],
-       "steps": [
-        {
-         "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 2.6
-        },
-        {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -4,
-            0
-           ]
-          },
-          "pull": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 1.4
-        },
-        {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -70.10388633933675,
-            0
-           ]
-          },
-          "pull": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.8
-        },
-        {
-         "caption": "Open: 7 of the 10 rows are out of the sleeve. The drawer comes out completely if you keep pulling.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.2
-        },
-        {
-         "caption": "Push it back by the front plate…",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            70.10388633933675,
-            0
-           ]
-          },
-          "push": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.3
-        },
-        {
-         "caption": "…until the bumps click into the dimples: they hold it shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            4,
-            0
-           ]
-          },
-          "push": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.0
-        },
-        {
-         "caption": "Shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 1.2
-        },
-        {
-         "caption": "Stacking: two 1 mm ribs run along the roof.",
-         "set": {
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        },
-        {
-         "caption": "A second box comes down on top…",
-         "set": {
-          "box2": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -27
-           ]
-          },
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 1.4,
-         "hold": 0.6
-        },
-        {
-         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
-         "set": {
-          "box2": {
-           "alpha": 0,
-           "move": [
-            0,
-            0,
-            -18
-           ]
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 1.2,
-         "hold": 2.2
-        },
-        {
-         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
-         "set": {
-          "box2": {
-           "alpha": 0
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 0.4,
-         "hold": 3.0
-        },
-        {
-         "caption": "Stacked: one box every 33 mm.",
-         "set": {
-          "box2": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        }
-       ]
-      }
-     ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first."
-    },
-    {
-     "id": "308-win",
-     "name": ".308 Winchester",
-     "label": ".308 WIN",
-     "color": "#D9822B",
-     "capacity": 50,
-     "cartridge": {
-      "rim_diameter": 12.01,
-      "overall_length": 71.12,
-      "case_base_diameter": 11.96
-     },
-     "height": 31.6,
-     "hole_depth": 30.0,
-     "holes": [
-      [
-       12.61,
-       9.11
-      ],
-      [
-       27.41,
-       9.11
-      ],
-      [
-       42.23,
-       9.11
-      ],
-      [
-       57.03,
-       9.11
-      ],
-      [
-       71.84,
-       9.11
-      ],
-      [
-       20.01,
-       23.36
-      ],
-      [
-       34.82,
-       23.36
-      ],
-      [
-       49.63,
-       23.36
-      ],
-      [
-       64.44,
-       23.36
-      ],
-      [
-       79.25,
-       23.36
-      ],
-      [
-       12.61,
-       37.6
-      ],
-      [
-       27.41,
-       37.6
-      ],
-      [
-       42.23,
-       37.6
-      ],
-      [
-       57.03,
-       37.6
-      ],
-      [
-       71.84,
-       37.6
-      ],
-      [
-       20.01,
-       51.85
-      ],
-      [
-       34.82,
-       51.85
-      ],
-      [
-       49.63,
-       51.85
-      ],
-      [
-       64.44,
-       51.85
-      ],
-      [
-       79.25,
-       51.85
-      ],
-      [
-       12.61,
-       66.1
-      ],
-      [
-       27.41,
-       66.1
-      ],
-      [
-       42.23,
-       66.1
-      ],
-      [
-       57.03,
-       66.1
-      ],
-      [
-       71.84,
-       66.1
-      ],
-      [
-       20.01,
-       80.34
-      ],
-      [
-       34.82,
-       80.34
-      ],
-      [
-       49.63,
-       80.34
-      ],
-      [
-       64.44,
-       80.34
-      ],
-      [
-       79.25,
-       80.34
-      ],
-      [
-       12.61,
-       94.59
-      ],
-      [
-       27.41,
-       94.59
-      ],
-      [
-       42.23,
-       94.59
-      ],
-      [
-       57.03,
-       94.59
-      ],
-      [
-       71.84,
-       94.59
-      ],
-      [
-       20.01,
-       108.83
-      ],
-      [
-       34.82,
-       108.83
-      ],
-      [
-       49.63,
-       108.83
-      ],
-      [
-       64.44,
-       108.83
-      ],
-      [
-       79.25,
-       108.83
-      ],
-      [
-       12.61,
-       123.08
-      ],
-      [
-       27.41,
-       123.08
-      ],
-      [
-       42.23,
-       123.08
-      ],
-      [
-       57.03,
-       123.08
-      ],
-      [
-       71.84,
-       123.08
-      ],
-      [
-       20.01,
-       137.33
-      ],
-      [
-       34.82,
-       137.33
-      ],
-      [
-       49.63,
-       137.33
-      ],
-      [
-       64.44,
-       137.33
-      ],
-      [
-       79.25,
-       137.33
-      ]
-     ],
-     "layer_pitch": 78.7,
-     "open": [
-      0,
-      -116.84,
-      0
-     ],
-     "files": {
-      "insert": "models/v3/308-win/308-win_drawer.stl",
-      "sleeve": "models/v3/308-win/308-win_sleeve.stl",
-      "coupon_sleeve": "models/v3/308-win/308-win_coupon-sleeve.stl",
-      "coupon_drawer": "models/v3/308-win/308-win_coupon-drawer.stl"
-     },
-     "parts": [
-      {
-       "file": "models/v3/308-win/308-win_sleeve.stl",
-       "name": "Sleeve",
-       "color": "#7E8A94",
-       "at": [
-        0,
-        0,
-        -2.8
-       ],
-       "stand": true
-      }
-     ],
-     "specs": {
-      "Holds": "50 rounds of .308 Winchester, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "91.9 × 153.3 × 79.7 mm with the ribs; boxes stack 78.7 mm apart",
-      "Drawer": "hexagonal holes 13.01 across flats × 30.00 deep (the cartridge inserts v8 hole), 10 rows of 5 at 14.81 × 14.246 mm",
-      "Print": "about 31h09, 331.6 g PLA: sleeve 13h35, 141.9 g standing on its closed end; drawer 17h34, 189.7 g flat (slicer estimates)",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
-      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
-      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.18 mm under the roof",
-      "Fit test": "print 308-win_coupon-sleeve.stl (standing, with a brim) and 308-win_coupon-drawer.stl first: about 4h35, 46.3 g"
-     },
-     "print_parts": [
-      {
-       "name": "Sleeve",
-       "time": "13h35",
-       "g": 141.9
-      },
-      {
-       "name": "Drawer",
-       "time": "17h34",
-       "g": 189.7
-      },
-      {
-       "name": "Fit test pieces (once)",
-       "time": "4h35",
-       "g": 46.3,
-       "once": true
-      }
-     ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
-     "stack_extra": 1.0,
-     "animations": [
-      {
-       "name": "Opening, shutting and stacking",
-       "items": [
-        {
-         "id": "sleeve",
-         "file": "models/v3/308-win/308-win_sleeve.stl",
-         "name": "Sleeve",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "stand": true
-        },
-        {
-         "id": "drawer",
-         "file": "models/v3/308-win/308-win_drawer.stl",
-         "name": "Drawer",
-         "color": "#D9822B",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "rounds",
-         "rounds": true,
-         "name": "Rounds",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "drawer-latch",
-         "file": "models/v3/308-win/_assembly/308-win_drawer-latch.stl",
-         "name": "Drawer latch",
-         "color": "#D9822B",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer",
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve-latch",
-         "file": "models/v3/308-win/_assembly/308-win_sleeve-latch.stl",
-         "name": "Sleeve latch",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "group": [
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "pull",
-         "arrow": [
-          0,
-          -30,
-          0
-         ],
-         "at": [
-          45.93,
-          -7.0,
-          37.95
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "push",
-         "arrow": [
-          0,
-          30,
-          0
-         ],
-         "at": [
-          45.93,
-          -39.0,
-          37.95
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "ribs",
-         "file": "models/v3/308-win/_assembly/308-win_ribs.stl",
-         "name": "Ribs",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve2",
-         "file": "models/v3/308-win/308-win_sleeve.stl",
-         "name": "Sleeve, box 2",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          120.9
-         ],
-         "group": [
-          "box2"
-         ],
-         "stand": true,
-         "alpha": 0
-        },
-        {
-         "id": "drawer2",
-         "file": "models/v3/308-win/308-win_drawer.stl",
-         "name": "Drawer, box 2",
-         "color": "#D9822B",
-         "at": [
-          0,
-          0,
-          123.7
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "rounds2",
-         "rounds": true,
-         "name": "Rounds, box 2",
-         "at": [
-          0,
-          0,
-          123.7
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "grooves",
-         "file": "models/v3/308-win/_assembly/308-win_grooves.stl",
-         "name": "Grooves",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          120.9
-         ],
-         "group": [
-          "box2"
-         ],
-         "overlay": true
-        }
-       ],
-       "steps": [
-        {
-         "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 2.6
-        },
-        {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -4,
-            0
-           ]
-          },
-          "pull": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 1.4
-        },
-        {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -112.83665400431406,
-            0
-           ]
-          },
-          "pull": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.8
-        },
-        {
-         "caption": "Open: 8 of the 10 rows are out of the sleeve. The drawer comes out completely if you keep pulling.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.2
-        },
-        {
-         "caption": "Push it back by the front plate…",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            112.83665400431406,
-            0
-           ]
-          },
-          "push": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.3
-        },
-        {
-         "caption": "…until the bumps click into the dimples: they hold it shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            4,
-            0
-           ]
-          },
-          "push": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.0
-        },
-        {
-         "caption": "Shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 1.2
-        },
-        {
-         "caption": "Stacking: two 1 mm ribs run along the roof.",
-         "set": {
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        },
-        {
-         "caption": "A second box comes down on top…",
-         "set": {
-          "box2": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -27
-           ]
-          },
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 1.4,
-         "hold": 0.6
-        },
-        {
-         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
-         "set": {
-          "box2": {
-           "alpha": 0,
-           "move": [
-            0,
-            0,
-            -18
-           ]
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 1.2,
-         "hold": 2.2
-        },
-        {
-         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
-         "set": {
-          "box2": {
-           "alpha": 0
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 0.4,
-         "hold": 3.0
-        },
-        {
-         "caption": "Stacked: one box every 78.7 mm.",
-         "set": {
-          "box2": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        }
-       ]
-      }
-     ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). C1 was prototyped in 9mm Luger only: this caliber is the same box sized from the cartridge inserts v8 hole, pitch and height. Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand 71.12 mm high. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first."
-    }
-   ]
-  },
-  "v2": {
-   "title": "Locking stack, light foam drawer",
-   "version": "2.0",
-   "design": "C1-D",
-   "description": "v1 with a lighter foam drawer: under the foam pad only the floor (with the round openings) and a few posts that carry the pad are left. The rounds stand on the floor; the foam holds them upright. Sleeve, standard drawer and fit test as v1.",
-   "calibers": [
-    {
-     "id": "9mm-luger",
-     "name": "9mm Luger",
-     "label": "9MM",
-     "color": "#3E6FB0",
-     "capacity": 50,
-     "cartridge": {
-      "rim_diameter": 9.96,
-      "overall_length": 29.69,
-      "case_base_diameter": 9.93
-     },
-     "height": 14.96,
-     "hole_depth": 13.36,
-     "holes": [
-      [
-       11.58,
-       7.93
-      ],
-      [
-       24.27,
-       7.93
-      ],
-      [
-       36.95,
-       7.93
-      ],
-      [
-       49.63,
-       7.93
-      ],
-      [
-       62.32,
-       7.93
-      ],
-      [
-       17.92,
-       18.96
-      ],
-      [
-       30.61,
-       18.96
-      ],
-      [
-       43.29,
-       18.96
-      ],
-      [
-       55.98,
-       18.96
-      ],
-      [
-       68.66,
-       18.96
-      ],
-      [
-       11.58,
-       29.99
-      ],
-      [
-       24.27,
-       29.99
-      ],
-      [
-       36.95,
-       29.99
-      ],
-      [
-       49.63,
-       29.99
-      ],
-      [
-       62.32,
-       29.99
-      ],
-      [
-       17.92,
-       41.02
-      ],
-      [
-       30.61,
-       41.02
-      ],
-      [
-       43.29,
-       41.02
-      ],
-      [
-       55.98,
-       41.02
-      ],
-      [
-       68.66,
-       41.02
-      ],
-      [
-       11.58,
-       52.05
-      ],
-      [
-       24.27,
-       52.05
-      ],
-      [
-       36.95,
-       52.05
-      ],
-      [
-       49.63,
-       52.05
-      ],
-      [
-       62.32,
-       52.05
-      ],
-      [
-       17.92,
-       63.08
-      ],
-      [
-       30.61,
-       63.08
-      ],
-      [
-       43.29,
-       63.08
-      ],
-      [
-       55.98,
-       63.08
-      ],
-      [
-       68.66,
-       63.08
-      ],
-      [
-       11.58,
-       74.11
-      ],
-      [
-       24.27,
-       74.11
-      ],
-      [
-       36.95,
-       74.11
-      ],
-      [
-       49.63,
-       74.11
-      ],
-      [
-       62.32,
-       74.11
-      ],
-      [
-       17.92,
-       85.14
-      ],
-      [
-       30.61,
-       85.14
-      ],
-      [
-       43.29,
-       85.14
-      ],
-      [
-       55.98,
-       85.14
-      ],
-      [
-       68.66,
-       85.14
-      ],
-      [
-       11.58,
-       96.18
-      ],
-      [
-       24.27,
-       96.18
-      ],
-      [
-       36.95,
-       96.18
-      ],
-      [
-       49.63,
-       96.18
-      ],
-      [
-       62.32,
-       96.18
-      ],
-      [
-       17.92,
-       107.21
-      ],
-      [
-       30.61,
-       107.21
-      ],
-      [
-       43.29,
-       107.21
-      ],
-      [
-       55.98,
-       107.21
-      ],
-      [
-       68.66,
-       107.21
-      ]
-     ],
-     "layer_pitch": 37.3,
-     "open": [
-      0,
-      -85.53,
-      0
-     ],
-     "files": {
-      "insert": "models/v1/9mm-luger/9mm-luger_drawer.stl",
-      "insert_foam": "models/v2/9mm-luger/9mm-luger_drawer-foam.stl",
-      "sleeve": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-      "foam_pad": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
-      "cut_sheet": "models/v2/9mm-luger/9mm-luger_foam-pad_6.35mm.svg",
-      "coupon_sleeve": "models/v1/9mm-luger/9mm-luger_coupon-sleeve.stl",
-      "coupon_drawer": "models/v1/9mm-luger/9mm-luger_coupon-drawer.stl"
-     },
-     "parts": [
-      {
-       "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-       "name": "Sleeve",
-       "color": "#7E8A94",
-       "at": [
-        0,
-        0,
-        -2.8
-       ],
-       "stand": true
-      },
-      {
-       "file": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
-       "name": "Foam pad",
-       "color": "#3B4550",
-       "at": [
-        0,
-        0,
-        8.51
-       ],
-       "variants": [
-        "insert_foam"
-       ],
-       "with_drawer": true
-      }
-     ],
-     "specs": {
-      "Holds": "50 rounds of 9mm Luger, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "80.2 × 122.0 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
-      "Drawer": "hexagonal holes 10.96 across flats × 13.36 deep (the cartridge inserts v8 hole), 10 rows of 5 at 12.685 × 11.031 mm",
-      "Print": "about 14h41, 142.7 g PLA: sleeve 7h44, 75.9 g standing on its closed end; drawer 6h57, 66.8 g flat (slicer estimates)",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
-      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
-      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
-      "Fit test": "print 9mm-luger_coupon-sleeve.stl (standing, with a brim) and 9mm-luger_coupon-drawer.stl first: about 2h59, 29.5 g"
-     },
-     "variant_specs": {
-      "insert_foam": {
-       "Drawer": "light foam drawer: under the 6.35 mm closed-cell foam pad only the 1.6 mm floor with Ø7.96 openings and 10 posts (Ø3.7) that carry the pad; the rounds stand on the floor and the foam holds them upright",
-       "Foam pad": "45.5 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.94 (0.90 × the 9.93 mm case base; fit strip 8.34–9.53); cut sheet 9mm-luger_foam-pad_6.35mm.svg",
-       "Print": "about 11h14, 112.0 g PLA: sleeve 7h44, 75.9 g standing on its closed end; foam drawer 3h30, 36.1 g flat (slicer estimates)"
-      }
-     },
-     "print_parts": [
-      {
-       "name": "Sleeve",
-       "time": "7h44",
-       "g": 75.9
-      },
-      {
-       "name": "Drawer",
-       "time": "6h57",
-       "g": 66.8,
-       "variants": [
-        "insert"
-       ]
-      },
-      {
-       "name": "Foam drawer",
-       "time": "3h30",
-       "g": 36.1,
-       "variants": [
-        "insert_foam"
-       ]
-      },
-      {
-       "name": "Foam pad (cut, 6.35 mm sheet)",
-       "mat": "foam",
-       "area_cm2": 45.5,
-       "thickness": 6.35,
-       "variants": [
-        "insert_foam"
-       ]
-      },
-      {
-       "name": "Fit test pieces (once)",
-       "time": "2h59",
-       "g": 29.5,
-       "once": true
-      }
-     ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
-     "stack_extra": 1.0,
-     "animations": [
-      {
-       "name": "Opening, shutting and stacking",
-       "variants": [
-        "insert"
-       ],
-       "items": [
-        {
-         "id": "sleeve",
-         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-         "name": "Sleeve",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "stand": true
-        },
-        {
-         "id": "drawer",
-         "file": "models/v1/9mm-luger/9mm-luger_drawer.stl",
-         "name": "Drawer",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "rounds",
-         "rounds": true,
-         "name": "Rounds",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "drawer-latch",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
-         "name": "Drawer latch",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer",
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve-latch",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
-         "name": "Sleeve latch",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "group": [
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "pull",
-         "arrow": [
-          0,
-          -30,
-          0
-         ],
-         "at": [
-          40.12,
-          -7.0,
-          17.25
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "push",
-         "arrow": [
-          0,
-          30,
-          0
-         ],
-         "at": [
-          40.12,
-          -39.0,
-          17.25
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "ribs",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_ribs.stl",
-         "name": "Ribs",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve2",
-         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-         "name": "Sleeve, box 2",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          79.5
-         ],
-         "group": [
-          "box2"
-         ],
-         "stand": true,
-         "alpha": 0
-        },
-        {
-         "id": "drawer2",
-         "file": "models/v1/9mm-luger/9mm-luger_drawer.stl",
-         "name": "Drawer, box 2",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          0,
-          82.3
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "rounds2",
-         "rounds": true,
-         "name": "Rounds, box 2",
-         "at": [
-          0,
-          0,
-          82.3
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "grooves",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_grooves.stl",
-         "name": "Grooves",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          79.5
-         ],
-         "group": [
-          "box2"
-         ],
-         "overlay": true
-        }
-       ],
-       "steps": [
-        {
-         "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 2.6
-        },
-        {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -4,
-            0
-           ]
-          },
-          "pull": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 1.4
-        },
-        {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -81.5345179006366,
-            0
-           ]
-          },
-          "pull": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.8
-        },
-        {
-         "caption": "Open: 8 of the 10 rows are out of the sleeve. The drawer comes out completely if you keep pulling.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.2
-        },
-        {
-         "caption": "Push it back by the front plate…",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            81.5345179006366,
-            0
-           ]
-          },
-          "push": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.3
-        },
-        {
-         "caption": "…until the bumps click into the dimples: they hold it shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            4,
-            0
-           ]
-          },
-          "push": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.0
-        },
-        {
-         "caption": "Shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 1.2
-        },
-        {
-         "caption": "Stacking: two 1 mm ribs run along the roof.",
-         "set": {
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        },
-        {
-         "caption": "A second box comes down on top…",
-         "set": {
-          "box2": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -27
-           ]
-          },
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 1.4,
-         "hold": 0.6
-        },
-        {
-         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
-         "set": {
-          "box2": {
-           "alpha": 0,
-           "move": [
-            0,
-            0,
-            -18
-           ]
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 1.2,
-         "hold": 2.2
-        },
-        {
-         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
-         "set": {
-          "box2": {
-           "alpha": 0
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 0.4,
-         "hold": 3.0
-        },
-        {
-         "caption": "Stacked: one box every 37.3 mm.",
-         "set": {
-          "box2": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        }
-       ]
-      },
-      {
-       "name": "The foam pad, shutting and stacking",
-       "variants": [
-        "insert_foam"
-       ],
-       "items": [
-        {
-         "id": "sleeve",
-         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-         "name": "Sleeve",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "stand": true
-        },
-        {
-         "id": "drawer",
-         "file": "models/v2/9mm-luger/9mm-luger_drawer-foam.stl",
-         "name": "Foam drawer",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          -85.53,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "rounds",
-         "rounds": true,
-         "name": "Rounds",
-         "at": [
-          0,
-          -85.53,
-          70
-         ],
-         "group": [
-          "drawer"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "pad",
-         "file": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
-         "name": "Foam pad",
-         "color": "#3B4550",
-         "at": [
-          0,
-          -85.53,
-          48.51
-         ],
-         "group": [
-          "drawer"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "drawer-latch",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
-         "name": "Drawer latch",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          -85.53,
-          0
-         ],
-         "group": [
-          "drawer",
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve-latch",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
-         "name": "Sleeve latch",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "group": [
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "pull",
-         "arrow": [
-          0,
-          -30,
-          0
-         ],
-         "at": [
-          40.12,
-          -92.53,
-          17.25
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "push",
-         "arrow": [
-          0,
-          30,
-          0
-         ],
-         "at": [
-          40.12,
-          -124.53,
-          17.25
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "ribs",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_ribs.stl",
-         "name": "Ribs",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve2",
-         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-         "name": "Sleeve, box 2",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          79.5
-         ],
-         "group": [
-          "box2"
-         ],
-         "stand": true,
-         "alpha": 0
-        },
-        {
-         "id": "drawer2",
-         "file": "models/v2/9mm-luger/9mm-luger_drawer-foam.stl",
-         "name": "Drawer, box 2",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          0,
-          82.3
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "pad2",
-         "file": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
-         "name": "Foam pad, box 2",
-         "color": "#3B4550",
-         "at": [
-          0,
-          0,
-          90.81
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "rounds2",
-         "rounds": true,
-         "name": "Rounds, box 2",
-         "at": [
-          0,
-          0,
-          82.3
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "grooves",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_grooves.stl",
-         "name": "Grooves",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          79.5
-         ],
-         "group": [
-          "box2"
-         ],
-         "overlay": true
-        }
-       ],
-       "steps": [
-        {
-         "caption": "The foam drawer, pulled out of its sleeve: under the pad there's only the floor and 10 posts that carry the pad.",
-         "set": {},
-         "duration": 0.4,
-         "hold": 2.2
-        },
-        {
-         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
-         "set": {
-          "pad": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -40
-           ],
-           "hl": 1
-          }
-         },
-         "duration": 1.4,
-         "hold": 1.6
-        },
-        {
-         "caption": "The rounds go in through the pad's Ø8.94 holes (0.90 × the 9.93 mm case base) and stand on the floor; the foam holds them upright and stops them rattling.",
-         "set": {
-          "rounds": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -70
-           ]
-          }
-         },
-         "duration": 1.6,
-         "hold": 2.6
-        },
-        {
-         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            81.5345179006366,
-            0
-           ]
-          },
-          "push": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.3
-        },
-        {
-         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            4,
-            0
-           ]
-          },
-          "push": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.6
-        },
-        {
-         "caption": "Shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 1.2
-        },
-        {
-         "caption": "Stacking: two 1 mm ribs run along the roof.",
-         "set": {
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        },
-        {
-         "caption": "A second box comes down on top…",
-         "set": {
-          "box2": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -27
-           ]
-          },
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 1.4,
-         "hold": 0.6
-        },
-        {
-         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
-         "set": {
-          "box2": {
-           "alpha": 0,
-           "move": [
-            0,
-            0,
-            -18
-           ]
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 1.2,
-         "hold": 2.2
-        },
-        {
-         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
-         "set": {
-          "box2": {
-           "alpha": 0
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 0.4,
-         "hold": 3.0
-        },
-        {
-         "caption": "Stacked: one box every 37.3 mm.",
-         "set": {
-          "box2": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        }
-       ]
-      }
-     ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Light foam drawer: whether the foam alone keeps the rounds upright is untested; cut the fit strip first."
-    }
-   ]
-  },
-  "v1": {
-   "title": "Locking stack (C1-D)",
-   "version": "1.0",
-   "design": "C1-D",
-   "description": "A sleeve and a click drawer for 50 rounds, stackable rib into groove, with a standard drawer or a foam drawer (a 6.35 mm closed-cell foam pad over the holes). From prototype C1, concept D.",
-   "calibers": [
-    {
-     "id": "9mm-luger",
-     "name": "9mm Luger",
-     "label": "9MM",
-     "color": "#3E6FB0",
-     "capacity": 50,
-     "cartridge": {
-      "rim_diameter": 9.96,
-      "overall_length": 29.69,
-      "case_base_diameter": 9.93
-     },
-     "height": 14.96,
-     "hole_depth": 13.36,
-     "holes": [
-      [
-       11.58,
-       7.93
-      ],
-      [
-       24.27,
-       7.93
-      ],
-      [
-       36.95,
-       7.93
-      ],
-      [
-       49.63,
-       7.93
-      ],
-      [
-       62.32,
-       7.93
-      ],
-      [
-       17.92,
-       18.96
-      ],
-      [
-       30.61,
-       18.96
-      ],
-      [
-       43.29,
-       18.96
-      ],
-      [
-       55.98,
-       18.96
-      ],
-      [
-       68.66,
-       18.96
-      ],
-      [
-       11.58,
-       29.99
-      ],
-      [
-       24.27,
-       29.99
-      ],
-      [
-       36.95,
-       29.99
-      ],
-      [
-       49.63,
-       29.99
-      ],
-      [
-       62.32,
-       29.99
-      ],
-      [
-       17.92,
-       41.02
-      ],
-      [
-       30.61,
-       41.02
-      ],
-      [
-       43.29,
-       41.02
-      ],
-      [
-       55.98,
-       41.02
-      ],
-      [
-       68.66,
-       41.02
-      ],
-      [
-       11.58,
-       52.05
-      ],
-      [
-       24.27,
-       52.05
-      ],
-      [
-       36.95,
-       52.05
-      ],
-      [
-       49.63,
-       52.05
-      ],
-      [
-       62.32,
-       52.05
-      ],
-      [
-       17.92,
-       63.08
-      ],
-      [
-       30.61,
-       63.08
-      ],
-      [
-       43.29,
-       63.08
-      ],
-      [
-       55.98,
-       63.08
-      ],
-      [
-       68.66,
-       63.08
-      ],
-      [
-       11.58,
-       74.11
-      ],
-      [
-       24.27,
-       74.11
-      ],
-      [
-       36.95,
-       74.11
-      ],
-      [
-       49.63,
-       74.11
-      ],
-      [
-       62.32,
-       74.11
-      ],
-      [
-       17.92,
-       85.14
-      ],
-      [
-       30.61,
-       85.14
-      ],
-      [
-       43.29,
-       85.14
-      ],
-      [
-       55.98,
-       85.14
-      ],
-      [
-       68.66,
-       85.14
-      ],
-      [
-       11.58,
-       96.18
-      ],
-      [
-       24.27,
-       96.18
-      ],
-      [
-       36.95,
-       96.18
-      ],
-      [
-       49.63,
-       96.18
-      ],
-      [
-       62.32,
-       96.18
-      ],
-      [
-       17.92,
-       107.21
-      ],
-      [
-       30.61,
-       107.21
-      ],
-      [
-       43.29,
-       107.21
-      ],
-      [
-       55.98,
-       107.21
-      ],
-      [
-       68.66,
-       107.21
-      ]
-     ],
-     "layer_pitch": 37.3,
-     "open": [
-      0,
-      -85.53,
-      0
-     ],
-     "files": {
-      "insert": "models/v1/9mm-luger/9mm-luger_drawer.stl",
-      "insert_foam": "models/v1/9mm-luger/9mm-luger_drawer-foam.stl",
-      "sleeve": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-      "foam_pad": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
-      "cut_sheet": "models/v1/9mm-luger/9mm-luger_foam-pad_6.35mm.svg",
-      "coupon_sleeve": "models/v1/9mm-luger/9mm-luger_coupon-sleeve.stl",
-      "coupon_drawer": "models/v1/9mm-luger/9mm-luger_coupon-drawer.stl"
-     },
-     "parts": [
-      {
-       "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-       "name": "Sleeve",
-       "color": "#7E8A94",
-       "at": [
-        0,
-        0,
-        -2.8
-       ],
-       "stand": true
-      },
-      {
-       "file": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
-       "name": "Foam pad",
-       "color": "#3B4550",
-       "at": [
-        0,
-        0,
-        8.51
-       ],
-       "variants": [
-        "insert_foam"
-       ],
-       "with_drawer": true
-      }
-     ],
-     "specs": {
-      "Holds": "50 rounds of 9mm Luger, case head down in hexagonal holes (10 rows of 5)",
-      "Box": "80.2 × 122.0 × 38.3 mm with the ribs; boxes stack 37.3 mm apart",
-      "Drawer": "hexagonal holes 10.96 across flats × 13.36 deep (the cartridge inserts v8 hole), 10 rows of 5 at 12.685 × 11.031 mm",
-      "Print": "about 14h41, 142.7 g PLA: sleeve 7h44, 75.9 g standing on its closed end; drawer 6h57, 66.8 g flat (slicer estimates)",
-      "Use": "Pinch the front plate in the finger notches and pull; push it in until it clicks. Stack the boxes rib into groove.",
-      "Holds shut": "two 0.6 mm bumps on arms in the drawer's sides click into dimples in the sleeve walls",
-      "Fit": "0.3 mm per side drawer to sleeve; rounds 1.21 mm under the roof",
-      "Fit test": "print 9mm-luger_coupon-sleeve.stl (standing, with a brim) and 9mm-luger_coupon-drawer.stl first: about 2h59, 29.5 g"
-     },
-     "variant_specs": {
-      "insert_foam": {
-       "Drawer": "the standard drawer with a 6.45 mm recess over the holes for a 6.35 mm closed-cell foam pad",
-       "Foam pad": "45.5 cm² of 6.35 mm closed-cell polyethylene (XLPE) or EVA foam, holes Ø8.94 (0.90 × the 9.93 mm case base; fit strip 8.34–9.53); cut sheet 9mm-luger_foam-pad_6.35mm.svg",
-       "Print": "about 13h02, 128.1 g PLA: sleeve 7h44, 75.9 g standing on its closed end; foam drawer 5h18, 52.2 g flat (slicer estimates)"
-      }
-     },
-     "print_parts": [
-      {
-       "name": "Sleeve",
-       "time": "7h44",
-       "g": 75.9
-      },
-      {
-       "name": "Drawer",
-       "time": "6h57",
-       "g": 66.8,
-       "variants": [
-        "insert"
-       ]
-      },
-      {
-       "name": "Foam drawer",
-       "time": "5h18",
-       "g": 52.2,
-       "variants": [
-        "insert_foam"
-       ]
-      },
-      {
-       "name": "Foam pad (cut, 6.35 mm sheet)",
-       "mat": "foam",
-       "area_cm2": 45.5,
-       "thickness": 6.35,
-       "variants": [
-        "insert_foam"
-       ]
-      },
-      {
-       "name": "Fit test pieces (once)",
-       "time": "2h59",
-       "g": 29.5,
-       "once": true
-      }
-     ],
-     "print_source": "PrusaSlicer 2.7.2 estimates, 0.4 mm nozzle, 0.2 mm layers, 3 perimeters, 15 % gyroid, PLA; not a timed print",
-     "stack_extra": 1.0,
-     "animations": [
-      {
-       "name": "Opening, shutting and stacking",
-       "variants": [
-        "insert"
-       ],
-       "items": [
-        {
-         "id": "sleeve",
-         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-         "name": "Sleeve",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "stand": true
-        },
-        {
-         "id": "drawer",
-         "file": "models/v1/9mm-luger/9mm-luger_drawer.stl",
-         "name": "Drawer",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "rounds",
-         "rounds": true,
-         "name": "Rounds",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "drawer-latch",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
-         "name": "Drawer latch",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          0.0,
-          0
-         ],
-         "group": [
-          "drawer",
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve-latch",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
-         "name": "Sleeve latch",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "group": [
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "pull",
-         "arrow": [
-          0,
-          -30,
-          0
-         ],
-         "at": [
-          40.12,
-          -7.0,
-          17.25
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "push",
-         "arrow": [
-          0,
-          30,
-          0
-         ],
-         "at": [
-          40.12,
-          -39.0,
-          17.25
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "ribs",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_ribs.stl",
-         "name": "Ribs",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve2",
-         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-         "name": "Sleeve, box 2",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          79.5
-         ],
-         "group": [
-          "box2"
-         ],
-         "stand": true,
-         "alpha": 0
-        },
-        {
-         "id": "drawer2",
-         "file": "models/v1/9mm-luger/9mm-luger_drawer.stl",
-         "name": "Drawer, box 2",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          0,
-          82.3
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "rounds2",
-         "rounds": true,
-         "name": "Rounds, box 2",
-         "at": [
-          0,
-          0,
-          82.3
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "grooves",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_grooves.stl",
-         "name": "Grooves",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          79.5
-         ],
-         "group": [
-          "box2"
-         ],
-         "overlay": true
-        }
-       ],
-       "steps": [
-        {
-         "caption": "Shut. Two arms in the drawer's sides carry 0.6 mm bumps that sit in dimples in the sleeve walls (sleeve shown see-through).",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 2.6
-        },
-        {
-         "caption": "Pinch the front plate in the finger notches and pull: the bumps ride out of the dimples, each arm flexing 0.3 mm. Click.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -4,
-            0
-           ]
-          },
-          "pull": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 1.0,
-         "hold": 1.4
-        },
-        {
-         "caption": "The bumps rub lightly on the sleeve walls until they leave the sleeve, 37 mm out; then the drawer slides freely.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            -81.5345179006366,
-            0
-           ]
-          },
-          "pull": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.8
-        },
-        {
-         "caption": "Open: 8 of the 10 rows are out of the sleeve. The drawer comes out completely if you keep pulling.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.2
-        },
-        {
-         "caption": "Push it back by the front plate…",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            81.5345179006366,
-            0
-           ]
-          },
-          "push": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.3
-        },
-        {
-         "caption": "…until the bumps click into the dimples: they hold it shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            4,
-            0
-           ]
-          },
-          "push": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.0
-        },
-        {
-         "caption": "Shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 1.2
-        },
-        {
-         "caption": "Stacking: two 1 mm ribs run along the roof.",
-         "set": {
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        },
-        {
-         "caption": "A second box comes down on top…",
-         "set": {
-          "box2": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -27
-           ]
-          },
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 1.4,
-         "hold": 0.6
-        },
-        {
-         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
-         "set": {
-          "box2": {
-           "alpha": 0,
-           "move": [
-            0,
-            0,
-            -18
-           ]
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 1.2,
-         "hold": 2.2
-        },
-        {
-         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
-         "set": {
-          "box2": {
-           "alpha": 0
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 0.4,
-         "hold": 3.0
-        },
-        {
-         "caption": "Stacked: one box every 37.3 mm.",
-         "set": {
-          "box2": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        }
-       ]
-      },
-      {
-       "name": "The foam pad, shutting and stacking",
-       "variants": [
-        "insert_foam"
-       ],
-       "items": [
-        {
-         "id": "sleeve",
-         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-         "name": "Sleeve",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "stand": true
-        },
-        {
-         "id": "drawer",
-         "file": "models/v1/9mm-luger/9mm-luger_drawer-foam.stl",
-         "name": "Foam drawer",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          -85.53,
-          0
-         ],
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "rounds",
-         "rounds": true,
-         "name": "Rounds",
-         "at": [
-          0,
-          -85.53,
-          70
-         ],
-         "group": [
-          "drawer"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "pad",
-         "file": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
-         "name": "Foam pad",
-         "color": "#3B4550",
-         "at": [
-          0,
-          -85.53,
-          48.51
-         ],
-         "group": [
-          "drawer"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "drawer-latch",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_drawer-latch.stl",
-         "name": "Drawer latch",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          -85.53,
-          0
-         ],
-         "group": [
-          "drawer",
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve-latch",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_sleeve-latch.stl",
-         "name": "Sleeve latch",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "group": [
-          "latch"
-         ],
-         "overlay": true
-        },
-        {
-         "id": "pull",
-         "arrow": [
-          0,
-          -30,
-          0
-         ],
-         "at": [
-          40.12,
-          -92.53,
-          17.25
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "push",
-         "arrow": [
-          0,
-          30,
-          0
-         ],
-         "at": [
-          40.12,
-          -124.53,
-          17.25
-         ],
-         "name": "Arrow",
-         "color": "#E8542F",
-         "group": [
-          "drawer"
-         ]
-        },
-        {
-         "id": "ribs",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_ribs.stl",
-         "name": "Ribs",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          -2.8
-         ],
-         "overlay": true
-        },
-        {
-         "id": "sleeve2",
-         "file": "models/v1/9mm-luger/9mm-luger_sleeve.stl",
-         "name": "Sleeve, box 2",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          79.5
-         ],
-         "group": [
-          "box2"
-         ],
-         "stand": true,
-         "alpha": 0
-        },
-        {
-         "id": "drawer2",
-         "file": "models/v1/9mm-luger/9mm-luger_drawer-foam.stl",
-         "name": "Drawer, box 2",
-         "color": "#3E6FB0",
-         "at": [
-          0,
-          0,
-          82.3
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "pad2",
-         "file": "models/v1/9mm-luger/9mm-luger_foam-pad.stl",
-         "name": "Foam pad, box 2",
-         "color": "#3B4550",
-         "at": [
-          0,
-          0,
-          90.81
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "rounds2",
-         "rounds": true,
-         "name": "Rounds, box 2",
-         "at": [
-          0,
-          0,
-          82.3
-         ],
-         "group": [
-          "box2"
-         ],
-         "alpha": 0
-        },
-        {
-         "id": "grooves",
-         "file": "models/v1/9mm-luger/_assembly/9mm-luger_grooves.stl",
-         "name": "Grooves",
-         "color": "#7E8A94",
-         "at": [
-          0,
-          0,
-          79.5
-         ],
-         "group": [
-          "box2"
-         ],
-         "overlay": true
-        }
-       ],
-       "steps": [
-        {
-         "caption": "The foam drawer, pulled out of its sleeve: a 6.45 mm recess over the holes takes the pad.",
-         "set": {},
-         "duration": 0.4,
-         "hold": 2.2
-        },
-        {
-         "caption": "Cut the pad from 6.35 mm closed-cell foam (cut sheet included) and drop it into the recess.",
-         "set": {
-          "pad": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -40
-           ],
-           "hl": 1
-          }
-         },
-         "duration": 1.4,
-         "hold": 1.6
-        },
-        {
-         "caption": "The rounds go in through the pad's Ø8.94 holes (0.90 × the 9.93 mm case base) into the hexagonal holes under it. The foam is there to stop them rattling.",
-         "set": {
-          "rounds": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -70
-           ]
-          }
-         },
-         "duration": 1.6,
-         "hold": 2.6
-        },
-        {
-         "caption": "Push the drawer in by the front plate (sleeve shown see-through)…",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            81.5345179006366,
-            0
-           ]
-          },
-          "push": {},
-          "drawer-latch": {
-           "hl": 1
-          }
-         },
-         "duration": 2.4,
-         "hold": 0.3
-        },
-        {
-         "caption": "…until the 0.6 mm bumps on its two arms click into the dimples in the sleeve walls: they hold it shut. Pull the front plate to open it again.",
-         "set": {
-          "sleeve": {
-           "alpha": 0.3
-          },
-          "drawer": {
-           "move": [
-            0,
-            4,
-            0
-           ]
-          },
-          "push": {},
-          "latch": {
-           "hl": 1
-          }
-         },
-         "duration": 0.8,
-         "hold": 2.6
-        },
-        {
-         "caption": "Shut.",
-         "set": {
-          "sleeve": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 1.2
-        },
-        {
-         "caption": "Stacking: two 1 mm ribs run along the roof.",
-         "set": {
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        },
-        {
-         "caption": "A second box comes down on top…",
-         "set": {
-          "box2": {
-           "alpha": 1,
-           "move": [
-            0,
-            0,
-            -27
-           ]
-          },
-          "ribs": {
-           "hl": 1
-          }
-         },
-         "duration": 1.4,
-         "hold": 0.6
-        },
-        {
-         "caption": "…its two grooves underneath fit over the ribs, with 0.3 mm clearance (top box shown see-through)…",
-         "set": {
-          "box2": {
-           "alpha": 0,
-           "move": [
-            0,
-            0,
-            -18
-           ]
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 1.2,
-         "hold": 2.2
-        },
-        {
-         "caption": "…and the ribs stop 8 mm short of each end, inside the grooves' ends: the boxes can't slide sideways or along.",
-         "set": {
-          "box2": {
-           "alpha": 0
-          },
-          "sleeve2": {
-           "alpha": 0.16
-          },
-          "ribs": {
-           "hl": 1
-          },
-          "grooves": {
-           "hl": 1
-          }
-         },
-         "duration": 0.4,
-         "hold": 3.0
-        },
-        {
-         "caption": "Stacked: one box every 37.3 mm.",
-         "set": {
-          "box2": {
-           "alpha": 1
-          }
-         },
-         "duration": 0.6,
-         "hold": 2.0
-        }
-       ]
-      }
-     ],
-     "note": "The chosen design from prototype C1 (C1-D, locking stack). Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first."
+     "note": "From prototype C1 (concept D, locking stack), prototyped in 9mm Luger: this caliber is the same box sized from the cartridge inserts' hole, pitch and height. Like the other calibers it holds 50 rounds (10 rows of 5), which makes a tall box: the rounds stand 71.12 mm high. Nothing has been printed yet: the 0.3 mm clearance and the 0.6 mm bumps are assumptions for a 0.4 mm nozzle in PLA, so print the fit test first. Silica cassette: the 8 mm cassette size is an assumption, not a tested humidity figure."
     }
    ]
   }

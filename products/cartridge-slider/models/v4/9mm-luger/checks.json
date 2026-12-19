@@ -27,10 +27,5 @@
  "cassette_g_petg": [
   7.0,
   1.2
- ],
- "same_as_prototype": {
-  "drawer": true,
-  "coupon-sleeve": true,
-  "coupon-drawer": true
- }
+ ]
 }

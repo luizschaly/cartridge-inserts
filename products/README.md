@@ -7,7 +7,7 @@ product's folder changes another.
 
 1. Make a folder `products/<id>/`, with a short lowercase id (`display-block`, `cover-plate`).
 2. Put the STL files in `products/<id>/models/<version>/…` and write `products/<id>/config.json` (below) and a
-   `README.md`.
+   `README.md`. Keep only the current version: a new one replaces it (older ones stay in the repository's history).
 3. Add it to [`../products.json`](../products.json): `{"id": "<id>", "name": "…", "path": "products/<id>/", "summary": "…"}`.
    The first product in the list is the one the viewer opens by default. `"legacy_links": true` marks the product
    that addresses without a product id (links made before the product menu) open.
@@ -21,7 +21,8 @@ models**.
 
 ## `config.json`
 
-The smallest config the viewer can show: versions, newest first, each with the models of its button row. Paths are
+The smallest config the viewer can show: a version with the models of its button row (with more than one version the
+viewer adds a version menu and **Compare**). Paths are
 relative to the product folder.
 
 ```json
@@ -57,16 +58,11 @@ relative to the product folder.
   `files.front` and `files.back` are two different halves. `mass_g` (`half`, or `front` and `back`), `size_mm`,
   `assembly` and `print_estimate` (as the item's own, per half) fill the info panel and the planner. `joining`
   (optional) is the second half's moves from apart to joined, `[[x, y, z], …, [0, 0, 0]]` in mm, for the animation.
-- `inherits` (optional, per version): `"inherits": "v8"` makes each item of the version list only what differs from the
-  item with the same `id` in that version. A key given replaces the inherited one; a key set to `null` removes it. Keys
-  of the version itself (`title`, `stacking`, …) are not inherited. The viewer and `tools/configlib.py` resolve it the
-  same way. Use it only on a version the generators never rewrite, or one whose generator writes both (cartridge
-  inserts v10 inherits from v8, whose trays it uses). Remove a version only after no other version inherits from it.
-- File paths are relative to the product folder and may lead into another product's (`../cartridge-inserts/models/v8/…`):
+- File paths are relative to the product folder and may lead into another product's (`../cartridge-inserts/models/v10/…`):
   `tools/dedupe.py` stores a byte-identical file once and points every config at that copy. Run it after a generator.
 - **▶ Animate** builds an assembly animation from these fields by itself: each layer's insert (or halves), `post`s,
   `parts`, rounds (`holes`), cassettes and lids drop in, layer by layer. Nothing to add.
-- `light_deck` (per item; the foam inserts v2): `{posts, post_diameter_min, floor, saves_g}` adds an **Under the pads**
+- `light_deck` (per item; the foam inserts): `{posts, post_diameter_min, floor, saves_g}` adds an **Under the pads**
   row to the info panel for a tray with nothing under its foam pads but the floor and posts.
 - More for products that aren't trays (the cartridge slider uses them all):
   - `"variants": {"insert": "Standard drawer", "insert_foam": "Foam drawer"}` at the top of the config names the

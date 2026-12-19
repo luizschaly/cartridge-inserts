@@ -6,7 +6,8 @@ this script says which, so the part can be sliced again.
 
     python3 tools/estimates.py              check: list estimates whose file changed or has no fingerprint (exit 1 if any)
     python3 tools/estimates.py --record     after slicing again and updating the estimates: store the files' fingerprints
-    python3 tools/estimates.py --record X   the same, only for the estimates whose key contains X ("9mm-luger", "v10 ")
+    python3 tools/estimates.py --record X   the same, only for the estimates whose key contains X ("9mm-luger", "v10 ");
+                                            fingerprints of estimates no config.json has any more are dropped
 
 An estimate's key is "<product> <version> <caliber> <part>". The fingerprint follows the file's content, not its path,
 so tools/dedupe.py moving a file changes nothing here.
@@ -15,9 +16,6 @@ import hashlib
 import json
 import sys
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import configlib  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 STORE = ROOT / "tools" / "estimates.json"
@@ -32,11 +30,9 @@ def slider_files(c, part):
         return [f[k] for k in ("coupon_sleeve", "coupon_drawer")]
     if n == "sleeve":
         return [f["sleeve"]]
-    if n == "foam drawer":
-        return [f.get("insert_foam", f["insert"])]
     if n in ("silica cassette", "silica cassette lid"):
         return [f[n.replace(" ", "_")]]
-    if n == "drawer":
+    if n in ("drawer", "foam drawer"):
         return [f["insert"]]
     raise KeyError(f"no file known for the part {part['name']!r}")
 
@@ -46,7 +42,7 @@ def estimates():
     for cfg_path in sorted(ROOT.glob("products/*/config.json")):
         prod = cfg_path.parent
         rel = lambda p: (prod / p).resolve().relative_to(ROOT).as_posix()
-        for ver, v in configlib.load(cfg_path)["versions"].items():
+        for ver, v in json.loads(cfg_path.read_text())["versions"].items():
             for c in v["calibers"]:
                 key = f"{prod.name} {ver} {c['id']}"
                 pe = c.get("print_estimate")
